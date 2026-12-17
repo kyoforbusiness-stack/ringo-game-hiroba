@@ -4,289 +4,168 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>殴る前に止めろ！｜アナログなデジタル</title>
-<meta name="description" content="チキンレース式寸止めゲーム「殴る前に止めろ！」。殴ったら負け、顔面ギリギリで拳を止めろ！">
+<meta name="description" content="一発勝負の寸止めゲーム「殴る前に止めろ！」。殴ったら失敗、顔面ギリギリで拳を止めろ！">
 <meta property="og:title" content="殴る前に止めろ！｜アナログなデジタル">
-<meta property="og:description" content="殴ったら負け。顔面ギリギリで拳を止めるチキンレース。">
+<meta property="og:description" content="殴ったら失敗。一発勝負、顔面ギリギリで拳を止めろ！">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://kyoforbusiness-stack.github.io/ringo-game-hiroba/games/no002.html">
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-body{margin:0;font-family:"MS PGothic","Hiragino Kaku Gothic ProN",sans-serif;background:#000080 url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24"><rect width="24" height="24" fill="%23000080"/><circle cx="4" cy="4" r="1.4" fill="%23ffffff" opacity="0.7"/><circle cx="16" cy="14" r="1" fill="%23ffff99" opacity="0.8"/></svg>');color:#222;min-height:100vh}
-.wrap{max-width:760px;margin:0 auto;padding:10px 8px 30px}
-.board{background:#ffffe0;border:4px ridge #c0c0c0;box-shadow:6px 6px 0 rgba(0,0,0,.45);padding:14px}
-.marquee{background:#000;color:#00ff00;font-weight:bold;padding:5px 0;border:2px inset #808080;overflow:hidden;white-space:nowrap;font-size:14px}
-.marquee span{display:inline-block;padding-left:100%;animation:mq 18s linear infinite}
-@keyframes mq{to{transform:translateX(-100%)}}
-header{text-align:center;padding:12px 4px 2px}
-h1{margin:0;font-size:clamp(30px,8vw,50px);color:#ff0000;text-shadow:3px 3px 0 #ffff00,6px 6px 0 #0000ff;font-weight:900}
-.sub{margin:8px 0 0;font-weight:bold}
-hr.rainbow{height:8px;border:0;background:linear-gradient(90deg,red,orange,yellow,green,blue,purple);margin:12px 0}
-.status{display:flex;justify-content:space-between;background:#000;color:#00ff00;font-family:"Courier New",monospace;font-weight:bold;border:2px inset #808080;padding:7px 12px;font-size:15px}
-#bubble{background:#fff;border:3px solid #000;border-radius:12px;padding:9px 12px;font-weight:bold;text-align:center;margin:10px 0;min-height:48px;display:flex;align-items:center;justify-content:center}
-#stage{position:relative;height:min(52vh,420px);min-height:300px;background:linear-gradient(180deg,#87ceeb,#e0f6ff 70%,#ffe9b8);border:4px ridge #808080;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;cursor:pointer}
-.fighter{position:absolute;bottom:18px;width:120px;height:180px;transition:transform.6s}
-#player{left:12px}#cpu{right:12px}
-.fist{position:absolute;top:52px;width:72px;height:72px;z-index:10;will-change:left,right}
-#pfist{left:70px}#cfist{right:70px;transform:scaleX(-1)}
-#dist{position:absolute;top:10px;left:50%;transform:translateX(-50%);background:#000;color:#ffff00;border:2px solid #ffff00;padding:6px 16px;border-radius:20px;font-weight:900;font-size:20px;text-align:center;display:none;z-index:20;white-space:nowrap}
-#dist small{display:block;color:#fff;font-size:12px}
-#hit{position:absolute;top:26px;font-size:38px;font-weight:900;color:#ff0055;text-shadow:3px 3px 0 #fff;z-index:30;display:none;transform:rotate(-12deg)}
-.log{display:flex;gap:6px;margin:10px 0}
-.log div{flex:1;background:#fff;border:2px inset #c0c0c0;text-align:center;padding:6px 2px;font-size:13px;font-weight:bold}
-.log div.active{background:#fff3b0}
-.btn{background:#c0c0c0;border:4px outset #fff;padding:14px 20px;font-size:19px;font-weight:900;cursor:pointer;font-family:inherit;width:100%}
-.btn:active{border-style:inset}
-.btn:disabled{opacity:.6;cursor:default}
-#info{text-align:center;font-weight:bold;margin:9px 0 2px;line-height:1.6}
-#best{text-align:center;font-size:13px;color:#555}
-#result{display:none;text-align:center;padding:8px 0}
-#result h2{font-size:34px;margin:6px 0;color:#ff0000;text-shadow:2px 2px 0 #ffff00}
-.badge{display:inline-block;background:linear-gradient(45deg,#ffd700,#ff8c00);border:2px solid #000;border-radius:20px;padding:6px 20px;font-weight:900;font-size:18px;margin:8px 0}
-.share{text-align:center;margin:14px 0}
-.share a,.share button{display:inline-block;border:3px outset #fff;padding:9px 15px;margin:3px;color:#fff;text-decoration:none;font-weight:bold;font-size:15px;cursor:pointer;font-family:inherit}
-.s-x{background:#000}.s-line{background:#06c755}.s-fb{background:#1877f2}.s-copy{background:#808080}
-footer{text-align:center;color:#fff;font-size:13px;padding:12px 0;line-height:1.9}
-footer a{color:#ffff99}
-.flyR{transform:translate(340px,-110px) rotate(540deg)!important}
-.flyL{transform:translate(-340px,-110px) rotate(-540deg)!important}
-.shake{animation:shake.4s}
-@keyframes shake{20%{transform:translate(-8px,4px)}40%{transform:translate(8px,-4px)}60%{transform:translate(-6px,-2px)}80%{transform:translate(6px,2px)}}
-.sweat{opacity:0;transition:opacity.3s}
+html,body{margin:0;height:100%;height:100dvh;overflow:hidden;background:#18181c;font-family:"Hiragino Kaku Gothic ProN","Meiryo",sans-serif;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.app{max-width:640px;height:100%;margin:0 auto;display:flex;flex-direction:column;padding:8px;gap:8px}
+#stage{position:relative;flex:1;min-height:0;border:4px solid #111;border-radius:12px;overflow:hidden;touch-action:none;cursor:pointer;background:radial-gradient(circle at 50% 42%,#fffdf2,#ffe699 58%,#ffae42);box-shadow:0 6px 0 #111}
+#stage::before{content:"";position:absolute;inset:-25%;background:repeating-conic-gradient(rgba(255,255,255,.24) 0 10deg,transparent 10deg 20deg)}
+#floor{position:absolute;left:0;right:0;bottom:0;height:22%;background:repeating-linear-gradient(90deg,#d99a5b 0 46px,#c68545 46px 50px);border-top:4px solid #111}
+.char{position:absolute;top:42%;transform:translateY(-22%);width:30%;max-width:185px;min-width:100px;height:62%;pointer-events:none;z-index:5}
+#player{left:2%;width:26%}
+#opponent{right:2%;transition:transform.08s}
+#stage.hit #opponent{transform:translateY(-22%) translateX(18px) rotate(14deg)}
+#stage.shake{animation:shake.35s}
+@keyframes shake{15%{transform:translate(-10px,6px)}30%{transform:translate(10px,-6px)}45%{transform:translate(-8px,-4px)}60%{transform:translate(6px,4px)}}
+#oppimg{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:center top;filter:drop-shadow(3px 4px 0 rgba(0,0,0,.22));display:none}
+#oppimg.loaded{display:block}
+.fallback{height:100%;display:flex;flex-direction:column;align-items:center}
+.head{width:72%;aspect-ratio:1;border-radius:50%;border:4px solid #111;background:#ffe0bd;display:flex;align-items:center;justify-content:center;font-size:clamp(32px,8vw,54px);position:relative;z-index:2}
+.headband{position:absolute;top:12%;left:-4%;right:-4%;height:18%;background:#ff2e4c;border:3px solid #111;border-radius:4px}
+.body{width:66%;flex:1;margin-top:-6px;border:4px solid #111;border-radius:20px 20px 8px 8px;background:#2266ee}
+#oppfallback.body{background:#33aa66}
+#arm{position:absolute;top:42%;left:0;width:0;height:clamp(22px,4.5vw,34px);transform:translateY(-50%);background:linear-gradient(#ffe2c4,#f4b982);border-top:4px solid #111;border-bottom:4px solid #111;z-index:8;pointer-events:none}
+#fist{position:absolute;top:42%;left:0;width:clamp(54px,12vw,84px);height:clamp(46px,10vw,72px);transform:translateY(-50%);z-index:10;pointer-events:none}
+.fistshape{width:100%;height:100%;background:radial-gradient(circle at 35% 30%,#ff6b7a,#e61c34 65%,#a80d20);border:4px solid #111;border-radius:34% 46% 42% 34%/44% 40% 42% 44%;box-shadow:4px 4px 0 rgba(0,0,0,.3);position:relative}
+#measure{position:absolute;top:42%;height:28px;transform:translateY(-50%);display:none;z-index:14;pointer-events:none}
+#measure.show{display:block}
+#measure.bar{width:100%;height:4px;background:#ff2e4c;position:relative;top:12px}
+#sfx{position:absolute;top:24%;left:50%;transform:translate(-50%,-50%) rotate(-4deg);font-size:clamp(28px,8vw,52px);font-weight:900;color:#ffe600;text-shadow:4px 4px 0 #111;white-space:nowrap;opacity:0;z-index:16;pointer-events:none}
+#sfx.pop{opacity:1}
+#prompt{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);width:90%;max-width:440px;background:rgba(255,255,255,.95);border:4px solid #111;border-radius:12px;box-shadow:4px 4px 0 #111;padding:11px 14px;text-align:center;z-index:20;pointer-events:none}
+#prompt.hidden{display:none}
+.main{font-size:clamp(20px,5.5vw,28px);font-weight:900;animation:pulse.9s infinite}
+@keyframes pulse{50%{transform:scale(1.04)}}
+.dist{font-size:clamp(32px,9vw,48px);font-weight:900;color:#ff2e4c;line-height:1.05;text-shadow:2px 2px 0 #111}
+.dist.fail{color:#222;text-shadow:2px 2px 0 #ffe600}
+.rank{display:inline-block;margin-top:6px;padding:3px 12px;background:#ffe600;border:3px solid #111;border-radius:999px;font-weight:900}
+.sub{margin-top:5px;font-size:13px;font-weight:700;color:#444}
+#hint{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);background:#ff2e4c;color:#fff;border:3px solid #111;border-radius:999px;padding:6px 18px;font-weight:900;z-index:18;display:none;pointer-events:none}
+#stage.moving #hint{display:block}
+.bar-out{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px;background:#25252c;border:3px solid #111;border-radius:10px;padding:6px 8px}
+.btn{display:inline-flex;align-items:center;height:36px;padding:0 11px;border:2px solid #111;border-radius:8px;font-size:13px;font-weight:900;text-decoration:none;cursor:pointer;color:#fff;font-family:inherit}
+.btn-home{background:#ffe600;color:#111}
+.share{display:flex;flex-wrap:wrap;gap:5px;justify-content:flex-end;flex:1}
+.s-x{background:#000}.s-line{background:#06c755}.s-fb{background:#1877f2}.s-copy{background:#5a5a68}
 </style>
 </head>
 <body>
-<div class="wrap"><div class="board">
-<div class="marquee"><span>★☆★ ゲームNo.002「殴る前に止めろ！」殴ったら負け。寸止めの美学を見せろ！ ★☆★</span></div>
-<header><h1>殴る前に止めろ！</h1><p class="sub">〜 寸止めの美学 vs 知的マッスル 〜</p></header>
-<hr class="rainbow">
-<div class="status"><span>YOU <span id="pdots">○○○</span></span><span id="round">ROUND 1 / 3</span><span><span id="cdots">○○○</span> CPU</span></div>
-<div id="bubble">知的マッスル「さあ、寸止めの美学を見せてください」</div>
-<div id="stage">
-<div id="dist"><span id="distmm">0.00 mm</span><small id="distsub"></small></div>
-<div id="hit">ドゴォォン！！</div>
-<div id="player" class="fighter"><svg viewBox="0 0 100 150" width="100%" height="100%"><circle cx="40" cy="30" r="18" fill="#fff" stroke="#000" stroke-width="3"/><circle cx="46" cy="28" r="2.5" fill="#000"/><path d="M42 38 Q48 40 52 36" fill="none" stroke="#000" stroke-width="2"/><line x1="40" y1="48" x2="40" y2="95" stroke="#fff" stroke-width="5" stroke-linecap="round"/><line x1="40" y1="95" x2="20" y2="140" stroke="#fff" stroke-width="5" stroke-linecap="round"/><line x1="40" y1="95" x2="60" y2="140" stroke="#fff" stroke-width="5" stroke-linecap="round"/><line x1="40" y1="60" x2="15" y2="85" stroke="#fff" stroke-width="5" stroke-linecap="round"/><line x1="40" y1="60" x2="65" y2="65" stroke="#fff" stroke-width="5" stroke-linecap="round"/></svg></div>
-<div id="pfist" class="fist"><svg viewBox="0 0 80 80" width="100%" height="100%"><path d="M10,30 L35,30 L35,65 L10,65 Z" fill="#ffdbac" stroke="#000" stroke-width="3"/><rect x="30" y="15" width="42" height="48" rx="14" fill="#ffdbac" stroke="#000" stroke-width="3"/><path d="M42,15 L42,35 M54,15 L54,35 M66,18 L66,35" stroke="#000" stroke-width="2.5"/><circle cx="36" cy="45" r="10" fill="#f1c27d" stroke="#000" stroke-width="2.5"/></svg></div>
-<div id="cpu" class="fighter"><svg viewBox="0 0 100 150" width="100%" height="100%"><path d="M25 150 L30 95 L70 95 L75 150 Z" fill="#1e3a8a" stroke="#000" stroke-width="2"/><path d="M20 55 Q50 40 80 55 L72 100 L28 100 Z" fill="#f1c27d" stroke="#000" stroke-width="3"/><path d="M30 65 Q50 75 70 65 M50 55 L50 95 M38 82 L62 82" fill="none" stroke="#b45309" stroke-width="2"/><path d="M78 58 Q95 75 85 95" fill="none" stroke="#f1c27d" stroke-width="14" stroke-linecap="round"/><circle cx="50" cy="32" r="22" fill="#ffdbac" stroke="#000" stroke-width="3"/><path d="M26 28 Q28 5 50 6 Q74 5 75 28 Q65 18 55 22 Q45 14 35 20 Q28 24 26 28 Z" fill="#8b4513" stroke="#000" stroke-width="2"/><circle cx="41" cy="33" r="7" fill="rgba(255,255,255,.3)" stroke="#000" stroke-width="2"/><circle cx="59" cy="33" r="7" fill="rgba(255,255,255,.3)" stroke="#000" stroke-width="2"/><line x1="48" y1="33" x2="52" y2="33" stroke="#000" stroke-width="2"/><circle id="eyel" cx="41" cy="33" r="2" fill="#000"/><circle id="eyer" cx="59" cy="33" r="2" fill="#000"/><path id="mouth" d="M43 45 Q50 50 57 45" fill="none" stroke="#000" stroke-width="2.5" stroke-linecap="round"/><g id="sweat" class="sweat"><path d="M22 25 Q18 33 22 36 Q26 33 22 25 Z" fill="#38bdf8"/><path d="M78 22 Q74 30 78 33 Q82 30 78 22 Z" fill="#38bdf8"/></g></svg></div>
-<div id="cfist" class="fist"><svg viewBox="0 0 80 80" width="100%" height="100%"><path d="M10,30 L35,30 L35,65 L10,65 Z" fill="#f1c27d" stroke="#000" stroke-width="3"/><rect x="30" y="12" width="45" height="52" rx="15" fill="#f1c27d" stroke="#000" stroke-width="3"/><path d="M43,12 L43,34 M56,12 L56,34 M68,15 L68,34" stroke="#000" stroke-width="2.5"/><circle cx="36" cy="46" r="11" fill="#e0ac69" stroke="#000" stroke-width="2.5"/></svg></div>
-</div>
-<div class="log"><div id="log1">R1: -</div><div id="log2">R2: -</div><div id="log3">R3: -</div></div>
-<div id="controls">
-<button id="action" class="btn">ゲームスタート！</button>
-<div id="info">画面をタップすると始まります。交互に3回ずつ、顔面の直前でタップして拳を止めろ！当たったら即負け。</div>
-<div id="best">自己ベスト最小距離: -- mm</div>
-</div>
-<div id="result">
-<h2 id="rtitle">YOU WIN!</h2>
-<div id="rdetail"></div>
-<div class="badge" id="badge">称号：寸止め職人</div>
-<div id="bestmsg" style="font-weight:bold;color:#d84315"></div>
+<div class="app">
+<main id="stage" aria-label="殴る前に止めろ！ゲーム画面">
+<div id="floor"></div>
+<div id="player" class="char"><div class="fallback"><div class="head"><div class="headband"></div><span id="pface">😠</span></div><div class="body"></div></div><div id="shoulder" style="position:absolute;right:12%;top:22%;width:4px;height:4px"></div></div>
+<div id="opponent" class="char"><img id="oppimg" alt="相手キャラクター"><div id="oppfallback" class="fallback"><div class="head"><span id="oface">👑</span></div><div class="body"></div></div><div id="faceanchor" style="position:absolute;left:16%;top:22%;width:68%;height:20%"></div></div>
+<div id="arm"></div><div id="fist"><div class="fistshape"></div></div>
+<div id="measure"><div class="bar"></div></div>
+<div id="sfx"></div><div id="hint">タップで止めろ！</div><div id="prompt"></div>
+</main>
+<footer class="bar-out">
+<a href="../index.html" class="btn btn-home">🏠 Home</a>
 <div class="share">
-<a class="s-x" id="sharex" target="_blank" rel="noopener">𝕏 でシェア</a>
-<a class="s-line" id="shareline" target="_blank" rel="noopener">LINEで送る</a>
-<a class="s-fb" id="sharefb" target="_blank" rel="noopener">Facebook</a>
-<button class="s-copy" id="sharecopy" type="button">リンクをコピー</button>
+<button class="btn s-x" id="sharex" type="button">𝕏 シェア</button>
+<button class="btn s-line" id="shareline" type="button">LINE</button>
+<button class="btn s-fb" id="sharefb" type="button">Facebook</button>
+<button class="btn s-copy" id="sharecopy" type="button">リンクコピー</button>
 </div>
-<button id="retry" class="btn">もう一度挑戦する</button>
-</div>
-<hr class="rainbow">
-<div style="text-align:center"><a href="../index.html">◀ トップへ戻る（アナログなデジタル）</a></div>
-</div>
-<footer>アナログなデジタル ｜ 無料ミニゲーム集<br>※自己ベストはこの端末の中だけに保存されます。</footer>
+</footer>
 </div>
 <script>
 (function(){
 'use strict';
-const SHARE_URL='https://kyoforbusiness-stack.github.io/ringo-game-hiroba/games/no002.html';
-const MAXD=300,MEANS=[20,8,2],STDS=[12,6,3];
-const TAUNTS=['私は知的ですが、顔面は物理です。','その距離なら郵便でも届きませんね。','筋肉の計算によると、まだまだ余裕です。','おや？風圧すら感じませんでしたが？','私の知性は、あなたの拳より速い。','寸止めとは、理性と本能の境界線です。','ふふ、その拳、迷いが見えますよ。'];
-const CPU_HIT=['筋肉の判断が先行しました…！','おっと、計算外の出力です。失礼。','知性が追いつく前に殴ってしまいました。'];
-const PL_HIT=['殴っちゃった！？暴力は解決になりませんよ！','痛っ！知的な私でもこれは痛い！','寸止め失敗！反則負けです！'];
-const $=id=>document.getElementById(id);
-const stage=$('stage'),action=$('action'),bubble=$('bubble'),info=$('info');
-let state='IDLE',round=1,pWins=0,cWins=0,order=[],turnIdx=0,attacker='PLAYER';
-let pDist=null,cDist=null,hitCount=0,minDist=Infinity;
-let raf=null,startT=0,dist=MAXD,cpuTarget=10,locked=true,inputted=false,feint=false;
-let audio=null;
-function initAudio(){try{if(!audio)audio=new (window.AudioContext||window.webkitAudioContext)();if(audio.state==='suspended')audio.resume();}catch(e){}}
-function tone(f,d,type,v){if(!audio)return;try{const o=audio.createOscillator(),g=audio.createGain();o.type=type||'sine';o.frequency.value=f;g.gain.setValueAtTime(v||.15,audio.currentTime);g.gain.exponentialRampToValueAtTime(.001,audio.currentTime+d);o.connect(g);g.connect(audio.destination);o.start();o.stop(audio.currentTime+d);}catch(e){}}
-function lsGet(k){try{return localStorage.getItem(k);}catch(e){return null;}}
-function lsSet(k,v){try{localStorage.setItem(k,String(v));}catch(e){}}
-function bestVal(){const v=parseFloat(lsGet('no002_best_dist'));return isNaN(v)?null:v;}
-function showBest(){const b=bestVal();$('best').textContent='自己ベスト最小距離: '+(b===null?'--':b.toFixed(2))+' mm';}
-function normal(m,s){let u=0,v=0;while(!u)u=Math.random();while(!v)v=Math.random();return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v)*s+m;}
-function face(type){
-$('sweat').style.opacity=(type==='confident')?'0':'1';
-$('mouth').setAttribute('d',type==='confident'?'M43 45 Q50 50 57 45':type==='panic'?'M45 48 Q50 42 55 48':'M44 47 Q50 44 56 47');
-$('eyel').setAttribute('cx',type==='panic'?'38':'41');
-$('eyer').setAttribute('cx',type==='panic'?'62':'59');
+var SHARE_URL='https://kyoforbusiness-stack.github.io/ringo-game-hiroba/games/no002.html';
+var MAXMM=500;
+var OPP=[
+['玉座に座る王様','🤴'],['高飛車に笑う姫','👸'],['宇宙人グレイ','👽'],['ドラゴン','🐉'],['巨大ロボット','🤖'],
+['心を持ったロボット','🦾'],['ナイト騎士','🛡️'],['男性勇者','⚔️'],['女性勇者','🗡️'],['魔女','🧙‍♀️'],
+['天狗','👺'],['海賊','🏴‍☠️'],['王子様','🤴'],['王女様お姫様','👸'],['ぬらりひょん','👴'],
+['ろくろ首','👻'],['トイレの花子さん','👧'],['ハロウィンゾンビ','🧟'],['チェシャ猫','😼'],['悪そうな犬の忍者','🥷']];
+var $=function(id){return document.getElementById(id)};
+var stage=$('stage'),arm=$('arm'),fist=$('fist'),prompt=$('prompt'),img=$('oppimg');
+var state='ready',progress=0,velocity=0,accel=1.6,lastT=0,raf=null,lockUntil=0,oppIdx=-1,opp=OPP[0],best=null,lastMm=null;
+try{var v=parseFloat(localStorage.getItem('no002_best_mm'));if(isFinite(v))best=v;}catch(e){}
+function fmt(mm){return (mm<10?mm.toFixed(2):mm.toFixed(1))+' mm'}
+function title(mm){return mm<=0.5?'神の寸止め':mm<=2?'空気の壁を操る者':mm<=5?'伝説の寸止め師':mm<=15?'寸止めの達人':mm<=40?'鉄壁のブレーキ':mm<=100?'ビビり寸止め':mm<=250?'安全第一':'殴る気ゼロ'}
+function pick(){
+var i;do{i=Math.floor(Math.random()*OPP.length)}while(i===oppIdx);
+oppIdx=i;opp=OPP[i];$('oface').textContent=opp[1];img.alt=opp[0];
+img.classList.remove('loaded');$('oppfallback').style.display='';
+img.onload=function(){if(img.naturalWidth>0){img.classList.add('loaded');$('oppfallback').style.display='none'}};
+img.onerror=function(){img.classList.remove('loaded');$('oppfallback').style.display=''};
+img.src='assets/'+opp[0]+'.png';
 }
-function rank(d){return d<=0?'殴っちゃった！':d<1?'ほぼ殴った（神の領域）':d<5?'寸止め職人！':d<15?'プロの寸止め':d<40?'なかなかの度胸':d<100?'ビビり気味':'郵便でも届かない距離';}
-function title(d,hit){return hit>=2?'ほぼ暴力（反則王）':d<1?'ほぼ暴力（神寸止め）':d<5?'寸止め職人':d<20?'度胸の達人':d<60?'安全第一マン':'ビビり王';}
-function fistPos(d){
-const w=stage.clientWidth,prog=1-Math.max(0,d)/MAXD;
-const x=70+(w-150-70)*prog;
-if(attacker==='PLAYER'){$('pfist').style.display='block';$('cfist').style.display='none';$('pfist').style.left=x+'px';}
-else{$('cfist').style.display='block';$('pfist').style.display='none';$('cfist').style.right=x+'px';}
+function metrics(){
+var s=stage.getBoundingClientRect(),sh=$('shoulder').getBoundingClientRect(),f=$('faceanchor').getBoundingClientRect(),fw=fist.getBoundingClientRect().width||64;
+var shoulderX=sh.left-s.left,impactX=f.left-s.left;
+return{shoulderX:shoulderX,impactX:impactX,fw:fw,startFront:Math.min(shoulderX+fw+14,impactX-40)};
 }
-function resetPos(){
-$('player').className='fighter';$('cpu').className='fighter';
-$('hit').style.display='none';$('dist').style.display='none';stage.classList.remove('shake');
-fistPos(MAXD);
+function render(p){
+var m=metrics(),front=m.startFront+(m.impactX-m.startFront)*p,left=front-m.fw;
+fist.style.left=left+'px';
+var aStart=Math.max(0,m.shoulderX-10),aEnd=left+m.fw*0.35;
+arm.style.left=aStart+'px';arm.style.width=Math.max(0,aEnd-aStart)+'px';
+return{front:front,impact:m.impactX};
 }
-function ui(){
-$('round').textContent='ROUND '+Math.min(round,3)+' / 3';
-$('pdots').textContent='●'.repeat(pWins)+'○'.repeat(3-pWins);
-$('cdots').textContent='●'.repeat(cWins)+'○'.repeat(3-cWins);
+function sfx(t){var e=$('sfx');e.textContent=t;e.classList.remove('pop');void e.offsetWidth;e.classList.add('pop')}
+function readyPrompt(){
+prompt.classList.remove('hidden');
+prompt.innerHTML='<div class="main">タップで開始！</div><div class="sub">相手：'+opp[0]+' ／ '+(best!==null?'自己ベスト：'+fmt(best)+'':'顔のギリギリで止める一発勝負')+'</div>';
 }
-function init(){
-initAudio();round=1;pWins=0;cWins=0;hitCount=0;minDist=Infinity;
-$('result').style.display='none';$('controls').style.display='block';
-for(let i=1;i<=3;i++){$('log'+i).textContent='R'+i+': -';$('log'+i).classList.remove('active');}
-ui();startRound();
+function reset(change){
+state='ready';progress=0;stage.className='';$('measure').classList.remove('show');$('sfx').classList.remove('pop');$('pface').textContent='😠';
+if(change)pick();render(0);readyPrompt();
 }
-function startRound(){
-pDist=null;cDist=null;turnIdx=0;
-order=(round%2===1)?['PLAYER','CPU']:['CPU','PLAYER'];
-for(let i=1;i<=3;i++)$('log'+i).classList.toggle('active',i===round);
-ui();resetPos();face(round===1?'confident':round===2?'sweat':'panic');
-bubble.textContent='知的マッスル「'+TAUNTS[Math.floor(Math.random()*TAUNTS.length)]+'」';
-prepare();
-}
-function prepare(){
-state='READY';attacker=order[turnIdx];resetPos();
-inputted=false;locked=true;feint=false;dist=MAXD;fistPos(MAXD);
-action.disabled=false;
-if(attacker==='PLAYER'){
-action.textContent='あなたの攻撃！構える';
-info.textContent='ボタンを押すと拳が加速します。顔面の直前で画面をタップして止めろ！';
-}else{
-cpuTarget=normal(MEANS[round-1],STDS[round-1]);
-action.textContent='CPUの攻撃！受ける';
-info.textContent='CPUの拳が迫ります。知的マッスルの寸止めを見届けよう…';
-bubble.textContent='知的マッスル「では、私の寸止めをご覧ください（計算完了）」';
-}
-}
-function punch(){
-initAudio();state='MOVING';action.disabled=true;
-action.textContent=attacker==='PLAYER'?'今だ！タップで止めろ！！':'CPU攻撃中…！';
-startT=performance.now();locked=true;inputted=false;
-setTimeout(()=>{if(state==='MOVING')locked=false;},300);
-cancelAnimationFrame(raf);raf=requestAnimationFrame(loop);
-}
-function loop(now){
-if(state!=='MOVING')return;
-const t=(now-startT)/1000,mult=1+(round-1)*0.35;
-let et=t;
-if(round===3){
-if(t>0.7&&t<=1.1){et=0.7+(t-0.7)*0.25;if(!feint){feint=true;if(attacker==='PLAYER')bubble.textContent='知的マッスル「おや、拳が迷いましたか？」';}}
-else if(t>1.1)et=0.8+(t-1.1)*1.6;
-}
-dist=MAXD*Math.exp(-1.1*mult*Math.pow(et,2.2));
-if(attacker==='CPU'){
-if(cpuTarget<=0){if(dist<=0.5){dist=0;fistPos(0);return hit();}}
-else if(dist<=cpuTarget){dist=cpuTarget;fistPos(dist);return stop(dist);}
-}
-if(dist<=0.5){dist=0;fistPos(0);return hit();}
-fistPos(dist);
-if(attacker==='PLAYER'){if(dist<15)face('panic');else if(dist<60)face('sweat');}
+function start(){
+state='moving';progress=0;velocity=0.08;accel=1.25+Math.random()*1.15;lastT=performance.now();
+stage.classList.add('moving');prompt.classList.add('hidden');$('pface').textContent='😤';sfx('シュッ！');
 raf=requestAnimationFrame(loop);
 }
-function stop(d){
-state='STOPPED';fistPos(d);action.textContent='……！？';
-setTimeout(()=>{
-tone(880,.15);setTimeout(()=>tone(1320,.25),100);
-$('distmm').textContent=d.toFixed(2)+' mm';
-$('distsub').textContent='髪の毛 約'+Math.max(1,Math.round(d/0.08)).toLocaleString()+'本分 / ';
-$('dist').style.display='block';
-if(attacker==='PLAYER'){
-pDist=d;if(d<minDist)minDist=d;
-if(d<10){bubble.textContent='知的マッスル「ひっ…！知性が震えました…！」';face('panic');}
-else bubble.textContent='知的マッスル「'+d.toFixed(1)+'mmですか。'+rank(d)+'ですね」';
-}else{
-cDist=d;bubble.textContent='知的マッスル「どうです？ '+d.toFixed(2)+'mmの完璧な寸止めです」';face('confident');
+function loop(now){
+if(state!=='moving')return;
+var dt=Math.min((now-lastT)/1000,0.05);lastT=now;
+velocity+=accel*dt;progress+=velocity*dt;
+if(progress>=1){progress=1.05;render(progress);return hit()}
+render(progress);raf=requestAnimationFrame(loop);
 }
-setTimeout(next,1600);
-},500);
+function stop(){
+cancelAnimationFrame(raf);state='result';lockUntil=performance.now()+420;stage.classList.remove('moving');
+var r=render(progress),mm=Math.max(0.01,(1-progress)*MAXMM);lastMm=mm;
+var isBest=false;
+if(best===null||mm<best){best=mm;isBest=true;try{localStorage.setItem('no002_best_mm',String(mm))}catch(e){}}
+var meas=$('measure');meas.style.left=r.front+'px';meas.style.width=Math.max(2,r.impact-r.front)+'px';meas.classList.add('show');
+$('pface').textContent=mm<=15?'😎':'🙂';sfx(mm<=15?'ピタッ!!':'ピタッ！');
+prompt.classList.remove('hidden');
+prompt.innerHTML='<div class="dist">'+fmt(mm)+'</div><div><span class="rank">'+title(mm)+'</span>'+(isBest?' <span class="rank" style="background:#ff2e4c;color:#fff">NEW BEST!</span>':'')+'</div><div class="sub">自己ベスト：'+fmt(best)+' ／ タップで次の相手へ</div>';
 }
 function hit(){
-state='STOPPED';tone(120,.4,'sawtooth',.3);tone(60,.5,'square',.3);
-stage.classList.add('shake');$('hit').style.display='block';
-if(attacker==='PLAYER'){
-pDist=0;hitCount++;$('cpu').classList.add('flyR');
-$('hit').style.right='30px';$('hit').style.left='auto';face('hit');
-bubble.textContent='知的マッスル「'+PL_HIT[Math.floor(Math.random()*PL_HIT.length)]+'」';
-}else{
-cDist=0;$('player').classList.add('flyL');
-$('hit').style.left='30px';$('hit').style.right='auto';
-bubble.textContent='知的マッスル「'+CPU_HIT[Math.floor(Math.random()*CPU_HIT.length)]+'」';
+cancelAnimationFrame(raf);state='result';lockUntil=performance.now()+500;
+stage.classList.remove('moving');stage.classList.add('hit','shake');$('pface').textContent='😱';sfx('ドゴォッ!!');
+prompt.classList.remove('hidden');
+prompt.innerHTML='<div class="dist fail">殴ってしまった！</div><div><span class="rank">失敗（'+opp[0]+'にヒット）</span></div><div class="sub">'+(best!==null?'自己ベスト：'+fmt(best)+'':'まだ記録なし')+' ／ タップで次の相手へ</div>';
 }
-$('distmm').textContent='0.00 mm（直撃！）';
-$('distsub').textContent='その回の負け';
-$('dist').style.display='block';
-setTimeout(next,2000);
-}
-function next(){
-const someoneHit=(pDist===0||cDist===0);
-if(!someoneHit&&turnIdx===0){turnIdx=1;return prepare();}
-let winner='DRAW';
-if(pDist===0&&cDist!==0){winner='CPU';cWins++;}
-else if(cDist===0&&pDist!==0){winner='PLAYER';pWins++;}
-else if(pDist!==null&&cDist!==null&&pDist!==0){
-if(pDist<cDist){winner='PLAYER';pWins++;}
-else if(cDist<pDist){winner='CPU';cWins++;}
-}
-const pt=pDist===null?'-':pDist===0?'直撃':pDist.toFixed(1)+'mm';
-const ct=cDist===null?'-':cDist===0?'直撃':cDist.toFixed(1)+'mm';
-$('log'+round).textContent='R'+round+': '+pt+' vs '+ct+' ('+(winner==='PLAYER'?'○YOU':winner==='CPU'?'○CPU':'引分')+')';
-ui();
-if(pWins>=2||cWins>=2||round>=3)return setTimeout(result,800);
-round++;state='ROUND_END';action.disabled=false;
-action.textContent='ROUND '+round+' へ進む';
-info.textContent=winner==='PLAYER'?'この回はあなたの勝ち！':winner==='CPU'?'この回はCPUの勝ち…':'引き分け！';
-}
-function result(){
-state='GAME_OVER';$('controls').style.display='none';$('result').style.display='block';
-const win=pWins>cWins,draw=pWins===cWins;
-$('rtitle').textContent=win?'🏆 YOU WIN!':draw?'🤝 DRAW':'💀 YOU LOSE...';
-bubble.textContent='知的マッスル「'+(win?'参りました…あなたの寸止めは芸術です':draw?'互角ですね。知性と度胸のドローです':'私の計算通りです。また挑戦してください')+'」';
-if(win)[523.25,659.25,783.99,1046.5].forEach((n,i)=>setTimeout(()=>tone(n,.3,'triangle',.2),i*120));
-const d=minDist===Infinity?0:minDist,t=title(d,hitCount);
-$('rdetail').innerHTML='最終スコア: <b>'+pWins+' - '+cWins+'</b><br>あなたの最小寸止め距離: <b>'+(minDist===Infinity?'記録なし（直撃）':d.toFixed(2)+' mm')+'</b>';
-$('badge').textContent='称号：'+t;
-$('bestmsg').textContent='';
-if(minDist!==Infinity&&minDist>0){
-const b=bestVal();
-if(b===null||minDist<b){lsSet('no002_best_dist',minDist.toFixed(2));$('bestmsg').textContent='🎉 自己ベスト更新！';}
-}
-showBest();
-const text='無料ミニゲーム『殴る前に止めろ！』で'+(win?'勝利':draw?'引き分け':'敗北')+'！最小寸止め距離は、称号は『'+t+'』でした！ #殴る前に止めろ #アナログなデジタル';
-const et=encodeURIComponent(text),eu=encodeURIComponent(SHARE_URL);
-$('sharex').href='https://twitter.com/intent/tweet?text='+et+'&url='+eu;
-$('shareline').href='https://social-plugins.line.me/lineit/share?url='+eu+'&text='+et;
-$('sharefb').href='https://www.facebook.com/sharer/sharer.php?u='+eu;
-$('sharecopy').onclick=async e=>{
-try{await navigator.clipboard.writeText(text+' '+SHARE_URL);e.target.textContent='コピーしました！';}
-catch(err){prompt('このリンクをコピーしてね',SHARE_URL);}
-setTimeout(()=>e.target.textContent='リンクをコピー',2000);
-};
-}
-action.addEventListener('click',()=>{
-initAudio();
-if(state==='IDLE'||state==='GAME_OVER')init();
-else if(state==='READY')punch();
-else if(state==='ROUND_END')startRound();
-});
-$('retry').addEventListener('click',init);
-stage.addEventListener('pointerdown',e=>{
+stage.addEventListener('pointerdown',function(e){
 e.preventDefault();
-if(state==='IDLE'||state==='GAME_OVER')return init();
-if(state==='READY')return punch();
-if(state==='ROUND_END')return startRound();
-if(state!=='MOVING'||attacker!=='PLAYER'||locked||inputted)return;
-inputted=true;cancelAnimationFrame(raf);stop(dist);
+if(state==='ready')start();
+else if(state==='moving')stop();
+else if(performance.now()>=lockUntil){reset(true);start()}
 });
-addEventListener('resize',()=>{if(state!=='MOVING')fistPos(dist);});
-showBest();resetPos();face('confident');
+addEventListener('resize',function(){render(progress)});
+function shareText(){
+var mm=best!==null?best:lastMm;
+return mm!==null?'『殴る前に止めろ！』最小距離 '+fmt(mm).replace(' ','')+'を記録！顔のギリギリで止められるか？ #殴る前に止めろ':'『殴る前に止めろ！』一発勝負の寸止めミニゲーム！ #殴る前に止めろ';
+}
+$('sharex').onclick=function(){window.open('https://twitter.com/intent/tweet?text='+encodeURIComponent(shareText())+'&url='+encodeURIComponent(SHARE_URL),'_blank','noopener')};
+$('shareline').onclick=function(){window.open('https://line.me/R/msg/text/?'+encodeURIComponent(shareText()+'\n'+SHARE_URL),'_blank','noopener')};
+$('sharefb').onclick=function(){window.open('https://www.facebook.com/sharer/sharer.php?u='+encodeURIComponent(SHARE_URL),'_blank','noopener')};
+$('sharecopy').onclick=async function(e){
+try{await navigator.clipboard.writeText(shareText()+' '+SHARE_URL);e.target.textContent='コピー完了！'}catch(err){prompt('このリンクをコピーしてね',SHARE_URL)}
+setTimeout(function(){e.target.textContent='リンクコピー'},1600);
+};
+reset(true);
 })();
 </script>
 </body>
