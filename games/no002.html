@@ -279,6 +279,9 @@ else if(state==='ROUND_END')startRound();
 $('retry').addEventListener('click',init);
 stage.addEventListener('pointerdown',e=>{
 e.preventDefault();
+if(state==='IDLE'||state==='GAME_OVER')return init();
+if(state==='READY')return punch();
+if(state==='ROUND_END')return startRound();
 if(state!=='MOVING'||attacker!=='PLAYER'||locked||inputted)return;
 inputted=true;cancelAnimationFrame(raf);stop(dist);
 });
