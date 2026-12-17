@@ -33,7 +33,7 @@
   .hud{display:flex;gap:6px;justify-content:space-between;margin:10px 0;font-weight:bold}
   .hud div{background:#fff;border:3px inset #c0c0c0;padding:6px 8px;flex:1;text-align:center;font-size:13px}
   .hud span{display:block;font-size:22px;font-family:"Courier New",monospace}
-  #stage{position:relative;height:min(62vh,520px);min-height:380px;background:linear-gradient(180deg,#87ceeb,#e0f6ff 70%,#ffe9b8);border:4px ridge #808080;overflow:hidden;touch-action:none;user-select:none}
+  #stage{-webkit-user-select:none;-webkit-touch-callout:none;position:relative;height:min(62vh,520px);min-height:380px;background:linear-gradient(180deg,#87ceeb,#e0f6ff 70%,#ffe9b8);border:4px ridge #808080;overflow:hidden;touch-action:none;user-select:none}
   .cloud{position:absolute;background:#fff;border-radius:999px;opacity:.9}
   .apple{position:absolute;width:64px;height:64px;margin-left:-32px;filter:drop-shadow(0 4px 4px rgba(0,0,0,.2))}
   .apple svg{width:100%;height:100%}
@@ -44,7 +44,7 @@
   .box.flash{filter:brightness(1.5)}
   .box.shake{animation:shake .3s}
   @keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
-  #overlay{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;background:rgba(255,255,224,.92);text-align:center;padding:20px;z-index:5}
+  #overlay{overflow-y:auto;position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:safe center;gap:12px;background:rgba(255,255,224,.92);text-align:center;padding:20px;z-index:5}
   #overlay h3{margin:0;font-size:32px;color:#ff0000;text-shadow:2px 2px 0 #ffff00}
   #overlay p{margin:0;line-height:1.7;font-weight:bold}
   button.start{background:#c0c0c0;border:4px outset #fff;padding:12px 36px;font-size:20px;font-weight:900;cursor:pointer;font-family:inherit}
@@ -127,7 +127,7 @@
   <h2 class="sec" id="ranking">ハイスコア ランキング</h2>
   <p style="font-size:13px;margin:0 0 8px">※この端末に保存された記録です。友達と競うときはシェアボタンでスコアを送ってね。</p>
   <table>
-    <tr><th style="width:52px">順位</th><th>名前</th><th class="num">スコア</th><th style="width:110px">日付</th></tr>
+    <thead><tr><th style="width:52px">順位</th><th>名前</th><th class="num">スコア</th><th style="width:110px">日付</th></tr></thead>
     <tbody id="rankBody"></tbody>
   </table>
 
@@ -168,29 +168,44 @@ const scoreEl=document.getElementById('score'),comboEl=document.getElementById('
       missEl=document.getElementById('miss'),bestEl=document.getElementById('best'),
       feverEl=document.getElementById('fever'),judgeEl=document.getElementById('judge');
 const boxes=[document.getElementById('boxL'),document.getElementById('boxR')];
+// 安全なlocalStorage（Geminiレビュー反映）
+function lsGet(k,f=null){try{return localStorage.getItem(k)??f;}catch(e){return f;}}
+function lsSet(k,v){try{localStorage.setItem(k,String(v));}catch(e){}}
 // 訪問カウンター（この端末のみ）
-let visits=(+localStorage.getItem('adgVisits')||0)+1;
-localStorage.setItem('adgVisits',visits);
+let visits=(+lsGet('adgVisits',0)||0)+1;
+lsSet('adgVisits',visits);
 document.getElementById('counter').textContent=String(visits).padStart(6,'0');
 document.getElementById('counterNum').textContent=visits;
 // 雲
 for(let i=0;i<5;i++){const c=document.createElement('div');c.className='cloud';
   c.style.cssText=`left:${Math.random()*85}%;top:${Math.random()*35}%;width:${70+Math.random()*70}px;height:26px`;stage.appendChild(c);}
 // ハイスコア（この端末の上位5件）
-function loadRanks(){try{return JSON.parse(localStorage.getItem('adgRanks')||'[]');}catch(e){return[];}}
+function loadRanks(){try{const d=JSON.parse(lsGet('adgRanks','[]'));return Array.isArray(d)?d:[];}catch(e){return[];}}
 function saveRank(name,score){
   const ranks=loadRanks();
   ranks.push({name:name||'名無し',score:score,date:new Date().toLocaleDateString('ja-JP')});
   ranks.sort((a,b)=>b.score-a.score);
-  localStorage.setItem('adgRanks',JSON.stringify(ranks.slice(0,5)));
+  lsSet('adgRanks',JSON.stringify(ranks.slice(0,5)));
   renderRanks();
 }
 function renderRanks(){
   const ranks=loadRanks(),body=document.getElementById('rankBody');
-  if(!ranks.length){body.innerHTML='<tr><td colspan="4" style="text-align:center">まだ記録がありません。最初の記録を作ろう！</td></tr>';return;}
+  body.textContent='';
+  if(!ranks.length){
+    const tr=document.createElement('tr'),td=document.createElement('td');
+    td.colSpan=4;td.style.textAlign='center';
+    td.textContent='まだ記録がありません。最初の記録を作ろう！';
+    tr.appendChild(td);body.appendChild(tr);return;
+  }
   const medals=['🥇','🥈','🥉','4位','5位'];
-  body.innerHTML=ranks.map((r,i)=>`<tr class="${i===0?'gold':''}"><td>${medals[i]}</td><td></td><td class="num">${r.score}</td><td>${r.date}</td></tr>`).join('');
-  [...body.rows].forEach((row,i)=>{row.cells[1].textContent=ranks[i].name;});
+  ranks.slice(0,5).forEach((r,i)=>{
+    const tr=document.createElement('tr');if(i===0)tr.className='gold';
+    [medals[i],String(r.name??'名無し'),String(r.score??0),String(r.date??'')].forEach((val,idx)=>{
+      const td=document.createElement('td');if(idx===2)td.className='num';
+      td.textContent=val;tr.appendChild(td);
+    });
+    body.appendChild(tr);
+  });
 }
 renderRanks();
 // シェア
@@ -214,7 +229,7 @@ document.getElementById('shareCopy').onclick=async()=>{
   setTimeout(()=>document.getElementById('shareCopy').textContent='リンクをコピー',2000);
 };
 // ゲーム本体
-let best=+localStorage.getItem('appleBest')||0;bestEl.textContent=best;
+let best=+lsGet('appleBest',0)||0;bestEl.textContent=best;
 let playing=false,score=0,combo=0,miss=0,speed=2.2,spawnMs=1100,apple=null,raf=null,spawnTimer=null,lastT=0;
 let boxColors=['blue','red'];
 const COLORS={blue:'#1e88e5',red:'#e53935',gold:'#ffb300'};
@@ -226,8 +241,9 @@ function renderBoxes(){
 function hud(){scoreEl.textContent=score;comboEl.textContent=combo;
   missEl.textContent='●'.repeat(miss)+'○'.repeat(3-miss);
   feverEl.style.display=combo>=10?'block':'none';}
-function judge(txt,color){judgeEl.textContent=txt;judgeEl.style.color=color;
-  setTimeout(()=>judgeEl.textContent='',650);}
+let judgeTimer=null;
+function judge(txt,color){clearTimeout(judgeTimer);judgeEl.textContent=txt;judgeEl.style.color=color;
+  judgeTimer=setTimeout(()=>judgeEl.textContent='',650);}
 function spawn(){
   if(!playing||apple)return;
   const r=Math.random();const color=r<0.08?'gold':(Math.random()<0.5?'blue':'red');
@@ -239,7 +255,7 @@ function loop(t){
   if(!playing)return;
   const dt=Math.min(50,t-lastT);lastT=t;
   if(apple){apple.y+=speed*dt/16.7;apple.el.style.top=apple.y+'px';
-    if(apple.y>stage.clientHeight-150){fail('落とした…');}}
+    const boxesEl=document.querySelector('.boxes');if(apple.y>stage.clientHeight-boxesEl.offsetHeight-48){fail('落とした…');}}
   raf=requestAnimationFrame(loop);
 }
 function clearApple(){if(apple){apple.el.remove();apple=null;}}
@@ -269,7 +285,7 @@ function gameOver(){
   playing=false;cancelAnimationFrame(raf);clearTimeout(spawnTimer);clearApple();
   lastScore=score;updateShare();
   const isBest=score>best;
-  if(isBest){best=score;localStorage.setItem('appleBest',best);bestEl.textContent=best;}
+  if(isBest){best=score;lsSet('appleBest',best);bestEl.textContent=best;}
   const ranks=loadRanks();
   const inRank=score>0&&(ranks.length<5||score>ranks[ranks.length-1].score);
   overlay.innerHTML=`<h3>ゲーム終了！</h3>
@@ -290,6 +306,8 @@ function gameOver(){
   }
 }
 function start(){
+  cancelAnimationFrame(raf);clearTimeout(spawnTimer);clearTimeout(judgeTimer);judgeEl.textContent='';
+  stage.scrollIntoView({behavior:'smooth',block:'center'});
   score=0;combo=0;miss=0;speed=2.2;spawnMs=1100;boxColors=['blue','red'];
   renderBoxes();hud();overlay.style.display='none';playing=true;lastT=performance.now();
   clearApple();spawn();raf=requestAnimationFrame(loop);
@@ -297,16 +315,23 @@ function start(){
 document.getElementById('startBtn').onclick=start;
 boxes[0].addEventListener('pointerdown',e=>{e.stopPropagation();choose(0);});
 boxes[1].addEventListener('pointerdown',e=>{e.stopPropagation();choose(1);});
-let touchX=null;
-stage.addEventListener('pointerdown',e=>{touchX=e.clientX;});
+let activePointerId=null,touchX=null;
+stage.addEventListener('pointerdown',e=>{
+  if(!playing||activePointerId!==null)return;
+  activePointerId=e.pointerId;touchX=e.clientX;
+});
 stage.addEventListener('pointerup',e=>{
-  if(touchX===null)return;const dx=e.clientX-touchX;touchX=null;
+  if(e.pointerId!==activePointerId||touchX===null)return;
+  const dx=e.clientX-touchX;activePointerId=null;touchX=null;
   if(Math.abs(dx)>30)choose(dx<0?0:1);
   else{const r=stage.getBoundingClientRect();choose(e.clientX-r.left<r.width/2?0:1);}
 });
+stage.addEventListener('pointercancel',e=>{
+  if(e.pointerId===activePointerId){activePointerId=null;touchX=null;}
+});
 addEventListener('keydown',e=>{
-  if(e.key==='ArrowLeft')choose(0);
-  if(e.key==='ArrowRight')choose(1);
+  if(e.key==='ArrowLeft'){e.preventDefault();choose(0);}
+  if(e.key==='ArrowRight'){e.preventDefault();choose(1);}
 });
 renderBoxes();hud();
 </script>
