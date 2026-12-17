@@ -1,7 +1,9 @@
-# りんごゲーム広場
+# アナログなデジタル
 
-青いリンゴと赤いリンゴを左右に仕分ける、反射神経ゲームです。
+昔ながらの面白フラッシュ風・無料ミニゲーム集です。
 
-- Wixサイト「りんごゲーム広場」に埋め込んで公開する想定です。
+- 公開URL: https://kyoforbusiness-stack.github.io/ringo-game-hiroba/
+- Wixサイトにも同じURLを埋め込んで公開しています。
 - ゲーム本体は `index.html` の1ファイルで動きます。
-- `main` ブランチへ push すると GitHub Pages へ自動デプロイされます。
+- ハイスコアはこの端末のlocalStorageに保存されます。
+- 将来的にGoogle AdSense広告の設置を予定しています。
