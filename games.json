@@ -220,6 +220,15 @@
       "updated": "2026-12-18",
       "repository": "kyoforbusiness-stack/ringo-game-hiroba",
       "remake": "done"
+    },
+    {
+      "id": "flash-001",
+      "title": "ブラウン管・0.01秒フラッシュ",
+      "path": "games/no023.html",
+      "description": "一瞬だけ光る数字を残像で読み取る瞬間視ゲーム",
+      "status": "published",
+      "updated": "2026-12-19",
+      "repository": "kyoforbusiness-stack/ringo-game-hiroba"
     }
   ]
 }
