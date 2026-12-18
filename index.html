@@ -91,7 +91,7 @@
     <div style="font-size:12px;margin-top:4px">あなたは <span id="counterNum">1</span> 人目の訪問者です（この端末での回数）</div>
   </header>
   <nav class="nav">
-    <a href="#todayBox">今日は何の日</a><a href="#list">ゲーム一覧</a><a href="#game">リンゴ仕分け</a><a href="#share">シェア</a>
+    <a href="#todayBox">今日は何の日</a><a href="#list">ゲーム一覧</a><a href="games/no001.html">リンゴ仕分け</a><a href="#share">シェア</a>
   </nav>
   <hr class="rainbow">
   <section id="todayBox" style="margin:14px 0;padding:14px;background:#fffbe8;color:#333;border:3px ridge #c9a227;text-align:left">
@@ -112,7 +112,7 @@
   </div>
   <p id="gameCount" style="font-size:13px;margin:0 0 8px"></p>
   <div class="games">
-    <div class="game"><div class="icon">🍎</div><b>No.001 リンゴ仕分け</b><span>反射神経ゲーム</span><br><a href="#game">▶ あそぶ</a></div>
+    <div class="game"><div class="icon">🍎</div><b>No.001 リンゴ仕分け</b><span>反射神経ゲーム（リメイク済み）</span><br><a href="games/no001.html">▶ あそぶ</a></div>
     <div class="game"><div class="icon">👊</div><b>No.002 殴る前に止めろ！</b><span>チキンレース寸止め</span><br><a href="games/no002.html">▶ あそぶ</a></div>
     <div class="game"><div class="icon">⏱️</div><b>No.003 ぴったり10秒</b><span>体内時計ストップウォッチ</span><br><a href="games/no003.html">▶ あそぶ</a></div>
     <div class="game"><div class="icon">🔴</div><b>No.004 光るボタン記憶</b><span>4色サイモン記憶</span><br><a href="games/no004.html">▶ あそぶ</a></div>
@@ -137,28 +137,11 @@
     <div class="game soon"><div class="icon">🚧</div><b>次のゲーム</b><span>鋭意制作中…</span></div>
   </div>
 
-  <h2 class="sec" id="game">ゲーム No.001「リンゴ仕分け」<span class="new">NEW!</span></h2>
-  <div class="hud">
-    <div>スコア<span id="score">0</span></div>
-    <div>コンボ<span id="combo">0</span></div>
-    <div>ミス<span id="miss">○○○</span></div>
-    <div>ベスト<span id="best">0</span></div>
-    <div>スピード<span id="speedLv">Lv.1</span></div>
-  </div>
-  <div id="stage">
-    <div id="fever">🔥 FEVER!! 🔥</div>
-    <div id="judge"></div>
-    <div id="overlay">
-      <h3>リンゴ仕分け</h3>
-      <p>落ちてくるリンゴを、色と同じ木箱へ振り分けよう！<br>
-      青いリンゴ → 青い箱 ／ 赤いリンゴ → 赤い箱<br>
-      金のリンゴはどちらでもOK。ミス3回で終了！</p>
-      <button class="start" id="startBtn">▶ スタート</button>
-    </div>
-    <div class="boxes">
-      <div class="box blue" id="boxL">🟦 青の箱<small>← キー / 左タップ</small></div>
-      <div class="box red" id="boxR">🟥 赤の箱<small>→ キー / 右タップ</small></div>
-    </div>
+  <h2 class="sec" id="game">ゲーム No.001「リンゴ仕分け」<span class="new">リメイク！</span></h2>
+  <div style="text-align:center;padding:18px;background:#fffbe8;color:#333;border:3px ridge #c9a227;margin:10px 0">
+    <div style="font-size:44px">🍎</div>
+    <p style="line-height:1.7;margin:8px 0">落ちてくる青・赤のリンゴを同じ色の木箱へ仕分けよう。<br>金リンゴはどちらでもOK、ミス3回で終了！</p>
+    <a href="games/no001.html" style="display:inline-block;font-size:20px;font-weight:900;padding:12px 30px;background:#ff7043;color:#fff;border:4px outset #ffab91;border-radius:10px;text-decoration:none">▶ リンゴ仕分けであそぶ</a>
   </div>
 
   <div class="share" id="share">
@@ -173,6 +156,7 @@
   <h2 class="sec">更新履歴</h2>
   <table>
     <tr><th style="width:120px">日付</th><th>内容</th></tr>
+    <tr><td>2026/12/18</td><td>No.001「リンゴ仕分け」をリメイク。独立ページになりました。</td></tr>
     <tr><td>2026/12/18</td><td>サイト名を「デジログ」に変更しました。</td></tr>
     <tr><td>2026/12/18</td><td>トップを見やすく整理。ゲーム一覧を上へ移し、検索とランダムであそぶを追加しました。</td></tr>
     <tr><td>2026/12/18</td><td>「リンゴ仕分け」を改良。時間経過で落下速度とスピードレベルが上がるようになりました。</td></tr>
@@ -211,218 +195,21 @@
 
 <script>
 const SITE_URL='https://kyoforbusiness-stack.github.io/ringo-game-hiroba/';
-const stage=document.getElementById('stage'),overlay=document.getElementById('overlay');
-const scoreEl=document.getElementById('score'),comboEl=document.getElementById('combo'),
-      missEl=document.getElementById('miss'),bestEl=document.getElementById('best'),
-      feverEl=document.getElementById('fever'),judgeEl=document.getElementById('judge'),speedLvEl=document.getElementById('speedLv');
-const boxes=[document.getElementById('boxL'),document.getElementById('boxR')];
-// 安全なlocalStorage（Geminiレビュー反映）
-function lsGet(k,f=null){try{return localStorage.getItem(k)??f;}catch(e){return f;}}
-function lsSet(k,v){try{localStorage.setItem(k,String(v));}catch(e){}}
-// 訪問カウンター（この端末のみ）
-let visits=(+lsGet('adgVisits',0)||0)+1;
-lsSet('adgVisits',visits);
+function lsGet(k,f){try{return localStorage.getItem(k)??f}catch(e){return f}}
+function lsSet(k,v){try{localStorage.setItem(k,String(v))}catch(e){}}
+let visits=(+lsGet('adgVisits',0)||0)+1;lsSet('adgVisits',visits);
 document.getElementById('counter').textContent=String(visits).padStart(6,'0');
 document.getElementById('counterNum').textContent=visits;
-// 雲
-for(let i=0;i<5;i++){const c=document.createElement('div');c.className='cloud';
-  c.style.cssText=`left:${Math.random()*85}%;top:${Math.random()*35}%;width:${70+Math.random()*70}px;height:26px`;stage.appendChild(c);}
-// ハイスコア（この端末の上位5件）
-function loadRanks(){try{const d=JSON.parse(lsGet('adgRanks','[]'));return Array.isArray(d)?d:[];}catch(e){return[];}}
-function saveRank(name,score){
-  const ranks=loadRanks();
-  ranks.push({name:name||'名無し',score:score,date:new Date().toLocaleDateString('ja-JP')});
-  ranks.sort((a,b)=>b.score-a.score);
-  lsSet('adgRanks',JSON.stringify(ranks.slice(0,5)));
-  renderRanks();
-}
-function renderRanks(){
-  const ranks=loadRanks(),body=document.getElementById('rankBody');if(!body)return;
-  body.textContent='';
-  if(!ranks.length){
-    const tr=document.createElement('tr'),td=document.createElement('td');
-    td.colSpan=4;td.style.textAlign='center';
-    td.textContent='まだ記録がありません。最初の記録を作ろう！';
-    tr.appendChild(td);body.appendChild(tr);return;
-  }
-  const medals=['🥇','🥈','🥉','4位','5位'];
-  ranks.slice(0,5).forEach((r,i)=>{
-    const tr=document.createElement('tr');if(i===0)tr.className='gold';
-    [medals[i],String(r.name??'名無し'),String(r.score??0),String(r.date??'')].forEach((val,idx)=>{
-      const td=document.createElement('td');if(idx===2)td.className='num';
-      td.textContent=val;tr.appendChild(td);
-    });
-    body.appendChild(tr);
-  });
-}
-renderRanks();
-// シェア
-let lastScore=null;
-function shareText(){
-  return lastScore===null
-    ? '昔ながらの面白フラッシュ風ミニゲーム集「デジログ」で遊んでるよ！'
-    : `「デジログ」のリンゴ仕分けで ${lastScore} 点とった！挑戦してみて！`;
-}
-function updateShare(){
-  const t=encodeURIComponent(shareText()),u=encodeURIComponent(SITE_URL);
-  document.getElementById('shareX').href=`https://twitter.com/intent/tweet?text=${t}&url=${u}`;
-  document.getElementById('shareLine').href=`https://social-plugins.line.me/lineit/share?url=${u}&text=${t}`;
-  document.getElementById('shareFb').href=`https://www.facebook.com/sharer/sharer.php?u=${u}`;
-}
-updateShare();
-document.getElementById('shareCopy').onclick=async()=>{
-  try{await navigator.clipboard.writeText(shareText()+' '+SITE_URL);
-    document.getElementById('shareCopy').textContent='コピーしました！';}
-  catch(e){prompt('このリンクをコピーしてね',SITE_URL);}
-  setTimeout(()=>document.getElementById('shareCopy').textContent='リンクをコピー',2000);
-};
-// ゲーム本体
-let best=+lsGet('appleBest',0)||0;bestEl.textContent=best;
-let playing=false,score=0,combo=0,miss=0,spawnMs=1100,apple=null,raf=null,spawnTimer=null,lastT=0;
-let startAt=0,sortedCount=0,speedLevel=1;
-const MAX_FALL_SPEED=640; // px/秒。スマホでも反応できる上限
-function currentSpeedLevel(now=performance.now()){
-  if(!playing)return 1;
-  const elapsedSec=Math.max(0,(now-startAt)/1000);
-  return Math.min(10,1+Math.floor(elapsedSec/12)+Math.floor(sortedCount/15));
-}
-function fallSettings(level=speedLevel){
-  return {
-    initialVelocity:Math.min(300,120+(level-1)*22),
-    gravity:Math.min(500,240+(level-1)*28)
-  };
-}
-let boxColors=['blue','red'];
-const COLORS={blue:'#1e88e5',red:'#e53935',gold:'#ffb300'};
-function appleSVG(color){return `<svg viewBox="0 0 100 100"><path d="M50 28 C40 12 18 16 14 38 C10 62 30 90 50 90 C70 90 90 62 86 38 C82 16 60 12 50 28Z" fill="${COLORS[color]}"/><path d="M50 26 C50 16 54 8 62 4" stroke="#6d4c41" stroke-width="5" fill="none" stroke-linecap="round"/><ellipse cx="64" cy="14" rx="12" ry="7" fill="#43a047" transform="rotate(-25 64 14)"/><ellipse cx="34" cy="44" rx="8" ry="14" fill="rgba(255,255,255,.45)" transform="rotate(-15 34 44)"/></svg>`;}
-function renderBoxes(){
-  boxes.forEach((b,i)=>{const c=boxColors[i];b.className='box '+c;
-    b.innerHTML=(c==='blue'?'🟦 青の箱':'🟥 赤の箱')+`<small>${i===0?'← キー / 左タップ':'→ キー / 右タップ'}</small>`;});
-}
-function hud(){scoreEl.textContent=score;comboEl.textContent=combo;speedLvEl.textContent='Lv.'+speedLevel;
-  missEl.textContent='●'.repeat(miss)+'○'.repeat(3-miss);
-  feverEl.style.display=combo>=10?'block':'none';}
-let judgeTimer=null;
-function judge(txt,color){clearTimeout(judgeTimer);judgeEl.textContent=txt;judgeEl.style.color=color;
-  judgeTimer=setTimeout(()=>judgeEl.textContent='',650);}
-function spawn(){
-  if(!playing||apple)return;
-  const r=Math.random();const color=r<0.08?'gold':(Math.random()<0.5?'blue':'red');
-  const el=document.createElement('div');el.className='apple';el.innerHTML=appleSVG(color);
-  const x=15+Math.random()*70;el.style.left=x+'%';el.style.top='-70px';
-  stage.appendChild(el);apple={el,color,y:-70,vy:fallSettings().initialVelocity};
-}
-function loop(t){
-  if(!playing)return;
-  const dtMs=Math.min(50,Math.max(0,t-lastT));lastT=t;
-  const newLevel=currentSpeedLevel(t);
-  if(newLevel>speedLevel){
-    speedLevel=newLevel;spawnMs=Math.max(600,1100-(speedLevel-1)*55);
-    judge('スピードアップ！ Lv.'+speedLevel,'#ff4500');hud();
-  }
-  if(apple){
-    const boxesEl=document.querySelector('.boxes');
-    const floorY=stage.clientHeight-boxesEl.offsetHeight-48;
-    const gravity=fallSettings().gravity;
-    // 固定幅のサブステップで進め、速くなっても箱の判定位置をすり抜けないようにする
-    let remain=dtMs/1000;
-    while(remain>0&&apple){
-      const step=Math.min(remain,1/240);
-      const prevY=apple.y;
-      apple.vy=Math.min(MAX_FALL_SPEED,apple.vy+gravity*step);
-      apple.y+=apple.vy*step;
-      remain-=step;
-      if(prevY<=floorY&&apple.y>floorY){
-        apple.y=floorY;apple.el.style.top=apple.y+'px';
-        fail('落とした…');
-        break;
-      }
-    }
-    if(apple)apple.el.style.top=apple.y+'px';
-  }
-  if(playing)raf=requestAnimationFrame(loop);
-}
-function clearApple(){if(apple){apple.el.remove();apple=null;}}
-function next(){clearApple();spawnTimer=setTimeout(spawn,Math.max(250,spawnMs-450));}
-function success(side){
-  combo++;const fever=combo>=10;
-  const base=apple.color==='gold'?300:100;
-  score+=base*(fever?2:1)+Math.min(combo*5,100);
-  judge(apple.color==='gold'?'✨ 金リンゴ！':'OK!',fever?'#ff4500':'#008000');
-  boxes[side].classList.add('flash');setTimeout(()=>boxes[side].classList.remove('flash'),180);
-  sortedCount++;
-  const newLevel=currentSpeedLevel();
-  if(newLevel>speedLevel){speedLevel=newLevel;judge('スピードアップ！ Lv.'+speedLevel,'#ff4500');}
-  spawnMs=Math.max(600,1100-(speedLevel-1)*55);
-  if(score>0&&score%1500<base*2+100&&Math.random()<0.5){boxColors.reverse();renderBoxes();judge('箱が入れ替わった！','#6a1b9a');}
-  hud();next();
-}
-function fail(msg){
-  miss++;combo=0;judge(msg,'#dc143c');hud();clearApple();
-  if(miss>=3)return gameOver();
-  next();
-}
-function choose(side){
-  if(!playing||!apple)return;
-  if(apple.color==='gold'||boxColors[side]===apple.color)success(side);
-  else{boxes[side].classList.add('shake');setTimeout(()=>boxes[side].classList.remove('shake'),320);fail('色が違う！');}
-}
-function rank(s){return s>=6000?'S ランク🏆 仕分け名人！':s>=4000?'A ランク🥇':s>=2500?'B ランク🥈':s>=1200?'C ランク🥉':'D ランク🍎 また挑戦しよう';}
-function gameOver(){
-  playing=false;cancelAnimationFrame(raf);clearTimeout(spawnTimer);clearApple();
-  lastScore=score;updateShare();
-  const isBest=score>best;
-  if(isBest){best=score;lsSet('appleBest',best);bestEl.textContent=best;}
-  const ranks=loadRanks();
-  const inRank=score>0&&(ranks.length<5||score>ranks[ranks.length-1].score);
-  overlay.innerHTML=`<h3>ゲーム終了！</h3>
-    <p>スコア <b>${score}</b> 点${isBest?' <span class="new">自己ベスト更新！</span>':''}<br>${rank(score)}</p>
-    ${inRank?`<p>ハイスコア入り！名前を入れてね</p>
-    <div class="nameform"><input id="rankName" maxlength="12" placeholder="名前（12文字まで）">
-    <button class="start" id="rankSave" style="font-size:16px;padding:8px 18px">記録する</button></div>`:''}
-    <button class="start" id="startBtn">もう一度あそぶ</button>
-    <p style="font-size:13px">下のシェアボタンでスコアを自慢しよう！</p>`;
-  overlay.style.display='flex';
-  document.getElementById('startBtn').onclick=start;
-  if(inRank){
-    document.getElementById('rankSave').onclick=()=>{
-      saveRank(document.getElementById('rankName').value.trim(),score);
-      document.getElementById('rankSave').textContent='記録しました！';
-      document.getElementById('rankSave').disabled=true;
-    };
-  }
-}
-function start(){
-  cancelAnimationFrame(raf);clearTimeout(spawnTimer);clearTimeout(judgeTimer);judgeEl.textContent='';
-  stage.scrollIntoView({behavior:'smooth',block:'center'});
-  score=0;combo=0;miss=0;spawnMs=1100;boxColors=['blue','red'];sortedCount=0;speedLevel=1;startAt=performance.now();
-  renderBoxes();hud();overlay.style.display='none';playing=true;lastT=performance.now();
-  clearApple();spawn();raf=requestAnimationFrame(loop);
-}
-document.getElementById('startBtn').onclick=start;
-boxes[0].addEventListener('pointerdown',e=>{e.stopPropagation();choose(0);});
-boxes[1].addEventListener('pointerdown',e=>{e.stopPropagation();choose(1);});
-let activePointerId=null,touchX=null;
-stage.addEventListener('pointerdown',e=>{
-  if(!playing||activePointerId!==null)return;
-  activePointerId=e.pointerId;touchX=e.clientX;
-});
-stage.addEventListener('pointerup',e=>{
-  if(e.pointerId!==activePointerId||touchX===null)return;
-  const dx=e.clientX-touchX;activePointerId=null;touchX=null;
-  if(Math.abs(dx)>30)choose(dx<0?0:1);
-  else{const r=stage.getBoundingClientRect();choose(e.clientX-r.left<r.width/2?0:1);}
-});
-stage.addEventListener('pointercancel',e=>{
-  if(e.pointerId===activePointerId){activePointerId=null;touchX=null;}
-});
-addEventListener('keydown',e=>{
-  if(e.key==='ArrowLeft'){e.preventDefault();choose(0);}
-  if(e.key==='ArrowRight'){e.preventDefault();choose(1);}
-});
-renderBoxes();hud();
-// 動作確認用（表示や遊び方には影響しない）
-window.__appleGameState=()=>({playing,score,combo,miss,sortedCount,speedLevel,appleY:apple?apple.y:null,appleVelocity:apple?apple.vy:null,appleColor:apple?apple.color:null,boxColors:[...boxColors]});
+(function(){
+ var t=encodeURIComponent('昔ながらの面白フラッシュ風ミニゲーム集「デジログ」で遊んでるよ！'),u=encodeURIComponent(SITE_URL);
+ document.getElementById('shareX').href='https://twitter.com/intent/tweet?text='+t+'&url='+u;
+ document.getElementById('shareLine').href='https://social-plugins.line.me/lineit/share?url='+u+'&text='+t;
+ document.getElementById('shareFb').href='https://www.facebook.com/sharer/sharer.php?u='+u;
+ document.getElementById('shareCopy').onclick=async function(){
+  try{await navigator.clipboard.writeText(SITE_URL);this.textContent='コピーしました！'}
+  catch(e){prompt('このリンクをコピーしてね',SITE_URL)}
+  setTimeout(()=>document.getElementById('shareCopy').textContent='リンクをコピー',2000)};
+})();
 </script>
 <section style="max-width:640px;margin:18px auto;padding:16px;background:#f7e8bd;color:#4a3410;border:4px solid #8a5a1e;border-radius:12px;text-align:center">
 <h2 style="margin:0 0 8px">スマホがない時代、何してた？</h2>
