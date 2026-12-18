@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="ja"><head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-D11VPDPCDN"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-D11VPDPCDN');
+</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>一発着火・マッチ擦り｜デジログ No.026</title>
+<meta name="description" content="遅すぎると火が点かず、速すぎるとポキッと折れる。マッチをちょうどいい勢いでシュッと擦る30秒勝負。何本連続で着火できる？">
+<meta property="og:title" content="一発着火・マッチ擦り｜デジログ">
+<meta property="og:description" content="シュッと擦って一発着火。速すぎると折れる、遅すぎると点かない。30秒で何本？">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://digilog-jp.com/games/no026.html">
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;font-family:"Hiragino Maru Gothic ProN","M PLUS Rounded 1c",sans-serif;background:linear-gradient(#2b1608,#4a2410);color:#fff3e0;text-align:center;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+#wrap{max-width:480px;margin:0 auto;padding:10px}
+h1{font-size:21px;margin:8px 0}
+#hud{display:flex;justify-content:space-around;background:#fff8ec;color:#5a2d0c;border:3px ridge #d98a3d;padding:6px 2px;font-weight:900;font-size:13px;white-space:nowrap}
+#hud span{display:block;font-size:19px;color:#c2410c}
+#stage{position:relative;height:52vh;min-height:360px;border:6px ridge #8a4b1d;border-radius:18px;overflow:hidden;margin-top:8px;background:linear-gradient(#3a1d0d,#241105);box-shadow:inset 0 0 40px rgba(0,0,0,.6);touch-action:none;cursor:grab}
+#stage.perfect{box-shadow:inset 0 0 0 4px #ffe26a,0 0 34px #ffd447}
+#cv{position:absolute;inset:0;width:100%;height:100%;display:block}
+#msg{position:absolute;left:0;right:0;bottom:8px;min-height:54px;font-size:16px;font-weight:900;color:#ffe9c9;text-align:center;z-index:5;padding:0 12px;line-height:1.5;text-shadow:0 2px 4px #000}
+#msg.good{color:#ffd166}#msg.bad{color:#ff9d8a}
+#overlay{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;background:rgba(255,246,230,.96);color:#5a2d0c;padding:16px;z-index:20}
+#overlay h2{margin:4px 0;font-size:27px}
+#overlay p{line-height:1.7;margin:7px 0}
+button{font:inherit;font-weight:900;cursor:pointer}
+.start{font-size:22px;padding:12px 34px;background:#e85d04;color:#fff;border:4px outset #ffa25e;border-radius:10px;margin-top:8px}
+.start:active{border-style:inset}
+.dist{font-size:clamp(34px,9vw,48px);font-weight:900;color:#c2410c;line-height:1.15;text-shadow:2px 2px 0 #ffd9ae}
+.rank{display:inline-block;margin-top:6px;padding:3px 14px;background:#ffe600;color:#111;border:3px solid #111;border-radius:999px;font-weight:900}
+.rank.newbest{background:#ff2e4c;color:#fff;margin-left:6px}
+#banner{position:absolute;inset:0;display:none;align-items:center;justify-content:center;flex-direction:column;background:radial-gradient(circle,rgba(255,238,150,.78),rgba(255,145,0,.22));z-index:15;pointer-events:none;color:#3a2200}
+#banner.show{display:flex}
+#banner .big{font-size:48px;font-weight:900;color:#fff;text-shadow:0 3px 0 #b87600,0 0 30px #ffdd44;animation:pop .6s}
+@keyframes pop{0%{transform:scale(.2) rotate(-8deg)}60%{transform:scale(1.3) rotate(3deg)}100%{transform:scale(1)}}
+#mute{position:absolute;top:6px;right:6px;z-index:21;background:#fff;border:2px outset #ccc;border-radius:8px;padding:4px 10px}
+.foot{margin:12px 0;font-size:14px}.foot a{color:#ffd9ae;margin:0 8px}
+</style><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8757344984407172" crossorigin="anonymous"></script>
+</head><body><div id="wrap">
+<h1>🔥 No.026 一発着火・マッチ擦り</h1>
+<div id="hud"><div>残り<span id="time">30.0</span></div><div>着火<span id="lit">0本</span></div><div>スコア<span id="score">0</span></div><div>自己ベスト<span id="best">0</span></div></div>
+<div id="stage">
+<canvas id="cv"></canvas>
+<div id="msg"></div>
+<button id="mute" type="button" aria-label="音のオンオフ">🔊</button>
+<div id="banner"><div class="big">PERFECT！</div><b>失敗なしで10本以上着火！</b></div>
+<div id="overlay"></div>
+</div>
+<section class="game-guide" style="max-width:480px;margin:14px auto 4px;padding:12px 14px;background:rgba(255,248,236,.96);color:#432;border:3px ridge #d98a3d;text-align:left;line-height:1.75;font-size:14px"><h2 style="font-size:17px;margin:0 0 6px">遊び方とコツ</h2><p style="margin:0">マッチ箱のやすり面に沿って、左から右へ1回シュッとスワイプ（ドラッグ）してください。遅すぎると火が点かず、速すぎるとマッチがポキッと折れ、ブレると着火しません。30秒間に何本着火できるかと、速度・直線の美しさでスコアが決まります。失敗なしで10本以上着火できればPERFECT。コツは手首のスナップで短く鋭く、まっすぐ引くこと。力任せに速くしすぎると折れてしまうので、「シュッ」という音をイメージするくらいの勢いがちょうどいいです。</p></section>
+<div class="foot"><a href="https://digilog-jp.com/">🏠 デジログ トップ</a><a id="shareX" target="_blank" rel="noopener">𝕏でシェア</a><a id="shareLine" target="_blank" rel="noopener">LINE</a><button id="shareCopy" type="button">リンクをコピー</button></div>
+</div>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const lsGet=(k,f)=>{try{return localStorage.getItem(k)??f}catch(e){return f}};
+const lsSet=(k,v)=>{try{localStorage.setItem(k,String(v))}catch(e){}};
+// 判定: 速度v=移動距離/ステージ幅/秒。v<1.4 遅い、v>4.6 折れる、直線度偏差>0.09 ブレ。
+// 美しさ=100+速度の近さ最大60+直線度最大40。PERFECT=失敗なしで10本以上着火。
+const GAME_TIME=30,V_SLOW=1.4,V_BREAK=4.6,V_IDEAL=2.6,DEV_MAX=.09,MIN_DIST=.30;
+let state='TITLE',phase='idle',timeLeft=GAME_TIME,lit=0,fails=0,combo=0,maxCombo=0,score=0,muted=false,audio=null;
+let raf=null,lastT=0,timers=[],drag=null,flame=0,broken=0,sparks=[],lastResult='';
+const best=()=>parseInt(lsGet('no026_best','0'),10)||0;
+const perfectTotal=()=>parseInt(lsGet('no026_perfects','0'),10)||0;
+function ensureAudio(){try{audio=audio||new(window.AudioContext||window.webkitAudioContext)();if(audio.state==='suspended')audio.resume()}catch(e){}}
+function beep(f,d=.1,delay=0,type='square',v=.05){if(muted)return;ensureAudio();if(!audio)return;try{const o=audio.createOscillator(),g=audio.createGain(),t=audio.currentTime+delay;o.type=type;o.frequency.value=f;g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g).connect(audio.destination);o.start(t);o.stop(t+d)}catch(e){}}
+function noise(d=.18,v=.08,freq=3000){if(muted)return;ensureAudio();if(!audio)return;try{const n=Math.floor(audio.sampleRate*d),buf=audio.createBuffer(1,n,audio.sampleRate),ch=buf.getChannelData(0);for(let i=0;i<n;i++)ch[i]=(Math.random()*2-1)*(1-i/n);const src=audio.createBufferSource();src.buffer=buf;const f=audio.createBiquadFilter();f.type='bandpass';f.frequency.value=freq;const g=audio.createGain();g.gain.value=v;src.connect(f).connect(g).connect(audio.destination);src.start()}catch(e){}}
+$('mute').onclick=e=>{e.stopPropagation();muted=!muted;$('mute').textContent=muted?'🔇':'🔊'};
+function later(fn,ms){timers.push(setTimeout(fn,ms))}
+function clearTimers(){timers.forEach(clearTimeout);timers=[]}
+function drawHud(){
+ $('time').textContent=Math.max(0,timeLeft).toFixed(1);
+ $('lit').textContent=lit+'本';
+ $('score').textContent=score;
+ $('best').textContent=best();
+}
+// ---- 描画 ----
+function draw(){
+ const st=$('stage'),cv=$('cv'),r=st.getBoundingClientRect();
+ const dpr=Math.min(2,window.devicePixelRatio||1);
+ if(cv.width!==Math.round(r.width*dpr)){cv.width=Math.round(r.width*dpr);cv.height=Math.round(r.height*dpr)}
+ const ctx=cv.getContext('2d');ctx.setTransform(dpr,0,0,dpr,0,0);
+ const W=r.width,H=r.height;
+ ctx.clearRect(0,0,W,H);
+ // マッチ箱
+ const bx=W*.08,by=H*.30,bw=W*.84,bh=H*.34;
+ ctx.fillStyle='#7c2d12';ctx.fillRect(bx,by,bw,bh);
+ ctx.fillStyle='#9a3412';ctx.fillRect(bx,by,bw,bh*.22);
+ ctx.fillStyle='#fff7e6';ctx.font='900 '+Math.round(H*.055)+'px sans-serif';ctx.textAlign='center';
+ ctx.fillText('デジログ マッチ',W/2,by+bh*.17);
+ // やすり面
+ const sy=by+bh*.42,sh=bh*.34;
+ ctx.fillStyle='#5b2333';ctx.fillRect(bx+8,sy,bw-16,sh);
+ ctx.fillStyle='rgba(255,255,255,.25)';
+ for(let i=0;i<260;i++){ctx.fillRect(bx+10+Math.random()*(bw-20),sy+Math.random()*sh,2,2)}
+ ctx.fillStyle='#ffd9ae';ctx.font='900 13px sans-serif';
+ ctx.fillText('← ここを左から右へ シュッ！ →',W/2,sy+sh+22);
+ // マッチ棒: ドラッグ中は指に追従、待機中は左端
+ let hx=W*.16,hy=sy+sh/2,ang=-.18;
+ if(drag&&drag.pts.length){const p=drag.pts[drag.pts.length-1];hx=p.x;hy=p.y;
+  if(drag.pts.length>2){const q=drag.pts[drag.pts.length-3];ang=Math.atan2(p.y-q.y,p.x-q.x)}}
+ const len=W*.34;
+ ctx.save();ctx.translate(hx,hy);ctx.rotate(ang);
+ if(broken>0){
+  ctx.strokeStyle='#e7c08a';ctx.lineWidth=7;ctx.lineCap='round';
+  ctx.beginPath();ctx.moveTo(-len*.55,6);ctx.lineTo(-len*.12,-2);ctx.stroke();
+  ctx.beginPath();ctx.moveTo(-len*.08,10);ctx.lineTo(0,0);ctx.stroke();
+ }else{
+  ctx.strokeStyle='#e7c08a';ctx.lineWidth=7;ctx.lineCap='round';
+  ctx.beginPath();ctx.moveTo(-len,0);ctx.lineTo(0,0);ctx.stroke();
+ }
+ ctx.fillStyle=flame>0?'#3a2200':'#b91c1c';
+ ctx.beginPath();ctx.ellipse(4,0,10,7,0,0,Math.PI*2);ctx.fill();
+ ctx.restore();
+ // 炎
+ if(flame>0){
+  const fr=16+Math.sin(performance.now()/45)*4;
+  const g=ctx.createRadialGradient(hx+6,hy-14,2,hx+6,hy-14,fr*2.1);
+  g.addColorStop(0,'rgba(255,255,220,.98)');g.addColorStop(.35,'rgba(255,180,60,.9)');g.addColorStop(1,'rgba(255,80,0,0)');
+  ctx.fillStyle=g;ctx.beginPath();ctx.ellipse(hx+6,hy-16,fr*.75,fr*1.35,0,0,Math.PI*2);ctx.fill();
+ }
+ // 火花
+ sparks=sparks.filter(s=>s.life>0);
+ for(const s of sparks){s.x+=s.vx;s.y+=s.vy;s.vy+=.25;s.life-=.03;
+  ctx.fillStyle='rgba(255,'+(140+Math.floor(Math.random()*90))+',40,'+Math.max(0,s.life)+')';
+  ctx.fillRect(s.x,s.y,3,3)}
+}
+function loop(t){
+ if(state!=='PLAYING')return;
+ const dt=Math.min(.05,(t-lastT)/1000);lastT=t;
+ timeLeft-=dt;
+ if(flame>0)flame-=dt;
+ if(broken>0)broken-=dt;
+ drawHud();draw();
+ if(timeLeft<=0){timeLeft=0;drawHud();finish();return}
+ raf=requestAnimationFrame(loop);
+}
+function reset(){
+ clearTimers();
+ if(raf)cancelAnimationFrame(raf);raf=null;
+ state='TITLE';phase='idle';timeLeft=GAME_TIME;lit=0;fails=0;combo=0;maxCombo=0;score=0;
+ drag=null;flame=0;broken=0;sparks=[];lastResult='';
+ $('msg').textContent='';$('msg').className='';
+ $('stage').classList.remove('perfect');$('banner').classList.remove('show');
+ drawHud();draw();
+}
+function showTitle(){
+ reset();
+ const o=$('overlay');o.textContent='';o.style.display='flex';
+ const h=document.createElement('h2');h.textContent='一発着火・マッチ擦り';
+ const p=document.createElement('p');
+ p.append('やすり面を左から右へ、シュッと1回スワイプ！',document.createElement('br'),
+  '遅すぎると点かない。速すぎるとポキッと折れる。',document.createElement('br'),
+  '30秒で何本着火できる？ 失敗なし10本以上でPERFECT！');
+ const pb=document.createElement('p');
+ pb.textContent='自己ベスト：'+best()+'点'+(perfectTotal()?'／PERFECT通算 '+perfectTotal()+'回':'');
+ const btn=document.createElement('button');btn.className='start';btn.type='button';btn.textContent='▶ スタート';
+ btn.onclick=start;
+ o.append(h,p,pb,btn);
+}
+function start(){
+ reset();
+ $('overlay').style.display='none';
+ ensureAudio();
+ state='PLAYING';phase='ready';
+ $('msg').textContent='シュッと擦って！';
+ $('msg').className='';
+ beep(880,.06);
+ lastT=performance.now();
+ raf=requestAnimationFrame(loop);
+}
+function stagePos(e){
+ const r=$('stage').getBoundingClientRect();
+ return{x:e.clientX-r.left,y:e.clientY-r.top,w:r.width};
+}
+$('stage').addEventListener('pointerdown',e=>{
+ if(e.target.closest('#mute'))return;
+ if(state!=='PLAYING'||phase!=='ready')return;
+ e.preventDefault();
+ try{$('stage').setPointerCapture(e.pointerId)}catch(err){}
+ const p=stagePos(e);
+ drag={id:e.pointerId,t0:performance.now(),pts:[p]};
+});
+$('stage').addEventListener('pointermove',e=>{
+ if(!drag||e.pointerId!==drag.id)return;
+ drag.pts.push(stagePos(e));
+});
+function endDrag(e){
+ if(!drag||e.pointerId!==drag.id)return;
+ const d=drag;drag=null;
+ if(state!=='PLAYING'||phase!=='ready')return;
+ d.pts.push(stagePos(e));
+ judge(d);
+}
+$('stage').addEventListener('pointerup',endDrag);
+$('stage').addEventListener('pointercancel',()=>{drag=null});
+function judge(d){
+ const pts=d.pts,W=pts[0].w;
+ let path=0;
+ for(let i=1;i<pts.length;i++)path+=Math.hypot(pts[i].x-pts[i-1].x,pts[i].y-pts[i-1].y);
+ const dx=pts[pts.length-1].x-pts[0].x,dy=pts[pts.length-1].y-pts[0].y;
+ const dist=Math.hypot(dx,dy);
+ if(dist<W*MIN_DIST){ // 短すぎる擦りはノーカウント
+  $('msg').textContent='もっと長くシュッと！（ノーカウント）';$('msg').className='';
+  return;
+ }
+ const dur=Math.max(.03,(performance.now()-d.t0)/1000);
+ const v=(path/W)/dur;
+ // 直線度: 始点-終点直線からのRMS偏差/距離
+ let dev=0;
+ if(dist>0){let sum=0;for(const p of pts){const cr=Math.abs((p.x-pts[0].x)*dy-(p.y-pts[0].y)*dx)/dist;sum+=cr*cr}dev=Math.sqrt(sum/pts.length)/dist}
+ phase='feedback';
+ noise(.16,.07,2600);
+ const head=pts[pts.length-1];
+ for(let i=0;i<22;i++)sparks.push({x:head.x,y:head.y,vx:(Math.random()-.3)*5,vy:-Math.random()*4,life:1});
+ let ok=false,reason='';
+ if(dx<=0||Math.abs(dy)>Math.abs(dx)*.8){reason='ブレた！ まっすぐ右へ擦って'}
+ else if(dev>DEV_MAX){reason='ブレた！ 直線にシュッと'}
+ else if(v<V_SLOW){reason='遅い…火が点かなかった'}
+ else if(v>V_BREAK){reason='速すぎてポキッ！ 折れた'}
+ else ok=true;
+ if(ok){
+  lit++;combo++;maxCombo=Math.max(maxCombo,combo);
+  const speedScore=Math.max(0,1-Math.abs(v-V_IDEAL)/2.0);
+  const straightScore=Math.max(0,1-dev/DEV_MAX);
+  const beauty=100+Math.round(60*speedScore+40*straightScore);
+  score+=beauty;
+  flame=.65;lastResult='lit';
+  $('msg').textContent='着火！ +'+beauty+'点（'+combo+'連続）';
+  $('msg').className='good';
+  beep(1046,.12,.05,'square',.05);beep(1318,.16,.13,'square',.05);
+ }else{
+  fails++;combo=0;lastResult=reason;
+  if(v>V_BREAK&&dx>0)broken=.7;
+  $('msg').textContent=reason;
+  $('msg').className='bad';
+  beep(v>V_BREAK?320:196,.2,.03,'sawtooth',.05);
+ }
+ drawHud();draw();
+ later(()=>{if(state==='PLAYING'){phase='ready';flame=0;broken=0;draw()}},ok?520:640);
+}
+function rankOf(){
+ if(fails===0&&lit>=10)return'PERFECT！マッチの達人';
+ if(lit>=14)return'着火職人';
+ if(lit>=10)return'かなり上手い手つき';
+ if(lit>=6)return'いいシュッ具合';
+ if(lit>=3)return'もう少し勢いよく';
+ return'マッチ箱と仲良くなろう';
+}
+function finish(){
+ state='RESULT';phase='idle';clearTimers();drag=null;
+ if(raf)cancelAnimationFrame(raf);raf=null;
+ const perfect=fails===0&&lit>=10;
+ let isBest=false;
+ if(score>best()){isBest=true;lsSet('no026_best',score)}
+ if(perfect){
+  lsSet('no026_perfects',perfectTotal()+1);
+  $('stage').classList.add('perfect');$('banner').classList.add('show');
+  [523,659,784,1046,1318].forEach((f,j)=>beep(f,.25,j*.09,'square',.05));
+ }
+ drawHud();draw();
+ const detail='着火 '+lit+'本／失敗 '+fails+'回／最大 '+maxCombo+'連続'+(perfect?'。失敗なし10本以上のPERFECT！':'')+' 自己ベスト：'+best()+'点';
+ $('msg').textContent=score+'点。'+rankOf();
+ $('msg').className=lit>=6?'good':'bad';
+ later(()=>{
+  $('banner').classList.remove('show');$('stage').classList.remove('perfect');
+  showResult(score+'点',rankOf(),isBest,detail);
+ },perfect?1700:700);
+}
+function showResult(headline,rank,isBest,detail){
+ const o=$('overlay');o.textContent='';o.style.display='flex';
+ const d=document.createElement('div');d.className='dist';d.textContent=headline;
+ const line=document.createElement('div');
+ const rk=document.createElement('span');rk.className='rank';rk.textContent=rank;line.appendChild(rk);
+ if(isBest){const nb=document.createElement('span');nb.className='rank newbest';nb.textContent='NEW BEST!';line.appendChild(nb)}
+ const p=document.createElement('p');p.textContent=detail;
+ const btn=document.createElement('button');btn.className='start';btn.type='button';btn.textContent='もう1回 ▶';
+ btn.onclick=start;
+ o.append(d,line,p,btn);
+ updateShare();
+}
+document.addEventListener('keydown',e=>{
+ if(e.repeat)return;
+ if(e.code==='Space'||e.key==='Enter'){
+  if(state!=='PLAYING'){e.preventDefault();const b=$('overlay').querySelector('.start');if(b&&$('overlay').style.display!=='none')b.click()}
+ }
+});
+const SITE_URL='https://digilog-jp.com/games/no026.html';
+function shareText(){return '『一発着火・マッチ擦り』自己ベスト'+best()+'点！30秒で何本着火できる？ #デジログ'}
+function updateShare(){
+ $('shareX').href='https://twitter.com/intent/tweet?text='+encodeURIComponent(shareText())+'&url='+encodeURIComponent(SITE_URL);
+ $('shareLine').href='https://line.me/R/msg/text/?'+encodeURIComponent(shareText()+'\n'+SITE_URL);
+}
+updateShare();
+$('shareCopy').onclick=async()=>{try{await navigator.clipboard.writeText(shareText()+' '+SITE_URL);$('shareCopy').textContent='コピーしました！'}catch(e){prompt('コピーしてね',SITE_URL)}setTimeout(()=>$('shareCopy').textContent='リンクをコピー',2000)};
+showTitle();
+// テスト用状態確認（表示のみ、スコア操作はできない）
+window.__no026={snapshot:()=>({state,phase,lit,fails,combo,score,timeLeft:Math.round(timeLeft*10)/10,lastResult,muted})};
+</script></body></html>
