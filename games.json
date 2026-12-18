@@ -291,6 +291,15 @@
       "status": "published",
       "title": "だるまさんがころんだ・縁側版",
       "updated": "2026-12-19"
+    },
+    {
+      "description": "手のひらの上でホウキを立て続ける倒立バランスゲーム",
+      "id": "houki-tate",
+      "path": "games/no031.html",
+      "repository": "kyoforbusiness-stack/ringo-game-hiroba",
+      "status": "published",
+      "title": "手のひら・ホウキ立て",
+      "updated": "2026-12-19"
     }
   ],
   "site": "デジログ"
