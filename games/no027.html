@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="ja"><head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-D11VPDPCDN"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-D11VPDPCDN');
+</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>夜中のふすま・そーっと開閉｜デジログ No.027</title>
+<meta name="description" content="隣で寝ている親を起こさないよう、軋むふすまをそーっと開け切るステルス操作ゲーム。速く動かすと騒音ゲージが上がる。軋みポイントは超低速で。">
+<meta property="og:title" content="夜中のふすま・そーっと開閉｜デジログ">
+<meta property="og:description" content="音を出さずにふすまを開け切れ。騒音MAXで親が起きる！">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://digilog-jp.com/games/no027.html">
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;font-family:"Hiragino Maru Gothic ProN","M PLUS Rounded 1c",sans-serif;background:linear-gradient(#0b1026,#1c2340);color:#e8ecff;text-align:center;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+#wrap{max-width:480px;margin:0 auto;padding:10px}
+h1{font-size:21px;margin:8px 0}
+#hud{display:flex;justify-content:space-around;background:#f4f1e6;color:#33304d;border:3px ridge #8a7f5c;padding:6px 2px;font-weight:900;font-size:13px;white-space:nowrap}
+#hud span{display:block;font-size:19px;color:#3b4a8a}
+#stage{position:relative;height:52vh;min-height:360px;border:6px ridge #5c4a2d;border-radius:18px;overflow:hidden;margin-top:8px;background:#141a33;box-shadow:inset 0 0 40px rgba(0,0,0,.6);touch-action:none;cursor:grab}
+#stage.perfect{box-shadow:inset 0 0 0 4px #ffe26a,0 0 34px #ffd447}
+#cv{position:absolute;inset:0;width:100%;height:100%;display:block}
+#msg{position:absolute;left:0;right:0;bottom:8px;min-height:54px;font-size:16px;font-weight:900;color:#eef1ff;text-align:center;z-index:5;padding:0 12px;line-height:1.5;text-shadow:0 2px 4px #000}
+#msg.good{color:#9fe8b0}#msg.bad{color:#ff9d8a}#msg.warn{color:#ffd166}
+#overlay{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;background:rgba(244,241,230,.96);color:#33304d;padding:16px;z-index:20}
+#overlay h2{margin:4px 0;font-size:26px}
+#overlay p{line-height:1.7;margin:7px 0}
+button{font:inherit;font-weight:900;cursor:pointer}
+.start{font-size:22px;padding:12px 34px;background:#3b4a8a;color:#fff;border:4px outset #7d8fd0;border-radius:10px;margin-top:8px}
+.start:active{border-style:inset}
+.dist{font-size:clamp(34px,9vw,48px);font-weight:900;color:#3b4a8a;line-height:1.15;text-shadow:2px 2px 0 #ccd4ff}
+.rank{display:inline-block;margin-top:6px;padding:3px 14px;background:#ffe600;color:#111;border:3px solid #111;border-radius:999px;font-weight:900}
+.rank.newbest{background:#ff2e4c;color:#fff;margin-left:6px}
+#banner{position:absolute;inset:0;display:none;align-items:center;justify-content:center;flex-direction:column;background:radial-gradient(circle,rgba(255,238,150,.78),rgba(255,200,60,.22));z-index:15;pointer-events:none;color:#3a2f00}
+#banner.show{display:flex}
+#banner .big{font-size:48px;font-weight:900;color:#fff;text-shadow:0 3px 0 #b87600,0 0 30px #ffdd44;animation:pop .6s}
+@keyframes pop{0%{transform:scale(.2) rotate(-8deg)}60%{transform:scale(1.3) rotate(3deg)}100%{transform:scale(1)}}
+#mute{position:absolute;top:6px;right:6px;z-index:21;background:#fff;border:2px outset #ccc;border-radius:8px;padding:4px 10px}
+.foot{margin:12px 0;font-size:14px}.foot a{color:#cdd6ff;margin:0 8px}
+</style><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8757344984407172" crossorigin="anonymous"></script>
+</head><body><div id="wrap">
+<h1>🌙 No.027 夜中のふすま・そーっと開閉</h1>
+<div id="hud"><div>残り<span id="time">40.0</span></div><div>開き具合<span id="open">0%</span></div><div>騒音<span id="noise">0</span></div><div>自己ベスト<span id="best">0</span></div></div>
+<div id="stage">
+<canvas id="cv"></canvas>
+<div id="msg"></div>
+<button id="mute" type="button" aria-label="音のオンオフ">🔊</button>
+<div id="banner"><div class="big">PERFECT！</div><b>騒音ほぼゼロで開け切った！</b></div>
+<div id="overlay"></div>
+</div>
+<section class="game-guide" style="max-width:480px;margin:14px auto 4px;padding:12px 14px;background:rgba(244,241,230,.96);color:#33304d;border:3px ridge #8a7f5c;text-align:left;line-height:1.75;font-size:14px"><h2 style="font-size:17px;margin:0 0 6px">遊び方とコツ</h2><p style="margin:0">ふすまの取っ手を横にドラッグして、40秒以内に端まで開け切ってください。速く動かすほど騒音ゲージが上がり、MAXになると隣で寝ている親が起きて失敗です。レールの波線マークは「軋みポイント」で、そこでは超低速で通らないと一気にうるさくなります。騒音はゆっくり動かすか止まると少しずつ下がります。騒音ピーク5以下で開け切ればPERFECT。コツは、通常区間はほどほどに進み、軋みポイントの手前で一度止まってから、指を滑らせるようにそーっと通ることです。キーボードの←→キーでも動かせます（Shift同時押しで速くなります）。</p></section>
+<div class="foot"><a href="https://digilog-jp.com/">🏠 デジログ トップ</a><a id="shareX" target="_blank" rel="noopener">𝕏でシェア</a><a id="shareLine" target="_blank" rel="noopener">LINE</a><button id="shareCopy" type="button">リンクをコピー</button></div>
+</div>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const lsGet=(k,f)=>{try{return localStorage.getItem(k)??f}catch(e){return f}};
+const lsSet=(k,v)=>{try{localStorage.setItem(k,String(v))}catch(e){}};
+// 判定: 速度v=開き具合/秒。通常区間の安全速度0.45、軋みポイント0.16。超過分×340/秒で騒音上昇、
+// 安全速度以下では騒音が2.5/秒で減衰。騒音100で親が起きて失敗。制限40秒。
+// スコア=600+残り秒×10+(100-騒音ピーク)×4。PERFECT=騒音ピーク5以下で開け切る。
+const GAME_TIME=40,SAFE=0.45,SAFE_CREAK=0.16,NOISE_K=340,DECAY=2.5,PERFECT_PEAK=5;
+const CREAKS=[[0.24,0.36],[0.54,0.66],[0.81,0.90]];
+let state='TITLE',timeLeft=GAME_TIME,progress=0,desired=0,noise=0,peak=0,vel=0,muted=false,audio=null;
+let raf=null,lastT=0,velSmooth=0,timers=[],drag=null,keys={},lastCause='',creakSoundAt=0,awake=false,score=0,clearTime=0;
+const best=()=>parseInt(lsGet('no027_best','0'),10)||0;
+const perfectTotal=()=>parseInt(lsGet('no027_perfects','0'),10)||0;
+const inCreak=p=>CREAKS.some(c=>p>=c[0]&&p<=c[1]);
+function ensureAudio(){try{audio=audio||new(window.AudioContext||window.webkitAudioContext)();if(audio.state==='suspended')audio.resume()}catch(e){}}
+function beep(f,d=.1,delay=0,type='square',v=.05){if(muted)return;ensureAudio();if(!audio)return;try{const o=audio.createOscillator(),g=audio.createGain(),t=audio.currentTime+delay;o.type=type;o.frequency.value=f;g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g).connect(audio.destination);o.start(t);o.stop(t+d)}catch(e){}}
+function creak(v=.06){if(muted)return;ensureAudio();if(!audio)return;try{const t=audio.currentTime,o=audio.createOscillator(),g=audio.createGain();o.type='sawtooth';o.frequency.setValueAtTime(90+Math.random()*60,t);o.frequency.linearRampToValueAtTime(60,t+.16);g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.0001,t+.18);o.connect(g).connect(audio.destination);o.start(t);o.stop(t+.2)}catch(e){}}
+$('mute').onclick=e=>{e.stopPropagation();muted=!muted;$('mute').textContent=muted?'🔇':'🔊'};
+function later(fn,ms){timers.push(setTimeout(fn,ms))}
+function clearTimers(){timers.forEach(clearTimeout);timers=[]}
+function drawHud(){
+ $('time').textContent=Math.max(0,timeLeft).toFixed(1);
+ $('open').textContent=Math.round(progress*100)+'%';
+ $('noise').textContent=Math.round(noise);
+ $('best').textContent=best();
+}
+function draw(){
+ const st=$('stage'),cv=$('cv'),r=st.getBoundingClientRect();
+ const dpr=Math.min(2,window.devicePixelRatio||1);
+ if(cv.width!==Math.round(r.width*dpr)){cv.width=Math.round(r.width*dpr);cv.height=Math.round(r.height*dpr)}
+ const ctx=cv.getContext('2d');ctx.setTransform(dpr,0,0,dpr,0,0);
+ const W=r.width,H=r.height,t=performance.now()/1000;
+ ctx.clearRect(0,0,W,H);
+ // 夜の部屋: 壁と畳
+ ctx.fillStyle='#232a4d';ctx.fillRect(0,0,W,H*.78);
+ ctx.fillStyle='#4a5d3a';ctx.fillRect(0,H*.78,W,H*.22);
+ ctx.strokeStyle='rgba(0,0,0,.35)';ctx.lineWidth=2;
+ for(let i=1;i<4;i++){ctx.beginPath();ctx.moveTo(W*i/4,H*.78);ctx.lineTo(W*i/4,H);ctx.stroke()}
+ // 窓と月
+ ctx.fillStyle='#0e1430';ctx.fillRect(W*.04,H*.05,W*.20,H*.20);
+ ctx.strokeStyle='#5c4a2d';ctx.lineWidth=4;ctx.strokeRect(W*.04,H*.05,W*.20,H*.20);
+ ctx.fillStyle='#f6e7a8';ctx.beginPath();ctx.arc(W*.18,H*.12,H*.035,0,Math.PI*2);ctx.fill();
+ ctx.fillStyle='#0e1430';ctx.beginPath();ctx.arc(W*.20,H*.11,H*.032,0,Math.PI*2);ctx.fill();
+ // ふすま枠（開口部）: 右側。開くと廊下の明かりが見える
+ const fx=W*.30,fy=H*.10,fw=W*.64,fh=H*.68;
+ const glow=ctx.createLinearGradient(fx,0,fx+fw,0);
+ glow.addColorStop(0,'#ffe9b0');glow.addColorStop(1,'#f7c873');
+ ctx.fillStyle=glow;ctx.fillRect(fx,fy,fw,fh);
+ ctx.fillStyle='rgba(120,70,20,.55)';
+ ctx.font='900 13px sans-serif';ctx.textAlign='center';
+ if(progress>0.55)ctx.fillText('廊下',fx+fw*.72,fy+fh*.5);
+ // ふすま本体: progressで右へスライドして開口部が左から開く
+ const shake=(inCreak(progress)&&Math.abs(vel)>SAFE_CREAK&&state==='PLAYING')?Math.sin(t*70)*2:0;
+ const panelW=fw*0.98;
+ const px=fx+progress*(fw-panelW*0.06)+shake;
+ ctx.fillStyle='#e9e2cc';ctx.fillRect(px,fy,panelW,fh);
+ ctx.strokeStyle='#5c4a2d';ctx.lineWidth=6;ctx.strokeRect(px,fy,panelW,fh);
+ ctx.lineWidth=3;ctx.strokeStyle='rgba(92,74,45,.6)';
+ for(let i=1;i<3;i++){ctx.beginPath();ctx.moveTo(px+panelW*i/3,fy);ctx.lineTo(px+panelW*i/3,fy+fh);ctx.stroke()}
+ ctx.beginPath();ctx.moveTo(px,fy+fh/2);ctx.lineTo(px+panelW,fy+fh/2);ctx.stroke();
+ // 取っ手
+ const hx=px+panelW*0.10,hy=fy+fh*0.52;
+ ctx.fillStyle='#3a2f1d';ctx.beginPath();ctx.arc(hx,hy,13,0,Math.PI*2);ctx.fill();
+ ctx.fillStyle='#c9a86a';ctx.beginPath();ctx.arc(hx,hy,8,0,Math.PI*2);ctx.fill();
+ ctx.fillStyle='#fff';ctx.font='900 12px sans-serif';
+ ctx.fillText('引く→',hx,hy-24);
+ // レールと軋みポイント
+ const ry=fy+fh+12;
+ ctx.strokeStyle='#8a7f5c';ctx.lineWidth=4;
+ ctx.beginPath();ctx.moveTo(fx,ry);ctx.lineTo(fx+fw,ry);ctx.stroke();
+ ctx.strokeStyle='#ff5d5d';ctx.lineWidth=3;
+ for(const c of CREAKS){
+  ctx.beginPath();
+  for(let x=0;x<=20;x++){const xx=fx+fw*(c[0]+(c[1]-c[0])*x/20);const yy=ry+Math.sin(x*1.6)*4;x?ctx.lineTo(xx,yy):ctx.moveTo(xx,yy)}
+  ctx.stroke();
+ }
+ ctx.fillStyle='#ffb3b3';ctx.font='900 11px sans-serif';
+ ctx.fillText('波線＝軋みポイント（超低速！）',fx+fw/2,ry+20);
+ // 親の布団（左下）とZzz/！？
+ const bx=W*.05,by=H*.66,bw=W*.34,bh=H*.14;
+ ctx.fillStyle='#5a6fb0';ctx.beginPath();ctx.roundRect(bx,by,bw,bh,14);ctx.fill();
+ ctx.fillStyle='#f2c9a0';ctx.beginPath();ctx.arc(bx+bw*.22,by+bh*.28,bh*.34,0,Math.PI*2);ctx.fill();
+ ctx.fillStyle='#2b2b3a';ctx.beginPath();ctx.arc(bx+bw*.22,by+bh*.12,bh*.30,Math.PI,Math.PI*2);ctx.fill();
+ ctx.font='900 '+Math.round(H*.045)+'px sans-serif';ctx.textAlign='left';
+ if(awake){ctx.fillStyle='#ff5d5d';ctx.fillText('！？ 起きた！',bx+bw*.42,by)}
+ else if(noise>55){ctx.fillStyle='#ffd166';ctx.fillText('ん…？',bx+bw*.42,by+Math.sin(t*6)*2)}
+ else{ctx.fillStyle='#cdd6ff';const zz='Z'+'z'.repeat(1+Math.floor(t%3));ctx.fillText(zz,bx+bw*.42,by-Math.sin(t*2)*3)}
+ // 騒音メーター（上部）
+ const mx=W*.30,my=H*.035,mw=W*.64,mh=14;
+ ctx.fillStyle='rgba(255,255,255,.18)';ctx.fillRect(mx,my,mw,mh);
+ const nc=noise<40?'#7ee787':noise<75?'#ffd166':'#ff5d5d';
+ ctx.fillStyle=nc;ctx.fillRect(mx,my,mw*Math.min(1,noise/100),mh);
+ ctx.strokeStyle='#fff';ctx.lineWidth=2;ctx.strokeRect(mx,my,mw,mh);
+ ctx.fillStyle='#fff';ctx.font='900 12px sans-serif';ctx.textAlign='left';
+ ctx.fillText('騒音',mx,my-4);
+ ctx.textAlign='right';ctx.fillText('MAXで起きる',mx+mw,my-4);
+}
+function loop(t){
+ if(state!=='PLAYING')return;
+ const dt=Math.min(.05,(t-lastT)/1000);lastT=t;
+ timeLeft-=dt;
+ // キーボード移動
+ let kv=0;
+ if(keys.ArrowRight)kv+=keys.Shift?0.5:0.12;
+ if(keys.ArrowLeft)kv-=keys.Shift?0.5:0.12;
+ if(kv)desired=Math.max(0,Math.min(1,desired+kv*dt));
+ // ふすまはdesiredへ追従（最大速度で制限し、フリックでも判定が効く）
+ const maxStep=1.1*dt;
+ const diff=desired-progress;
+ const step=Math.max(-maxStep,Math.min(maxStep,diff));
+ const prev=progress;
+ progress=Math.max(0,Math.min(1,progress+step));
+ vel=dt>0?(progress-prev)/dt:0;
+ velSmooth=velSmooth*0.65+vel*0.35;
+ const speed=Math.abs(velSmooth);
+ const safe=inCreak(progress)?SAFE_CREAK:SAFE;
+ if(speed>safe){
+  noise=Math.min(100,noise+(speed-safe)*NOISE_K*dt);
+  lastCause=inCreak(progress)?'creak':'fast';
+  if(t-creakSoundAt>180){creakSoundAt=t;creak(Math.min(.12,.03+noise/900))}
+ }else{
+  noise=Math.max(0,noise-DECAY*dt);
+ }
+ peak=Math.max(peak,noise);
+ // メッセージ
+ const m=$('msg');
+ if(noise>=100){drawHud();draw();fail('noise');return}
+ if(progress>=0.999){progress=1;drawHud();draw();clear();return}
+ if(timeLeft<=0){timeLeft=0;drawHud();draw();fail('time');return}
+ if(inCreak(progress)&&speed>SAFE_CREAK){m.textContent='ギギッ…！ 軋みポイントは超低速！';m.className='warn'}
+ else if(noise>70){m.textContent='うるさい！ 親が起きそう…止まって静かに';m.className='bad'}
+ else if(inCreak(progress)){m.textContent='軋みポイント…そーっと、そーっと';m.className='warn'}
+ else if(progress>0.02){m.textContent='その調子…そーっと引いて';m.className=''}
+ drawHud();draw();
+ raf=requestAnimationFrame(loop);
+}
+function reset(){
+ clearTimers();
+ if(raf)cancelAnimationFrame(raf);raf=null;
+ state='TITLE';timeLeft=GAME_TIME;progress=0;desired=0;noise=0;peak=0;vel=0;
+ drag=null;keys={};velSmooth=0;lastCause='';awake=false;score=0;clearTime=0;
+ $('msg').textContent='';$('msg').className='';
+ $('stage').classList.remove('perfect');$('banner').classList.remove('show');
+ drawHud();draw();
+}
+function showTitle(){
+ reset();
+ const o=$('overlay');o.textContent='';o.style.display='flex';
+ const h=document.createElement('h2');h.textContent='夜中のふすま・そーっと開閉';
+ const p=document.createElement('p');
+ p.append('取っ手を横にドラッグして、40秒以内に開け切ろう。',document.createElement('br'),
+  '速いと騒音MAXで親が起きる！',document.createElement('br'),
+  '波線の軋みポイントは超低速で。騒音ピーク5以下でPERFECT！');
+ const pb=document.createElement('p');
+ pb.textContent='自己ベスト：'+best()+'点'+(perfectTotal()?'／PERFECT通算 '+perfectTotal()+'回':'');
+ const btn=document.createElement('button');btn.className='start';btn.type='button';btn.textContent='▶ スタート';
+ btn.onclick=start;
+ o.append(h,p,pb,btn);
+}
+function start(){
+ reset();
+ $('overlay').style.display='none';
+ ensureAudio();
+ state='PLAYING';
+ $('msg').textContent='そーっと引いて…';
+ $('msg').className='';
+ beep(659,.06,0,'sine',.04);
+ lastT=performance.now();
+ raf=requestAnimationFrame(loop);
+}
+function stagePos(e){
+ const r=$('stage').getBoundingClientRect();
+ return{x:e.clientX-r.left,w:r.width};
+}
+$('stage').addEventListener('pointerdown',e=>{
+ if(e.target.closest('#mute'))return;
+ if(state!=='PLAYING')return;
+ e.preventDefault();
+ try{$('stage').setPointerCapture(e.pointerId)}catch(err){}
+ const p=stagePos(e);
+ drag={id:e.pointerId,startX:p.x,startProgress:desired,w:p.w};
+});
+$('stage').addEventListener('pointermove',e=>{
+ if(!drag||e.pointerId!==drag.id)return;
+ const p=stagePos(e);
+ // ドラッグ距離の約1.15倍を開き具合に換算（画面幅いっぱいで開け切れる）
+ desired=Math.max(0,Math.min(1,drag.startProgress+(p.x-drag.startX)/drag.w*1.15));
+});
+function endDrag(e){
+ if(!drag||e.pointerId!==drag.id)return;
+ drag=null;
+}
+$('stage').addEventListener('pointerup',endDrag);
+$('stage').addEventListener('pointercancel',()=>{drag=null});
+function rankOf(cleared){
+ if(cleared&&peak<=PERFECT_PEAK)return'PERFECT！忍びの達人';
+ if(cleared&&peak<=25)return'音なし開閉の職人';
+ if(cleared&&peak<=55)return'そーっと上手';
+ if(cleared)return'ギリギリセーフ';
+ if(peak>=100)return'親、起床';
+ return'もう少しで開いたのに';
+}
+function finish(cleared,headline,detail){
+ state='RESULT';clearTimers();drag=null;
+ if(raf)cancelAnimationFrame(raf);raf=null;
+ const perfect=cleared&&peak<=PERFECT_PEAK;
+ let isBest=false;
+ if(cleared&&score>best()){isBest=true;lsSet('no027_best',score)}
+ if(perfect){
+  lsSet('no027_perfects',perfectTotal()+1);
+  $('stage').classList.add('perfect');$('banner').classList.add('show');
+  [523,659,784,1046].forEach((f,j)=>beep(f,.25,j*.09,'sine',.05));
+ }
+ drawHud();draw();
+ later(()=>{
+  $('banner').classList.remove('show');$('stage').classList.remove('perfect');
+  showResult(headline,rankOf(cleared),isBest,detail);
+ },perfect?1700:800);
+}
+function clear(){
+ clearTime=GAME_TIME-timeLeft;
+ score=600+Math.round(timeLeft*10)+Math.round((100-peak)*4);
+ $('msg').textContent='開け切った！ '+clearTime.toFixed(1)+'秒／騒音ピーク'+Math.round(peak);
+ $('msg').className='good';
+ beep(784,.15,0,'sine',.05);beep(1046,.2,.12,'sine',.05);
+ finish(true,score+'点','クリアタイム '+clearTime.toFixed(1)+'秒／騒音ピーク '+Math.round(peak)+(peak<=PERFECT_PEAK?'。騒音ほぼゼロのPERFECT！':'')+' 自己ベスト：'+best()+'点');
+}
+function fail(kind){
+ let reason,detail;
+ if(kind==='noise'){
+  awake=true;
+  reason=lastCause==='creak'?'軋みポイントで速すぎた！':'速すぎて騒音MAX！';
+  detail=reason+' 親が起きてしまった…開き具合 '+Math.round(progress*100)+'%／騒音ピーク '+Math.round(peak)+'。自己ベスト：'+best()+'点';
+  beep(220,.3,0,'sawtooth',.06);beep(174,.4,.15,'sawtooth',.06);
+ }else{
+  reason='時間切れ…開け切れなかった';
+  detail=reason+' 開き具合 '+Math.round(progress*100)+'%／騒音ピーク '+Math.round(peak)+'。通常区間はもう少し速く進もう。自己ベスト：'+best()+'点';
+  beep(330,.25,0,'sine',.05);
+ }
+ $('msg').textContent=reason;
+ $('msg').className='bad';
+ drawHud();draw();
+ finish(false,Math.round(progress*100)+'%で失敗',detail);
+}
+function showResult(headline,rank,isBest,detail){
+ const o=$('overlay');o.textContent='';o.style.display='flex';
+ const d=document.createElement('div');d.className='dist';d.textContent=headline;
+ const line=document.createElement('div');
+ const rk=document.createElement('span');rk.className='rank';rk.textContent=rank;line.appendChild(rk);
+ if(isBest){const nb=document.createElement('span');nb.className='rank newbest';nb.textContent='NEW BEST!';line.appendChild(nb)}
+ const p=document.createElement('p');p.textContent=detail;
+ const btn=document.createElement('button');btn.className='start';btn.type='button';btn.textContent='もう1回 ▶';
+ btn.onclick=start;
+ o.append(d,line,p,btn);
+ updateShare();
+}
+document.addEventListener('keydown',e=>{
+ if(e.code==='ArrowRight'||e.code==='ArrowLeft'){keys[e.code]=true;if(state==='PLAYING')e.preventDefault()}
+ if(e.shiftKey)keys.Shift=true;
+ if(e.repeat)return;
+ if(e.code==='Space'||e.key==='Enter'){
+  if(state!=='PLAYING'){e.preventDefault();const b=$('overlay').querySelector('.start');if(b&&$('overlay').style.display!=='none')b.click()}
+ }
+});
+document.addEventListener('keyup',e=>{
+ if(e.code==='ArrowRight'||e.code==='ArrowLeft')keys[e.code]=false;
+ if(!e.shiftKey)keys.Shift=false;
+});
+const SITE_URL='https://digilog-jp.com/games/no027.html';
+function shareText(){return '『夜中のふすま・そーっと開閉』自己ベスト'+best()+'点！音を出さずに開け切れる？ #デジログ'}
+function updateShare(){
+ $('shareX').href='https://twitter.com/intent/tweet?text='+encodeURIComponent(shareText())+'&url='+encodeURIComponent(SITE_URL);
+ $('shareLine').href='https://line.me/R/msg/text/?'+encodeURIComponent(shareText()+'\n'+SITE_URL);
+}
+updateShare();
+$('shareCopy').onclick=async()=>{try{await navigator.clipboard.writeText(shareText()+' '+SITE_URL);$('shareCopy').textContent='コピーしました！'}catch(e){prompt('コピーしてね',SITE_URL)}setTimeout(()=>$('shareCopy').textContent='リンクをコピー',2000)};
+showTitle();
+// テスト用状態確認（表示のみ、スコア操作はできない）
+window.__no027={snapshot:()=>({state,progress:Math.round(progress*1000)/1000,noise:Math.round(noise*10)/10,peak:Math.round(peak*10)/10,timeLeft:Math.round(timeLeft*10)/10,score,awake,muted})};
+</script></body></html>
