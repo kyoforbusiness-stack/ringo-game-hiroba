@@ -1,0 +1,55 @@
+<!DOCTYPE html><html lang="ja"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>メモ書き | デジアナ</title><style>
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(#050816,#101d4a);color:#eef2ff;font-family:sans-serif}
+.wrap{max-width:640px;margin:0 auto;padding:16px}
+h1{text-align:center;margin:8px 0 2px}.sub{text-align:center;color:#b7ccff;font-size:13px;letter-spacing:.3em}
+.board{background:#f7e8bd;color:#4a3410;border:4px solid #8a5a1e;border-radius:12px;padding:16px;margin-top:16px;box-shadow:0 6px 20px rgba(0,0,0,.4)}
+.board h2{margin:0 0 6px;font-size:20px}.note{font-size:13px;line-height:1.6}
+textarea{width:100%;height:96px;border:2px dashed #8a5a1e;border-radius:8px;padding:10px;font-size:16px;background:#fffdf4;color:#4a3410}
+.row{display:flex;gap:8px;margin-top:8px}button{flex:1;padding:11px;border-radius:9px;border:2px solid #8a5a1e;background:#ffe36e;color:#4a3410;font-weight:900}
+button.sub2{background:#fffdf4}
+#msg{min-height:22px;font-weight:900;color:#b02a10;margin-top:6px}
+.memo{background:#fffdf4;border:1px solid #d8b96e;border-radius:8px;padding:10px;margin-top:10px;white-space:pre-wrap;word-break:break-word}
+.memo small{color:#8a6a3a}.del{float:right;padding:2px 8px;font-size:12px}
+a{color:#7df2ff}.links{text-align:center;margin-top:14px}
+</style></head><body><div class="wrap">
+<h1>デジアナ</h1><div class="sub">デジタルなアナログ</div>
+<section class="board"><h2>📌 メモ書き</h2>
+<p><b>お題：スマホがない時代、何してた？</b></p>
+<p class="note">好きなことを書いてください。荒らし対策のため、書いたメモはまずあなたの端末の中だけに保存されます（すぐには公開されません）。みんなに見せたいメモは「投稿用にコピー」して、管理者へ送ってください。確認できたものだけ、この掲示板に貼ります。URL・電話番号・メールアドレスは書けません。140文字まで。</p>
+<textarea id="text" maxlength="140" placeholder="例：公園で缶蹴りして、暗くなるまで帰らんかった"></textarea>
+<div id="msg"></div>
+<div class="row"><button id="save">メモを貼る（自分の端末）</button><button id="copy" class="sub2">投稿用にコピー</button></div>
+<div id="mine"></div></section>
+<section class="board"><h2>みんなのメモ</h2>
+<p class="note">管理者が確認したメモだけをここに貼ります。まだ貼られたメモはありません。最初の一枚、待ってます。</p>
+<div id="public"></div></section>
+<p class="links"><a href="index.html">← デジアナ トップへ</a></p></div>
+<script>
+'use strict';const $=id=>document.getElementById(id);
+const KEY='digiana_memo_mine';
+const load=()=>{try{const v=JSON.parse(localStorage.getItem(KEY)||'[]');return Array.isArray(v)?v:[]}catch(e){return[]}};
+const save=v=>{try{localStorage.setItem(KEY,JSON.stringify(v))}catch(e){}};
+let last=0;
+function render(){const box=$('mine');box.innerHTML='';
+load().forEach((m,i)=>{const d=document.createElement('div');d.className='memo';
+const s=document.createElement('small');s.textContent='自分のメモ（未公開）';
+const del=document.createElement('button');del.className='del';del.textContent='はがす';
+del.onclick=()=>{const v=load();v.splice(i,1);save(v);render()};
+const p=document.createElement('div');p.textContent=m;
+d.append(s,del,p);box.appendChild(d)})}
+function check(t){if(!t)return'何か書いてください';
+if(/https?:\/\/|www\.|\.com|\.jp|\.net/i.test(t))return'URLは書けません';
+if(/[\w.+-]+@[\w-]+\.[\w.]+/.test(t))return'メールアドレスは書けません';
+if(/\d{2,4}[-]?\d{2,4}[-]?\d{3,4}/.test(t))return'電話番号らしき数字は書けません';
+return''}
+$('save').onclick=()=>{const t=$('text').value.trim(),err=check(t);
+if(err){$('msg').textContent=err;return}
+if(Date.now()-last<5000){$('msg').textContent='連投は少し待ってください';return}
+last=Date.now();const v=load();v.unshift(t);save(v.slice(0,20));$('text').value='';$('msg').textContent='貼りました（自分の端末だけ）';render()};
+$('copy').onclick=()=>{const t=$('text').value.trim(),err=check(t);
+if(err){$('msg').textContent=err;return}
+const out='お題：スマホがない時代、何してた？\n'+t;
+if(navigator.clipboard)navigator.clipboard.writeText(out).then(()=>$('msg').textContent='コピーしました。管理者へ送ってください');
+else $('msg').textContent='コピーできませんでした'};
+render();
+</script></body></html>
