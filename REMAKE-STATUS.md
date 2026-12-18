@@ -26,7 +26,8 @@
 | 012 | ハエ叩き・縁側の午後 | 完成（リメイク済み・公開待ち） | 共通土台に統一 |
 | 013 | 駄菓子屋レジ暗算 | 完成（リメイク済み・公開待ち） | 共通土台に統一 |
 | 014 | 赤上げろ白上げろ | 完成（リメイク済み・公開待ち） | 共通土台に統一 |
-| 015〜022 | 各ゲーム | 保留（順番待ち） | 次はNo.015。原則番号順、深刻な不具合が見つかれば優先 |
+| 015 | 看板まちがい探し | 完成（リメイク済み・公開待ち） | 共通土台に統一 |
+| 016〜022 | 各ゲーム | 保留（順番待ち） | 次はNo.016。原則番号順、深刻な不具合が見つかれば優先 |
 
 ## Phase 0 共通土台
 - games/_template.html を作成（公開一覧には載せない）
@@ -133,7 +134,14 @@
 - ベスト記録キー no014_best は引き継ぎ。PERFECT回数キー no014_perfects を新設。全20問サドンデス・指示は必ず対象旗のトグル・制限時間 max(700,2000-q*65)ms は現行と同等。素材なし。タイマー・RAFは全て管理してリセット時に解除
 - テスト: Playwrightスマホ/PC、ベスト継承、正解→次問、誤旗→失敗理由表示、もう1回→完全初期化、放置→時間切れ理由表示、全20問PERFECT・ベスト更新・回数記録、ミュート、JSエラー0、横はみ出しなし
 
+## No.015 リメイク内容
+- 共通土台に統一: TITLE→PLAYING→RESULT、HUD（問題／残り／自己ベスト）、ミュート、Spaceキー対応、シェア（X/LINE/コピー、noopener）
+- 結果はオーバーレイ＋「もう1回」ボタン＋ランク表示（旧: 結果画面タップで即再開始し誤タップしやすかった）
+- 失敗理由を明示（お手つき「○○」は正しい看板-2秒／時間切れ第○問で止まった＋正解を点線表示）、残り時間バーを新設（3割以下で赤）、同じ看板の連打で二重ペナルティなし、入力ロックで二重判定防止
+- ベスト記録キー no015_best（クリア秒）は引き継ぎ。PERFECT回数キー no015_perfects を新設。全5問・全体30秒・グリッド3×3→4×4→5×5・看板ペア10種は現行と同等、ペアは1プレイで繰り返さないようシャッフル。素材なし。タイマー・RAFは全て管理してリセット時に解除
+- テスト: Playwrightスマホ/PC、ベスト継承、お手つき→理由表示・二重ペナルティなし、全5問クリア→ベスト更新、もう1回→完全初期化、ノーミスPERFECT・回数記録、お手つきで時間切れ→正解公開、ミュート、JSエラー0、横はみ出しなし
+
 ## 公開待ち（ブラウザ作業）
-- GitHub main へアップロード: games/no001.html、games/no002.html、games/no003.html、games/no004.html、games/no005.html、games/no006.html、games/no007.html、games/no008.html、games/no009.html、games/no010.html、games/no011.html、games/no012.html、games/no013.html、games/no014.html、games/_template.html、index.html、games.json、REMAKE-PLAN.md、REMAKE-STATUS.md
-- 公開URL確認: https://kyoforbusiness-stack.github.io/ringo-game-hiroba/games/no001.html ／ no002.html ／ no003.html ／ no004.html ／ no005.html ／ no006.html ／ no007.html ／ no008.html ／ no009.html ／ no010.html ／ no011.html ／ no012.html ／ no013.html ／ no014.html
-- 管理Space（ringoshi-fen-ke）に No.001〜014完成／015〜022保留（次No.015）を反映
+- GitHub main へアップロード: games/no001.html、games/no002.html、games/no003.html、games/no004.html、games/no005.html、games/no006.html、games/no007.html、games/no008.html、games/no009.html、games/no010.html、games/no011.html、games/no012.html、games/no013.html、games/no014.html、games/no015.html、games/_template.html、index.html、games.json、REMAKE-PLAN.md、REMAKE-STATUS.md
+- 公開URL確認: https://kyoforbusiness-stack.github.io/ringo-game-hiroba/games/no001.html ／ no002.html ／ no003.html ／ no004.html ／ no005.html ／ no006.html ／ no007.html ／ no008.html ／ no009.html ／ no010.html ／ no011.html ／ no012.html ／ no013.html ／ no014.html ／ no015.html
+- 管理Space（ringoshi-fen-ke）に No.001〜015完成／016〜022保留（次No.016）を反映
