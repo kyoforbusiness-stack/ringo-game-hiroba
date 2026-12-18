@@ -322,4 +322,18 @@ function updateShare(){
 updateShare();
 $('shareCopy').onclick=async()=>{try{await navigator.clipboard.writeText(shareText()+' '+SITE_URL);$('shareCopy').textContent='コピーしました！'}catch(e){prompt('コピーしてね',SITE_URL)}setTimeout(()=>$('shareCopy').textContent='リンクをコピー',2000)};
 showTitle();
+</script><script>
+/* プレイ数カウンター（個人情報なし・同一セッション1回） */
+(function(){try{
+var m=location.pathname.match(/no(\d{3})\.html/);if(!m)return;
+var id='no'+m[1],k='digilog_played_'+id;
+try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');}catch(e){}
+var base='https://firestore.googleapis.com/v1/projects/digilog-jp/databases/(default)/documents/plays/'+id;
+var key='?key=AIzaSyBJC0hcGAc72oaBRDO_kOjqx1sSdoNql9o';
+fetch(base+key).then(function(r){return r.ok?r.json():null;}).then(function(d){
+var c=1;
+if(d&&d.fields&&d.fields.count&&d.fields.count.integerValue)c=parseInt(d.fields.count.integerValue,10)+1;
+return fetch(base+key+'&updateMask.fieldPaths=count',{method:'PATCH',headers:{'Content-Type':'application/json'},body:JSON.stringify({fields:{count:{integerValue:String(c)}}})});
+}).catch(function(){});
+}catch(e){}})();
 </script></body></html>
