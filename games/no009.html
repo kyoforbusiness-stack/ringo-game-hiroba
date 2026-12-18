@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="ja"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><title>ロシアンたこ焼き | デジアナ No.009</title><style>
+<!DOCTYPE html><html lang="ja"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><title>ロシアンたこ焼き | デジログ No.009</title><style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none}html,body{margin:0;height:100dvh;overflow:hidden;background:linear-gradient(#2b1608,#5a3410);color:#fff6e0;font-family:sans-serif;touch-action:none}
 .shell{height:100%;display:flex;flex-direction:column;align-items:center;padding:8px;gap:6px}
 .frame{flex:1;width:100%;max-width:460px;display:flex;flex-direction:column;border:3px solid #c98a3d;border-radius:10px;overflow:hidden;background:#7a4a16}
@@ -20,7 +20,7 @@ footer{width:100%;max-width:460px;display:flex;gap:6px}footer a,footer button{fl
 #perfect.show{display:flex}#perfect div{font-size:46px;font-weight:900;color:#fff;text-shadow:0 3px 0 #b87600,0 0 30px #ffdd44;animation:pop .6s}
 @keyframes pop{0%{transform:scale(.2) rotate(-8deg)}60%{transform:scale(1.3) rotate(3deg)}100%{transform:scale(1)}}
 </style></head><body><div class="shell"><main class="frame">
-<header class="title"><img src="assets9/yatai.png" alt=""><div><small>デジアナ No.009</small><h1>ロシアンたこ焼き</h1></div><img src="assets9/chochin.png" alt="" style="margin-left:auto"></header>
+<header class="title"><img src="assets9/yatai.png" alt=""><div><small>デジログ No.009</small><h1>ロシアンたこ焼き</h1></div><img src="assets9/chochin.png" alt="" style="margin-left:auto"></header>
 <div id="hud"><span>食べた <b id="count">0</b>個</span><span>ベスト <b id="best">0</b>個</span></div>
 <section id="stage"><div id="guide">1個だけハバネロ入り！どこまで食べる？</div>
 <div id="tray"></div><div id="msg"></div>
@@ -49,7 +49,7 @@ if(count===7){$('perfect').classList.add('show');[523,659,784,1046,1318].forEach
 setTimeout(()=>$('perfect').classList.remove('show'),2000);finish('PERFECT！7個完食！');return}
 $('msg').textContent=count+'個セーフ！';hud()}
 $('take').onclick=()=>{if(state!=='play'||!count)return;tone(1174,0,.15);tone(1568,.12,.2);finish(count+'個持ち帰り！')};
-document.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{const text='『ロシアンたこ焼き』自己ベスト：'+get()+'個！｜デジアナ No.009';
+document.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{const text='『ロシアンたこ焼き』自己ベスト：'+get()+'個！｜デジログ No.009';
 if(b.dataset.s==='x')open('https://twitter.com/intent/tweet?text='+encodeURIComponent(text)+'&url='+encodeURIComponent(URL),'_blank','noopener');
 else if(b.dataset.s==='line')open('https://line.me/R/share?text='+encodeURIComponent(text+'\n'+URL),'_blank','noopener');
 else if(b.dataset.s==='fb')open('https://www.facebook.com/sharer/sharer.php?u='+encodeURIComponent(URL),'_blank','noopener');

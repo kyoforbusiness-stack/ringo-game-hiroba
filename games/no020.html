@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="ja"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><title>だるま落とし・一閃 | デジアナ No.020</title><style>
+<!DOCTYPE html><html lang="ja"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><title>だるま落とし・一閃 | デジログ No.020</title><style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none}html,body{margin:0;height:100dvh;overflow:hidden;background:linear-gradient(#2b1608,#5a3410);color:#fff6e0;font-family:sans-serif;touch-action:none}
 .shell{height:100%;display:flex;flex-direction:column;align-items:center;padding:8px;gap:6px}
 .frame{flex:1;width:100%;max-width:460px;display:flex;flex-direction:column;border:3px solid #c98a3d;border-radius:10px;overflow:hidden;background:#7a4a16}
@@ -17,7 +17,7 @@ footer{width:100%;max-width:460px;display:flex;gap:6px}footer a,footer button{fl
 #perfect.show{display:flex}#perfect div{font-size:46px;font-weight:900;color:#fff;text-shadow:0 3px 0 #b87600,0 0 30px #ffdd44;animation:pop .6s}
 @keyframes pop{0%{transform:scale(.2) rotate(-8deg)}60%{transform:scale(1.3) rotate(3deg)}100%{transform:scale(1)}}
 </style></head><body><div class="shell"><main class="frame">
-<header class="title"><small>デジアナ No.020</small><h1>だるま落とし・一閃</h1></header>
+<header class="title"><small>デジログ No.020</small><h1>だるま落とし・一閃</h1></header>
 <div id="hud"><span>残り <b id="left">10</b>段</span><span>スコア <b id="score">0</b></span><span>ベスト <b id="best">0</b></span></div>
 <section id="stage"><div id="tower"></div><div id="gauge"><div id="sweet"></div><div id="needle"></div></div><div id="msg">タップで開始</div></section></main>
 <footer><a href="../index.html">Home</a><button data-s="x">X</button><button data-s="line">LINE</button><button data-s="fb">FB</button><button data-s="copy">コピー</button></footer></div>
@@ -55,7 +55,7 @@ setTimeout(()=>$('perfect').classList.remove('show'),2000)}
 $('msg').textContent='着地成功！'+score+'点'+(rec?' 記録更新！':'')+' タップでもう一回'}}
 $('stage').addEventListener('pointerdown',e=>{e.preventDefault();
 if(state==='ready'||state==='over')start();else if(state==='play')hit()});
-document.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{const text='『だるま落とし・一閃』自己ベスト：'+get()+'点！｜デジアナ No.020';
+document.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{const text='『だるま落とし・一閃』自己ベスト：'+get()+'点！｜デジログ No.020';
 if(b.dataset.s==='x')open('https://twitter.com/intent/tweet?text='+encodeURIComponent(text)+'&url='+encodeURIComponent(URL),'_blank','noopener');
 else if(b.dataset.s==='line')open('https://line.me/R/share?text='+encodeURIComponent(text+'\n'+URL),'_blank','noopener');
 else if(b.dataset.s==='fb')open('https://www.facebook.com/sharer/sharer.php?u='+encodeURIComponent(URL),'_blank','noopener');

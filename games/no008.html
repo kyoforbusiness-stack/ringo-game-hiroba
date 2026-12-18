@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="ja"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><title>ギリギリ表面張力 | デジアナ No.008</title><style>
+<!DOCTYPE html><html lang="ja"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><title>ギリギリ表面張力 | デジログ No.008</title><style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none}html,body{margin:0;height:100dvh;overflow:hidden;background:linear-gradient(#2b1608,#5a3410);color:#fff6e0;font-family:sans-serif;touch-action:none}
 .shell{height:100%;display:flex;flex-direction:column;align-items:center;padding:8px;gap:6px}
 .frame{flex:1;width:100%;max-width:460px;display:flex;flex-direction:column;border:3px solid #c98a3d;border-radius:10px;overflow:hidden;background:#7a4a16}
@@ -21,7 +21,7 @@ footer{width:100%;max-width:460px;display:flex;gap:6px}footer a,footer button{fl
 #perfect.show{display:flex}#perfect div{font-size:46px;font-weight:900;color:#fff;text-shadow:0 3px 0 #b87600,0 0 30px #ffdd44;animation:pop .6s}
 @keyframes pop{0%{transform:scale(.2) rotate(-8deg)}60%{transform:scale(1.3) rotate(3deg)}100%{transform:scale(1)}}
 </style></head><body><div class="shell"><main class="frame">
-<header class="title"><img src="assets8/dagashiya.png" alt=""><div><small>デジアナ No.008</small><h1>ギリギリ表面張力</h1></div></header>
+<header class="title"><img src="assets8/dagashiya.png" alt=""><div><small>デジログ No.008</small><h1>ギリギリ表面張力</h1></div></header>
 <div id="hud"><span><b id="cupnum">1</b>杯目</span><span>クリア <b id="clears">0</b>杯</span><span>ベスト <b id="best">0</b>杯</span></div>
 <section id="stage">
 <img class="deco" src="assets8/katori.png" style="left:6px;bottom:40px;width:58px">
@@ -67,7 +67,7 @@ level+=(38+clears*1.2)*dt;draw();
 if(level>limit){tone(200,0,.35,'sawtooth');over('溢れた！');return}
 raf=requestAnimationFrame(step)};step()});
 addEventListener('pointerup',()=>{if(state!=='pour')return;cancelAnimationFrame(raf);judge()});
-document.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{const text='『ギリギリ表面張力』自己ベスト：'+get()+'杯！｜デジアナ No.008';
+document.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{const text='『ギリギリ表面張力』自己ベスト：'+get()+'杯！｜デジログ No.008';
 if(b.dataset.s==='x')open('https://twitter.com/intent/tweet?text='+encodeURIComponent(text)+'&url='+encodeURIComponent(URL),'_blank','noopener');
 else if(b.dataset.s==='line')open('https://line.me/R/share?text='+encodeURIComponent(text+'\n'+URL),'_blank','noopener');
 else if(b.dataset.s==='fb')open('https://www.facebook.com/sharer/sharer.php?u='+encodeURIComponent(URL),'_blank','noopener');
