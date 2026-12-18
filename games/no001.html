@@ -159,7 +159,7 @@ document.addEventListener('keydown',e=>{
  if(e.key==='ArrowLeft'){e.preventDefault();pick(0)}
  if(e.key==='ArrowRight'){e.preventDefault();pick(1)}
 });
-const SITE_URL='https://kyoforbusiness-stack.github.io/ringo-game-hiroba/games/no001.html';
+const SITE_URL='https://digilog-jp.com/games/no001.html';
 function updateShare(){
  const t=state==='RESULT'?('デジログ「リンゴ仕分け」で'+score+'点とった！'):'デジログ「リンゴ仕分け」で遊んでるよ！';
  $('shareX').href='https://twitter.com/intent/tweet?text='+encodeURIComponent(t)+'&url='+encodeURIComponent(SITE_URL);

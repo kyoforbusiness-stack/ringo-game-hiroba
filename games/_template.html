@@ -54,7 +54,7 @@ function update(dt){/* ゲーム固有 */}
 function finish(){state='RESULT';if(raf)cancelAnimationFrame(raf);raf=null;if(score>best){best=score;lsSet('digilog_best_000',best);$('best').textContent=best}
  setOverlay('<h2>結果</h2><p>'+score+'点</p><button class="start" id="retryBtn" type="button">もう1回</button>');
  $('retryBtn').onclick=start;updateShare()}
-const SITE_URL='https://kyoforbusiness-stack.github.io/ringo-game-hiroba/games/no000.html';
+const SITE_URL='https://digilog-jp.com/games/no000.html';
 function updateShare(){const t=encodeURIComponent('デジログで遊んだよ！');$('shareX').href='https://twitter.com/intent/tweet?text='+t+'&url='+encodeURIComponent(SITE_URL)}
 updateShare();
 $('shareCopy').onclick=async()=>{try{await navigator.clipboard.writeText(SITE_URL);$('shareCopy').textContent='コピーしました！'}catch(e){prompt('コピーしてね',SITE_URL)}setTimeout(()=>$('shareCopy').textContent='リンクをコピー',2000)};
