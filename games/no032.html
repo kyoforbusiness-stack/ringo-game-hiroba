@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="ja"><head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-D11VPDPCDN"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-D11VPDPCDN');
+</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>虫眼鏡・太陽で紙焦がし｜デジログ No.032</title>
+<meta name="description" content="風や手ブレでズレる虫眼鏡をドラッグで微調整し、太陽光の焦点を黒い紙の一点に集め続けるゲーム。熱量100%で発火、12秒以内ならPERFECT。">
+<meta property="og:title" content="虫眼鏡・太陽で紙焦がし｜デジログ">
+<meta property="og:description" content="焦点を一点に留め続けろ！熱量100%で紙が燃える。12秒以内でPERFECT。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://digilog-jp.com/games/no032.html">
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;font-family:"Hiragino Maru Gothic ProN","M PLUS Rounded 1c",sans-serif;background:linear-gradient(#10141f,#26304a);color:#eef2ff;text-align:center;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+#wrap{max-width:480px;margin:0 auto;padding:10px}
+h1{font-size:21px;margin:8px 0}
+#hud{display:flex;justify-content:space-around;background:#f4f1e6;color:#33304d;border:3px ridge #8a7f5c;padding:6px 2px;font-weight:900;font-size:13px;white-space:nowrap}
+#hud span{display:block;font-size:19px;color:#b03a2e}
+#stage{position:relative;height:52vh;min-height:360px;border:6px ridge #5c4a2d;border-radius:18px;overflow:hidden;margin-top:8px;background:linear-gradient(#ffe9a8,#fff6d8);box-shadow:inset 0 0 40px rgba(0,0,0,.25);touch-action:none;cursor:pointer}
+#stage.perfect{box-shadow:inset 0 0 0 4px #ffe26a,0 0 34px #ffd447}
+#cv{position:absolute;inset:0;width:100%;height:100%;display:block}
+#msg{position:absolute;left:0;right:0;bottom:8px;min-height:54px;font-size:16px;font-weight:900;color:#33304d;text-align:center;z-index:5;padding:0 12px;line-height:1.5;text-shadow:0 1px 0 #fff}
+#msg.good{color:#1e7a34}#msg.bad{color:#c0392b}#msg.warn{color:#b87600}
+#overlay{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;background:rgba(244,241,230,.96);color:#33304d;padding:16px;z-index:20}
+#overlay h2{margin:4px 0;font-size:25px}
+#overlay p{line-height:1.7;margin:7px 0}
+button{font:inherit;font-weight:900;cursor:pointer}
+.start{font-size:22px;padding:12px 34px;background:#b03a2e;color:#fff;border:4px outset #e08a7d;border-radius:10px;margin-top:8px}
+.start:active{border-style:inset}
+.dist{font-size:clamp(34px,9vw,48px);font-weight:900;color:#b03a2e;line-height:1.15;text-shadow:2px 2px 0 #ffd9d2}
+.rank{display:inline-block;margin-top:6px;padding:3px 14px;background:#ffe600;color:#111;border:3px solid #111;border-radius:999px;font-weight:900}
+.rank.newbest{background:#ff2e4c;color:#fff;margin-left:6px}
+#banner{position:absolute;inset:0;display:none;align-items:center;justify-content:center;flex-direction:column;background:radial-gradient(circle,rgba(255,238,150,.78),rgba(255,200,60,.22));z-index:15;pointer-events:none;color:#3a2f00}
+#banner.show{display:flex}
+#banner .big{font-size:48px;font-weight:900;color:#fff;text-shadow:0 3px 0 #b87600,0 0 30px #ffdd44;animation:pop .6s}
+@keyframes pop{0%{transform:scale(.2) rotate(-8deg)}60%{transform:scale(1.3) rotate(3deg)}100%{transform:scale(1)}}
+#mute{position:absolute;top:6px;right:6px;z-index:21;background:#fff;border:2px outset #ccc;border-radius:8px;padding:4px 10px}
+.foot{margin:12px 0;font-size:14px}.foot a{color:#d4e0ff;margin:0 8px}
+</style><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8757344984407172" crossorigin="anonymous"></script>
+</head><body><div id="wrap">
+<h1>🔍 No.032 虫眼鏡・太陽で紙焦がし</h1>
+<div id="hud"><div>熱量<span id="heat">0%</span></div><div>経過<span id="time">0.00</span></div><div>焦点<span id="focus">…</span></div><div>自己ベスト<span id="best">--.--</span></div></div>
+<div id="stage">
+<canvas id="cv"></canvas>
+<div id="msg"></div>
+<button id="mute" type="button" aria-label="音のオンオフ">🔊</button>
+<div id="banner"><div class="big">PERFECT！</div><b>12秒以内に発火！太陽の職人</b></div>
+<div id="overlay"></div>
+</div>
+<section class="game-guide" style="max-width:480px;margin:14px auto 4px;padding:12px 14px;background:rgba(244,241,230,.96);color:#33304d;border:3px ridge #8a7f5c;text-align:left;line-height:1.75;font-size:14px"><h2 style="font-size:17px;margin:0 0 6px">遊び方とコツ</h2><p style="margin:0">虫眼鏡で太陽光を集め、黒い紙を焦がして火をつけるゲームです。画面をドラッグすると虫眼鏡が動き、光の焦点（白い光点）がついてきます。キーボードでは矢印キーでも動かせます。焦点が紙の的（白い円）の中にある間だけ熱量ゲージが上がり、中心に近いほど速く溜まります。的から外れると冷めていくので注意。手ブレと風で焦点は勝手にズレ続け、熱量が上がるほど揺れも大きくなります。熱量100%で発火してクリア、40秒たつと雲が出て時間切れです。12秒以内に燃やせばPERFECT。コツは、焦点がズレた方向と反対へ虫眼鏡を先回りさせること。大きく振り回さず、小さく押し戻し続けるのが近道です。</p></section>
+<div class="foot"><a href="https://digilog-jp.com/">🏠 デジログ トップ</a><a id="shareX" target="_blank" rel="noopener">𝕏でシェア</a><a id="shareLine" target="_blank" rel="noopener">LINE</a><button id="shareCopy" type="button">リンクをコピー</button></div>
+</div>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const lsGet=(k,f)=>{try{return localStorage.getItem(k)??f}catch(e){return f}};
+const lsSet=(k,v)=>{try{localStorage.setItem(k,String(v))}catch(e){}};
+// 判定: 焦点 = 虫眼鏡位置 + 外乱（手ブレのランダムウォーク＋風の突風）。
+// 的の半径ZONE内にある間だけ熱量上昇（中心15%/秒→縁4%/秒）、外れると6%/秒冷却。
+// 外乱の大きさは熱量とともに増加（理不尽にならない上限あり）。熱量100%で発火。
+// 40秒で時間切れ（失敗）。12.00秒以内に発火でPERFECT。ベストは最短タイム（センチ秒）。
+const ZONE=42,PERFECT_TIME=12,TIME_LIMIT=40;
+let state='TITLE',elapsed=0,heat=0,perfectDone=false,muted=false,audio=null;
+let lens={x:0,y:0},lensTarget=null,keyDir={x:0,y:0};
+let drift={x:0,y:0},driftVel={x:0,y:0};
+let gust=0,gustEnd=0,nextGust=5,gustWarnAt=4.3;
+let raf=null,lastT=0,timers=[],smoke=[],sizzleAt=0,dist=999;
+const bestCs=()=>parseInt(lsGet('no032_best','0'),10)||0;
+const perfectTotal=()=>parseInt(lsGet('no032_perfects','0'),10)||0;
+function ensureAudio(){try{audio=audio||new(window.AudioContext||window.webkitAudioContext)();if(audio.state==='suspended')audio.resume()}catch(e){}}
+function beep(f,d=.1,delay=0,type='sine',v=.05){if(muted)return;ensureAudio();if(!audio)return;try{const o=audio.createOscillator(),g=audio.createGain(),t=audio.currentTime+delay;o.type=type;o.frequency.value=f;g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g).connect(audio.destination);o.start(t);o.stop(t+d)}catch(e){}}
+$('mute').onclick=e=>{e.stopPropagation();muted=!muted;$('mute').textContent=muted?'🔇':'🔊'};
+function later(fn,ms){timers.push(setTimeout(fn,ms))}
+function clearTimers(){timers.forEach(clearTimeout);timers=[]}
+function stageRect(){return $('stage').getBoundingClientRect()}
+function targetPos(){const r=stageRect();return{x:r.width/2,y:r.height*0.62}}
+function spotPos(){return{x:lens.x+drift.x,y:lens.y+88+drift.y}}
+function drawHud(){
+ $('heat').textContent=Math.floor(heat)+'%';
+ $('time').textContent=elapsed.toFixed(2);
+ $('focus').textContent=state!=='PLAYING'?'…':(dist<16?'白熱！':dist<ZONE?'合ってる':dist<ZONE*1.8?'ズレてる':'外れてる');
+ $('best').textContent=bestCs()?(bestCs()/100).toFixed(2):'--.--';
+}
+function draw(){
+ const st=$('stage'),cv=$('cv'),r=st.getBoundingClientRect();
+ const dpr=Math.min(2,window.devicePixelRatio||1);
+ if(cv.width!==Math.round(r.width*dpr)){cv.width=Math.round(r.width*dpr);cv.height=Math.round(r.height*dpr)}
+ const ctx=cv.getContext('2d');ctx.setTransform(dpr,0,0,dpr,0,0);
+ const W=r.width,H=r.height,t=targetPos(),spot=spotPos();
+ ctx.clearRect(0,0,W,H);
+ // 空と太陽
+ const sky=ctx.createLinearGradient(0,0,0,H);
+ sky.addColorStop(0,'#ffe9a8');sky.addColorStop(.6,'#fff6d8');sky.addColorStop(1,'#f3dfae');
+ ctx.fillStyle=sky;ctx.fillRect(0,0,W,H);
+ const sunX=W*.85,sunY=H*.13,now=performance.now();
+ ctx.strokeStyle='rgba(255,180,0,.55)';ctx.lineWidth=4;ctx.lineCap='round';
+ for(let i=0;i<8;i++){
+  const a=i*Math.PI/4+now/2400;
+  ctx.beginPath();
+  ctx.moveTo(sunX+Math.cos(a)*34,sunY+Math.sin(a)*34);
+  ctx.lineTo(sunX+Math.cos(a)*48,sunY+Math.sin(a)*48);
+  ctx.stroke();
+ }
+ ctx.fillStyle='#ffd447';ctx.beginPath();ctx.arc(sunX,sunY,28,0,Math.PI*2);ctx.fill();
+ ctx.fillStyle='#fff3b0';ctx.beginPath();ctx.arc(sunX,sunY,20,0,Math.PI*2);ctx.fill();
+ // 机
+ ctx.fillStyle='#c9a06a';ctx.fillRect(0,H*.78,W,H*.22);
+ ctx.strokeStyle='rgba(140,100,55,.5)';ctx.lineWidth=2;
+ for(let i=1;i<4;i++){ctx.beginPath();ctx.moveTo(0,H*.78+i*H*.055);ctx.lineTo(W,H*.78+i*H*.055);ctx.stroke()}
+ // 黒い紙
+ const pw=Math.min(230,W*.62),ph=pw*.62;
+ ctx.save();ctx.translate(t.x,t.y);ctx.rotate(-0.03);
+ ctx.fillStyle='rgba(0,0,0,.18)';ctx.fillRect(-pw/2+5,-ph/2+7,pw,ph);
+ ctx.fillStyle='#26262e';ctx.fillRect(-pw/2,-ph/2,pw,ph);
+ ctx.strokeStyle='#4a4a58';ctx.lineWidth=2;ctx.strokeRect(-pw/2,-ph/2,pw,ph);
+ // 焦げ跡（熱量で成長）
+ if(heat>2){
+  const cr=6+heat*0.42;
+  const g=ctx.createRadialGradient(0,0,0,0,0,cr);
+  g.addColorStop(0,heat>75?'#ff7a1a':'#7a3a12');
+  g.addColorStop(.55,'#4a2408');
+  g.addColorStop(1,'rgba(40,20,5,0)');
+  ctx.fillStyle=g;ctx.beginPath();ctx.arc(0,0,cr,0,Math.PI*2);ctx.fill();
+ }
+ ctx.restore();
+ // 的
+ ctx.strokeStyle=dist<ZONE?'#7be382':'rgba(255,255,255,.85)';
+ ctx.lineWidth=3;ctx.setLineDash([7,6]);
+ ctx.beginPath();ctx.arc(t.x,t.y,ZONE,0,Math.PI*2);ctx.stroke();
+ ctx.setLineDash([]);
+ ctx.strokeStyle='rgba(255,255,255,.9)';ctx.lineWidth=2;
+ ctx.beginPath();ctx.moveTo(t.x-9,t.y);ctx.lineTo(t.x+9,t.y);ctx.moveTo(t.x,t.y-9);ctx.lineTo(t.x,t.y+9);ctx.stroke();
+ // 熱量ゲージ（上部）
+ const gw=W*.72,gx=(W-gw)/2,gy=H*.055;
+ ctx.fillStyle='rgba(51,48,77,.28)';
+ ctx.beginPath();ctx.roundRect(gx,gy,gw,16,8);ctx.fill();
+ const hg=ctx.createLinearGradient(gx,0,gx+gw,0);
+ hg.addColorStop(0,'#ffb347');hg.addColorStop(1,'#ff3b1a');
+ ctx.fillStyle=hg;
+ if(heat>0){ctx.beginPath();ctx.roundRect(gx,gy,gw*heat/100,16,8);ctx.fill()}
+ ctx.strokeStyle='#8a5a2b';ctx.lineWidth=2;
+ ctx.beginPath();ctx.roundRect(gx,gy,gw,16,8);ctx.stroke();
+ ctx.fillStyle='#7a3a12';ctx.font='900 12px sans-serif';ctx.textAlign='center';
+ ctx.fillText('熱量 '+Math.floor(heat)+'%',W/2,gy+29);
+ // 風の木の葉
+ if(state==='PLAYING'&&elapsed<gustEnd){
+  ctx.fillStyle='#5da24a';
+  const dir=gust>0?1:-1;
+  for(let i=0;i<14;i++){
+   const sp=((now/5+i*89)%(W+80))-40;
+   const x=dir>0?sp:W-sp,y=H*.16+((i*47)%Math.round(H*.45))+Math.sin(now/170+i)*8;
+   ctx.save();ctx.translate(x,y);ctx.rotate(now/280+i);
+   ctx.beginPath();ctx.ellipse(0,0,7,3.4,0,0,Math.PI*2);ctx.fill();ctx.restore();
+  }
+ }
+ // 光の円錐（レンズ→焦点）
+ const q=Math.max(0,1-dist/ZONE);
+ ctx.fillStyle='rgba(255,220,90,'+(0.16+q*0.3)+')';
+ ctx.beginPath();
+ ctx.moveTo(lens.x-34,lens.y+18);ctx.lineTo(lens.x+34,lens.y+18);
+ ctx.lineTo(spot.x+7,spot.y);ctx.lineTo(spot.x-7,spot.y);
+ ctx.closePath();ctx.fill();
+ // 焦点の光点
+ const sr=20-q*11;
+ const sg=ctx.createRadialGradient(spot.x,spot.y,0,spot.x,spot.y,sr);
+ sg.addColorStop(0,'rgba(255,255,255,.98)');
+ sg.addColorStop(.4,'rgba(255,240,170,.9)');
+ sg.addColorStop(1,'rgba(255,200,60,0)');
+ ctx.fillStyle=sg;ctx.beginPath();ctx.arc(spot.x,spot.y,sr,0,Math.PI*2);ctx.fill();
+ // 煙
+ smoke=smoke.filter(p=>p.life>0);
+ for(const p of smoke){
+  ctx.fillStyle='rgba(120,120,130,'+(p.life*0.4)+')';
+  ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);ctx.fill();
+ }
+ // 炎（発火時）
+ if(state==='RESULT'&&heat>=100){
+  for(let i=0;i<3;i++){
+   const fh=54-i*13+Math.sin(now/90+i*2)*7;
+   ctx.fillStyle=['#ff7a1a','#ffb347','#fff3b0'][i];
+   ctx.beginPath();
+   ctx.moveTo(t.x-20+i*6,t.y+8);
+   ctx.quadraticCurveTo(t.x-8+i*4,t.y-fh*.55,t.x+Math.sin(now/120+i)*5,t.y-fh);
+   ctx.quadraticCurveTo(t.x+10-i*4,t.y-fh*.55,t.x+20-i*6,t.y+8);
+   ctx.closePath();ctx.fill();
+  }
+ }
+ // 虫眼鏡
+ ctx.save();ctx.translate(lens.x,lens.y);
+ ctx.strokeStyle='#7a4a21';ctx.lineWidth=11;ctx.lineCap='round';
+ ctx.beginPath();ctx.moveTo(30,34);ctx.lineTo(64,72);ctx.stroke();
+ ctx.fillStyle='rgba(190,230,255,.30)';
+ ctx.beginPath();ctx.arc(0,0,46,0,Math.PI*2);ctx.fill();
+ ctx.strokeStyle='#b8860b';ctx.lineWidth=7;
+ ctx.beginPath();ctx.arc(0,0,46,0,Math.PI*2);ctx.stroke();
+ ctx.strokeStyle='rgba(255,255,255,.75)';ctx.lineWidth=5;
+ ctx.beginPath();ctx.arc(0,0,36,Math.PI*1.05,Math.PI*1.45);ctx.stroke();
+ ctx.restore();
+}
+function loop(t){
+ if(state!=='PLAYING')return;
+ const dt=Math.min(.033,(t-lastT)/1000);lastT=t;
+ elapsed+=dt;
+ // 風
+ if(elapsed>=nextGust){
+  gust=(Math.random()<.5?-1:1)*(70+Math.random()*50);
+  gustEnd=elapsed+0.8;nextGust=elapsed+4.5+Math.random()*2.5;gustWarnAt=nextGust-0.7;
+  beep(280,.35,0,'sawtooth',.016);
+ }
+ if(elapsed>=gustEnd)gust=0;
+ // 外乱: 手ブレ（ランダムウォーク、熱量で増幅）＋風
+ const amp=1+heat/130;
+ driftVel.x+=(Math.random()-0.5)*900*amp*dt-drift.x*2.6*dt-driftVel.x*2.2*dt+gust*dt*2.4;
+ driftVel.y+=(Math.random()-0.5)*700*amp*dt-drift.y*2.6*dt-driftVel.y*2.2*dt;
+ drift.x+=driftVel.x*dt;drift.y+=driftVel.y*dt;
+ const driftMax=64;
+ drift.x=Math.max(-driftMax,Math.min(driftMax,drift.x));
+ drift.y=Math.max(-driftMax*.7,Math.min(driftMax*.7,drift.y));
+ // 虫眼鏡移動（ドラッグへ滑らかに追従／矢印キー）
+ const r=stageRect();
+ if(keyDir.x||keyDir.y){
+  lens.x+=keyDir.x*300*dt;lens.y+=keyDir.y*300*dt;
+  lensTarget={x:lens.x,y:lens.y};
+ }else if(lensTarget){
+  lens.x+=(lensTarget.x-lens.x)*Math.min(1,dt*16);
+  lens.y+=(lensTarget.y-lens.y)*Math.min(1,dt*16);
+ }
+ lens.x=Math.max(30,Math.min(r.width-30,lens.x));
+ lens.y=Math.max(40,Math.min(r.height-90,lens.y));
+ // 熱量
+ const spot=spotPos(),tp=targetPos();
+ dist=Math.hypot(spot.x-tp.x,spot.y-tp.y);
+ if(dist<ZONE){
+  const q=1-dist/ZONE;
+  heat+=(4+11*q)*dt;
+  if(heat>45&&Math.random()<dt*7)smoke.push({x:tp.x+(Math.random()-.5)*16,y:tp.y-6,r:5+Math.random()*7,life:1});
+  if(performance.now()-sizzleAt>340){sizzleAt=performance.now();beep(900+q*700,.06,0,'sawtooth',.012+q*.02)}
+ }else{
+  heat-=6*dt;
+ }
+ heat=Math.max(0,Math.min(100,heat));
+ for(const p of smoke){p.y-=26*dt;p.x+=Math.sin(elapsed*3+p.r)*9*dt;p.r+=7*dt;p.life-=dt*.75}
+ // メッセージ
+ const m=$('msg');
+ if(elapsed<gustEnd){m.textContent=gust>0?'風！焦点が右へ流される！':'風！焦点が左へ流される！';m.className='warn'}
+ else if(heat>=80){m.textContent='もうすぐ燃える！そのまま留めて！';m.className='good'}
+ else if(dist<16){m.textContent='白熱！中心に集まってる！';m.className='good'}
+ else if(dist<ZONE){m.textContent='合ってる…中心へ寄せると速い';m.className='good'}
+ else{
+  const dx=spot.x-tp.x,dy=spot.y-tp.y;
+  const dir=Math.abs(dx)>Math.abs(dy)?(dx>0?'右':'左'):(dy>0?'下':'上');
+  m.textContent='焦点が'+dir+'にズレてる。冷めていく…';m.className='bad';
+ }
+ if(heat>=100){drawHud();draw();ignite();return}
+ if(elapsed>=TIME_LIMIT){drawHud();draw();timeout();return}
+ drawHud();draw();
+ raf=requestAnimationFrame(loop);
+}
+function reset(){
+ clearTimers();
+ if(raf)cancelAnimationFrame(raf);raf=null;
+ state='TITLE';elapsed=0;heat=0;perfectDone=false;dist=999;
+ const tp=targetPos();
+ lens={x:tp.x,y:tp.y-90};lensTarget={x:lens.x,y:lens.y};keyDir={x:0,y:0};
+ drift={x:0,y:0};driftVel={x:0,y:0};
+ gust=0;gustEnd=0;nextGust=5;gustWarnAt=4.3;smoke=[];
+ $('msg').textContent='';$('msg').className='';
+ $('stage').classList.remove('perfect');$('banner').classList.remove('show');
+ drawHud();draw();
+}
+function showTitle(){
+ reset();
+ const o=$('overlay');o.textContent='';o.style.display='flex';
+ const h=document.createElement('h2');h.textContent='虫眼鏡・太陽で紙焦がし';
+ const p=document.createElement('p');
+ p.append('ドラッグで虫眼鏡を動かし、光の焦点を',document.createElement('br'),
+  '黒い紙の的の中に留め続けて熱量100%で発火！',document.createElement('br'),
+  '手ブレと風でズレる。12秒以内でPERFECT！');
+ const pb=document.createElement('p');
+ pb.textContent='自己ベスト：'+(bestCs()?(bestCs()/100).toFixed(2)+'秒':'まだ記録なし')+(perfectTotal()?'／PERFECT通算 '+perfectTotal()+'回':'');
+ const btn=document.createElement('button');btn.className='start';btn.type='button';btn.textContent='▶ スタート';
+ btn.onclick=start;
+ o.append(h,p,pb,btn);
+}
+function start(){
+ reset();
+ $('overlay').style.display='none';
+ ensureAudio();
+ state='PLAYING';
+ $('msg').textContent='焦点を的の中に留め続けて！';
+ $('msg').className='';
+ lastT=performance.now();
+ raf=requestAnimationFrame(loop);
+}
+let activePointer=null;
+$('stage').addEventListener('pointerdown',e=>{
+ if(e.target.closest('#mute'))return;
+ if(state!=='PLAYING')return;
+ e.preventDefault();
+ try{$('stage').setPointerCapture(e.pointerId)}catch(err){}
+ activePointer=e.pointerId;
+ const r=stageRect();
+ lensTarget={x:e.clientX-r.left,y:e.clientY-r.top};
+});
+$('stage').addEventListener('pointermove',e=>{
+ if(state!=='PLAYING'||e.pointerId!==activePointer)return;
+ const r=stageRect();
+ lensTarget={x:e.clientX-r.left,y:e.clientY-r.top};
+});
+function releasePointer(e){if(e.pointerId===activePointer)activePointer=null}
+$('stage').addEventListener('pointerup',releasePointer);
+$('stage').addEventListener('pointercancel',releasePointer);
+function rankOf(){
+ if(elapsed<=PERFECT_TIME)return'PERFECT！太陽の職人';
+ if(elapsed<=16)return'焦がしの名人';
+ if(elapsed<=22)return'なかなかの集中力';
+ if(elapsed<=30)return'焦がし屋見習い';
+ return'なんとか発火…';
+}
+function ignite(){
+ state='RESULT';clearTimers();keyDir={x:0,y:0};
+ if(raf)cancelAnimationFrame(raf);raf=null;
+ const cs=Math.round(elapsed*100);
+ let isBest=false;
+ if(!bestCs()||cs<bestCs()){isBest=true;lsSet('no032_best',cs)}
+ const isPerfect=elapsed<=PERFECT_TIME;
+ if(isPerfect&&!perfectDone){
+  perfectDone=true;
+  lsSet('no032_perfects',perfectTotal()+1);
+  $('stage').classList.add('perfect');$('banner').classList.add('show');
+ }
+ $('msg').textContent='燃えた！ '+elapsed.toFixed(2)+'秒で発火！';
+ $('msg').className='good';
+ beep(180,.35,0,'sawtooth',.05);
+ [523,659,784,1046].forEach((f,j)=>beep(f,.25,.12+j*.09,'sine',.05));
+ drawHud();draw();
+ later(()=>showResult(elapsed.toFixed(2)+'秒',rankOf(),isBest,
+  elapsed.toFixed(2)+'秒で発火'+(isPerfect?'。12秒以内PERFECT達成！':'（12秒以内でPERFECT）')+' 自己ベスト：'+(bestCs()/100).toFixed(2)+'秒'),1100);
+}
+function timeout(){
+ state='RESULT';clearTimers();keyDir={x:0,y:0};
+ if(raf)cancelAnimationFrame(raf);raf=null;
+ const reason='時間切れ。雲が出て太陽が隠れた（熱量'+Math.floor(heat)+'%）';
+ $('msg').textContent=reason;
+ $('msg').className='bad';
+ beep(220,.3,0,'square',.04);beep(140,.4,.15,'triangle',.05);
+ drawHud();draw();
+ later(()=>showResult('時間切れ','雲に負けた…',false,
+  reason+'。焦点を的の中心に留めるほど速く溜まります。自己ベスト：'+(bestCs()?(bestCs()/100).toFixed(2)+'秒':'まだ記録なし')),900);
+}
+function showResult(headline,rank,isBest,detail){
+ const o=$('overlay');o.textContent='';o.style.display='flex';
+ const d=document.createElement('div');d.className='dist';d.textContent=headline;
+ const line=document.createElement('div');
+ const rk=document.createElement('span');rk.className='rank';rk.textContent=rank;line.appendChild(rk);
+ if(isBest){const nb=document.createElement('span');nb.className='rank newbest';nb.textContent='NEW BEST!';line.appendChild(nb)}
+ const p=document.createElement('p');p.textContent=detail;
+ const btn=document.createElement('button');btn.className='start';btn.type='button';btn.textContent='もう1回 ▶';
+ btn.onclick=start;
+ o.append(d,line,p,btn);
+ updateShare();
+}
+document.addEventListener('keydown',e=>{
+ const dirs={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]};
+ if(dirs[e.key]){
+  e.preventDefault();
+  if(state==='PLAYING'){keyDir.x=dirs[e.key][0]||keyDir.x;keyDir.y=dirs[e.key][1]||keyDir.y}
+  return;
+ }
+ if(e.code==='Space'||e.key==='Enter'){
+  e.preventDefault();
+  if(e.repeat)return;
+  if(state!=='PLAYING'){
+   const b=$('overlay').querySelector('.start');
+   if(b&&$('overlay').style.display!=='none')b.click();
+  }
+ }
+});
+document.addEventListener('keyup',e=>{
+ if(e.key==='ArrowLeft'&&keyDir.x<0)keyDir.x=0;
+ if(e.key==='ArrowRight'&&keyDir.x>0)keyDir.x=0;
+ if(e.key==='ArrowUp'&&keyDir.y<0)keyDir.y=0;
+ if(e.key==='ArrowDown'&&keyDir.y>0)keyDir.y=0;
+});
+const SITE_URL='https://digilog-jp.com/games/no032.html';
+function shareText(){return '『虫眼鏡・太陽で紙焦がし』'+(bestCs()?'自己ベスト'+(bestCs()/100).toFixed(2)+'秒で発火！':'12秒以内に燃やせる？')+' #デジログ'}
+function updateShare(){
+ $('shareX').href='https://twitter.com/intent/tweet?text='+encodeURIComponent(shareText())+'&url='+encodeURIComponent(SITE_URL);
+ $('shareLine').href='https://line.me/R/msg/text/?'+encodeURIComponent(shareText()+'\n'+SITE_URL);
+}
+updateShare();
+$('shareCopy').onclick=async()=>{try{await navigator.clipboard.writeText(shareText()+' '+SITE_URL);$('shareCopy').textContent='コピーしました！'}catch(e){prompt('コピーしてね',SITE_URL)}setTimeout(()=>$('shareCopy').textContent='リンクをコピー',2000)};
+showTitle();
+// テスト用状態確認（表示のみ、スコア操作はできない）
+window.__no032={snapshot:()=>{const s=spotPos(),tp=targetPos();return{state,elapsed:Math.round(elapsed*100)/100,heat:Math.round(heat*10)/10,dist:Math.round(dist),spot:{x:Math.round(s.x),y:Math.round(s.y)},target:{x:Math.round(tp.x),y:Math.round(tp.y)},lens:{x:Math.round(lens.x),y:Math.round(lens.y)},drift:{x:Math.round(drift.x),y:Math.round(drift.y)},gust:Math.round(gust),perfectDone,muted}}};
+</script></body></html>
