@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="ja"><head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-D11VPDPCDN"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-D11VPDPCDN');
+</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>カセットテープ・鉛筆巻き戻し｜デジログ No.028</title>
+<meta name="description" content="カセットの穴に鉛筆を差してグルグル回して巻き戻すゲーム。速く回しすぎるとテンションが上がってテープが切れる。切らさず全量巻き戻したタイムを競う。">
+<meta property="og:title" content="カセットテープ・鉛筆巻き戻し｜デジログ">
+<meta property="og:description" content="鉛筆でグルグル巻き戻せ。速すぎるとテープが切れる！">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://digilog-jp.com/games/no028.html">
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;font-family:"Hiragino Maru Gothic ProN","M PLUS Rounded 1c",sans-serif;background:linear-gradient(#141021,#2b2140);color:#f2ecff;text-align:center;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+#wrap{max-width:480px;margin:0 auto;padding:10px}
+h1{font-size:21px;margin:8px 0}
+#hud{display:flex;justify-content:space-around;background:#f4f1e6;color:#33304d;border:3px ridge #8a7f5c;padding:6px 2px;font-weight:900;font-size:13px;white-space:nowrap}
+#hud span{display:block;font-size:19px;color:#6a3b8a}
+#stage{position:relative;height:52vh;min-height:360px;border:6px ridge #5c4a2d;border-radius:18px;overflow:hidden;margin-top:8px;background:linear-gradient(#3a2d55,#241b3a);box-shadow:inset 0 0 40px rgba(0,0,0,.55);touch-action:none;cursor:grab}
+#stage.perfect{box-shadow:inset 0 0 0 4px #ffe26a,0 0 34px #ffd447}
+#cv{position:absolute;inset:0;width:100%;height:100%;display:block}
+#msg{position:absolute;left:0;right:0;bottom:8px;min-height:54px;font-size:16px;font-weight:900;color:#f6f1ff;text-align:center;z-index:5;padding:0 12px;line-height:1.5;text-shadow:0 2px 4px #000}
+#msg.good{color:#9fe8b0}#msg.bad{color:#ff9d8a}#msg.warn{color:#ffd166}
+#overlay{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;background:rgba(244,241,230,.96);color:#33304d;padding:16px;z-index:20}
+#overlay h2{margin:4px 0;font-size:25px}
+#overlay p{line-height:1.7;margin:7px 0}
+button{font:inherit;font-weight:900;cursor:pointer}
+.start{font-size:22px;padding:12px 34px;background:#6a3b8a;color:#fff;border:4px outset #a87fd0;border-radius:10px;margin-top:8px}
+.start:active{border-style:inset}
+.dist{font-size:clamp(34px,9vw,48px);font-weight:900;color:#6a3b8a;line-height:1.15;text-shadow:2px 2px 0 #e2d4ff}
+.rank{display:inline-block;margin-top:6px;padding:3px 14px;background:#ffe600;color:#111;border:3px solid #111;border-radius:999px;font-weight:900}
+.rank.newbest{background:#ff2e4c;color:#fff;margin-left:6px}
+#banner{position:absolute;inset:0;display:none;align-items:center;justify-content:center;flex-direction:column;background:radial-gradient(circle,rgba(255,238,150,.78),rgba(255,200,60,.22));z-index:15;pointer-events:none;color:#3a2f00}
+#banner.show{display:flex}
+#banner .big{font-size:48px;font-weight:900;color:#fff;text-shadow:0 3px 0 #b87600,0 0 30px #ffdd44;animation:pop .6s}
+@keyframes pop{0%{transform:scale(.2) rotate(-8deg)}60%{transform:scale(1.3) rotate(3deg)}100%{transform:scale(1)}}
+#mute{position:absolute;top:6px;right:6px;z-index:21;background:#fff;border:2px outset #ccc;border-radius:8px;padding:4px 10px}
+.foot{margin:12px 0;font-size:14px}.foot a{color:#e0d4ff;margin:0 8px}
+</style><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8757344984407172" crossorigin="anonymous"></script>
+</head><body><div id="wrap">
+<h1>✏️ No.028 カセットテープ・鉛筆巻き戻し</h1>
+<div id="hud"><div>残り<span id="time">45.0</span></div><div>巻き戻し<span id="prog">0%</span></div><div>テンション<span id="tension">0</span></div><div>自己ベスト<span id="best">0</span></div></div>
+<div id="stage">
+<canvas id="cv"></canvas>
+<div id="msg"></div>
+<button id="mute" type="button" aria-label="音のオンオフ">🔊</button>
+<div id="banner"><div class="big">PERFECT！</div><b>切らさず高速で巻き切った！</b></div>
+<div id="overlay"></div>
+</div>
+<section class="game-guide" style="max-width:480px;margin:14px auto 4px;padding:12px 14px;background:rgba(244,241,230,.96);color:#33304d;border:3px ridge #8a7f5c;text-align:left;line-height:1.75;font-size:14px"><h2 style="font-size:17px;margin:0 0 6px">遊び方とコツ</h2><p style="margin:0">カセット左のリール（鉛筆が差さった穴）を中心に、指やマウスで円を描くように時計回りにグルグル回して、45秒以内にテープを全部巻き戻してください。回転が速すぎるとテンションゲージが赤くなり、MAXでテープが切れて失敗です。ゆっくり回すか止まるとテンションは下がります。反時計回りは巻き戻しになりません。テンションのピーク25以下で巻き切ればPERFECT。コツは、大きな円で一定のリズムを保つこと。速くしたい時は少しずつ上げ、ゲージが黄色くなったら一度緩めるのが安全です。キーボードではスペース長押しでも回せます（やや遅め）。</p></section>
+<div class="foot"><a href="https://digilog-jp.com/">🏠 デジログ トップ</a><a id="shareX" target="_blank" rel="noopener">𝕏でシェア</a><a id="shareLine" target="_blank" rel="noopener">LINE</a><button id="shareCopy" type="button">リンクをコピー</button></div>
+</div>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const lsGet=(k,f)=>{try{return localStorage.getItem(k)??f}catch(e){return f}};
+const lsSet=(k,v)=>{try{localStorage.setItem(k,String(v))}catch(e){}};
+// 判定: 全12回転で巻き戻し完了。回転速度が安全速度1.55回転/秒を超えると超過分×95/秒で
+// テンション上昇、安全速度以下では6/秒で減衰。テンション100でテープ断裂。制限45秒。
+// スコア=600+残り秒×12+(100-テンションピーク)×4。PERFECT=ピーク25以下で巻き切り。
+const GAME_TIME=45,TOTAL_REV=12,SAFE_RPS=1.55,TENSION_K=95,DECAY=6,PERFECT_PEAK=25;
+let state='TITLE',timeLeft=GAME_TIME,revs=0,tension=0,peak=0,muted=false,audio=null;
+let raf=null,lastT=0,timers=[],drag=null,keys={},score=0,clearTime=0,broken=false,angle=0,rpsSmooth=0,clickAt=0;
+const best=()=>parseInt(lsGet('no028_best','0'),10)||0;
+const perfectTotal=()=>parseInt(lsGet('no028_perfects','0'),10)||0;
+const progress=()=>Math.min(1,revs/TOTAL_REV);
+function ensureAudio(){try{audio=audio||new(window.AudioContext||window.webkitAudioContext)();if(audio.state==='suspended')audio.resume()}catch(e){}}
+function beep(f,d=.1,delay=0,type='square',v=.05){if(muted)return;ensureAudio();if(!audio)return;try{const o=audio.createOscillator(),g=audio.createGain(),t=audio.currentTime+delay;o.type=type;o.frequency.value=f;g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g).connect(audio.destination);o.start(t);o.stop(t+d)}catch(e){}}
+function snap(){if(muted)return;ensureAudio();if(!audio)return;try{const t=audio.currentTime,o=audio.createOscillator(),g=audio.createGain();o.type='sawtooth';o.frequency.setValueAtTime(700,t);o.frequency.exponentialRampToValueAtTime(90,t+.25);g.gain.setValueAtTime(.09,t);g.gain.exponentialRampToValueAtTime(.0001,t+.3);o.connect(g).connect(audio.destination);o.start(t);o.stop(t+.32)}catch(e){}}
+$('mute').onclick=e=>{e.stopPropagation();muted=!muted;$('mute').textContent=muted?'🔇':'🔊'};
+function later(fn,ms){timers.push(setTimeout(fn,ms))}
+function clearTimers(){timers.forEach(clearTimeout);timers=[]}
+function center(){
+ const r=$('stage').getBoundingClientRect();
+ const cw=Math.min(r.width*.92,420),ch=cw*.62;
+ return{x:(r.width-cw)/2+cw*.335,y:r.height*.46+ch*.15,w:r.width,h:r.height};
+}
+function drawHud(){
+ $('time').textContent=Math.max(0,timeLeft).toFixed(1);
+ $('prog').textContent=Math.round(progress()*100)+'%';
+ $('tension').textContent=Math.round(tension);
+ $('best').textContent=best();
+}
+function drawReel(ctx,cx,cy,R,tapeR,rot){
+ ctx.fillStyle='#2b2118';ctx.beginPath();ctx.arc(cx,cy,tapeR,0,Math.PI*2);ctx.fill();
+ ctx.strokeStyle='rgba(255,220,170,.25)';ctx.lineWidth=1;
+ for(let i=1;i<4;i++){ctx.beginPath();ctx.arc(cx,cy,tapeR*i/4,0,Math.PI*2);ctx.stroke()}
+ ctx.fillStyle='#f4f1e6';ctx.beginPath();ctx.arc(cx,cy,R*0.42,0,Math.PI*2);ctx.fill();
+ ctx.strokeStyle='#8a7f5c';ctx.lineWidth=3;ctx.stroke();
+ ctx.fillStyle='#6a3b8a';
+ for(let i=0;i<6;i++){
+  const a=rot+i*Math.PI/3;
+  ctx.beginPath();ctx.arc(cx+Math.cos(a)*R*0.27,cy+Math.sin(a)*R*0.27,R*0.11,0,Math.PI*2);ctx.fill();
+ }
+ ctx.fillStyle='#33304d';ctx.beginPath();ctx.arc(cx,cy,R*0.13,0,Math.PI*2);ctx.fill();
+}
+function draw(){
+ const st=$('stage'),cv=$('cv'),r=st.getBoundingClientRect();
+ const dpr=Math.min(2,window.devicePixelRatio||1);
+ if(cv.width!==Math.round(r.width*dpr)){cv.width=Math.round(r.width*dpr);cv.height=Math.round(r.height*dpr)}
+ const ctx=cv.getContext('2d');ctx.setTransform(dpr,0,0,dpr,0,0);
+ const W=r.width,H=r.height,p=progress();
+ ctx.clearRect(0,0,W,H);
+ // 机
+ ctx.fillStyle='#4a3826';ctx.fillRect(0,H*.84,W,H*.16);
+ // カセット本体
+ const cw=Math.min(W*.92,420),ch=cw*.62,cx=(W-cw)/2,cy=H*.46-ch/2;
+ const shake=tension>75&&state==='PLAYING'?Math.sin(performance.now()/18)*1.6:0;
+ ctx.save();ctx.translate(shake,0);
+ ctx.fillStyle='#f7b731';ctx.beginPath();ctx.roundRect(cx,cy,cw,ch,16);ctx.fill();
+ ctx.strokeStyle='#8a5a12';ctx.lineWidth=5;ctx.stroke();
+ ctx.fillStyle='#fff7e0';ctx.beginPath();ctx.roundRect(cx+cw*.06,cy+ch*.08,cw*.88,ch*.34,10);ctx.fill();
+ ctx.fillStyle='#33304d';ctx.font='900 '+Math.round(cw*.045)+'px sans-serif';ctx.textAlign='center';
+ ctx.fillText('デジログ MIX TAPE',cx+cw/2,cy+ch*.24);
+ ctx.font='700 '+Math.round(cw*.032)+'px sans-serif';ctx.fillStyle='#8a5a12';
+ ctx.fillText('A面 ・ 巻き戻してね',cx+cw/2,cy+ch*.36);
+ // 窓
+ const wx=cx+cw*.14,wy=cy+ch*.48,ww=cw*.72,wh=ch*.34;
+ ctx.fillStyle='#241b3a';ctx.beginPath();ctx.roundRect(wx,wy,ww,wh,12);ctx.fill();
+ ctx.strokeStyle='#8a5a12';ctx.lineWidth=4;ctx.stroke();
+ const reelY=wy+wh/2,R=wh*.46;
+ const leftX=cx+cw*.335,rightX=cx+cw*.665;
+ // テープ量: 左が増え右が減る
+ const leftTape=R*(0.45+0.55*p),rightTape=R*(1-0.55*p);
+ drawReel(ctx,leftX,reelY,R,leftTape,angle);
+ drawReel(ctx,rightX,reelY,R,rightTape,angle*0.8);
+ if(broken){
+  ctx.strokeStyle='#e8dcc0';ctx.lineWidth=4;ctx.beginPath();
+  ctx.moveTo(leftX,wy+wh);ctx.quadraticCurveTo(W/2,H*.80,W*.62,H*.76);ctx.stroke();
+  ctx.fillStyle='#ff5d5d';ctx.font='900 20px sans-serif';
+  ctx.fillText('プチッ！切れた…',W/2,cy+ch+34);
+ }
+ // 鉛筆（左リール中心から斜め）
+ const px=leftX,py=reelY,pa=-0.7+Math.sin(angle)*0.06;
+ ctx.save();ctx.translate(px,py);ctx.rotate(pa);
+ ctx.fillStyle='#2e9e5b';ctx.fillRect(-7,-R*1.9,14,R*1.9);
+ ctx.fillStyle='#f2c9a0';ctx.beginPath();ctx.moveTo(-7,-R*1.9);ctx.lineTo(7,-R*1.9);ctx.lineTo(0,-R*2.25);ctx.closePath();ctx.fill();
+ ctx.fillStyle='#333';ctx.beginPath();ctx.moveTo(-2.5,-R*2.12);ctx.lineTo(2.5,-R*2.12);ctx.lineTo(0,-R*2.25);ctx.closePath();ctx.fill();
+ ctx.fillStyle='#ff9db0';ctx.fillRect(-7,-8,14,10);
+ ctx.restore();
+ // 回転ガイド
+ if(state==='PLAYING'||state==='TITLE'){
+  ctx.strokeStyle='rgba(255,255,255,.55)';ctx.lineWidth=3;ctx.setLineDash([8,7]);
+  ctx.beginPath();ctx.arc(leftX,reelY,R*1.55,0,Math.PI*2);ctx.stroke();ctx.setLineDash([]);
+  ctx.fillStyle='#fff';ctx.font='900 13px sans-serif';
+  ctx.fillText('↻ ここを中心にグルグル',leftX,reelY+R*1.55+22);
+ }
+ ctx.restore();
+ // テンションメーター
+ const mx=W*.08,my=H*.045,mw=W*.84,mh=16;
+ ctx.fillStyle='rgba(255,255,255,.18)';ctx.fillRect(mx,my,mw,mh);
+ const tc=tension<40?'#7ee787':tension<75?'#ffd166':'#ff5d5d';
+ ctx.fillStyle=tc;ctx.fillRect(mx,my,mw*Math.min(1,tension/100),mh);
+ ctx.strokeStyle='#fff';ctx.lineWidth=2;ctx.strokeRect(mx,my,mw,mh);
+ ctx.fillStyle='#fff';ctx.font='900 12px sans-serif';ctx.textAlign='left';
+ ctx.fillText('テンション',mx,my-5);
+ ctx.textAlign='right';ctx.fillText('MAXで切れる',mx+mw,my-5);
+ // 進捗バー
+ const py2=H*.90;
+ ctx.fillStyle='rgba(255,255,255,.18)';ctx.fillRect(mx,py2,mw,12);
+ ctx.fillStyle='#c9a0ff';ctx.fillRect(mx,py2,mw*p,12);
+ ctx.strokeStyle='#fff';ctx.strokeRect(mx,py2,mw,12);
+}
+function loop(t){
+ if(state!=='PLAYING')return;
+ const dt=Math.min(.05,(t-lastT)/1000);lastT=t;
+ timeLeft-=dt;
+ if(keys.Space){
+  const rps=1.15;
+  revs+=rps*dt;angle+=rps*Math.PI*2*dt;
+  rpsSmooth=rpsSmooth*0.8+rps*0.2;
+ }else{
+  rpsSmooth*=Math.pow(0.02,dt); // ドラッグしていない間は急減衰
+ }
+ const rps=Math.abs(rpsSmooth);
+ if(rps>SAFE_RPS){
+  tension=Math.min(100,tension+(rps-SAFE_RPS)*TENSION_K*dt);
+ }else{
+  tension=Math.max(0,tension-DECAY*dt);
+ }
+ peak=Math.max(peak,tension);
+ const m=$('msg');
+ if(tension>=100){drawHud();draw();fail('break');return}
+ if(revs>=TOTAL_REV){revs=TOTAL_REV;drawHud();draw();clear();return}
+ if(timeLeft<=0){timeLeft=0;drawHud();draw();fail('time');return}
+ if(tension>75){m.textContent='ミシミシ…！速すぎる、緩めて！';m.className='bad'}
+ else if(tension>45){m.textContent='テンション上昇中…少し緩めて';m.className='warn'}
+ else if(revs>0.2){m.textContent='その調子、グルグル…';m.className=''}
+ if(t-clickAt>240&&rps>0.25){clickAt=t;beep(900+rps*300,.03,0,'square',.018)}
+ drawHud();draw();
+ raf=requestAnimationFrame(loop);
+}
+function reset(){
+ clearTimers();
+ if(raf)cancelAnimationFrame(raf);raf=null;
+ state='TITLE';timeLeft=GAME_TIME;revs=0;tension=0;peak=0;angle=0;rpsSmooth=0;
+ drag=null;keys={};score=0;clearTime=0;broken=false;
+ $('msg').textContent='';$('msg').className='';
+ $('stage').classList.remove('perfect');$('banner').classList.remove('show');
+ drawHud();draw();
+}
+function showTitle(){
+ reset();
+ const o=$('overlay');o.textContent='';o.style.display='flex';
+ const h=document.createElement('h2');h.textContent='カセットテープ・鉛筆巻き戻し';
+ const p=document.createElement('p');
+ p.append('鉛筆の穴を中心に、時計回りにグルグル回そう。',document.createElement('br'),
+  '45秒以内に全部巻き戻せ。速すぎるとテープが切れる！',document.createElement('br'),
+  'テンションピーク25以下でPERFECT！');
+ const pb=document.createElement('p');
+ pb.textContent='自己ベスト：'+best()+'点'+(perfectTotal()?'／PERFECT通算 '+perfectTotal()+'回':'');
+ const btn=document.createElement('button');btn.className='start';btn.type='button';btn.textContent='▶ スタート';
+ btn.onclick=start;
+ o.append(h,p,pb,btn);
+}
+function start(){
+ reset();
+ $('overlay').style.display='none';
+ ensureAudio();
+ state='PLAYING';
+ $('msg').textContent='グルグル回して巻き戻そう！';
+ $('msg').className='';
+ beep(659,.06,0,'sine',.04);
+ lastT=performance.now();
+ raf=requestAnimationFrame(loop);
+}
+function pointerAngle(e){
+ const r=$('stage').getBoundingClientRect();
+ const c=center();
+ const x=e.clientX-r.left-c.x,y=e.clientY-r.top-c.y;
+ return{a:Math.atan2(y,x),radius:Math.hypot(x,y)};
+}
+$('stage').addEventListener('pointerdown',e=>{
+ if(e.target.closest('#mute'))return;
+ if(state!=='PLAYING')return;
+ e.preventDefault();
+ try{$('stage').setPointerCapture(e.pointerId)}catch(err){}
+ const p=pointerAngle(e);
+ drag={id:e.pointerId,lastA:p.a,lastT:performance.now()};
+});
+$('stage').addEventListener('pointermove',e=>{
+ if(!drag||e.pointerId!==drag.id||state!=='PLAYING')return;
+ const p=pointerAngle(e);
+ const now=performance.now();
+ if(p.radius<24){drag.lastA=p.a;drag.lastT=now;return}
+ let d=p.a-drag.lastA;
+ while(d>Math.PI)d-=Math.PI*2;
+ while(d<-Math.PI)d+=Math.PI*2;
+ const dt=Math.max(1,now-drag.lastT)/1000;
+ drag.lastA=p.a;drag.lastT=now;
+ if(Math.abs(d)>1.2)return; // ワープ的な跳びは無視
+ if(d>0){
+  revs+=d/(Math.PI*2);
+  angle+=d;
+  const rps=(d/(Math.PI*2))/dt;
+  rpsSmooth=rpsSmooth*0.55+Math.min(rps,4)*0.45;
+ }else if(d<0){
+  const m=$('msg');m.textContent='逆回転！時計回りに回して';m.className='warn';
+ }
+});
+function endDrag(e){
+ if(!drag||e.pointerId!==drag.id)return;
+ drag=null;
+}
+$('stage').addEventListener('pointerup',endDrag);
+$('stage').addEventListener('pointercancel',()=>{drag=null});
+function rankOf(cleared){
+ if(cleared&&peak<=PERFECT_PEAK)return'PERFECT！巻き戻し職人';
+ if(cleared&&peak<=50)return'鉛筆さばき上手';
+ if(cleared)return'ギリギリ巻き切った';
+ if(broken)return'テープ断裂…';
+ return'もう少しで巻けたのに';
+}
+function finish(cleared,headline,detail){
+ state='RESULT';clearTimers();drag=null;
+ if(raf)cancelAnimationFrame(raf);raf=null;
+ const perfect=cleared&&peak<=PERFECT_PEAK;
+ let isBest=false;
+ if(cleared&&score>best()){isBest=true;lsSet('no028_best',score)}
+ if(perfect){
+  lsSet('no028_perfects',perfectTotal()+1);
+  $('stage').classList.add('perfect');$('banner').classList.add('show');
+  [523,659,784,1046].forEach((f,j)=>beep(f,.25,j*.09,'sine',.05));
+ }
+ drawHud();draw();
+ later(()=>{
+  $('banner').classList.remove('show');$('stage').classList.remove('perfect');
+  showResult(headline,rankOf(cleared),isBest,detail);
+ },perfect?1700:800);
+}
+function clear(){
+ clearTime=GAME_TIME-timeLeft;
+ score=600+Math.round(timeLeft*12)+Math.round((100-peak)*4);
+ $('msg').textContent='巻き戻し完了！ '+clearTime.toFixed(1)+'秒／テンションピーク'+Math.round(peak);
+ $('msg').className='good';
+ beep(784,.15,0,'sine',.05);beep(1046,.2,.12,'sine',.05);
+ finish(true,score+'点','クリアタイム '+clearTime.toFixed(1)+'秒／テンションピーク '+Math.round(peak)+(peak<=PERFECT_PEAK?'。切らさず高速のPERFECT！':'')+' 自己ベスト：'+best()+'点');
+}
+function fail(kind){
+ let reason,detail;
+ if(kind==='break'){
+  broken=true;
+  reason='速すぎてテープが切れた！';
+  detail=reason+' 巻き戻し '+Math.round(progress()*100)+'%／テンションピーク '+Math.round(peak)+'。ゲージが黄色くなったら緩めよう。自己ベスト：'+best()+'点';
+  snap();
+ }else{
+  reason='時間切れ…巻き切れなかった';
+  detail=reason+' 巻き戻し '+Math.round(progress()*100)+'%／テンションピーク '+Math.round(peak)+'。大きな円で一定リズムを保とう。自己ベスト：'+best()+'点';
+  beep(330,.25,0,'sine',.05);
+ }
+ $('msg').textContent=reason;
+ $('msg').className='bad';
+ drawHud();draw();
+ finish(false,Math.round(progress()*100)+'%で失敗',detail);
+}
+function showResult(headline,rank,isBest,detail){
+ const o=$('overlay');o.textContent='';o.style.display='flex';
+ const d=document.createElement('div');d.className='dist';d.textContent=headline;
+ const line=document.createElement('div');
+ const rk=document.createElement('span');rk.className='rank';rk.textContent=rank;line.appendChild(rk);
+ if(isBest){const nb=document.createElement('span');nb.className='rank newbest';nb.textContent='NEW BEST!';line.appendChild(nb)}
+ const p=document.createElement('p');p.textContent=detail;
+ const btn=document.createElement('button');btn.className='start';btn.type='button';btn.textContent='もう1回 ▶';
+ btn.onclick=start;
+ o.append(d,line,p,btn);
+ updateShare();
+}
+document.addEventListener('keydown',e=>{
+ if(e.code==='Space'&&state==='PLAYING'){keys.Space=true;e.preventDefault();return}
+ if(e.repeat)return;
+ if(e.code==='Space'||e.key==='Enter'){
+  if(state!=='PLAYING'){e.preventDefault();const b=$('overlay').querySelector('.start');if(b&&$('overlay').style.display!=='none')b.click()}
+ }
+});
+document.addEventListener('keyup',e=>{
+ if(e.code==='Space')keys.Space=false;
+});
+const SITE_URL='https://digilog-jp.com/games/no028.html';
+function shareText(){return '『カセットテープ・鉛筆巻き戻し』自己ベスト'+best()+'点！切らさず巻き切れる？ #デジログ'}
+function updateShare(){
+ $('shareX').href='https://twitter.com/intent/tweet?text='+encodeURIComponent(shareText())+'&url='+encodeURIComponent(SITE_URL);
+ $('shareLine').href='https://line.me/R/msg/text/?'+encodeURIComponent(shareText()+'\n'+SITE_URL);
+}
+updateShare();
+$('shareCopy').onclick=async()=>{try{await navigator.clipboard.writeText(shareText()+' '+SITE_URL);$('shareCopy').textContent='コピーしました！'}catch(e){prompt('コピーしてね',SITE_URL)}setTimeout(()=>$('shareCopy').textContent='リンクをコピー',2000)};
+showTitle();
+// テスト用状態確認（表示のみ、スコア操作はできない）
+window.__no028={snapshot:()=>({state,progress:Math.round(progress()*1000)/1000,revs:Math.round(revs*100)/100,tension:Math.round(tension*10)/10,peak:Math.round(peak*10)/10,timeLeft:Math.round(timeLeft*10)/10,score,broken,muted})};
+</script></body></html>
