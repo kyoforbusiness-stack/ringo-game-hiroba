@@ -87,7 +87,7 @@
     <div style="font-size:12px;margin-top:4px">あなたは <span id="counterNum">1</span> 人目の訪問者です（この端末での回数）</div>
   </header>
   <nav class="nav">
-    <a href="#game">ゲーム</a><a href="#ranking">ハイスコア</a><a href="#list">ゲーム一覧</a><a href="#share">シェア</a><a href="memo.html">📌メモ書き</a>
+    <a href="#game">ゲーム</a><a href="#ranking">ハイスコア</a><a href="#list">ゲーム一覧</a><a href="#share">シェア</a>
   </nav>
   <hr class="rainbow">
 
@@ -393,6 +393,22 @@ addEventListener('keydown',e=>{
 renderBoxes();hud();
 // 動作確認用（表示や遊び方には影響しない）
 window.__appleGameState=()=>({playing,score,combo,miss,sortedCount,speedLevel,appleY:apple?apple.y:null,appleVelocity:apple?apple.vy:null,appleColor:apple?apple.color:null,boxColors:[...boxColors]});
+</script>
+<section style="max-width:640px;margin:18px auto;padding:16px;background:#f7e8bd;color:#4a3410;border:4px solid #8a5a1e;border-radius:12px;text-align:center">
+<h2 style="margin:0 0 8px">スマホがない時代、何してた？</h2>
+<p style="margin:0 0 12px;line-height:1.6">あなたの思い出、SNSで聞かせてください。</p>
+<div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center">
+<a id="topic-x" target="_blank" rel="noopener" style="padding:10px 16px;background:#000;color:#fff;border-radius:999px;font-weight:900;text-decoration:none">Xでシェア</a>
+<a id="topic-threads" target="_blank" rel="noopener" style="padding:10px 16px;background:#222;color:#fff;border-radius:999px;font-weight:900;text-decoration:none">Threadsでシェア</a>
+<a id="topic-line" target="_blank" rel="noopener" style="padding:10px 16px;background:#06c755;color:#fff;border-radius:999px;font-weight:900;text-decoration:none">LINEでシェア</a>
+<button id="topic-copy" style="padding:10px 16px;background:#ffe36e;color:#4a3410;border:2px solid #8a5a1e;border-radius:999px;font-weight:900">話題をコピー</button>
+</div><div id="topic-msg" style="min-height:20px;font-weight:900;margin-top:6px"></div></section>
+<script>
+(function(){var text='スマホがない時代、何してた？｜デジアナ',url='https://kyoforbusiness-stack.github.io/ringo-game-hiroba/';
+document.getElementById('topic-x').href='https://twitter.com/intent/tweet?text='+encodeURIComponent(text)+'&url='+encodeURIComponent(url);
+document.getElementById('topic-threads').href='https://www.threads.net/intent/post?text='+encodeURIComponent(text+' '+url);
+document.getElementById('topic-line').href='https://line.me/R/share?text='+encodeURIComponent(text+'\n'+url);
+document.getElementById('topic-copy').onclick=function(){if(navigator.clipboard)navigator.clipboard.writeText(text+' '+url).then(function(){document.getElementById('topic-msg').textContent='コピーしました'})};})();
 </script>
 </body>
 </html>
