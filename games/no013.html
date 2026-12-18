@@ -1,64 +1,244 @@
-<!DOCTYPE html><html lang="ja"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><title>駄菓子屋レジ暗算 | デジログ No.013</title><style>
-*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none}html,body{margin:0;height:100dvh;overflow:hidden;background:linear-gradient(#3a2410,#6e4a18);color:#fff6e0;font-family:sans-serif;touch-action:none}
-.shell{height:100%;display:flex;flex-direction:column;align-items:center;padding:8px;gap:6px}
-.frame{flex:1;width:100%;max-width:460px;display:flex;flex-direction:column;border:3px solid #c98a3d;border-radius:10px;overflow:hidden;background:#7a5216}
-.title{padding:7px 10px;background:linear-gradient(#a96a24,#6e4310);border-bottom:2px solid #e0a24e;display:flex;align-items:center;gap:8px}
-.title img{height:38px}.title small{color:#ffe3ae}.title h1{margin:0;font-size:17px}
-#hud{display:flex;justify-content:space-between;padding:6px 10px;background:#4a2b08;font-size:13px}#hud b{color:#ffe36e;font-family:monospace;font-size:16px}
-#stage{flex:1;background:linear-gradient(#f7ecd2,#ecd9ae);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:14px}
-#tray{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
-.item{background:#fffdf4;border:2px solid #c98a3d;border-radius:10px;padding:10px;text-align:center;color:#5a4310;min-width:76px}
-.item div{font-size:34px}.item b{color:#d02a10;font-size:18px}
-#msg{min-height:34px;font-size:22px;font-weight:900;color:#5a4310;text-align:center}
-#choices{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:100%;max-width:360px}
-#choices button{padding:16px;border-radius:12px;border:2px solid #8a5a1e;background:#ffe36e;color:#5a4310;font-weight:900;font-size:20px}
-footer{width:100%;max-width:460px;display:flex;gap:6px}footer a,footer button{flex:1;padding:9px 2px;text-align:center;border-radius:9px;border:1px solid #e0a24e;background:#6e4310;color:#fff;font-weight:800;text-decoration:none}
-#perfect{position:fixed;inset:0;display:none;align-items:center;justify-content:center;flex-direction:column;background:radial-gradient(circle,rgba(255,238,150,.85),rgba(255,145,0,.3));z-index:8;pointer-events:none;color:#3a2200}
-#perfect.show{display:flex}#perfect div{font-size:46px;font-weight:900;color:#fff;text-shadow:0 3px 0 #b87600,0 0 30px #ffdd44;animation:pop .6s}
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>駄菓子屋レジ暗算｜デジログ No.013</title>
+<meta name="description" content="駄菓子の合計を暗算で当てよう。全10問、品数は2→3→4個に増える。全問正解でPERFECT！">
+<meta property="og:title" content="駄菓子屋レジ暗算｜デジログ">
+<meta property="og:description" content="駄菓子屋のレジで合計金額を暗算。全10問勝負。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://kyoforbusiness-stack.github.io/ringo-game-hiroba/games/no013.html">
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;font-family:"Hiragino Maru Gothic ProN","M PLUS Rounded 1c",sans-serif;background:#3a2410;color:#fff;text-align:center;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+#wrap{max-width:480px;margin:0 auto;padding:10px}
+h1{font-size:22px;margin:8px 0}
+#hud{display:flex;justify-content:space-around;background:#fffbe8;color:#333;border:3px ridge #c98a3d;padding:6px 2px;font-weight:900;font-size:13px;white-space:nowrap}
+#hud span{display:block;font-size:19px}
+#stage{position:relative;height:62vh;min-height:420px;border:4px ridge #c98a3d;overflow:hidden;touch-action:none;margin-top:8px;background:linear-gradient(#f7ecd2,#ecd9ae);color:#5a4310}
+#stage.perfect{box-shadow:inset 0 0 0 4px #ffe26a,0 0 34px #ffd447}
+.deco{position:absolute;height:58px;z-index:1;pointer-events:none;opacity:.95}
+#decoShop{top:4px;left:6px}
+#decoRamune{top:4px;right:56px}
+#guide{position:relative;z-index:3;font-weight:900;font-size:19px;padding:12px 70px 2px;min-height:42px}
+#tray{position:relative;z-index:3;display:flex;gap:10px;flex-wrap:wrap;justify-content:center;padding:8px 12px;min-height:128px;align-content:center}
+.item{background:#fffdf4;border:2px solid #c98a3d;border-radius:10px;padding:9px 6px;text-align:center;min-width:74px;box-shadow:2px 3px 0 rgba(122,74,22,.25)}
+.item .emo{font-size:33px;line-height:1.15}
+.item .name{display:block;font-size:13px;font-weight:900}
+.item .price{color:#d02a10;font-size:18px;font-weight:900}
+.plus{align-self:center;font-size:22px;font-weight:900;color:#8a5a1e}
+#msg{position:relative;z-index:3;min-height:34px;font-size:21px;font-weight:900;padding:2px 12px}
+#msg.good{color:#1a7a2e}#msg.bad{color:#d02a10}
+#choices{position:relative;z-index:3;display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:8px 16px 16px;max-width:380px;margin:0 auto}
+#choices button{padding:15px 4px;border-radius:12px;border:3px outset #e0a24e;background:#ffe36e;color:#5a4310;font-weight:900;font-size:20px;cursor:pointer}
+#choices button:active{border-style:inset}
+#choices button.correct{background:#7ed957;border-color:#1a7a2e;color:#083d12}
+#choices button.wrong{background:#ff8a7a;border-color:#d02a10;color:#5c0d02}
+#choices button:disabled{opacity:.92;cursor:default}
+#overlay{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;background:rgba(255,251,232,.94);color:#333;padding:16px;z-index:20}
+#overlay h2{margin:4px 0;font-size:27px}
+#overlay p{line-height:1.7;margin:8px 0}
+button{font:inherit;font-weight:900;cursor:pointer}
+.start{font-size:22px;padding:12px 34px;background:#ff7043;color:#fff;border:4px outset #ffab91;border-radius:10px;margin-top:8px}
+.start:active{border-style:inset}
+.dist{font-size:clamp(34px,9vw,50px);font-weight:900;color:#d02a10;line-height:1.1;text-shadow:2px 2px 0 #111}
+.rank{display:inline-block;margin-top:6px;padding:3px 14px;background:#ffe600;border:3px solid #111;border-radius:999px;font-weight:900}
+.rank.newbest{background:#ff2e4c;color:#fff;margin-left:6px}
+#banner{position:absolute;inset:0;display:none;align-items:center;justify-content:center;flex-direction:column;background:radial-gradient(circle,rgba(255,238,150,.78),rgba(255,145,0,.22));z-index:15;pointer-events:none;color:#3a2200}
+#banner.show{display:flex}
+#banner .big{font-size:48px;font-weight:900;color:#fff;text-shadow:0 3px 0 #b87600,0 0 30px #ffdd44;animation:pop .6s}
 @keyframes pop{0%{transform:scale(.2) rotate(-8deg)}60%{transform:scale(1.3) rotate(3deg)}100%{transform:scale(1)}}
-</style></head><body><div class="shell"><main class="frame">
-<header class="title"><img src="assets13/dagashiya.png" alt=""><div><small>デジログ No.013</small><h1>駄菓子屋レジ暗算</h1></div><img src="assets13/ramune.png" alt="" style="margin-left:auto"></header>
-<div id="hud"><span>問題 <b id="q">0</b>/10</span><span>スコア <b id="score">0</b></span><span>ベスト <b id="best">0</b></span></div>
-<section id="stage"><div id="tray"></div><div id="msg">タップで開始</div><div id="choices"></div></section></main>
-<footer><a href="../index.html">Home</a><button data-s="x">X</button><button data-s="line">LINE</button><button data-s="fb">FB</button><button data-s="copy">コピー</button></footer></div>
-<div id="perfect"><div>PERFECT！</div><b>満点！お見事！店番頼むよ！</b></div>
+#mute{position:absolute;top:6px;right:6px;z-index:21;background:#fff;border:2px outset #ccc;border-radius:8px;padding:4px 10px}
+.foot{margin:12px 0;font-size:14px}.foot a{color:#ffd9a0;margin:0 8px}
+</style></head><body><div id="wrap">
+<h1>🍬 No.013 駄菓子屋レジ暗算</h1>
+<div id="hud"><div>問題<span id="q">0/10</span></div><div>スコア<span id="score">0</span></div><div>自己ベスト<span id="best">0</span></div></div>
+<div id="stage">
+<img class="deco" id="decoShop" src="assets13/dagashiya.png" alt="">
+<img class="deco" id="decoRamune" src="assets13/ramune.png" alt="">
+<div id="guide"></div>
+<div id="tray"></div>
+<div id="msg"></div>
+<div id="choices"></div>
+<button id="mute" type="button" aria-label="音のオンオフ">🔊</button>
+<div id="banner"><div class="big">PERFECT！</div><b>満点！お見事！店番頼むよ！</b></div>
+<div id="overlay"></div>
+</div>
+<div class="foot"><a href="../index.html">🏠 デジログ トップ</a><a id="shareX" target="_blank" rel="noopener">𝕏でシェア</a><a id="shareLine" target="_blank" rel="noopener">LINE</a><button id="shareCopy" type="button">リンクをコピー</button></div>
+</div>
 <script>
-'use strict';const $=id=>document.getElementById(id),URL='https://kyoforbusiness-stack.github.io/ringo-game-hiroba/games/no013.html';
+'use strict';
+const $=id=>document.getElementById(id);
+const lsGet=(k,f)=>{try{return localStorage.getItem(k)??f}catch(e){return f}};
+const lsSet=(k,v)=>{try{localStorage.setItem(k,String(v))}catch(e){}};
+// 全10問、品数2→3→4、価格10〜120円（10円単位）、4択、正解100pt、全問正解PERFECT
 const ITEMS=[['🍬','あめ玉'],['🍫','チョコ玉'],['🥤','ラムネ'],['🍪','ビスケット'],['🍡','きなこ棒'],['🦑','すっぱいイカ'],['🍮','ゼリー'],['🧁','ふ菓子']];
-let state='ready',q=0,score=0,correct=0,answer=0,ac=null;
-const get=()=>{try{return +localStorage.getItem('no013_best')||0}catch(e){return 0}},set=v=>{try{localStorage.setItem('no013_best',v)}catch(e){}};
-function tone(f,t=0,d=.1,type='square'){try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();const o=ac.createOscillator(),g=ac.createGain();o.type=type;o.frequency.value=f;g.gain.setValueAtTime(.12,ac.currentTime+t);g.gain.exponentialRampToValueAtTime(.0001,ac.currentTime+t+d);o.connect(g).connect(ac.destination);o.start(ac.currentTime+t);o.stop(ac.currentTime+t+d)}catch(e){}}
-function hud(){$('q').textContent=q;$('score').textContent=score;$('best').textContent=get()}
-function question(){q++;hud();const n=q<=3?2:q<=7?3:4;answer=0;
-const tray=$('tray');tray.innerHTML='';
-for(let i=0;i<n;i++){const it=ITEMS[Math.floor(Math.random()*ITEMS.length)];
-const price=(1+Math.floor(Math.random()*12))*10;answer+=price;
-const d=document.createElement('div');d.className='item';
-const e=document.createElement('div');e.textContent=it[0];
-const nm=document.createElement('span');nm.textContent=it[1];
-const pr=document.createElement('b');pr.textContent=price+'円';
-d.append(e,nm,document.createElement('br'),pr);tray.appendChild(d)}
-$('msg').textContent='合計はいくら？';
-const opts=new Set([answer]);
-while(opts.size<4){const d=[10,-10,20,-20,30][Math.floor(Math.random()*5)];if(answer+d>0)opts.add(answer+d)}
-const ch=$('choices');ch.innerHTML='';
-[...opts].sort(()=>Math.random()-.5).forEach(v=>{const b=document.createElement('button');
-b.textContent=v+'円';b.onclick=()=>pick(v);ch.appendChild(b)})}
-function pick(v){if(state!=='play')return;
-if(v===answer){correct++;score+=100;tone(1568,0,.15);$('msg').textContent='チーン！正解！'}
-else{tone(220,0,.3,'sawtooth');$('msg').textContent='ブッブー 正解は'+answer+'円'}
-hud();state='wait';
-setTimeout(()=>{if(q>=10)finish();else{state='play';question()}},800)}
-function finish(){state='over';const rec=score>get();if(rec)set(score);hud();
-if(correct===10){$('perfect').classList.add('show');[523,659,784,1046,1318].forEach((f,j)=>tone(f,j*.09,.25));
-setTimeout(()=>$('perfect').classList.remove('show'),2000)}
-$('msg').textContent=score+'点！'+correct+'/10問正解'+(rec?' 記録更新！':'')+' タップでもう一回';
-$('choices').innerHTML='';$('tray').innerHTML=''}
-$('stage').addEventListener('pointerdown',e=>{if(state==='ready'||state==='over'){state='play';q=0;score=0;correct=0;question()}});
-document.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{const text='『駄菓子屋レジ暗算』自己ベスト：'+get()+'点！｜デジログ No.013';
-if(b.dataset.s==='x')open('https://twitter.com/intent/tweet?text='+encodeURIComponent(text)+'&url='+encodeURIComponent(URL),'_blank','noopener');
-else if(b.dataset.s==='line')open('https://line.me/R/share?text='+encodeURIComponent(text+'\n'+URL),'_blank','noopener');
-else if(b.dataset.s==='fb')open('https://www.facebook.com/sharer/sharer.php?u='+encodeURIComponent(URL),'_blank','noopener');
-else navigator.clipboard&&navigator.clipboard.writeText(text+' '+URL)});
-hud();
+const TOTAL=10;
+let state='TITLE',q=0,score=0,correct=0,answer=0,locked=false;
+let timers=[],muted=false,audio=null;
+const best=()=>parseInt(lsGet('no013_best','0'),10)||0; // 既存キー引き継ぎ
+const perfects=()=>parseInt(lsGet('no013_perfects','0'),10)||0;
+function beep(f,d=.1,delay=0,type='square'){if(muted)return;try{audio=audio||new(window.AudioContext||window.webkitAudioContext)();if(audio.state==='suspended')audio.resume();const o=audio.createOscillator(),g=audio.createGain(),t=audio.currentTime+delay;o.type=type;o.frequency.value=f;g.gain.setValueAtTime(.12,t);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g).connect(audio.destination);o.start(t);o.stop(t+d)}catch(e){}}
+$('mute').addEventListener('pointerdown',e=>e.stopPropagation());
+$('mute').onclick=e=>{e.stopPropagation();muted=!muted;$('mute').textContent=muted?'🔇':'🔊'};
+function later(fn,ms){timers.push(setTimeout(fn,ms))}
+function clearTimers(){timers.forEach(clearTimeout);timers=[]}
+function draw(){
+ $('q').textContent=q+'/'+TOTAL;
+ $('score').textContent=score;
+ $('best').textContent=best();
+}
+function reset(){
+ clearTimers();
+ state='TITLE';q=0;score=0;correct=0;answer=0;locked=false;
+ $('tray').textContent='';$('choices').textContent='';
+ $('guide').textContent='';$('msg').textContent='';$('msg').className='';
+ $('stage').classList.remove('perfect');$('banner').classList.remove('show');
+ draw();
+}
+function showTitle(){
+ reset();
+ const o=$('overlay');o.textContent='';o.style.display='flex';
+ const h=document.createElement('h2');h.textContent='駄菓子屋レジ暗算';
+ const p=document.createElement('p');
+ p.append('駄菓子の合計金額を暗算で当てよう！',document.createElement('br'),
+  '全10問。品数は2個→3個→4個と増えていく。',document.createElement('br'),
+  '正解で100点。全問正解でPERFECT！');
+ const pb=document.createElement('p');
+ pb.textContent=best()?'自己ベスト：'+best()+'点'+(perfects()?'／PERFECT '+perfects()+'回':''):'まだ記録なし。';
+ const btn=document.createElement('button');btn.className='start';btn.type='button';btn.textContent='▶ スタート';
+ btn.onclick=start;
+ o.append(h,p,pb,btn);
+}
+function start(){
+ reset();
+ state='PLAYING';
+ $('overlay').style.display='none';
+ beep(880,.06);
+ question();
+}
+function question(){
+ q++;locked=false;
+ const n=q<=3?2:q<=7?3:4;
+ answer=0;
+ const tray=$('tray');tray.textContent='';
+ for(let i=0;i<n;i++){
+  if(i>0){const plus=document.createElement('div');plus.className='plus';plus.textContent='＋';tray.appendChild(plus)}
+  const it=ITEMS[Math.floor(Math.random()*ITEMS.length)];
+  const price=(1+Math.floor(Math.random()*12))*10; // 10〜120円
+  answer+=price;
+  const d=document.createElement('div');d.className='item';
+  const emo=document.createElement('div');emo.className='emo';emo.textContent=it[0];
+  const nm=document.createElement('span');nm.className='name';nm.textContent=it[1];
+  const pr=document.createElement('span');pr.className='price';pr.textContent=price+'円';
+  d.append(emo,nm,pr);
+  tray.appendChild(d);
+ }
+ $('guide').textContent='第'+q+'問　合計はいくら？';
+ $('msg').textContent='';$('msg').className='';
+ const opts=new Set([answer]);
+ const diffs=[10,-10,20,-20,30,-30,40,-40];
+ while(opts.size<4){
+  const d=diffs[Math.floor(Math.random()*diffs.length)];
+  if(answer+d>0)opts.add(answer+d);
+ }
+ const ch=$('choices');ch.textContent='';
+ [...opts].sort(()=>Math.random()-.5).forEach(v=>{
+  const b=document.createElement('button');b.type='button';
+  b.textContent=v+'円';b.dataset.v=v;
+  b.addEventListener('pointerdown',e=>{e.preventDefault();pick(v,b)});
+  ch.appendChild(b);
+ });
+ draw();
+}
+function pick(v,btn){
+ if(state!=='PLAYING'||locked)return; // 二重判定防止
+ locked=true;
+ [...$('choices').querySelectorAll('button')].forEach(b=>{
+  b.disabled=true;
+  if(+b.dataset.v===answer)b.classList.add('correct');
+ });
+ if(v===answer){
+  correct++;score+=100;
+  $('msg').textContent='チーン！正解！ '+answer+'円';
+  $('msg').className='good';
+  beep(1568,.15);beep(2093,.12,.07);
+ }else{
+  btn.classList.add('wrong');
+  const diff=v-answer;
+  $('msg').textContent='ブッブー 正解は'+answer+'円（'+Math.abs(diff)+'円'+(diff>0?'多い':'少ない')+'）';
+  $('msg').className='bad';
+  beep(220,.3,0,'sawtooth');
+ }
+ draw();
+ later(()=>{
+  if(state!=='PLAYING')return;
+  if(q>=TOTAL)finish();else question();
+ },1100);
+}
+function rankOf(){
+ if(correct===TOTAL)return'PERFECT！';
+ if(correct>=8)return'レジの達人';
+ if(correct>=6)return'店番見習い';
+ if(correct>=4)return'おつかい上手';
+ return'そろばん練習中';
+}
+function finish(){
+ state='RESULT';
+ clearTimers();
+ const isBest=score>best();
+ if(isBest)lsSet('no013_best',score);
+ const perfect=correct===TOTAL;
+ if(perfect){
+  lsSet('no013_perfects',perfects()+1);
+  $('stage').classList.add('perfect');$('banner').classList.add('show');
+  [523,659,784,1046,1318].forEach((f,j)=>beep(f,.25,j*.09));
+  later(()=>{$('banner').classList.remove('show');$('stage').classList.remove('perfect')},2000);
+ }else{
+  beep(660,.15);beep(880,.2,.12);
+ }
+ $('guide').textContent='';
+ draw();
+ later(()=>showResult(isBest,perfect),perfect?1600:700);
+}
+function showResult(isBest,perfect){
+ const o=$('overlay');o.textContent='';o.style.display='flex';
+ const d=document.createElement('div');d.className='dist';
+ d.textContent=score+'点！';
+ const line=document.createElement('div');
+ const rk=document.createElement('span');rk.className='rank';rk.textContent=rankOf();
+ line.appendChild(rk);
+ if(isBest){const nb=document.createElement('span');nb.className='rank newbest';nb.textContent='NEW BEST!';line.appendChild(nb)}
+ const p=document.createElement('p');
+ const why=perfect?'全問正解！PERFECT達成'
+  :correct+'/'+TOTAL+'問正解。あと'+(TOTAL-correct)+'問で満点だった';
+ p.textContent=[why,'自己ベスト：'+best()+'点'+(perfects()?'／PERFECT '+perfects()+'回':'')].join('　');
+ const btn=document.createElement('button');btn.className='start';btn.type='button';btn.textContent='もう1回 ▶';
+ btn.onclick=start;
+ o.append(d,line,p,btn);
+ updateShare();
+}
+document.addEventListener('keydown',e=>{
+ if(e.repeat)return;
+ if(state==='TITLE'&&e.code==='Space'){e.preventDefault();start();return}
+ if(state==='RESULT'&&e.code==='Space'){
+  e.preventDefault();
+  const b=$('overlay').querySelector('.start');if(b)b.click();
+  return;
+ }
+ if(state==='PLAYING'&&['1','2','3','4'].includes(e.key)){
+  const b=$('choices').querySelectorAll('button')[+e.key-1];
+  if(b)pick(+b.dataset.v,b);
+ }
+});
+const SITE_URL='https://kyoforbusiness-stack.github.io/ringo-game-hiroba/games/no013.html';
+function shareText(){
+ return best()?'『駄菓子屋レジ暗算』自己ベスト'+best()+'点！全問正解でPERFECT #デジログ':'『駄菓子屋レジ暗算』合計金額を暗算 #デジログ';
+}
+function updateShare(){
+ $('shareX').href='https://twitter.com/intent/tweet?text='+encodeURIComponent(shareText())+'&url='+encodeURIComponent(SITE_URL);
+ $('shareLine').href='https://line.me/R/msg/text/?'+encodeURIComponent(shareText()+'\n'+SITE_URL);
+}
+updateShare();
+$('shareCopy').onclick=async()=>{try{await navigator.clipboard.writeText(shareText()+' '+SITE_URL);$('shareCopy').textContent='コピーしました！'}catch(e){prompt('コピーしてね',SITE_URL)}setTimeout(()=>$('shareCopy').textContent='リンクをコピー',2000)};
+showTitle();
 </script></body></html>
