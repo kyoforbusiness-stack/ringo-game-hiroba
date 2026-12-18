@@ -256,6 +256,15 @@
       "status": "published",
       "updated": "2026-12-19",
       "repository": "kyoforbusiness-stack/ringo-game-hiroba"
+    },
+    {
+      "id": "fusuma-stealth",
+      "title": "夜中のふすま・そーっと開閉",
+      "path": "games/no027.html",
+      "description": "騒音を出さずにふすまを開け切るステルス操作ゲーム",
+      "status": "published",
+      "updated": "2026-12-19",
+      "repository": "kyoforbusiness-stack/ringo-game-hiroba"
     }
   ]
 }
