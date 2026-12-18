@@ -282,6 +282,15 @@
       "status": "published",
       "title": "ラジオ・周波数チューニング",
       "updated": "2026-12-19"
+    },
+    {
+      "description": "長押し前進・慣性ブレーキで鬼に見つからずゴールを目指す駆け引きゲーム",
+      "id": "daruma-engawa",
+      "path": "games/no030.html",
+      "repository": "kyoforbusiness-stack/ringo-game-hiroba",
+      "status": "published",
+      "title": "だるまさんがころんだ・縁側版",
+      "updated": "2026-12-19"
     }
   ],
   "site": "デジログ"
