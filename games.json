@@ -265,6 +265,15 @@
       "status": "published",
       "updated": "2026-12-19",
       "repository": "kyoforbusiness-stack/ringo-game-hiroba"
+    },
+    {
+      "id": "cassette-rewind",
+      "title": "カセットテープ・鉛筆巻き戻し",
+      "path": "games/no028.html",
+      "description": "鉛筆でグルグル回して巻き戻す、テンション管理ゲーム",
+      "status": "published",
+      "updated": "2026-12-19",
+      "repository": "kyoforbusiness-stack/ringo-game-hiroba"
     }
   ]
 }
