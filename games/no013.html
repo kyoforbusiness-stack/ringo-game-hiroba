@@ -11,7 +11,7 @@ gtag('config', 'G-D11VPDPCDN');
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <title>駄菓子屋レジ暗算｜デジログ No.013</title>
-<meta name="description" content="駄菓子の合計を暗算で当てよう。全10問、品数は2→3→4個に増える。全問正解でPERFECT！">
+<meta name="description" content="駄菓子の合計を制限時間内に暗算！ニアミス4択・コンボ加点・イベント問・最後はお釣り計算。全問正解でPERFECT！">
 <meta property="og:title" content="駄菓子屋レジ暗算｜デジログ">
 <meta property="og:description" content="駄菓子屋のレジで合計金額を暗算。全10問勝負。">
 <meta property="og:type" content="website">
@@ -28,8 +28,12 @@ h1{font-size:22px;margin:8px 0}
 .deco{position:absolute;height:46px;z-index:1;pointer-events:none;opacity:.95}
 #decoShop{top:4px;left:6px}
 #decoRamune{top:4px;right:56px}
-#guide{position:relative;z-index:3;font-weight:900;font-size:18px;padding:10px 62px 0;min-height:36px;white-space:nowrap}
-#tray{position:relative;z-index:3;display:flex;gap:5px;flex-wrap:nowrap;justify-content:center;align-items:stretch;padding:6px 8px;min-height:104px}
+#guide{position:relative;z-index:3;font-weight:900;font-size:17px;padding:8px 62px 0;min-height:32px;white-space:nowrap}
+#event{position:relative;z-index:3;min-height:24px;font-size:15px;font-weight:900;color:#b35400;padding:0 8px}
+#timewrap{position:relative;z-index:3;margin:2px 14px 0;height:12px;background:#d8c49a;border:2px solid #8a5a1e;border-radius:999px;overflow:hidden}
+#timebar{height:100%;width:100%;background:linear-gradient(90deg,#ff7043,#ffc107);border-radius:999px}
+#timebar.low{background:#d02a10}
+#tray{position:relative;z-index:3;display:flex;gap:5px;flex-wrap:nowrap;justify-content:center;align-items:stretch;padding:5px 8px;min-height:98px}
 .item{flex:1 1 0;min-width:0;max-width:92px;background:#fffdf4;border:2px solid #c98a3d;border-radius:10px;padding:7px 2px;text-align:center;box-shadow:2px 3px 0 rgba(122,74,22,.25)}
 .item .emo{font-size:30px;line-height:1.15}
 .item .name{display:block;font-size:12px;font-weight:900;white-space:nowrap}
@@ -43,8 +47,9 @@ h1{font-size:22px;margin:8px 0}
  h1{font-size:18px;margin:2px 0}
  #hud{padding:4px 2px}#hud span{font-size:16px}
  #stage{height:calc(100dvh - 118px);min-height:330px;margin-top:6px}
- #guide{min-height:32px;padding-top:8px}
- #tray{min-height:92px;padding:4px 6px}
+ #guide{min-height:29px;padding-top:6px;font-size:16px}
+ #event{min-height:21px;font-size:14px}
+ #tray{min-height:86px;padding:3px 6px}
  .item{padding:5px 1px}.item .emo{font-size:26px}.item .name{font-size:11px}.item .price{font-size:15px}
  #msg{min-height:27px;font-size:17px}
  #choices{gap:8px;padding:4px 12px 10px}
@@ -72,11 +77,13 @@ button{font:inherit;font-weight:900;cursor:pointer}
 </style><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8757344984407172" crossorigin="anonymous"></script>
 </head><body><div id="wrap">
 <h1>🍬 No.013 駄菓子屋レジ暗算</h1>
-<div id="hud"><div>問題<span id="q">0/10</span></div><div>スコア<span id="score">0</span></div><div>自己ベスト<span id="best">0</span></div></div>
+<div id="hud"><div>問題<span id="q">0/10</span></div><div>スコア<span id="score">0</span></div><div>コンボ<span id="combo">0</span></div><div>自己ベスト<span id="best">0</span></div></div>
 <div id="stage">
 <img class="deco" id="decoShop" src="assets13/dagashiya.png" alt="">
 <img class="deco" id="decoRamune" src="assets13/ramune.png" alt="">
 <div id="guide"></div>
+<div id="event"></div>
+<div id="timewrap"><div id="timebar"></div></div>
 <div id="tray"></div>
 <div id="msg"></div>
 <div id="choices"></div>
@@ -84,7 +91,7 @@ button{font:inherit;font-weight:900;cursor:pointer}
 <div id="banner"><div class="big">PERFECT！</div><b>満点！お見事！店番頼むよ！</b></div>
 <div id="overlay"></div>
 </div>
-<section class="game-guide" style="max-width:480px;margin:14px auto 4px;padding:12px 14px;background:rgba(255,251,232,.95);color:#333;border:3px ridge #c9a227;text-align:left;line-height:1.75;font-size:14px"><h2 style="font-size:17px;margin:0 0 6px">遊び方とコツ</h2><p style="margin:0">駄菓子の合計金額を暗算し、4つの選択肢から正解をタップします。全10問で、後半ほど品数が増えます。1問正解で100点、全問正解で1000点のPERFECTです。10円単位で切り分けて足すと、速く正確に計算できます。</p></section>
+<section class="game-guide" style="max-width:480px;margin:14px auto 4px;padding:12px 14px;background:rgba(255,251,232,.95);color:#333;border:3px ridge #c9a227;text-align:left;line-height:1.75;font-size:14px"><h2 style="font-size:17px;margin:0 0 6px">遊び方とコツ</h2><p style="margin:0">駄菓子の合計金額を制限時間内に暗算し、4つの選択肢から正解をタップします。全10問で、序盤2品・中盤3品（繰り上がりあり）・終盤4品＋端数の価格になり、制限時間は5秒→3秒へ短くなります。選択肢は正解±10円などのニアミス揃いなので、下一桁まで確かめて。途中「あたり棒で−10円」「おばちゃんのおまけ0円」のイベント問があり、最終問は500円払いのお釣り計算です。正解100点＋残り時間ボーナス（最大50点）＋連続正解コンボボーナスが付くので、速く正確なほど高得点。全問正解でPERFECTです。なお今回の改善でスコア上限が上がったため、自己ベストは新基準で更新されていきます。</p></section>
 <div class="foot"><a href="../index.html">🏠 デジログ トップ</a><a id="shareX" target="_blank" rel="noopener">𝕏でシェア</a><a id="shareLine" target="_blank" rel="noopener">LINE</a><button id="shareCopy" type="button">リンクをコピー</button></div>
 </div>
 <script>
@@ -92,28 +99,33 @@ button{font:inherit;font-weight:900;cursor:pointer}
 const $=id=>document.getElementById(id);
 const lsGet=(k,f)=>{try{return localStorage.getItem(k)??f}catch(e){return f}};
 const lsSet=(k,v)=>{try{localStorage.setItem(k,String(v))}catch(e){}};
-// 全10問、品数2→3→4、価格10〜120円（10円単位）、4択、正解100pt、全問正解PERFECT
+// 全10問: 序盤2品キリいい→中盤3品繰り上がり→終盤4品端数、イベント問、最終問お釣り
+// ニアミス4択、制限時間5→3秒、即答+コンボ加点、全問正解PERFECT
 const ITEMS=[['🍬','あめ玉'],['🍫','チョコ玉'],['🥤','ラムネ'],['🍪','ビスケット'],['🍡','きなこ棒'],['🦑','すっぱいイカ'],['🍮','ゼリー'],['🧁','ふ菓子']];
 const TOTAL=10;
-let state='TITLE',q=0,score=0,correct=0,answer=0,locked=false;
-let timers=[],muted=false,audio=null;
-const best=()=>parseInt(lsGet('no013_best','0'),10)||0; // 既存キー引き継ぎ
+let state='TITLE',q=0,score=0,correct=0,answer=0,locked=false,combo=0,maxCombo=0;
+let timers=[],muted=false,audio=null,deadline=0,limitMs=5000,rafId=0,ticked=false;
+const best=()=>parseInt(lsGet('no013_best','0'),10)||0;
 const perfects=()=>parseInt(lsGet('no013_perfects','0'),10)||0;
 function beep(f,d=.1,delay=0,type='square'){if(muted)return;try{audio=audio||new(window.AudioContext||window.webkitAudioContext)();if(audio.state==='suspended')audio.resume();const o=audio.createOscillator(),g=audio.createGain(),t=audio.currentTime+delay;o.type=type;o.frequency.value=f;g.gain.setValueAtTime(.12,t);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g).connect(audio.destination);o.start(t);o.stop(t+d)}catch(e){}}
+function registerSound(){beep(1318,.07,0,'triangle');beep(1760,.09,.06,'triangle');beep(2349,.14,.12,'sine')} // レジのチーン
 $('mute').addEventListener('pointerdown',e=>e.stopPropagation());
 $('mute').onclick=e=>{e.stopPropagation();muted=!muted;$('mute').textContent=muted?'🔇':'🔊'};
 function later(fn,ms){timers.push(setTimeout(fn,ms))}
-function clearTimers(){timers.forEach(clearTimeout);timers=[]}
+function clearTimers(){timers.forEach(clearTimeout);timers=[];cancelAnimationFrame(rafId)}
+const rnd=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
 function draw(){
  $('q').textContent=q+'/'+TOTAL;
  $('score').textContent=score;
+ $('combo').textContent=combo?combo+'連続':'0';
  $('best').textContent=best();
 }
 function reset(){
  clearTimers();
- state='TITLE';q=0;score=0;correct=0;answer=0;locked=false;
+ state='TITLE';q=0;score=0;correct=0;answer=0;locked=false;combo=0;maxCombo=0;
  $('tray').textContent='';$('choices').textContent='';
- $('guide').textContent='';$('msg').textContent='';$('msg').className='';
+ $('guide').textContent='';$('event').textContent='';$('msg').textContent='';$('msg').className='';
+ $('timebar').style.width='100%';$('timebar').classList.remove('low');
  $('stage').classList.remove('perfect');$('banner').classList.remove('show');
  draw();
 }
@@ -122,9 +134,9 @@ function showTitle(){
  const o=$('overlay');o.textContent='';o.style.display='flex';
  const h=document.createElement('h2');h.textContent='駄菓子屋レジ暗算';
  const p=document.createElement('p');
- p.append('駄菓子の合計金額を暗算で当てよう！',document.createElement('br'),
-  '全10問。品数は2個→3個→4個と増えていく。',document.createElement('br'),
-  '正解で100点。全問正解でPERFECT！');
+ p.append('制限時間内に合計を暗算！選択肢はニアミス揃い。',document.createElement('br'),
+  '全10問。品数2→3→4、時間は5秒→3秒に。',document.createElement('br'),
+  'イベント問と、最後はお釣り計算。全問正解でPERFECT！');
  const pb=document.createElement('p');
  pb.textContent=best()?'自己ベスト：'+best()+'点'+(perfects()?'／PERFECT '+perfects()+'回':''):'まだ記録なし。';
  const btn=document.createElement('button');btn.className='start';btn.type='button';btn.textContent='▶ スタート';
@@ -138,31 +150,66 @@ function start(){
  beep(880,.06);
  question();
 }
+function pricesFor(){
+ // 難易度カーブで価格リストを返す
+ if(q<=3)return[rnd(1,5)*10,rnd(1,6)*10]; // キリのいい金額
+ if(q<=7){ // 3品・繰り上がり（十の位合計>=10 or 一の位繰り上がり）を狙う
+  for(let t=0;t<40;t++){
+   const ps=[rnd(2,9)*10,rnd(2,9)*10,rnd(2,9)*10];
+   if(ps.reduce((s,v)=>s+v/10,0)>=10)return ps;
+  }
+  return[60,50,40];
+ }
+ if(q<=9){ // 4品＋端数（5円・1円単位混入）
+  const ps=[];
+  for(let i=0;i<4;i++){
+   const base=rnd(1,8)*10;
+   const frac=[0,5,rnd(1,9),rnd(1,9)][i%4];
+   ps.push(Math.max(11,base+frac));
+  }
+  return ps;
+ }
+ // 最終問お釣り用: 合計200〜420円程度
+ for(let t=0;t<60;t++){
+  const ps=[rnd(3,9)*10+rnd(0,9),rnd(3,9)*10,rnd(2,8)*10+rnd(0,9),rnd(2,8)*10];
+  const sum=ps.reduce((s,v)=>s+v,0);
+  if(sum>=210&&sum<=430)return ps;
+ }
+ return[120,80,65,40];
+}
 function question(){
- q++;locked=false;
- const n=q<=3?2:q<=7?3:4;
- answer=0;
+ q++;locked=false;ticked=false;
+ limitMs=q<=3?5000:q<=7?4000:3000;
+ const ps=pricesFor();
+ let sum=ps.reduce((s,v)=>s+v,0);
+ let eventText='';
+ // イベント問
+ if(q===6){sum-=10;eventText='🎯 あたり棒が出た！合計から−10円'}
+ if(q===9){ps[3]=0;sum=ps.reduce((s,v)=>s+v,0);eventText='👵 おばちゃんのおまけ！1品0円'}
+ const isChange=q===TOTAL;
+ answer=isChange?500-sum:sum;
  const tray=$('tray');tray.textContent='';
- for(let i=0;i<n;i++){
+ ps.forEach((price,i)=>{
   if(i>0){const plus=document.createElement('div');plus.className='plus';plus.textContent='＋';tray.appendChild(plus)}
   const it=ITEMS[Math.floor(Math.random()*ITEMS.length)];
-  const price=(1+Math.floor(Math.random()*12))*10; // 10〜120円
-  answer+=price;
   const d=document.createElement('div');d.className='item';
-  const emo=document.createElement('div');emo.className='emo';emo.textContent=it[0];
-  const nm=document.createElement('span');nm.className='name';nm.textContent=it[1];
+  const emo=document.createElement('div');emo.className='emo';emo.textContent=price===0?'🎁':it[0];
+  const nm=document.createElement('span');nm.className='name';nm.textContent=price===0?'おまけ':it[1];
   const pr=document.createElement('span');pr.className='price';pr.textContent=price+'円';
   d.append(emo,nm,pr);
   tray.appendChild(d);
- }
- $('guide').textContent='第'+q+'問　合計はいくら？';
+ });
+ $('guide').textContent=isChange?'第'+q+'問　500円払い。お釣りは？':'第'+q+'問　合計はいくら？';
+ $('event').textContent=eventText;
  $('msg').textContent='';$('msg').className='';
+ // ニアミス4択: ±10・下一桁同じ(±20)・端数問は±5/±1も
+ const cand=[10,-10,20,-20,30,-30];
+ if(q>=8)cand.push(5,-5,1,-1,11,-11);
+ cand.sort(()=>Math.random()-.5);
  const opts=new Set([answer]);
- const diffs=[10,-10,20,-20,30,-30,40,-40];
- while(opts.size<4){
-  const d=diffs[Math.floor(Math.random()*diffs.length)];
-  if(answer+d>0)opts.add(answer+d);
- }
+ for(const d of cand){if(opts.size>=4)break;if(answer+d>0)opts.add(answer+d)}
+ let guard=10;
+ while(opts.size<4){if(answer+guard>0)opts.add(answer+guard);guard+=10}
  const ch=$('choices');ch.textContent='';
  [...opts].sort(()=>Math.random()-.5).forEach(v=>{
   const b=document.createElement('button');b.type='button';
@@ -171,23 +218,44 @@ function question(){
   ch.appendChild(b);
  });
  draw();
+ deadline=performance.now()+limitMs;
+ cancelAnimationFrame(rafId);
+ const tick=()=>{
+  if(state!=='PLAYING'||locked)return;
+  const remain=deadline-performance.now();
+  const ratio=Math.max(0,remain/limitMs);
+  $('timebar').style.width=(ratio*100)+'%';
+  $('timebar').classList.toggle('low',remain<1000);
+  if(remain<1000&&!ticked){ticked=true;beep(1200,.05,0,'sine')}
+  if(remain<=0){pick(null,null);return}
+  rafId=requestAnimationFrame(tick);
+ };
+ rafId=requestAnimationFrame(tick);
 }
 function pick(v,btn){
- if(state!=='PLAYING'||locked)return; // 二重判定防止
+ if(state!=='PLAYING'||locked)return;
  locked=true;
+ cancelAnimationFrame(rafId);
+ const remain=Math.max(0,deadline-performance.now());
  [...$('choices').querySelectorAll('button')].forEach(b=>{
   b.disabled=true;
   if(+b.dataset.v===answer)b.classList.add('correct');
  });
  if(v===answer){
-  correct++;score+=100;
-  $('msg').textContent='チーン！正解！ '+answer+'円';
+  correct++;combo++;maxCombo=Math.max(maxCombo,combo);
+  const timeBonus=Math.round(50*remain/limitMs);
+  const comboBonus=(combo-1)*20;
+  const gained=100+timeBonus+comboBonus;
+  score+=gained;
+  $('msg').textContent='チーン！正解 +'+gained+'点'+(combo>=2?'（'+combo+'コンボ！）':'');
   $('msg').className='good';
-  beep(1568,.15);beep(2093,.12,.07);
+  registerSound();
  }else{
-  btn.classList.add('wrong');
-  const diff=v-answer;
-  $('msg').textContent='ブッブー 正解は'+answer+'円（'+Math.abs(diff)+'円'+(diff>0?'多い':'少ない')+'）';
+  combo=0;
+  if(btn)btn.classList.add('wrong');
+  $('msg').textContent=v===null
+   ?'時間切れ！正解は'+answer+'円'
+   :'ブッブー 正解は'+answer+'円（'+Math.abs(v-answer)+'円'+(v>answer?'多い':'少ない')+'）';
   $('msg').className='bad';
   beep(220,.3,0,'sawtooth');
  }
@@ -195,13 +263,14 @@ function pick(v,btn){
  later(()=>{
   if(state!=='PLAYING')return;
   if(q>=TOTAL)finish();else question();
- },1100);
+ },1000);
 }
 function rankOf(){
  if(correct===TOTAL)return'PERFECT！';
- if(correct>=8)return'レジの達人';
- if(correct>=6)return'店番見習い';
- if(correct>=4)return'おつかい上手';
+ if(score>=1500)return'店主級';
+ if(score>=1100)return'常連客';
+ if(score>=750)return'店番見習い';
+ if(score>=450)return'おつかい上手';
  return'そろばん練習中';
 }
 function finish(){
@@ -218,7 +287,7 @@ function finish(){
  }else{
   beep(660,.15);beep(880,.2,.12);
  }
- $('guide').textContent='';
+ $('guide').textContent='';$('event').textContent='';
  draw();
  later(()=>showResult(isBest,perfect),perfect?1600:700);
 }
@@ -233,7 +302,7 @@ function showResult(isBest,perfect){
  const p=document.createElement('p');
  const why=perfect?'全問正解！PERFECT達成'
   :correct+'/'+TOTAL+'問正解。あと'+(TOTAL-correct)+'問で満点だった';
- p.textContent=[why,'自己ベスト：'+best()+'点'+(perfects()?'／PERFECT '+perfects()+'回':'')].join('　');
+ p.textContent=[why,'最大'+maxCombo+'コンボ','自己ベスト：'+best()+'点'+(perfects()?'／PERFECT '+perfects()+'回':'')].join('　');
  const btn=document.createElement('button');btn.className='start';btn.type='button';btn.textContent='もう1回 ▶';
  btn.onclick=start;
  o.append(d,line,p,btn);
@@ -254,7 +323,7 @@ document.addEventListener('keydown',e=>{
 });
 const SITE_URL='https://digilog-jp.com/games/no013.html';
 function shareText(){
- return best()?'『駄菓子屋レジ暗算』自己ベスト'+best()+'点！全問正解でPERFECT #デジログ':'『駄菓子屋レジ暗算』合計金額を暗算 #デジログ';
+ return best()?'『駄菓子屋レジ暗算』自己ベスト'+best()+'点！ニアミス4択を制覇せよ #デジログ':'『駄菓子屋レジ暗算』制限時間内に暗算 #デジログ';
 }
 function updateShare(){
  $('shareX').href='https://twitter.com/intent/tweet?text='+encodeURIComponent(shareText())+'&url='+encodeURIComponent(SITE_URL);
