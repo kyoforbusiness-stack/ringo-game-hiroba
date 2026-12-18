@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<!-- デジログ共通土台テンプレート（Phase 0 / 2026-12-18確定）
+  使い方: このファイルをコピーしてゲーム固有部分だけ差し替える。公開一覧には載せない。
+  共通基準:
+  - 状態遷移 TITLE -> PLAYING -> RESULT。リトライは変数初期化のみ、RAF多重起動禁止
+  - 入力 Pointer Events 統一、touch-action:none / user-select:none、長押しメニュー抑止
+  - 時間 deltaTime 制御（60Hz/120Hz差を排除）
+  - 音 WebAudio、初回操作で resume、ミュート切替あり
+  - localStorage キー digilog_best_NNN、必ず try-catch
+  - シェア navigator.share 優先、X intent / コピーへフォールバック、rel=noopener
+  - セキュリティ7項目: 外部スクリプトなし / 通信なし / 秘密なし / 入力表示はtextContent /
+    localStorageに機密なし / 外部リンクnoopener / 素材条件確認
+  - 完了基準: 初見3秒で操作 / 1プレイ10〜40秒 / 失敗理由が分かる /
+    もう1回即リトライ完全初期化 / スマホ・PC両対応 / コンソールエラー0
+-->
+<html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>タイトル｜デジログ</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;font-family:"Hiragino Maru Gothic ProN","M PLUS Rounded 1c",sans-serif;background:#1b2a4a;color:#fff;text-align:center;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+#wrap{max-width:480px;margin:0 auto;padding:10px}
+h1{font-size:22px;margin:8px 0}
+#hud{display:flex;justify-content:space-around;background:#fff;color:#333;border:3px ridge #c9a227;padding:6px;font-weight:900;font-size:14px;white-space:nowrap}
+#hud span{display:block;font-size:20px}
+#stage{position:relative;height:62vh;min-height:380px;background:linear-gradient(#aee3ff,#e8f7ff);border:4px ridge #8a6d3b;overflow:hidden;touch-action:none;margin-top:8px}
+#overlay{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;background:rgba(255,251,232,.92);color:#333;padding:16px;z-index:5}
+button{font:inherit;font-weight:900;cursor:pointer}
+.start{font-size:22px;padding:12px 34px;background:#ff7043;color:#fff;border:4px outset #ffab91;border-radius:10px}
+.start:active{border-style:inset}
+.foot{margin:12px 0;font-size:14px}.foot a{color:#b7ccff;margin:0 8px}
+#mute{position:absolute;top:6px;right:6px;z-index:6;background:#fff;border:2px outset #ccc;border-radius:8px;padding:4px 10px}
+</style></head><body><div id="wrap">
+<h1>No.000 タイトル</h1>
+<div id="hud"><div>スコア<span id="score">0</span></div><div>ベスト<span id="best">0</span></div></div>
+<div id="stage"><button id="mute" type="button">🔊</button>
+<div id="overlay"><h2>タイトル</h2><p>遊び方を1行で。</p><button class="start" id="startBtn" type="button">▶ スタート</button></div>
+</div>
+<div class="foot"><a href="../index.html">🏠 デジログ トップ</a><a id="shareX" target="_blank" rel="noopener">𝕏でシェア</a><button id="shareCopy" type="button">リンクをコピー</button></div>
+</div>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const lsGet=(k,f)=>{try{return localStorage.getItem(k)??f}catch(e){return f}};
+const lsSet=(k,v)=>{try{localStorage.setItem(k,String(v))}catch(e){}};
+let state='TITLE',score=0,best=+lsGet('digilog_best_000',0)||0,raf=null,lastT=0,muted=false,audio=null;
+$('best').textContent=best;
+function beep(f,d=.08,type='square',v=.05){if(muted)return;try{audio=audio||new(window.AudioContext||window.webkitAudioContext)();if(audio.state==='suspended')audio.resume();const o=audio.createOscillator(),g=audio.createGain();o.type=type;o.frequency.value=f;g.gain.value=v;o.connect(g).connect(audio.destination);o.start();g.gain.exponentialRampToValueAtTime(.0001,audio.currentTime+d);o.stop(audio.currentTime+d)}catch(e){}}
+$('mute').onclick=e=>{e.stopPropagation();muted=!muted;$('mute').textContent=muted?'🔇':'🔊'};
+function setOverlay(html){const o=$('overlay');o.textContent='';o.style.display=html?'flex':'none';if(html)o.innerHTML=html}
+function start(){if(raf)cancelAnimationFrame(raf);state='PLAYING';score=0;$('score').textContent=0;setOverlay('');lastT=performance.now();raf=requestAnimationFrame(loop)}
+function loop(t){if(state!=='PLAYING')return;const dt=Math.min(.05,(t-lastT)/1000);lastT=t;update(dt);raf=requestAnimationFrame(loop)}
+function update(dt){/* ゲーム固有 */}
+function finish(){state='RESULT';if(raf)cancelAnimationFrame(raf);raf=null;if(score>best){best=score;lsSet('digilog_best_000',best);$('best').textContent=best}
+ setOverlay('<h2>結果</h2><p>'+score+'点</p><button class="start" id="retryBtn" type="button">もう1回</button>');
+ $('retryBtn').onclick=start;updateShare()}
+const SITE_URL='https://kyoforbusiness-stack.github.io/ringo-game-hiroba/games/no000.html';
+function updateShare(){const t=encodeURIComponent('デジログで遊んだよ！');$('shareX').href='https://twitter.com/intent/tweet?text='+t+'&url='+encodeURIComponent(SITE_URL)}
+updateShare();
+$('shareCopy').onclick=async()=>{try{await navigator.clipboard.writeText(SITE_URL);$('shareCopy').textContent='コピーしました！'}catch(e){prompt('コピーしてね',SITE_URL)}setTimeout(()=>$('shareCopy').textContent='リンクをコピー',2000)};
+$('startBtn').onclick=start;
+$('stage').addEventListener('pointerdown',e=>{if(state==='PLAYING'){/* 入力 */}});
+</script></body></html>
