@@ -3,9 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>アナログなデジタル｜無料フラッシュ風ミニゲーム集</title>
-<meta name="description" content="昔ながらの面白フラッシュ風ミニゲーム集「アナログなデジタル」。ブラウザでそのまま遊べる無料ゲームを少しずつ増やしていきます。第一弾は反射ゲーム「リンゴ仕分け」。">
-<meta property="og:title" content="アナログなデジタル｜無料フラッシュ風ミニゲーム集">
+<title>デジアナ｜無料フラッシュ風ミニゲーム集</title>
+<meta name="description" content="昔ながらの面白フラッシュ風ミニゲーム集「デジアナ」。ブラウザでそのまま遊べる無料ゲームを少しずつ増やしていきます。第一弾は反射ゲーム「リンゴ仕分け」。">
+<meta property="og:title" content="デジアナ｜無料フラッシュ風ミニゲーム集">
 <meta property="og:description" content="昔ながらの面白フラッシュ風ミニゲーム集。第一弾「リンゴ仕分け」でハイスコアを目指そう！">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://kyoforbusiness-stack.github.io/ringo-game-hiroba/">
@@ -78,9 +78,9 @@
 <body>
 <div class="wrap">
 <div class="board">
-  <div class="marquee"><span>★☆★ ようこそ「アナログなデジタル」へ！ 昔ながらの面白フラッシュ風ミニゲーム集です。ブックマークよろしくね！ ★☆★</span></div>
+  <div class="marquee"><span>★☆★ ようこそ「デジアナ」へ！ 昔ながらの面白フラッシュ風ミニゲーム集です。ブックマークよろしくね！ ★☆★</span></div>
   <header>
-    <h1>アナログなデジタル</h1>
+    <h1>デジアナ</h1>
     <p class="sub">～ 昔ながらの面白フラッシュ風・無料ミニゲーム集 ～</p>
     <div class="counter" id="counter">000001</div>
     <div style="font-size:12px;margin-top:4px">あなたは <span id="counterNum">1</span> 人目の訪問者です（この端末での回数）</div>
@@ -149,6 +149,7 @@
     <div class="game"><div class="icon">🔴</div><b>No.004 光るボタン記憶</b><span>4色サイモン記憶</span><br><a href="games/no004.html">▶ あそぶ</a></div>
     <div class="game"><div class="icon">⚔️</div><b>No.005 居合抜き・合図を待て</b><span>反射神経五人抜き</span><br><a href="games/no005.html">▶ あそぶ</a></div>
     <div class="game"><div class="icon">🪙</div><b>No.006 10円玉はじき</b><span>駄菓子屋の新幹線ゲーム</span><br><a href="games/no006.html">▶ あそぶ</a></div>
+    <div class="game"><div class="icon">🐠</div><b>No.007 ポイ破れ寸前・金魚すくい</b><span>ゆっくり丁寧にすくえ</span><br><a href="games/no007.html">▶ あそぶ</a></div>
     <div class="game soon"><div class="icon">🚧</div><b>次のゲーム</b><span>鋭意制作中…</span></div>
   </div>
 
@@ -156,17 +157,18 @@
   <table>
     <tr><th style="width:120px">日付</th><th>内容</th></tr>
     <tr><td>2026/12/18</td><td>「リンゴ仕分け」を改良。時間経過で落下速度とスピードレベルが上がるようになりました。</td></tr>
+    <tr><td>2026/12/18</td><td>サイト名を「デジアナ」に変更。ゲームNo.007「ポイ破れ寸前・金魚すくい」公開。</td></tr>
     <tr><td>2026/12/18</td><td>ゲームNo.006「10円玉はじき」公開。</td></tr>
     <tr><td>2026/12/18</td><td>ゲームNo.005「居合抜き・合図を待て」公開。</td></tr>
     <tr><td>2026/12/18</td><td>ゲームNo.004「光るボタン記憶」公開。</td></tr>
     <tr><td>2026/12/18</td><td>ゲームNo.003「ぴったり10秒」公開。</td></tr>
     <tr><td>2026/12/18</td><td>ゲームNo.002「殴る前に止めろ！」公開。</td></tr>
-    <tr><td>2026/12/18</td><td>サイト名を「アナログなデジタル」に変更。面白フラッシュ風デザイン、ハイスコア表示、SNSシェアボタンを追加。</td></tr>
+    <tr><td>2026/12/18</td><td>サイト名を「デジアナ」に変更。面白フラッシュ風デザイン、ハイスコア表示、SNSシェアボタンを追加。</td></tr>
     <tr><td>2026/12/17</td><td>「リンゴ仕分け」公開。</td></tr>
   </table>
 </div>
 <footer>
-  アナログなデジタル ｜ 無料ミニゲーム集<br>
+  デジアナ ｜ 無料ミニゲーム集<br>
   リンクフリーです。相互リンク募集中（準備中）<br>
   ※ハイスコアと訪問回数はこの端末の中だけに保存されます。個人情報は集めていません。
 </footer>
@@ -223,8 +225,8 @@ renderRanks();
 let lastScore=null;
 function shareText(){
   return lastScore===null
-    ? '昔ながらの面白フラッシュ風ミニゲーム集「アナログなデジタル」で遊んでるよ！'
-    : `「アナログなデジタル」のリンゴ仕分けで ${lastScore} 点とった！挑戦してみて！`;
+    ? '昔ながらの面白フラッシュ風ミニゲーム集「デジアナ」で遊んでるよ！'
+    : `「デジアナ」のリンゴ仕分けで ${lastScore} 点とった！挑戦してみて！`;
 }
 function updateShare(){
   const t=encodeURIComponent(shareText()),u=encodeURIComponent(SITE_URL);
