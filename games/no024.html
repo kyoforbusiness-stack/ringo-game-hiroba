@@ -86,7 +86,7 @@ const lsSet=(k,v)=>{try{localStorage.setItem(k,String(v))}catch(e){}};
 // 合計誤差1.0%以内=職人、0.2%以内=PERFECT。ベストは合計誤差の最小値。
 const QUESTS=[2,3,4];
 const MIN_PIECE=8; // 各片の最小幅%
-let state='TITLE',stage=0,cuts=[],sel=0,totalErr=0,stageErrs=[],timers=[],muted=false,audio=null,dragging=false;
+let state='TITLE',stage=0,cuts=[],sel=0,totalErr=0,stageErrs=[],timers=[],muted=false,audio=null,dragging=false,dragId=null;
 const best=()=>{const v=parseFloat(lsGet('no024_best',''));return isNaN(v)?null:v};
 const perfectTotal=()=>parseInt(lsGet('no024_perfects','0'),10)||0;
 const fmt=v=>v.toFixed(2)+'%';
@@ -143,7 +143,7 @@ function moveCut(i,v){
 }
 function reset(){
  clearTimers();
- state='TITLE';stage=0;cuts=[];sel=0;totalErr=0;stageErrs=[];dragging=false;
+ state='TITLE';stage=0;cuts=[];sel=0;totalErr=0;stageErrs=[];dragging=false;dragId=null;
  $('msg').textContent='';$('msg').className='';
  $('stage').classList.remove('perfect');$('banner').classList.remove('show');
  setControls(false);drawHud();
@@ -250,20 +250,20 @@ function posPercent(e){
  return (e.clientX-r.left)/r.width*100;
 }
 $('bar').addEventListener('pointerdown',e=>{
- if(state!=='PLAYING')return;
+ if(state!=='PLAYING'||dragging)return; // 多重タップで掴んだ線を奪わせない
  e.preventDefault();
  const pos=posPercent(e);
  let nearest=0,bd=1e9;
  cuts.forEach((c,i)=>{const d=Math.abs(c-pos);if(d<bd){bd=d;nearest=i}});
- sel=nearest;dragging=true;
+ sel=nearest;dragging=true;dragId=e.pointerId;
  try{$('bar').setPointerCapture(e.pointerId)}catch(err){}
  moveCut(sel,pos);beep(700,.04);
 });
 $('bar').addEventListener('pointermove',e=>{
- if(state!=='PLAYING'||!dragging)return;
+ if(state!=='PLAYING'||!dragging||e.pointerId!==dragId)return;
  moveCut(sel,posPercent(e));
 });
-const endDrag=()=>{dragging=false};
+const endDrag=e=>{if(e.pointerId!==dragId)return;dragging=false;dragId=null};
 $('bar').addEventListener('pointerup',endDrag);
 $('bar').addEventListener('pointercancel',endDrag);
 $('leftBtn').onclick=()=>{if(state==='PLAYING'){moveCut(sel,cuts[sel]-0.2);beep(620,.04)}};

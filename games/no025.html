@@ -56,6 +56,28 @@ button{font:inherit;font-weight:900;cursor:pointer}
 #pressBtn{flex:2.2;font-size:24px;background:#e63946!important;color:#fff;border-color:#ff8fa3!important;border-radius:999px!important;box-shadow:0 6px 0 #8f1d2c}
 #pressBtn:active{transform:translateY(4px);box-shadow:0 2px 0 #8f1d2c}
 .foot{margin:12px 0;font-size:14px}.foot a{color:#b7f4d8;margin:0 8px}
+/* 低い画面(360x640/390x844)でもタイトル/結果のボタンがステージ内に収まるよう圧縮 */
+@media (max-height:900px){
+#wrap{padding:6px 10px}
+h1{font-size:18px;margin:4px 0;white-space:nowrap}
+#hud{padding:4px 2px;font-size:12px}
+#hud span{font-size:16px}
+#stage{height:min(56vh,calc(100vh - 205px));height:min(56dvh,calc(100dvh - 205px));min-height:330px;margin-top:6px}
+#chart{font-size:12px;padding:6px 8px;top:3%}
+#scopeWrap{top:24%;height:36%}
+#msg{font-size:14px;min-height:40px;bottom:5px}
+#overlay{padding:10px}
+#overlay h2{font-size:21px;margin:2px 0}
+#overlay p{font-size:13px;line-height:1.5;margin:4px 0}
+.warn{font-size:12px;padding:5px 8px}
+.subbtn{font-size:14px;padding:7px 14px;margin-top:5px}
+.start{font-size:19px;padding:9px 30px;margin-top:5px}
+.dist{font-size:clamp(28px,8vw,40px)}
+#controls{margin-top:6px}
+#controls button{padding:10px 0}
+#modeBtn{font-size:13px;white-space:nowrap}
+#pressBtn{font-size:21px}
+}
 </style><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8757344984407172" crossorigin="anonymous"></script>
 </head><body><div id="wrap">
 <h1>🩺 No.025 保健室の聴力テスト</h1>
@@ -124,6 +146,10 @@ function setMode(m){
  mode=m;
  $('modeLabel').textContent=mode==='scope'?'OSCILLOSCOPE MODE':'AUDIO MODE';
  $('modeBtn').textContent=mode==='scope'?'👂 音で聞く':'📈 オシロスコープ';
+ // 信号中に切り替えたら、切替先の提示方法に合わせる(音が鳴らない/鳴り続ける不整合防止)
+ if(state==='PLAYING'&&phase==='signal'){
+  if(mode==='audio')playSignalTone(LEVELS[round]);else stopSignalTone();
+ }
 }
 $('modeBtn').onclick=()=>{setMode(mode==='audio'?'scope':'audio');beep(760,.05)};
 // オシロスコープ描画: 砂嵐ノイズ+（scopeモードで信号中だけ）微かなサイン波

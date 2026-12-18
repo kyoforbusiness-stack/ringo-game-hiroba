@@ -51,6 +51,25 @@ button{font:inherit;font-weight:900;cursor:pointer}
 #keypad .wide{font-size:18px}
 #keypad .enter{background:#2e9e4f;color:#fff;border-color:#7ed491}
 .foot{margin:12px 0;font-size:14px}.foot a{color:#b9e7b9;margin:0 8px}
+/* 低い画面(360x640/390x844)でもキーパッド全段とスタートがスクロールなしで収まるよう圧縮 */
+@media (max-height:900px){
+#wrap{padding:6px 10px}
+h1{font-size:clamp(15px,4.6vw,17px);margin:4px 0;white-space:nowrap}
+#hud{padding:4px 2px;font-size:12px}
+#hud span{font-size:16px}
+#stage{height:min(44vh,calc(100vh - 395px));height:min(44dvh,calc(100dvh - 395px));min-height:205px;margin-top:6px}
+#flashNum{font-size:clamp(52px,18vw,96px)}
+#msg{font-size:14px;min-height:24px;bottom:5px}
+#overlay{padding:10px}
+#overlay h2{font-size:21px;margin:2px 0}
+#overlay p{font-size:13px;line-height:1.5;margin:4px 0}
+.start{font-size:19px;padding:9px 30px;margin-top:5px}
+.dist{font-size:clamp(28px,8vw,40px)}
+#answerBox{font-size:26px;min-height:44px;padding:4px;margin-top:6px}
+#keypad{gap:6px;margin-top:6px}
+#keypad button{font-size:20px;padding:9px 0}
+#keypad .wide{font-size:16px}
+}
 </style><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8757344984407172" crossorigin="anonymous"></script>
 </head><body><div id="wrap">
 <h1>📺 No.023 ブラウン管・0.01秒フラッシュ</h1>

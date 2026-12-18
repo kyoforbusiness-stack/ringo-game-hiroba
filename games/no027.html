@@ -43,6 +43,14 @@ button{font:inherit;font-weight:900;cursor:pointer}
 @keyframes pop{0%{transform:scale(.2) rotate(-8deg)}60%{transform:scale(1.3) rotate(3deg)}100%{transform:scale(1)}}
 #mute{position:absolute;top:6px;right:6px;z-index:21;background:#fff;border:2px outset #ccc;border-radius:8px;padding:4px 10px}
 .foot{margin:12px 0;font-size:14px}.foot a{color:#cdd6ff;margin:0 8px}
+/* 低い画面でタイトル/結果のボタンがステージ内に収まるよう圧縮 */
+@media (max-height:760px){
+#overlay{padding:10px}
+#overlay h2{font-size:23px;margin:2px 0}
+#overlay p{font-size:14px;line-height:1.55;margin:5px 0}
+.start{font-size:20px;padding:10px 30px;margin-top:5px}
+.dist{font-size:clamp(30px,8.5vw,44px)}
+}
 </style><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8757344984407172" crossorigin="anonymous"></script>
 </head><body><div id="wrap">
 <h1>🌙 No.027 夜中のふすま・そーっと開閉</h1>
@@ -146,7 +154,7 @@ function draw(){
  else if(noise>55){ctx.fillStyle='#ffd166';ctx.fillText('ん…？',bx+bw*.42,by+Math.sin(t*6)*2)}
  else{ctx.fillStyle='#cdd6ff';const zz='Z'+'z'.repeat(1+Math.floor(t%3));ctx.fillText(zz,bx+bw*.42,by-Math.sin(t*2)*3)}
  // 騒音メーター（上部）
- const mx=W*.30,my=H*.035,mw=W*.64,mh=14;
+ const mx=W*.30,my=H*.035,mw=W*.52,mh=14; // 右端はミュートボタンと重ならない幅
  ctx.fillStyle='rgba(255,255,255,.18)';ctx.fillRect(mx,my,mw,mh);
  const nc=noise<40?'#7ee787':noise<75?'#ffd166':'#ff5d5d';
  ctx.fillStyle=nc;ctx.fillRect(mx,my,mw*Math.min(1,noise/100),mh);
@@ -234,7 +242,7 @@ function stagePos(e){
 }
 $('stage').addEventListener('pointerdown',e=>{
  if(e.target.closest('#mute'))return;
- if(state!=='PLAYING')return;
+ if(state!=='PLAYING'||drag)return; // 多重タップでドラッグを奪わせない
  e.preventDefault();
  try{$('stage').setPointerCapture(e.pointerId)}catch(err){}
  const p=stagePos(e);
@@ -283,7 +291,7 @@ function clear(){
  $('msg').textContent='開け切った！ '+clearTime.toFixed(1)+'秒／騒音ピーク'+Math.round(peak);
  $('msg').className='good';
  beep(784,.15,0,'sine',.05);beep(1046,.2,.12,'sine',.05);
- finish(true,score+'点','クリアタイム '+clearTime.toFixed(1)+'秒／騒音ピーク '+Math.round(peak)+(peak<=PERFECT_PEAK?'。騒音ほぼゼロのPERFECT！':'')+' 自己ベスト：'+best()+'点');
+ finish(true,score+'点','クリアタイム '+clearTime.toFixed(1)+'秒／騒音ピーク '+Math.round(peak)+(peak<=PERFECT_PEAK?'。騒音ほぼゼロのPERFECT！':'')+' 自己ベスト：'+Math.max(best(),score)+'点');
 }
 function fail(kind){
  let reason,detail;
@@ -322,6 +330,7 @@ document.addEventListener('keydown',e=>{
   if(state!=='PLAYING'){e.preventDefault();const b=$('overlay').querySelector('.start');if(b&&$('overlay').style.display!=='none')b.click()}
  }
 });
+window.addEventListener('blur',()=>{keys={};drag=null}); // 押しっぱなし暴走防止
 document.addEventListener('keyup',e=>{
  if(e.code==='ArrowRight'||e.code==='ArrowLeft')keys[e.code]=false;
  if(!e.shiftKey)keys.Shift=false;

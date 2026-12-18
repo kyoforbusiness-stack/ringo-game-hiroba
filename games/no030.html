@@ -42,6 +42,7 @@ button{font:inherit;font-weight:900;cursor:pointer}
 #banner .big{font-size:48px;font-weight:900;color:#fff;text-shadow:0 3px 0 #b87600,0 0 30px #ffdd44;animation:pop .6s}
 @keyframes pop{0%{transform:scale(.2) rotate(-8deg)}60%{transform:scale(1.3) rotate(3deg)}100%{transform:scale(1)}}
 #mute{position:absolute;top:6px;right:6px;z-index:21;background:#fff;border:2px outset #ccc;border-radius:8px;padding:4px 10px}
+@media(max-width:380px){#overlay{padding:10px}#overlay h2{font-size:20px}#overlay p{font-size:14px;line-height:1.45;margin:4px 0}.start{font-size:20px;padding:10px 28px}.dist{font-size:34px}}
 .foot{margin:12px 0;font-size:14px}.foot a{color:#d4e0ff;margin:0 8px}
 </style><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8757344984407172" crossorigin="anonymous"></script>
 </head><body><div id="wrap">
@@ -67,7 +68,9 @@ const lsSet=(k,v)=>{try{localStorage.setItem(k,String(v))}catch(e){}};
 // 振り返り中（0.9〜1.4秒）に速度3超で動いていたらアウト。制限30秒、12秒以内ゴールでPERFECT。
 const GAME_TIME=30,PERFECT_TIME=12,MAX_SPEED=22,ACCEL=60,FRICTION=45,OUT_SPEED=3;
 const PHRASE='だるまさんがころんだ';
-let state='TITLE',timeLeft=GAME_TIME,pos=0,speed=0,holding=false,muted=false,audio=null;
+let state='TITLE',timeLeft=GAME_TIME,pos=0,speed=0,holding=false,spaceHeld=false,muted=false,audio=null;
+const pointers=new Set();
+function updateHolding(){holding=spaceHeld||pointers.size>0}
 let phase='chant',phaseT=0,chantDur=3,turnDur=1.1,charsShown=0,score=0,clearTime=0,stepAt=0;
 let raf=null,lastT=0,timers=[];
 const best=()=>parseInt(lsGet('no030_best','0'),10)||0;
@@ -114,7 +117,7 @@ function draw(){
  const turned=phase==='turned'&&state!=='TITLE';
  const warn=state==='PLAYING'&&phase==='chant'&&phaseT/chantDur>.78;
  const twitch=warn?Math.sin(performance.now()/28)*3:0;
- const ox=W*.90,oy=ey-6;
+ const ox=W*.87,oy=ey-6;
  ctx.save();ctx.translate(ox+twitch,oy);
  // 体
  ctx.fillStyle='#3a4a8c';ctx.beginPath();ctx.roundRect(-26,-78,52,78,14);ctx.fill();
@@ -181,7 +184,7 @@ function newChant(){
 }
 function loop(t){
  if(state!=='PLAYING')return;
- const dt=Math.min(.05,(t-lastT)/1000);lastT=t;
+ const dt=Math.max(0,Math.min(.05,(t-lastT)/1000));lastT=t;
  timeLeft-=dt;
  // 移動（慣性）
  if(holding)speed=Math.min(MAX_SPEED,speed+ACCEL*dt);
@@ -221,7 +224,7 @@ function loop(t){
 function reset(){
  clearTimers();
  if(raf)cancelAnimationFrame(raf);raf=null;
- state='TITLE';timeLeft=GAME_TIME;pos=0;speed=0;holding=false;score=0;clearTime=0;
+ state='TITLE';timeLeft=GAME_TIME;pos=0;speed=0;holding=false;spaceHeld=false;pointers.clear();score=0;clearTime=0;
  newChant();
  $('msg').textContent='';$('msg').className='';
  $('stage').classList.remove('perfect');$('banner').classList.remove('show');
@@ -257,12 +260,14 @@ $('stage').addEventListener('pointerdown',e=>{
  if(state!=='PLAYING')return;
  e.preventDefault();
  try{$('stage').setPointerCapture(e.pointerId)}catch(err){}
- holding=true;
+ pointers.add(e.pointerId);updateHolding();
 });
-function release(){holding=false}
+function release(e){pointers.delete(e.pointerId);updateHolding()}
 $('stage').addEventListener('pointerup',release);
 $('stage').addEventListener('pointercancel',release);
-$('stage').addEventListener('pointerleave',release);
+function releaseInputs(){pointers.clear();spaceHeld=false;updateHolding()}
+window.addEventListener('blur',releaseInputs);
+document.addEventListener('visibilitychange',()=>{if(document.hidden)releaseInputs()});
 function rankOf(cleared){
  if(cleared&&clearTime<=PERFECT_TIME)return'PERFECT！縁側の忍者';
  if(cleared&&clearTime<=20)return'ピタッと止まれる名人';
@@ -270,7 +275,7 @@ function rankOf(cleared){
  return'鬼に見つかった…';
 }
 function finish(cleared,headline,detail){
- state='RESULT';clearTimers();holding=false;
+ state='RESULT';clearTimers();holding=false;spaceHeld=false;pointers.clear();
  if(raf)cancelAnimationFrame(raf);raf=null;
  const perfect=cleared&&clearTime<=PERFECT_TIME;
  let isBest=false;
@@ -324,7 +329,7 @@ document.addEventListener('keydown',e=>{
  if(e.code==='Space'){
   e.preventDefault();
   if(e.repeat)return;
-  if(state==='PLAYING'){holding=true;return}
+  if(state==='PLAYING'){spaceHeld=true;updateHolding();return}
   const b=$('overlay').querySelector('.start');
   if(b&&$('overlay').style.display!=='none')b.click();
  }
@@ -333,7 +338,7 @@ document.addEventListener('keydown',e=>{
   if(b&&$('overlay').style.display!=='none')b.click();
  }
 });
-document.addEventListener('keyup',e=>{if(e.code==='Space')holding=false});
+document.addEventListener('keyup',e=>{if(e.code==='Space'){spaceHeld=false;updateHolding()}});
 const SITE_URL='https://digilog-jp.com/games/no030.html';
 function shareText(){return '『だるまさんがころんだ・縁側版』自己ベスト'+best()+'点！鬼に見つからずタッチできる？ #デジログ'}
 function updateShare(){
