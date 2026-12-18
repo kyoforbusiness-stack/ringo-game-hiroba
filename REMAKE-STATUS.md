@@ -16,7 +16,8 @@
 | 002 | 殴る前に止めろ！ | 完成（リメイク済み・公開待ち） | パイロット2本目 |
 | 003 | ぴったり10秒 | 完成（リメイク済み・公開待ち） | 共通土台に統一 |
 | 004 | 光るボタン記憶 | 完成（リメイク済み・公開待ち） | 共通土台に統一 |
-| 005〜022 | 各ゲーム | 保留（順番待ち） | 次はNo.005。原則番号順、深刻な不具合が見つかれば優先 |
+| 005 | 居合抜き・合図を待て | 完成（リメイク済み・公開待ち） | 共通土台に統一 |
+| 006〜022 | 各ゲーム | 保留（順番待ち） | 次はNo.006。原則番号順、深刻な不具合が見つかれば優先 |
 
 ## Phase 0 共通土台
 - games/_template.html を作成（公開一覧には載せない）
@@ -52,7 +53,14 @@
 - タイマーは全て管理してリセット時に解除（旧: 放置タイマーが次プレイに残る可能性）
 - テスト: Playwrightスマホ/PC、ベスト継承、1〜2手クリア、第3手で誤入力→失敗理由表示、もう1回→完全初期化→再クリア、ミュート、JSエラー0、横はみ出しなし
 
+## No.005 リメイク内容
+- 共通土台に統一: TITLE→PLAYING→RESULT、HUD（相手／前回／自己ベスト）、ミュート、Spaceキー対応、シェア（X/LINE/コピー、noopener）
+- 結果はオーバーレイ表示＋「もう1回」ボタン（旧: 結果画面タップで即再開始し誤タップしやすかった）
+- 失敗理由を明示（フライング／遅い）。相手ごとに制限時間700→500msを新設し、超えると斬られて敗北（旧: 遅くても無限に待てた）
+- ベスト記録キー no005_best は引き継ぎ。タイマーは全て管理してリセット時に解除
+- テスト: Playwrightスマホ/PC、ベスト継承、フライング→理由表示、もう1回→完全初期化、5人抜き→PERFECT・平均/最速表示、合図放置→遅い敗北、ミュート、JSエラー0、横はみ出しなし
+
 ## 公開待ち（ブラウザ作業）
-- GitHub main へアップロード: games/no001.html、games/no002.html、games/no003.html、games/no004.html、games/_template.html、index.html、games.json、REMAKE-PLAN.md、REMAKE-STATUS.md
-- 公開URL確認: https://kyoforbusiness-stack.github.io/ringo-game-hiroba/games/no001.html ／ no002.html ／ no003.html ／ no004.html
-- 管理Space（ringoshi-fen-ke）に No.001〜004完成／005〜022保留（次No.005）を反映
+- GitHub main へアップロード: games/no001.html、games/no002.html、games/no003.html、games/no004.html、games/no005.html、games/_template.html、index.html、games.json、REMAKE-PLAN.md、REMAKE-STATUS.md
+- 公開URL確認: https://kyoforbusiness-stack.github.io/ringo-game-hiroba/games/no001.html ／ no002.html ／ no003.html ／ no004.html ／ no005.html
+- 管理Space（ringoshi-fen-ke）に No.001〜005完成／006〜022保留（次No.006）を反映
