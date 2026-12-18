@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="ja"><head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-D11VPDPCDN"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-D11VPDPCDN');
+</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>ブラウン管・0.01秒フラッシュ｜デジログ No.023</title>
+<meta name="description" content="真っ暗なブラウン管に一瞬だけ焼き付く数字を残像で読み取る瞬間視ゲーム。最後は1フレーム表示、読み切ればPERFECT！">
+<meta property="og:title" content="ブラウン管・0.01秒フラッシュ｜デジログ">
+<meta property="og:description" content="一瞬だけ光る数字を残像で読め。最終段階は1フレーム表示！">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://digilog-jp.com/games/no023.html">
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;font-family:"Hiragino Maru Gothic ProN","M PLUS Rounded 1c",sans-serif;background:linear-gradient(#101410,#232b23);color:#dff5df;text-align:center;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+#wrap{max-width:480px;margin:0 auto;padding:10px}
+h1{font-size:21px;margin:8px 0}
+#hud{display:flex;justify-content:space-around;background:#182218;color:#b9e7b9;border:3px ridge #4a6b4a;padding:6px 2px;font-weight:900;font-size:13px;white-space:nowrap}
+#hud span{display:block;font-size:19px;color:#8dff8d;font-family:monospace}
+#stage{position:relative;height:44vh;min-height:300px;border:6px ridge #3a4a3a;border-radius:26px;overflow:hidden;margin-top:8px;background:radial-gradient(ellipse at center,#1c2b1c 0%,#060a06 78%);box-shadow:inset 0 0 60px #000}
+#stage:before{content:'';position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(0,0,0,.28) 0 2px,transparent 2px 4px);pointer-events:none;z-index:3}
+#stage.perfect{box-shadow:inset 0 0 0 4px #ffe26a,0 0 34px #ffd447}
+#flashNum{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:monospace;font-weight:900;font-size:clamp(64px,20vw,110px);letter-spacing:.08em;color:#baffc0;text-shadow:0 0 6px #4dff6a,0 0 26px #2ee65a,0 0 60px #17b843;opacity:0;z-index:2}
+#msg{position:absolute;left:0;right:0;bottom:8px;min-height:30px;font-size:17px;font-weight:900;color:#eaffea;text-align:center;text-shadow:0 2px 4px #000;z-index:5;padding:0 10px}
+#msg.good{color:#9dff9d}#msg.bad{color:#ffb3b3}
+#overlay{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;background:rgba(8,14,8,.95);color:#dff5df;padding:16px;z-index:20}
+#overlay h2{margin:4px 0;font-size:26px}
+#overlay p{line-height:1.7;margin:8px 0}
+button{font:inherit;font-weight:900;cursor:pointer}
+.start{font-size:22px;padding:12px 34px;background:#2e9e4f;color:#fff;border:4px outset #7ed491;border-radius:10px;margin-top:8px}
+.start:active{border-style:inset}
+.dist{font-size:clamp(32px,8.5vw,48px);font-weight:900;color:#8dff8d;line-height:1.15;text-shadow:2px 2px 0 #14532d}
+.rank{display:inline-block;margin-top:6px;padding:3px 14px;background:#ffe600;color:#111;border:3px solid #111;border-radius:999px;font-weight:900}
+.rank.newbest{background:#ff2e4c;color:#fff;margin-left:6px}
+#banner{position:absolute;inset:0;display:none;align-items:center;justify-content:center;flex-direction:column;background:radial-gradient(circle,rgba(255,238,150,.78),rgba(255,145,0,.22));z-index:15;pointer-events:none;color:#3a2200}
+#banner.show{display:flex}
+#banner .big{font-size:48px;font-weight:900;color:#fff;text-shadow:0 3px 0 #b87600,0 0 30px #ffdd44;animation:pop .6s}
+@keyframes pop{0%{transform:scale(.2) rotate(-8deg)}60%{transform:scale(1.3) rotate(3deg)}100%{transform:scale(1)}}
+#mute{position:absolute;top:6px;right:6px;z-index:21;background:#fff;border:2px outset #ccc;border-radius:8px;padding:4px 10px}
+#answerBox{margin-top:10px;background:#0a120a;border:3px ridge #4a6b4a;border-radius:10px;padding:8px;font-family:monospace;font-size:34px;letter-spacing:.3em;color:#8dff8d;min-height:58px}
+#keypad{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
+#keypad button{font-size:24px;padding:14px 0;background:#243524;color:#dff5df;border:3px outset #4a6b4a;border-radius:10px}
+#keypad button:active{border-style:inset}
+#keypad button:disabled{opacity:.35;cursor:default}
+#keypad .wide{font-size:18px}
+#keypad .enter{background:#2e9e4f;color:#fff;border-color:#7ed491}
+.foot{margin:12px 0;font-size:14px}.foot a{color:#b9e7b9;margin:0 8px}
+</style><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8757344984407172" crossorigin="anonymous"></script>
+</head><body><div id="wrap">
+<h1>📺 No.023 ブラウン管・0.01秒フラッシュ</h1>
+<div id="hud"><div>レベル<span id="level">1</span></div><div>正解<span id="score">0</span></div><div>ミス<span id="lives">0/3</span></div><div>自己ベスト<span id="best">0</span></div></div>
+<div id="stage">
+<div id="flashNum"></div>
+<div id="msg"></div>
+<button id="mute" type="button" aria-label="音のオンオフ">🔊</button>
+<div id="banner"><div class="big">PERFECT！</div><b id="bannerSub">1フレームを読み切った！</b></div>
+<div id="overlay"></div>
+</div>
+<div id="answerBox">＿</div>
+<div id="keypad"></div>
+<section class="game-guide" style="max-width:480px;margin:14px auto 4px;padding:12px 14px;background:rgba(255,251,232,.95);color:#333;border:3px ridge #c9a227;text-align:left;line-height:1.75;font-size:14px"><h2 style="font-size:17px;margin:0 0 6px">遊び方とコツ</h2><p style="margin:0">真っ暗なブラウン管に一瞬だけ数字が焼き付きます。残像で読み取って、テンキーで入力してください。正解するごとに桁数が増え、表示時間は短くなります。最終段階は1フレーム（約0.016秒）表示で、読み切ればPERFECTです。ミス3回で終了。画面の真ん中をぼんやり見て、数字の形をそのまま覚えるのがコツです。</p></section>
+<div class="foot"><a href="https://digilog-jp.com/">🏠 デジログ トップ</a><a id="shareX" target="_blank" rel="noopener">𝕏でシェア</a><a id="shareLine" target="_blank" rel="noopener">LINE</a><button id="shareCopy" type="button">リンクをコピー</button></div>
+</div>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const lsGet=(k,f)=>{try{return localStorage.getItem(k)??f}catch(e){return f}};
+const lsSet=(k,v)=>{try{localStorage.setItem(k,String(v))}catch(e){}};
+// 全17段階。桁数アップ＆表示時間短縮、最終は1フレーム（約16ms）。ミス3回で終了。
+// 表示はrequestAnimationFrameのフレーム数で制御し、1フレーム表示を保証する。
+const LEVELS=[
+ {d:1,ms:800},{d:1,ms:400},
+ {d:2,ms:600},{d:2,ms:300},{d:2,ms:150},
+ {d:3,ms:500},{d:3,ms:250},{d:3,ms:120},{d:3,ms:60},
+ {d:4,ms:300},{d:4,ms:150},{d:4,ms:80},{d:4,ms:33},
+ {d:5,ms:200},{d:5,ms:100},{d:5,ms:50},{d:5,ms:16}];
+const MAX_MISS=3;
+let state='TITLE',level=0,score=0,misses=0,answer='',input='',timers=[],muted=false,audio=null;
+const best=()=>parseInt(lsGet('no023_best','0'),10)||0;
+const perfectTotal=()=>parseInt(lsGet('no023_perfects','0'),10)||0;
+function beep(f,d=.1,delay=0,type='square'){if(muted)return;try{audio=audio||new(window.AudioContext||window.webkitAudioContext)();if(audio.state==='suspended')audio.resume();const o=audio.createOscillator(),g=audio.createGain(),t=audio.currentTime+delay;o.type=type;o.frequency.value=f;g.gain.setValueAtTime(.12,t);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g).connect(audio.destination);o.start(t);o.stop(t+d)}catch(e){}}
+$('mute').onclick=e=>{e.stopPropagation();muted=!muted;$('mute').textContent=muted?'🔇':'🔊'};
+function later(fn,ms){timers.push(setTimeout(fn,ms))}
+function clearTimers(){timers.forEach(clearTimeout);timers=[]}
+function drawHud(){
+ $('level').textContent=Math.min(level+1,LEVELS.length)+'/'+LEVELS.length;
+ $('score').textContent=score;
+ $('lives').textContent=misses+'/'+MAX_MISS;
+ $('best').textContent=best();
+}
+function drawInput(){
+ $('answerBox').textContent=input?input.split('').join(' '):'＿';
+}
+function setKeypadEnabled(on){
+ document.querySelectorAll('#keypad button').forEach(b=>b.disabled=!on);
+}
+function buildKeypad(){
+ const kp=$('keypad');kp.textContent='';
+ ['1','2','3','4','5','6','7','8','9','けす','0','こたえる'].forEach(k=>{
+  const b=document.createElement('button');b.type='button';b.textContent=k;
+  if(k==='けす')b.className='wide';
+  if(k==='こたえる')b.className='wide enter';
+  b.onclick=()=>pressKey(k);
+  kp.appendChild(b);
+ });
+}
+function pressKey(k){
+ if(state!=='INPUT')return;
+ const digits=LEVELS[level].d;
+ if(k==='けす'){input=input.slice(0,-1);beep(440,.05)}
+ else if(k==='こたえる'){submit();return}
+ else if(input.length<digits){input+=k;beep(660+Number(k)*40,.05)}
+ drawInput();
+ if(input.length===digits)later(submit,180); // 桁が揃ったら自動判定
+}
+function reset(){
+ clearTimers();
+ state='TITLE';level=0;score=0;misses=0;answer='';input='';
+ $('flashNum').style.opacity='0';$('flashNum').textContent='';
+ $('msg').textContent='';$('msg').className='';
+ $('stage').classList.remove('perfect');$('banner').classList.remove('show');
+ drawHud();drawInput();setKeypadEnabled(false);
+}
+function showTitle(){
+ reset();
+ const o=$('overlay');o.textContent='';o.style.display='flex';
+ const h=document.createElement('h2');h.textContent='0.01秒フラッシュ';
+ const p=document.createElement('p');
+ p.append('真っ暗な画面に一瞬だけ数字が光る。',document.createElement('br'),
+  '残像で読み取ってテンキーで入力！',document.createElement('br'),
+  '正解ごとに桁数アップ＆表示が短くなる。',document.createElement('br'),
+  '最終段階は1フレーム表示。ミス3回で終了。');
+ const pb=document.createElement('p');
+ pb.textContent='自己ベスト：'+best()+'問正解'+(perfectTotal()?'／PERFECT通算 '+perfectTotal()+'回':'');
+ const btn=document.createElement('button');btn.className='start';btn.type='button';btn.textContent='▶ スタート';
+ btn.onclick=start;
+ o.append(h,p,pb,btn);
+}
+function start(){
+ reset();
+ $('overlay').style.display='none';
+ beep(880,.06);
+ nextQuestion();
+}
+function nextQuestion(){
+ state='WAIT';input='';drawInput();setKeypadEnabled(false);drawHud();
+ const lv=LEVELS[level];
+ $('msg').textContent='レベル'+(level+1)+'：'+lv.d+'桁／表示 約'+lv.ms+'ms…よく見て';
+ $('msg').className='';
+ later(flash,900+Math.random()*700);
+}
+function flash(){
+ if(state!=='WAIT')return;
+ state='FLASH';
+ const lv=LEVELS[level];
+ answer='';
+ for(let i=0;i<lv.d;i++)answer+=Math.floor(Math.random()*10);
+ const el=$('flashNum');
+ el.textContent=answer;
+ el.style.opacity='1';
+ beep(1568,.08);
+ const frames=Math.max(1,Math.round(lv.ms/16.7));
+ let shown=0;
+ const tick=()=>{
+  shown++;
+  if(shown>=frames){
+   el.style.opacity='0';
+   state='INPUT';input='';drawInput();setKeypadEnabled(true);
+   $('msg').textContent='何が見えた？テンキーで入力！';
+   $('msg').className='';
+   return;
+  }
+  requestAnimationFrame(tick);
+ };
+ requestAnimationFrame(tick);
+}
+function submit(){
+ if(state!=='INPUT'||input.length!==LEVELS[level].d)return;
+ state='JUDGE';setKeypadEnabled(false);
+ const lv=LEVELS[level];
+ if(input===answer){
+  score++;beep(1318,.12);
+  if(level===LEVELS.length-1){finish(true);return}
+  $('msg').textContent='正解！「'+answer+'」表示 約'+lv.ms+'msを読み切った';
+  $('msg').className='good';
+  level++;drawHud();
+  later(nextQuestion,800);
+ }else{
+  misses++;beep(180,.18,0,'sawtooth');
+  $('msg').textContent='はずれ…正解は「'+answer+'」あなたの答え「'+input+'」（ミス'+misses+'/'+MAX_MISS+'）';
+  $('msg').className='bad';
+  drawHud();
+  if(misses>=MAX_MISS)later(()=>finish(false),1400);
+  else later(nextQuestion,1400);
+ }
+}
+function rankOf(){
+ if(score>=LEVELS.length)return'残像の達人PERFECT';
+ if(score>=13)return'瞬間視の名手';
+ if(score>=9)return'なかなかの動体視力';
+ if(score>=5)return'ブラウン管世代';
+ return'まだまだこれから';
+}
+function finish(perfect){
+ state='RESULT';clearTimers();setKeypadEnabled(false);
+ let isBest=false;
+ if(score>best()){isBest=true;lsSet('no023_best',score)}
+ if(perfect){
+  lsSet('no023_perfects',perfectTotal()+1);
+  $('stage').classList.add('perfect');$('banner').classList.add('show');
+  [523,659,784,1046,1318].forEach((f,j)=>beep(f,.25,j*.09));
+ }
+ drawHud();
+ const reached=LEVELS[Math.min(level,LEVELS.length-1)];
+ const reason=perfect
+  ?'最終段階5桁・1フレーム表示を読み切った！'
+  :'ミス3回で終了。到達レベル'+(level+1)+'（'+reached.d+'桁／表示 約'+reached.ms+'ms）';
+ $('msg').textContent=reason;
+ $('msg').className=perfect?'good':'bad';
+ later(()=>{
+  $('banner').classList.remove('show');$('stage').classList.remove('perfect');
+  showResult(score+'問正解',rankOf(),isBest,
+   reason+'／自己ベスト：'+best()+'問正解');
+ },perfect?1600:600);
+}
+function showResult(headline,rank,isBest,detail){
+ const o=$('overlay');o.textContent='';o.style.display='flex';
+ const d=document.createElement('div');d.className='dist';
+ d.textContent=headline;
+ const line=document.createElement('div');
+ const rk=document.createElement('span');rk.className='rank';
+ rk.textContent=rank;
+ line.appendChild(rk);
+ if(isBest){const nb=document.createElement('span');nb.className='rank newbest';nb.textContent='NEW BEST!';line.appendChild(nb)}
+ const p=document.createElement('p');
+ p.textContent=detail;
+ const btn=document.createElement('button');btn.className='start';btn.type='button';btn.textContent='もう1回 ▶';
+ btn.onclick=start;
+ o.append(d,line,p,btn);
+ updateShare();
+}
+document.addEventListener('keydown',e=>{
+ if(e.repeat)return;
+ if(state==='INPUT'){
+  if(/^[0-9]$/.test(e.key))pressKey(e.key);
+  else if(e.key==='Backspace'){e.preventDefault();pressKey('けす')}
+  else if(e.key==='Enter')pressKey('こたえる');
+ }else if(e.code==='Space'||e.key==='Enter'){
+  e.preventDefault();
+  const b=$('overlay').querySelector('.start');if(b&&$('overlay').style.display!=='none')b.click();
+ }
+});
+const SITE_URL='https://digilog-jp.com/games/no023.html';
+function shareText(){
+ return '『ブラウン管・0.01秒フラッシュ』自己ベスト'+best()+'問正解！一瞬の数字、読める？ #デジログ';
+}
+function updateShare(){
+ $('shareX').href='https://twitter.com/intent/tweet?text='+encodeURIComponent(shareText())+'&url='+encodeURIComponent(SITE_URL);
+ $('shareLine').href='https://line.me/R/msg/text/?'+encodeURIComponent(shareText()+'\n'+SITE_URL);
+}
+updateShare();
+$('shareCopy').onclick=async()=>{try{await navigator.clipboard.writeText(shareText()+' '+SITE_URL);$('shareCopy').textContent='コピーしました！'}catch(e){prompt('コピーしてね',SITE_URL)}setTimeout(()=>$('shareCopy').textContent='リンクをコピー',2000)};
+buildKeypad();
+showTitle();
+</script></body></html>
