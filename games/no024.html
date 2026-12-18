@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="ja"><head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-D11VPDPCDN"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-D11VPDPCDN');
+</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>ようかん・ぴったり等分カット｜デジログ No.024</title>
+<meta name="description" content="棒ようかんを目測だけで均等に切り分けるゲーム。2等分→3等分→4等分、誤差合計1%以内で職人の腕前！">
+<meta property="og:title" content="ようかん・ぴったり等分カット｜デジログ">
+<meta property="og:description" content="目測だけでぴったり等分に切れる？誤差1%以内で職人！">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://digilog-jp.com/games/no024.html">
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;font-family:"Hiragino Maru Gothic ProN","M PLUS Rounded 1c",sans-serif;background:linear-gradient(#2b1d12,#45301d);color:#f7ead2;text-align:center;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+#wrap{max-width:480px;margin:0 auto;padding:10px}
+h1{font-size:21px;margin:8px 0}
+#hud{display:flex;justify-content:space-around;background:#fff8ec;color:#4a2f18;border:3px ridge #c9a227;padding:6px 2px;font-weight:900;font-size:13px;white-space:nowrap}
+#hud span{display:block;font-size:19px;color:#8a4b12}
+#stage{position:relative;height:46vh;min-height:320px;border:6px ridge #8a6d3b;border-radius:18px;overflow:hidden;margin-top:8px;background:repeating-linear-gradient(90deg,#caa06a 0 46px,#bd9257 46px 92px);box-shadow:inset 0 0 40px rgba(80,45,10,.55);touch-action:none}
+#stage.perfect{box-shadow:inset 0 0 0 4px #ffe26a,0 0 34px #ffd447}
+#plate{position:absolute;left:4%;right:4%;top:34%;height:34%;background:radial-gradient(ellipse at center,#fffdf4 0%,#efe3c8 70%,#d9c69c 100%);border-radius:50%;box-shadow:0 8px 18px rgba(60,35,5,.45)}
+#bar{position:absolute;left:8%;right:8%;top:42%;height:17%;cursor:ew-resize}
+.piece{position:absolute;top:0;height:100%;background:linear-gradient(#8a4a2b,#5f2d16 55%,#4a2110);border-radius:6px;box-shadow:inset 0 6px 8px rgba(255,220,180,.35),inset 0 -8px 10px rgba(0,0,0,.45),0 4px 6px rgba(60,35,5,.4);overflow:hidden}
+.piece:before{content:'';position:absolute;inset:12% 4%;background-image:radial-gradient(circle at 20% 40%,#e8c98a 0 5px,transparent 6px),radial-gradient(circle at 55% 65%,#e8c98a 0 4px,transparent 5px),radial-gradient(circle at 82% 35%,#e8c98a 0 5px,transparent 6px);opacity:.85}
+.piece .plabel{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);font-weight:900;font-size:15px;color:#ffe9c4;text-shadow:0 1px 3px #000;display:none}
+#bar.cut .piece .plabel{display:block}
+.cutline{position:absolute;top:-26%;height:152%;width:0;border-left:3px dashed rgba(255,255,255,.85);transform:translateX(-1px);pointer-events:none;z-index:4}
+.cutline.sel{border-left:4px dashed #ff3b30}
+.cutline .knife{position:absolute;top:-30px;left:-14px;font-size:26px;transform:rotate(90deg);display:none}
+.cutline.sel .knife{display:block}
+#msg{position:absolute;left:0;right:0;bottom:6px;min-height:52px;font-size:15px;font-weight:900;color:#fff8ec;text-align:center;text-shadow:0 2px 4px rgba(40,20,0,.8);z-index:5;padding:0 10px;line-height:1.5}
+#msg.good{color:#c8ffb0}#msg.bad{color:#ffd2b0}
+#overlay{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;background:rgba(43,29,18,.95);color:#f7ead2;padding:16px;z-index:20}
+#overlay h2{margin:4px 0;font-size:26px}
+#overlay p{line-height:1.7;margin:8px 0}
+button{font:inherit;font-weight:900;cursor:pointer}
+.start{font-size:22px;padding:12px 34px;background:#c96a1e;color:#fff;border:4px outset #eda15c;border-radius:10px;margin-top:8px}
+.start:active{border-style:inset}
+.dist{font-size:clamp(30px,8vw,44px);font-weight:900;color:#ffd98a;line-height:1.15;text-shadow:2px 2px 0 #6b3d0d}
+.rank{display:inline-block;margin-top:6px;padding:3px 14px;background:#ffe600;color:#111;border:3px solid #111;border-radius:999px;font-weight:900}
+.rank.newbest{background:#ff2e4c;color:#fff;margin-left:6px}
+#banner{position:absolute;inset:0;display:none;align-items:center;justify-content:center;flex-direction:column;background:radial-gradient(circle,rgba(255,238,150,.78),rgba(255,145,0,.22));z-index:15;pointer-events:none;color:#3a2200}
+#banner.show{display:flex}
+#banner .big{font-size:48px;font-weight:900;color:#fff;text-shadow:0 3px 0 #b87600,0 0 30px #ffdd44;animation:pop .6s}
+@keyframes pop{0%{transform:scale(.2) rotate(-8deg)}60%{transform:scale(1.3) rotate(3deg)}100%{transform:scale(1)}}
+#mute{position:absolute;top:6px;right:6px;z-index:21;background:#fff;border:2px outset #ccc;border-radius:8px;padding:4px 10px}
+#controls{display:flex;gap:8px;margin-top:10px}
+#controls button{flex:1;font-size:18px;padding:14px 0;background:#5a3d22;color:#f7ead2;border:3px outset #8a6d3b;border-radius:10px}
+#controls button:active{border-style:inset}
+#controls button:disabled{opacity:.35;cursor:default}
+#controls #cutBtn{flex:2;background:#c96a1e;color:#fff;border-color:#eda15c;font-size:21px}
+.foot{margin:12px 0;font-size:14px}.foot a{color:#f0d9ae;margin:0 8px}
+</style><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8757344984407172" crossorigin="anonymous"></script>
+</head><body><div id="wrap">
+<h1>🍮 No.024 ようかん・ぴったり等分カット</h1>
+<div id="hud"><div>お題<span id="quest">2等分</span></div><div>誤差合計<span id="err">0.00%</span></div><div>自己ベスト<span id="best">—</span></div></div>
+<div id="stage">
+<div id="plate"></div>
+<div id="bar"></div>
+<div id="msg"></div>
+<button id="mute" type="button" aria-label="音のオンオフ">🔊</button>
+<div id="banner"><div class="big">PERFECT！</div><b id="bannerSub">職人の目測！</b></div>
+<div id="overlay"></div>
+</div>
+<div id="controls">
+<button id="leftBtn" type="button">◀ 微調整</button>
+<button id="cutBtn" type="button">🔪 切る！</button>
+<button id="rightBtn" type="button">微調整 ▶</button>
+</div>
+<section class="game-guide" style="max-width:480px;margin:14px auto 4px;padding:12px 14px;background:rgba(255,251,232,.95);color:#333;border:3px ridge #c9a227;text-align:left;line-height:1.75;font-size:14px"><h2 style="font-size:17px;margin:0 0 6px">遊び方とコツ</h2><p style="margin:0">棒ようかんを目測だけで均等に切り分けます。カット線をドラッグで動かし（タップで一番近い線がそこへ移動、◀▶で微調整）、「切る！」を押してください。お題は2等分→3等分→4等分の3ステージ。各切れ端が理想からどれだけズレたかの合計が誤差で、3ステージ合計1.0%以内なら「職人」、0.2%以内でPERFECTです。指で隠れる時は線を少しずらしてから微調整ボタンで寄せるのがコツです。</p></section>
+<div class="foot"><a href="https://digilog-jp.com/">🏠 デジログ トップ</a><a id="shareX" target="_blank" rel="noopener">𝕏でシェア</a><a id="shareLine" target="_blank" rel="noopener">LINE</a><button id="shareCopy" type="button">リンクをコピー</button></div>
+</div>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const lsGet=(k,f)=>{try{return localStorage.getItem(k)??f}catch(e){return f}};
+const lsSet=(k,v)=>{try{localStorage.setItem(k,String(v))}catch(e){}};
+// 2→3→4等分の3ステージ。ステージ誤差=Σ|各片%−理想%|÷2（切り位置ズレの合計%）。
+// 合計誤差1.0%以内=職人、0.2%以内=PERFECT。ベストは合計誤差の最小値。
+const QUESTS=[2,3,4];
+const MIN_PIECE=8; // 各片の最小幅%
+let state='TITLE',stage=0,cuts=[],sel=0,totalErr=0,stageErrs=[],timers=[],muted=false,audio=null,dragging=false;
+const best=()=>{const v=parseFloat(lsGet('no024_best',''));return isNaN(v)?null:v};
+const perfectTotal=()=>parseInt(lsGet('no024_perfects','0'),10)||0;
+const fmt=v=>v.toFixed(2)+'%';
+function beep(f,d=.1,delay=0,type='square'){if(muted)return;try{audio=audio||new(window.AudioContext||window.webkitAudioContext)();if(audio.state==='suspended')audio.resume();const o=audio.createOscillator(),g=audio.createGain(),t=audio.currentTime+delay;o.type=type;o.frequency.value=f;g.gain.setValueAtTime(.12,t);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g).connect(audio.destination);o.start(t);o.stop(t+d)}catch(e){}}
+$('mute').onclick=e=>{e.stopPropagation();muted=!muted;$('mute').textContent=muted?'🔇':'🔊'};
+function later(fn,ms){timers.push(setTimeout(fn,ms))}
+function clearTimers(){timers.forEach(clearTimeout);timers=[]}
+function drawHud(){
+ $('quest').textContent=QUESTS[Math.min(stage,QUESTS.length-1)]+'等分（'+Math.min(stage+1,QUESTS.length)+'/'+QUESTS.length+'）';
+ $('err').textContent=fmt(totalErr);
+ $('best').textContent=best()===null?'—':fmt(best());
+}
+function setControls(on){
+ $('cutBtn').disabled=!on;$('leftBtn').disabled=!on;$('rightBtn').disabled=!on;
+}
+function piecesOf(){
+ const pts=[0,...cuts,100],out=[];
+ for(let i=0;i<pts.length-1;i++)out.push(pts[i+1]-pts[i]);
+ return out;
+}
+function drawBar(cutDone){
+ const bar=$('bar');bar.textContent='';
+ bar.classList.toggle('cut',!!cutDone);
+ const pieces=piecesOf(),gap=cutDone?1.2:0;
+ let x=0;
+ pieces.forEach((w,i)=>{
+  const d=document.createElement('div');d.className='piece';
+  const shrink=cutDone?gap:0;
+  d.style.left=(x+shrink/2)+'%';
+  d.style.width=Math.max(1,w-shrink)+'%';
+  const lab=document.createElement('div');lab.className='plabel';
+  lab.textContent=w.toFixed(1)+'%';
+  d.appendChild(lab);
+  bar.appendChild(d);
+  x+=w;
+ });
+ if(!cutDone)cuts.forEach((c,i)=>{
+  const line=document.createElement('div');
+  line.className='cutline'+(i===sel?' sel':'');
+  line.style.left=c+'%';
+  const knife=document.createElement('div');knife.className='knife';knife.textContent='🔪';
+  line.appendChild(knife);
+  bar.appendChild(line);
+ });
+}
+function clampCut(i,v){
+ const lo=(i===0?0:cuts[i-1])+MIN_PIECE;
+ const hi=(i===cuts.length-1?100:cuts[i+1])-MIN_PIECE;
+ return Math.min(hi,Math.max(lo,v));
+}
+function moveCut(i,v){
+ cuts[i]=clampCut(i,v);
+ drawBar(false);
+}
+function reset(){
+ clearTimers();
+ state='TITLE';stage=0;cuts=[];sel=0;totalErr=0;stageErrs=[];dragging=false;
+ $('msg').textContent='';$('msg').className='';
+ $('stage').classList.remove('perfect');$('banner').classList.remove('show');
+ setControls(false);drawHud();
+}
+function showTitle(){
+ reset();
+ setupStage();
+ const o=$('overlay');o.textContent='';o.style.display='flex';
+ const h=document.createElement('h2');h.textContent='ぴったり等分カット';
+ const p=document.createElement('p');
+ p.append('棒ようかんを目測だけで均等に切ろう。',document.createElement('br'),
+  'カット線をドラッグして「切る！」',document.createElement('br'),
+  '2等分→3等分→4等分。誤差合計1%以内で職人！');
+ const pb=document.createElement('p');
+ pb.textContent='自己ベスト：'+(best()===null?'まだなし':('誤差 '+fmt(best())))+(perfectTotal()?'／PERFECT通算 '+perfectTotal()+'回':'');
+ const btn=document.createElement('button');btn.className='start';btn.type='button';btn.textContent='▶ スタート';
+ btn.onclick=start;
+ o.append(h,p,pb,btn);
+}
+function start(){
+ reset();
+ $('overlay').style.display='none';
+ beep(880,.06);
+ setupStage();
+ state='PLAYING';setControls(true);
+}
+function setupStage(){
+ const n=QUESTS[stage];
+ cuts=[];
+ for(let i=1;i<n;i++){
+  const ideal=100*i/n;
+  cuts.push(ideal+(Math.random()*12-6)); // 理想から±6%ずらして開始
+ }
+ cuts.sort((a,b)=>a-b);
+ for(let i=0;i<cuts.length;i++)cuts[i]=clampCut(i,cuts[i]);
+ sel=0;
+ drawBar(false);drawHud();
+ $('msg').textContent='お題：'+n+'等分。線をドラッグして、ぴったり均等だと思う所で切ろう';
+ $('msg').className='';
+}
+function cut(){
+ if(state!=='PLAYING')return;
+ state='JUDGE';setControls(false);
+ beep(300,.08,0,'sawtooth');beep(1200,.12,.07);
+ const n=QUESTS[stage],ideal=100/n,pieces=piecesOf();
+ const devs=pieces.map(w=>w-ideal);
+ const err=devs.reduce((s,d)=>s+Math.abs(d),0)/2;
+ stageErrs.push(err);totalErr+=err;
+ drawBar(true);drawHud();
+ const detail=pieces.map((w,i)=>(i+1)+'番目 '+w.toFixed(1)+'%（理想'+ideal.toFixed(1)+'%より'+(devs[i]>=0?'+':'')+devs[i].toFixed(1)+'%）').join('／');
+ $('msg').textContent='誤差 '+fmt(err)+'。'+detail;
+ $('msg').className=err<=0.34?'good':'bad';
+ later(()=>{
+  if(stage>=QUESTS.length-1)finish();
+  else{stage++;setupStage();state='PLAYING';setControls(true)}
+ },2600);
+}
+function rankOf(){
+ if(totalErr<=0.2)return'PERFECT！職人中の職人';
+ if(totalErr<=1.0)return'職人の腕前';
+ if(totalErr<=2.5)return'なかなかの目測';
+ if(totalErr<=5)return'まずまずの切り分け';
+ return'おおらかな切り分け';
+}
+function finish(){
+ state='RESULT';clearTimers();setControls(false);
+ const perfect=totalErr<=0.2;
+ let isBest=false;
+ if(best()===null||totalErr<best()){isBest=true;lsSet('no024_best',totalErr.toFixed(4))}
+ if(perfect){
+  lsSet('no024_perfects',perfectTotal()+1);
+  $('stage').classList.add('perfect');$('banner').classList.add('show');
+  [523,659,784,1046,1318].forEach((f,j)=>beep(f,.25,j*.09));
+ }
+ drawHud();
+ const detail='2等分 誤差'+fmt(stageErrs[0])+'／3等分 誤差'+fmt(stageErrs[1])+'／4等分 誤差'+fmt(stageErrs[2])+
+  '。自己ベスト：誤差 '+fmt(best())+(perfect?'。合計0.2%以内のPERFECT！':totalErr<=1?'。合計1%以内の職人！':'');
+ $('msg').textContent='合計誤差 '+fmt(totalErr)+'。'+rankOf();
+ $('msg').className=totalErr<=1?'good':'bad';
+ later(()=>{
+  $('banner').classList.remove('show');$('stage').classList.remove('perfect');
+  showResult('合計誤差 '+fmt(totalErr),rankOf(),isBest,detail);
+ },perfect?1700:700);
+}
+function showResult(headline,rank,isBest,detail){
+ const o=$('overlay');o.textContent='';o.style.display='flex';
+ const d=document.createElement('div');d.className='dist';
+ d.textContent=headline;
+ const line=document.createElement('div');
+ const rk=document.createElement('span');rk.className='rank';
+ rk.textContent=rank;
+ line.appendChild(rk);
+ if(isBest){const nb=document.createElement('span');nb.className='rank newbest';nb.textContent='NEW BEST!';line.appendChild(nb)}
+ const p=document.createElement('p');
+ p.textContent=detail;
+ const btn=document.createElement('button');btn.className='start';btn.type='button';btn.textContent='もう1回 ▶';
+ btn.onclick=start;
+ o.append(d,line,p,btn);
+ updateShare();
+}
+// 入力: ようかん上をドラッグ。近い線を掴み、タップ位置へ一番近い線が移動する。
+function posPercent(e){
+ const r=$('bar').getBoundingClientRect();
+ return (e.clientX-r.left)/r.width*100;
+}
+$('bar').addEventListener('pointerdown',e=>{
+ if(state!=='PLAYING')return;
+ e.preventDefault();
+ const pos=posPercent(e);
+ let nearest=0,bd=1e9;
+ cuts.forEach((c,i)=>{const d=Math.abs(c-pos);if(d<bd){bd=d;nearest=i}});
+ sel=nearest;dragging=true;
+ try{$('bar').setPointerCapture(e.pointerId)}catch(err){}
+ moveCut(sel,pos);beep(700,.04);
+});
+$('bar').addEventListener('pointermove',e=>{
+ if(state!=='PLAYING'||!dragging)return;
+ moveCut(sel,posPercent(e));
+});
+const endDrag=()=>{dragging=false};
+$('bar').addEventListener('pointerup',endDrag);
+$('bar').addEventListener('pointercancel',endDrag);
+$('leftBtn').onclick=()=>{if(state==='PLAYING'){moveCut(sel,cuts[sel]-0.2);beep(620,.04)}};
+$('rightBtn').onclick=()=>{if(state==='PLAYING'){moveCut(sel,cuts[sel]+0.2);beep(740,.04)}};
+$('cutBtn').onclick=cut;
+document.addEventListener('keydown',e=>{
+ if(e.repeat&&e.key!=='ArrowLeft'&&e.key!=='ArrowRight')return;
+ if(state==='PLAYING'){
+  if(e.key==='ArrowLeft'){e.preventDefault();moveCut(sel,cuts[sel]-0.2)}
+  else if(e.key==='ArrowRight'){e.preventDefault();moveCut(sel,cuts[sel]+0.2)}
+  else if(/^[1-9]$/.test(e.key)&&Number(e.key)<=cuts.length){sel=Number(e.key)-1;drawBar(false)}
+  else if(e.key==='Enter'||e.code==='Space'){e.preventDefault();cut()}
+ }else if(e.code==='Space'||e.key==='Enter'){
+  e.preventDefault();
+  const b=$('overlay').querySelector('.start');if(b&&$('overlay').style.display!=='none')b.click();
+ }
+});
+const SITE_URL='https://digilog-jp.com/games/no024.html';
+function shareText(){
+ return '『ようかん・ぴったり等分カット』自己ベスト誤差'+(best()===null?'—':fmt(best()))+'！目測で均等に切れる？ #デジログ';
+}
+function updateShare(){
+ $('shareX').href='https://twitter.com/intent/tweet?text='+encodeURIComponent(shareText())+'&url='+encodeURIComponent(SITE_URL);
+ $('shareLine').href='https://line.me/R/msg/text/?'+encodeURIComponent(shareText()+'\n'+SITE_URL);
+}
+updateShare();
+$('shareCopy').onclick=async()=>{try{await navigator.clipboard.writeText(shareText()+' '+SITE_URL);$('shareCopy').textContent='コピーしました！'}catch(e){prompt('コピーしてね',SITE_URL)}setTimeout(()=>$('shareCopy').textContent='リンクをコピー',2000)};
+showTitle();
+</script></body></html>
