@@ -1,74 +1,314 @@
-<!DOCTYPE html><html lang="ja"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><title>針の穴・イライラ棒 | デジログ No.019</title><style>
-*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none}html,body{margin:0;height:100dvh;overflow:hidden;background:linear-gradient(#0b0e14,#1a2436);color:#eef6ff;font-family:sans-serif;touch-action:none}
-.shell{height:100%;display:flex;flex-direction:column;align-items:center;padding:8px;gap:6px}
-.frame{flex:1;width:100%;max-width:460px;display:flex;flex-direction:column;border:3px solid #00f0ff;border-radius:10px;overflow:hidden;background:#101826}
-.title{padding:7px 10px;background:linear-gradient(#1a2c44,#0e1a2c);border-bottom:2px solid #00f0ff}.title small{color:#9adcff}.title h1{margin:0;font-size:17px}
-#hud{display:flex;justify-content:space-between;padding:6px 10px;background:#081020;font-size:13px}#hud b{color:#ffe36e;font-family:monospace;font-size:16px}
-#stage{flex:1;background:#0b0e14;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:12px}
-canvas{background:#0b0e14;border:2px solid #243a54;border-radius:10px;touch-action:none;max-width:100%}
-#msg{min-height:34px;font-size:21px;font-weight:900;color:#9adcff;text-align:center}
-footer{width:100%;max-width:460px;display:flex;gap:6px}footer a,footer button{flex:1;padding:9px 2px;text-align:center;border-radius:9px;border:1px solid #00f0ff;background:#0e1a2c;color:#fff;font-weight:800;text-decoration:none}
-#perfect{position:fixed;inset:0;display:none;align-items:center;justify-content:center;flex-direction:column;background:radial-gradient(circle,rgba(255,238,150,.85),rgba(255,145,0,.3));z-index:8;pointer-events:none;color:#3a2200}
-#perfect.show{display:flex}#perfect div{font-size:46px;font-weight:900;color:#fff;text-shadow:0 3px 0 #b87600,0 0 30px #ffdd44;animation:pop .6s}
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>針の穴・イライラ棒｜デジログ No.019</title>
+<meta name="description" content="壁に触れずにSTARTからGOALへ指を進めるイライラ棒。ミス3回で終了、ノーミスで通したらPERFECT！">
+<meta property="og:title" content="針の穴・イライラ棒｜デジログ">
+<meta property="og:description" content="針の穴・イライラ棒。手が震えたらビビーッ。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://kyoforbusiness-stack.github.io/ringo-game-hiroba/games/no019.html">
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;font-family:"Hiragino Maru Gothic ProN","M PLUS Rounded 1c",sans-serif;background:linear-gradient(#0b0e14,#1a2436);color:#eef6ff;text-align:center;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+#wrap{max-width:480px;margin:0 auto;padding:10px}
+h1{font-size:22px;margin:8px 0}
+#hud{display:flex;justify-content:space-around;background:#081020;color:#eef6ff;border:3px ridge #00f0ff;padding:6px 2px;font-weight:900;font-size:13px;white-space:nowrap}
+#hud span{display:block;font-size:19px;color:#ffe36e;font-family:monospace}
+#stage{position:relative;min-height:560px;border:4px ridge #00f0ff;overflow:hidden;touch-action:none;margin-top:8px;background:#0b0e14;color:#9adcff;display:flex;flex-direction:column;align-items:center}
+#stage.perfect{box-shadow:inset 0 0 0 4px #ffe26a,0 0 34px #ffd447}
+#stage.flash{box-shadow:inset 0 0 0 5px #ff2a55}
+#guide{position:relative;z-index:3;font-weight:900;font-size:clamp(17px,5vw,22px);padding:14px 64px 2px;min-height:48px}
+#barWrap{width:min(88%,380px);height:14px;background:#fff;border:2px solid #00f0ff;border-radius:999px;overflow:hidden;margin:4px 0 8px}
+#bar{height:100%;width:0;background:linear-gradient(90deg,#00f0ff,#00ff88);transition:width .12s}
+#cv{background:#0b0e14;border:2px solid #243a54;border-radius:10px;touch-action:none;width:min(88vw,340px);aspect-ratio:340/420;cursor:pointer}
+#msg{position:relative;z-index:3;min-height:42px;font-size:16px;font-weight:900;padding:8px 12px 12px;line-height:1.4}
+#msg.good{color:#00ff88}#msg.bad{color:#ff5a7a}
+#overlay{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;background:rgba(8,16,32,.94);color:#eef6ff;padding:16px;z-index:20}
+#overlay h2{margin:4px 0;font-size:27px}
+#overlay p{line-height:1.7;margin:8px 0}
+button{font:inherit;font-weight:900;cursor:pointer}
+.start{font-size:22px;padding:12px 34px;background:#ff7043;color:#fff;border:4px outset #ffab91;border-radius:10px;margin-top:8px}
+.start:active{border-style:inset}
+.dist{font-size:clamp(32px,8.5vw,48px);font-weight:900;color:#ffe36e;line-height:1.15;text-shadow:2px 2px 0 #8a6d00}
+.rank{display:inline-block;margin-top:6px;padding:3px 14px;background:#ffe600;color:#111;border:3px solid #111;border-radius:999px;font-weight:900}
+.rank.newbest{background:#ff2e4c;color:#fff;margin-left:6px}
+#banner{position:absolute;inset:0;display:none;align-items:center;justify-content:center;flex-direction:column;background:radial-gradient(circle,rgba(255,238,150,.78),rgba(255,145,0,.22));z-index:15;pointer-events:none;color:#3a2200}
+#banner.show{display:flex}
+#banner .big{font-size:48px;font-weight:900;color:#fff;text-shadow:0 3px 0 #b87600,0 0 30px #ffdd44;animation:pop .6s}
 @keyframes pop{0%{transform:scale(.2) rotate(-8deg)}60%{transform:scale(1.3) rotate(3deg)}100%{transform:scale(1)}}
-</style></head><body><div class="shell"><main class="frame">
-<header class="title"><small>デジログ No.019</small><h1>針の穴・イライラ棒</h1></header>
-<div id="hud"><span>タイム <b id="time">0.0</b>秒</span><span>ベスト <b id="best">--</b>秒</span></div>
-<section id="stage"><canvas id="cv" width="340" height="420"></canvas><div id="msg">STARTをタップして道を進め！</div></section></main>
-<footer><a href="../index.html">Home</a><button data-s="x">X</button><button data-s="line">LINE</button><button data-s="fb">FB</button><button data-s="copy">コピー</button></footer></div>
-<div id="perfect"><div>PERFECT！</div><b>一発クリア！針の穴を通した！</b></div>
+#mute{position:absolute;top:6px;right:6px;z-index:21;background:#fff;border:2px outset #ccc;border-radius:8px;padding:4px 10px}
+.foot{margin:12px 0;font-size:14px}.foot a{color:#9adcff;margin:0 8px}
+</style></head><body><div id="wrap">
+<h1>⚡ No.019 針の穴・イライラ棒</h1>
+<div id="hud"><div>タイム<span id="time">0.0秒</span></div><div>のこりミス<span id="hp">3</span></div><div>自己ベスト<span id="best">--秒</span></div></div>
+<div id="stage">
+<div id="guide">STARTを押さえて進め！</div>
+<div id="barWrap"><div id="bar"></div></div>
+<canvas id="cv" width="340" height="420" aria-label="イライラ棒のコース"></canvas>
+<div id="msg"></div>
+<button id="mute" type="button" aria-label="音のオンオフ">🔊</button>
+<div id="banner"><div class="big">PERFECT！</div><b>一発クリア！針の穴を通した！</b></div>
+<div id="overlay"></div>
+</div>
+<div class="foot"><a href="../index.html">🏠 デジログ トップ</a><a id="shareX" target="_blank" rel="noopener">𝕏でシェア</a><a id="shareLine" target="_blank" rel="noopener">LINE</a><button id="shareCopy" type="button">リンクをコピー</button></div>
+</div>
 <script>
-'use strict';const $=id=>document.getElementById(id),URL='https://kyoforbusiness-stack.github.io/ringo-game-hiroba/games/no019.html';
-const cv=$('cv'),ctx=cv.getContext('2d');
+'use strict';
+const $=id=>document.getElementById(id);
+const lsGet=(k,f)=>{try{return localStorage.getItem(k)??f}catch(e){return f}};
+const lsSet=(k,v)=>{try{localStorage.setItem(k,String(v))}catch(e){}};
+// STARTからGOALへ、道の中心線から15より離れたら壁に触れた扱いでミス（3回で終了）
+// ミスしたら直前の曲がり角（チェックポイント）から再開。ノーミスで通したらPERFECT
+// ベストはクリア秒（小さいほど良い）
+const W=340,H=420,WALL=15,GOAL_R=20,GRAB_R=42;
 const PATH=[[50,380],[50,260],[150,260],[150,150],[260,150],[260,60],[170,40]];
-let state='ready',startAt=0,raf=null,attempts=0,ac=null,player=[50,380];
-const get=()=>{try{const v=parseFloat(localStorage.getItem('no019_best'));return isNaN(v)?null:v}catch(e){return null}};
-const set=v=>{try{localStorage.setItem('no019_best',v)}catch(e){}};
-function tone(f,t=0,d=.1,type='square'){try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();const o=ac.createOscillator(),g=ac.createGain();o.type=type;o.frequency.value=f;g.gain.setValueAtTime(.12,ac.currentTime+t);g.gain.exponentialRampToValueAtTime(.0001,ac.currentTime+t+d);o.connect(g).connect(ac.destination);o.start(ac.currentTime+t);o.stop(ac.currentTime+t+d)}catch(e){}}
-function hud(){$('best').textContent=get()===null?'--':get().toFixed(1)}
-function draw(){ctx.clearRect(0,0,340,420);
-ctx.lineCap='round';ctx.lineJoin='round';
-ctx.beginPath();PATH.forEach((p,i)=>i?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1]));
-ctx.lineWidth=44;ctx.strokeStyle='#ff2a55';ctx.stroke();
-ctx.lineWidth=34;ctx.strokeStyle='#0b0e14';ctx.stroke();
-ctx.beginPath();ctx.arc(50,380,17,0,7);ctx.fillStyle='#00f0ff';ctx.fill();
-ctx.fillStyle='#001018';ctx.font='bold 10px sans-serif';ctx.textAlign='center';ctx.fillText('START',50,384);
-ctx.beginPath();ctx.arc(170,40,17,0,7);ctx.fillStyle='#00ff88';ctx.fill();
-ctx.fillStyle='#001018';ctx.fillText('GOAL',170,44);
-ctx.beginPath();ctx.arc(player[0],player[1],7,0,7);ctx.fillStyle='#fff';ctx.fill();
-ctx.lineWidth=3;ctx.strokeStyle='#00f0ff';ctx.stroke()}
-function distToPath(p){let best=1e9;
-for(let i=0;i<PATH.length-1;i++){const a=PATH[i],b=PATH[i+1];
-const dx=b[0]-a[0],dy=b[1]-a[1],L=dx*dx+dy*dy;
-let t=L?((p[0]-a[0])*dx+(p[1]-a[1])*dy)/L:0;t=Math.max(0,Math.min(1,t));
-best=Math.min(best,Math.hypot(p[0]-(a[0]+dx*t),p[1]-(a[1]+dy*t)))}
-return best}
-function loop(){if(state!=='play')return;
-$('time').textContent=((performance.now()-startAt)/1000).toFixed(1);
-raf=requestAnimationFrame(loop)}
-function over(text){state='over';cancelAnimationFrame(raf);tone(120,0,.4,'sawtooth');
-$('msg').textContent=text+' タップでもう一回'}
-function clear(){state='over';cancelAnimationFrame(raf);
-const t=Math.round((performance.now()-startAt)/100)/10,b=get(),rec=b===null||t<b;
-if(rec)set(t);hud();
-if(attempts===1&&t<=14){$('perfect').classList.add('show');[523,659,784,1046,1318].forEach((f,j)=>tone(f,j*.09,.25));
-setTimeout(()=>$('perfect').classList.remove('show'),2000)}
-$('msg').textContent='クリア！'+t.toFixed(1)+'秒'+(rec?' 記録更新！':'')+' タップでもう一回';attempts=0}
-function pos(e){const r=cv.getBoundingClientRect();
-return[(e.clientX-r.left)*340/r.width,(e.clientY-r.top)*420/r.height]}
-cv.addEventListener('pointerdown',e=>{e.preventDefault();const p=pos(e);
-if(state==='ready'||state==='over'){if(Math.hypot(p[0]-50,p[1]-380)<40){
-state='play';attempts++;startAt=performance.now();player=p;draw();loop();
-$('msg').textContent='壁に触れるな！';tone(880,0,.07)}return}
-move(e)});
-cv.addEventListener('pointermove',e=>{if(state==='play'&&e.buttons)move(e)});
-function move(e){const p=pos(e);player=p;draw();
-if(Math.hypot(p[0]-170,p[1]-40)<20){clear();return}
-if(distToPath(p)>15)over('ビビーッ！壁に触れた！')}
-document.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{const best=get();const text='『針の穴・イライラ棒』自己ベスト：'+(best===null?'--':best.toFixed(1))+'秒！｜デジログ No.019';
-if(b.dataset.s==='x')open('https://twitter.com/intent/tweet?text='+encodeURIComponent(text)+'&url='+encodeURIComponent(URL),'_blank','noopener');
-else if(b.dataset.s==='line')open('https://line.me/R/share?text='+encodeURIComponent(text+'\n'+URL),'_blank','noopener');
-else if(b.dataset.s==='fb')open('https://www.facebook.com/sharer/sharer.php?u='+encodeURIComponent(URL),'_blank','noopener');
-else navigator.clipboard&&navigator.clipboard.writeText(text+' '+URL)});
-draw();hud();
+const SEGS=[];let TOTAL=0;
+for(let i=0;i<PATH.length-1;i++){
+ const a=PATH[i],b=PATH[i+1],len=Math.hypot(b[0]-a[0],b[1]-a[1]);
+ SEGS.push({a,b,len,from:TOTAL});TOTAL+=len;
+}
+const cv=$('cv'),ctx=cv.getContext('2d');
+let state='TITLE',phase='wait',hp=3,misses=0,startAt=0,elapsed=0,raf=null;
+let player=PATH[0].slice(),respawn=PATH[0].slice(),checkpoint=0,maxArc=0,activePointer=null,locked=false;
+let timers=[],muted=false,audio=null;
+const best=()=>{const v=parseFloat(lsGet('no019_best',''));return isNaN(v)?null:v}; // 既存キー引き継ぎ（クリア秒）
+const perfects=()=>parseInt(lsGet('no019_perfects','0'),10)||0;
+function beep(f,d=.1,delay=0,type='square'){if(muted)return;try{audio=audio||new(window.AudioContext||window.webkitAudioContext)();if(audio.state==='suspended')audio.resume();const o=audio.createOscillator(),g=audio.createGain(),t=audio.currentTime+delay;o.type=type;o.frequency.value=f;g.gain.setValueAtTime(.12,t);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g).connect(audio.destination);o.start(t);o.stop(t+d)}catch(e){}}
+$('mute').addEventListener('pointerdown',e=>e.stopPropagation());
+$('mute').onclick=e=>{e.stopPropagation();muted=!muted;$('mute').textContent=muted?'🔇':'🔊'};
+function later(fn,ms){timers.push(setTimeout(fn,ms))}
+function clearTimers(){timers.forEach(clearTimeout);timers=[]}
+function progPct(){return Math.min(100,Math.floor(maxArc/TOTAL*100))}
+function drawHud(){
+ $('time').textContent=elapsed.toFixed(1)+'秒';
+ $('hp').textContent=hp;
+ $('best').textContent=best()===null?'--秒':best().toFixed(1)+'秒';
+ $('bar').style.width=progPct()+'%';
+}
+function draw(){
+ ctx.clearRect(0,0,W,H);
+ ctx.lineCap='round';ctx.lineJoin='round';
+ ctx.beginPath();PATH.forEach((p,i)=>i?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1]));
+ ctx.lineWidth=44;ctx.strokeStyle='#ff2a55';ctx.stroke();
+ ctx.lineWidth=34;ctx.strokeStyle='#0b0e14';ctx.stroke();
+ // チェックポイント（曲がり角）
+ PATH.forEach((p,i)=>{
+  if(i===0||i===PATH.length-1)return;
+  ctx.beginPath();ctx.arc(p[0],p[1],5,0,7);
+  ctx.fillStyle=i<=checkpoint?'#ffe36e':'#35506e';ctx.fill();
+ });
+ ctx.beginPath();ctx.arc(PATH[0][0],PATH[0][1],17,0,7);ctx.fillStyle='#00f0ff';ctx.fill();
+ ctx.fillStyle='#001018';ctx.font='bold 10px sans-serif';ctx.textAlign='center';
+ ctx.fillText('START',PATH[0][0],PATH[0][1]+4);
+ const g=PATH[PATH.length-1];
+ ctx.beginPath();ctx.arc(g[0],g[1],17,0,7);ctx.fillStyle='#00ff88';ctx.fill();
+ ctx.fillStyle='#001018';ctx.fillText('GOAL',g[0],g[1]+4);
+ // 再開ポイント（待機中は点滅代わりの破線円）
+ if(state==='PLAYING'&&phase==='wait'){
+  ctx.beginPath();ctx.arc(respawn[0],respawn[1],16,0,7);
+  ctx.lineWidth=3;ctx.strokeStyle='#ffe36e';ctx.setLineDash([5,4]);ctx.stroke();ctx.setLineDash([]);
+ }
+ ctx.beginPath();ctx.arc(player[0],player[1],7,0,7);ctx.fillStyle='#fff';ctx.fill();
+ ctx.lineWidth=3;ctx.strokeStyle='#00f0ff';ctx.stroke();
+}
+function nearest(p){
+ let bd=1e9,barc=0,bseg=0;
+ SEGS.forEach((s,i)=>{
+  const dx=s.b[0]-s.a[0],dy=s.b[1]-s.a[1],L=dx*dx+dy*dy;
+  let t=L?((p[0]-s.a[0])*dx+(p[1]-s.a[1])*dy)/L:0;t=Math.max(0,Math.min(1,t));
+  const d=Math.hypot(p[0]-(s.a[0]+dx*t),p[1]-(s.a[1]+dy*t));
+  if(d<bd){bd=d;barc=s.from+s.len*t;bseg=i}
+ });
+ return{dist:bd,arc:barc,seg:bseg};
+}
+function reset(){
+ clearTimers();
+ if(raf)cancelAnimationFrame(raf);raf=null;
+ state='TITLE';phase='wait';hp=3;misses=0;startAt=0;elapsed=0;
+ player=PATH[0].slice();respawn=PATH[0].slice();checkpoint=0;maxArc=0;
+ activePointer=null;locked=false;
+ $('guide').textContent='STARTを押さえて進め！';
+ $('msg').textContent='';$('msg').className='';
+ $('stage').classList.remove('perfect','flash');$('banner').classList.remove('show');
+ draw();drawHud();
+}
+function showTitle(){
+ reset();
+ const o=$('overlay');o.textContent='';o.style.display='flex';
+ const h=document.createElement('h2');h.textContent='針の穴・イライラ棒';
+ const p=document.createElement('p');
+ p.append('STARTを押さえたまま、壁に触れずにGOALへ！',document.createElement('br'),
+  '壁に触れると曲がり角まで戻される。',document.createElement('br'),
+  'ミス3回で終了。ノーミスでPERFECT！');
+ const pb=document.createElement('p');
+ pb.textContent='自己ベスト：'+(best()===null?'--':best().toFixed(1)+'秒')+(perfects()?'／PERFECT '+perfects()+'回':'');
+ const btn=document.createElement('button');btn.className='start';btn.type='button';btn.textContent='▶ スタート';
+ btn.onclick=start;
+ o.append(h,p,pb,btn);
+}
+function start(){
+ reset();
+ state='PLAYING';
+ $('overlay').style.display='none';
+ $('guide').textContent='STARTを押さえて進め！';
+ beep(880,.06);
+ draw();drawHud();
+}
+function loop(){
+ if(state!=='PLAYING')return;
+ if(startAt)elapsed=(performance.now()-startAt)/1000;
+ drawHud();
+ raf=requestAnimationFrame(loop);
+}
+function pos(e){
+ const r=cv.getBoundingClientRect();
+ return[(e.clientX-r.left)*W/r.width,(e.clientY-r.top)*H/r.height];
+}
+function stepTo(p){
+ // 前位置から補間して判定（速い移動やワープで壁をすり抜けない）
+ const from=player.slice();
+ const steps=Math.max(1,Math.ceil(Math.hypot(p[0]-from[0],p[1]-from[1])/4));
+ for(let i=1;i<=steps;i++){
+  const q=[from[0]+(p[0]-from[0])*i/steps,from[1]+(p[1]-from[1])*i/steps];
+  player=q;
+  const g=PATH[PATH.length-1];
+  if(Math.hypot(q[0]-g[0],q[1]-g[1])<GOAL_R){draw();clearGame();return}
+  const n=nearest(q);
+  if(n.dist>WALL){miss(q);return}
+  if(n.arc>maxArc)maxArc=n.arc;
+  if(n.seg>checkpoint){
+   checkpoint=n.seg;
+   beep(1046,.05);
+   $('msg').textContent='曲がり角を通過！ここが再開ポイント';
+   $('msg').className='good';
+  }
+ }
+ draw();drawHud();
+}
+function miss(at){
+ hp--;misses++;activePointer=null;phase='wait';
+ beep(120,.35,0,'sawtooth');
+ $('stage').classList.add('flash');
+ later(()=>$('stage').classList.remove('flash'),300);
+ drawHud();
+ if(hp<=0){failGame();return}
+ respawn=PATH[checkpoint].slice();
+ player=respawn.slice();
+ $('guide').textContent='黄色い丸を押さえて再開！';
+ $('msg').textContent='ビビーッ！壁に触れた！曲がり角に戻された（のこりミス'+hp+'回）';
+ $('msg').className='bad';
+ draw();
+}
+cv.addEventListener('pointerdown',e=>{
+ e.preventDefault();
+ if(state!=='PLAYING'||locked)return;
+ if(activePointer!==null)return; // マルチタッチは最初の指のみ
+ const p=pos(e);
+ if(phase==='wait'){
+  if(Math.hypot(p[0]-respawn[0],p[1]-respawn[1])>GRAB_R){
+   $('msg').textContent='黄色い丸（再開ポイント）を押さえて！';
+   $('msg').className='bad';
+   return;
+  }
+  phase='moving';activePointer=e.pointerId;
+  try{cv.setPointerCapture(e.pointerId)}catch(err){}
+  if(!startAt){startAt=performance.now();raf=requestAnimationFrame(loop)}
+  $('guide').textContent='壁に触れるな！';
+  if($('msg').className==='bad'&&misses===0){$('msg').textContent='';$('msg').className=''}
+  beep(880,.06);
+  player=respawn.slice();
+  stepTo(p);
+ }
+});
+cv.addEventListener('pointermove',e=>{
+ if(state!=='PLAYING'||locked||phase!=='moving'||e.pointerId!==activePointer)return;
+ stepTo(pos(e));
+});
+function endPointer(e){
+ if(e.pointerId!==activePointer)return;
+ activePointer=null;
+ if(state==='PLAYING'&&phase==='moving'){
+  // 指を離したらその場が再開ポイント（ミスにはしない）
+  phase='wait';respawn=player.slice();
+  $('guide').textContent='黄色い丸を押さえて再開！';
+  $('msg').textContent='指を離した！丸を押さえれば続きから';
+  $('msg').className='';
+  draw();
+ }
+}
+cv.addEventListener('pointerup',endPointer);
+cv.addEventListener('pointercancel',endPointer);
+function rankOf(t){
+ if(misses===0)return'PERFECT！';
+ if(misses===1)return'あと一歩の職人';
+ return'ギリギリセーフ';
+}
+function clearGame(){
+ state='RESULT';locked=true;activePointer=null;
+ if(raf)cancelAnimationFrame(raf);raf=null;
+ maxArc=TOTAL;
+ const t=Math.round(elapsed*10)/10;
+ const perfect=misses===0;
+ let isBest=false;
+ if(best()===null||t<best()){isBest=true;lsSet('no019_best',t)}
+ if(perfect){
+  lsSet('no019_perfects',perfects()+1);
+  $('stage').classList.add('perfect');$('banner').classList.add('show');
+  [523,659,784,1046,1318].forEach((f,j)=>beep(f,.25,j*.09));
+  later(()=>{$('banner').classList.remove('show');$('stage').classList.remove('perfect')},2000);
+ }else{
+  beep(880,.12);beep(1175,.18,.1);
+ }
+ $('guide').textContent='GOAL！';
+ $('msg').textContent='クリア！'+t.toFixed(1)+'秒'+(perfect?' ノーミス！':' ミス'+misses+'回');
+ $('msg').className='good';
+ draw();drawHud();
+ later(()=>showResult(t.toFixed(1)+'秒でクリア！',rankOf(t),isBest,
+  'ミス'+misses+'回／自己ベスト：'+best().toFixed(1)+'秒'+(perfects()?'／PERFECT '+perfects()+'回':'')),perfect?1600:800);
+}
+function failGame(){
+ state='RESULT';locked=true;activePointer=null;
+ if(raf)cancelAnimationFrame(raf);raf=null;
+ const pct=progPct();
+ $('guide').textContent='ビビーッ！終了…';
+ $('msg').textContent='壁に3回触れて終了（到達'+pct+'%）';
+ $('msg').className='bad';
+ draw();drawHud();
+ later(()=>showResult(pct+'%で終了…','手の震えに負けた',false,
+  '失敗理由：壁に3回触れた／自己ベスト：'+(best()===null?'--':best().toFixed(1)+'秒')),900);
+}
+function showResult(headline,rank,isBest,detail){
+ const o=$('overlay');o.textContent='';o.style.display='flex';
+ const d=document.createElement('div');d.className='dist';
+ d.textContent=headline;
+ const line=document.createElement('div');
+ const rk=document.createElement('span');rk.className='rank';
+ rk.textContent=rank;
+ line.appendChild(rk);
+ if(isBest){const nb=document.createElement('span');nb.className='rank newbest';nb.textContent='NEW BEST!';line.appendChild(nb)}
+ const p=document.createElement('p');
+ p.textContent=detail;
+ const btn=document.createElement('button');btn.className='start';btn.type='button';btn.textContent='もう1回 ▶';
+ btn.onclick=start;
+ o.append(d,line,p,btn);
+ updateShare();
+}
+document.addEventListener('keydown',e=>{
+ if(e.repeat)return;
+ if(e.code==='Space'&&(state==='TITLE'||state==='RESULT')){
+  e.preventDefault();
+  const b=$('overlay').querySelector('.start');if(b)b.click();
+ }
+});
+const SITE_URL='https://kyoforbusiness-stack.github.io/ringo-game-hiroba/games/no019.html';
+function shareText(){
+ return '『針の穴・イライラ棒』自己ベスト'+(best()===null?'--':best().toFixed(1)+'秒')+'！壁に触れずに進め #デジログ';
+}
+function updateShare(){
+ $('shareX').href='https://twitter.com/intent/tweet?text='+encodeURIComponent(shareText())+'&url='+encodeURIComponent(SITE_URL);
+ $('shareLine').href='https://line.me/R/msg/text/?'+encodeURIComponent(shareText()+'\n'+SITE_URL);
+}
+updateShare();
+$('shareCopy').onclick=async()=>{try{await navigator.clipboard.writeText(shareText()+' '+SITE_URL);$('shareCopy').textContent='コピーしました！'}catch(e){prompt('コピーしてね',SITE_URL)}setTimeout(()=>$('shareCopy').textContent='リンクをコピー',2000)};
+showTitle();
 </script></body></html>
