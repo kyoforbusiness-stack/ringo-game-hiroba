@@ -153,12 +153,40 @@ gtag('config', 'G-D11VPDPCDN');
     <div class="game"><div class="icon">🔍</div><b>No.032 虫眼鏡・太陽で紙焦がし</b><span>焦点を一点に留めろ</span><br><a href="games/no032.html">▶ あそぶ</a></div>
   </div>
 
-  <h2 class="sec" id="game">ゲーム No.001「リンゴ仕分け」<span class="new">リメイク！</span></h2>
-  <div style="text-align:center;padding:18px;background:#fffbe8;color:#333;border:3px ridge #c9a227;margin:10px 0">
-    <div style="font-size:44px">🍎</div>
-    <p style="line-height:1.7;margin:8px 0">落ちてくる青・赤のリンゴを同じ色の木箱へ仕分けよう。<br>金リンゴはどちらでもOK、ミス3回で終了！</p>
-    <a href="games/no001.html" style="display:inline-block;font-size:20px;font-weight:900;padding:12px 30px;background:#ff7043;color:#fff;border:4px outset #ffab91;border-radius:10px;text-decoration:none">▶ リンゴ仕分けであそぶ</a>
+  <h2 class="sec" id="ranking">🏆 遊ばれてるランキング TOP5</h2>
+  <div style="padding:14px 18px;background:#fffbe8;color:#333;border:3px ridge #c9a227;margin:10px 0">
+    <ol id="rankList" style="list-style:none;margin:0;padding:0;line-height:2;font-size:17px;font-weight:700">
+      <li style="text-align:center;font-weight:400;font-size:15px">プレイ数の集計を開始しました。遊ばれたゲームから順にここへ表示されます。</li>
+    </ol>
+    <p style="text-align:center;font-size:12px;color:#777;margin:8px 0 0">※ゲームを開いた回数の自動集計です（個人情報は集めていません）</p>
   </div>
+<script>
+(function(){
+var NAMES={"no001": "🍎 No.001 リンゴ仕分け", "no002": "👊 No.002 殴る前に止めろ！", "no003": "⏱️ No.003 ぴったり10秒", "no004": "🔴 No.004 光るボタン記憶", "no005": "⚔️ No.005 居合抜き・合図を待て", "no006": "🪙 No.006 10円玉はじき", "no007": "🐠 No.007 ポイ破れ寸前・金魚すくい", "no008": "💧 No.008 ギリギリ表面張力", "no009": "🐙 No.009 ロシアンたこ焼き", "no010": "🗡️ No.010 樽ダルマ危機一発", "no011": "📏 No.011 落ちてくる定規キャッチ", "no012": "🪰 No.012 ハエ叩き・縁側の午後", "no013": "🍬 No.013 駄菓子屋レジ暗算", "no014": "🚩 No.014 赤上げろ白上げろ", "no015": "🪧 No.015 看板まちがい探し", "no016": "🍜 No.016 3秒メニュー注文", "no017": "🥤 No.017 紙コップ・玉隠し", "no018": "⭐ No.018 縁日の型抜き", "no019": "🪡 No.019 針の穴・イライラ棒", "no020": "🔨 No.020 だるま落とし・一閃", "no021": "🏗️ No.021 積み上げタワー", "no022": "🎯 No.022 縁日の射的", "no023": "📺 No.023 ブラウン管・0.01秒フラッシュ", "no024": "🍮 No.024 ようかん・ぴったり等分カット", "no025": "🩺 No.025 保健室の聴力テスト", "no026": "🔥 No.026 一発着火・マッチ擦り", "no027": "🌙 No.027 夜中のふすま・そーっと開閉", "no028": "✏️ No.028 カセットテープ・鉛筆巻き戻し", "no029": "📻 No.029 ラジオ・周波数チューニング", "no030": "👹 No.030 だるまさんがころんだ・縁側版", "no031": "🧹 No.031 手のひら・ホウキ立て", "no032": "🔍 No.032 虫眼鏡・太陽で紙焦がし"};
+var url='https://firestore.googleapis.com/v1/projects/digilog-jp/databases/(default)/documents/plays?pageSize=100&key=AIzaSyBJC0hcGAc72oaBRDO_kOjqx1sSdoNql9o';
+fetch(url).then(function(r){return r.ok?r.json():null;}).then(function(d){
+ if(!d||!d.documents||!d.documents.length)return;
+ var rows=d.documents.map(function(doc){
+   var id=doc.name.split('/').pop();
+   var c=doc.fields&&doc.fields.count?parseInt(doc.fields.count.integerValue||'0',10):0;
+   return {id:id,count:c};
+ }).filter(function(r){return NAMES[r.id]&&r.count>0;})
+   .sort(function(a,b){return b.count-a.count;}).slice(0,5);
+ if(!rows.length)return;
+ var medals=['🥇','🥈','🥉','4位','5位'];
+ var ol=document.getElementById('rankList');ol.textContent='';
+ rows.forEach(function(r,i){
+   var li=document.createElement('li');
+   li.style.display='flex';li.style.justifyContent='space-between';li.style.gap='8px';
+   var left=document.createElement('span');
+   var a=document.createElement('a');a.href='games/'+r.id+'.html';a.textContent=NAMES[r.id];
+   left.append(document.createTextNode(medals[i]+' '),a);
+   var right=document.createElement('span');right.textContent=r.count.toLocaleString()+'回';
+   li.append(left,right);ol.appendChild(li);
+ });
+}).catch(function(){});
+})();
+</script>
 
   <div class="share" id="share">
     <p>＼ スコアを自慢しよう！ ／</p>
@@ -206,6 +234,7 @@ gtag('config', 'G-D11VPDPCDN');
   <h2 class="sec">更新履歴</h2>
   <table>
     <tr><th style="width:120px">日付</th><th>内容</th></tr>
+    <tr><td>2026/12/19</td><td>遊ばれてるランキングTOP5（プレイ数自動集計）を追加しました。</td></tr>
     <tr><td>2026/12/19</td><td>No.032「虫眼鏡・太陽で紙焦がし」を公開しました。全32本になりました。</td></tr>
     <tr><td>2026/12/19</td><td>No.031「手のひら・ホウキ立て」を公開しました。</td></tr>
       <tr><td>2026/12/19</td><td>No.030「だるまさんがころんだ・縁側版」を公開しました。</td></tr>
