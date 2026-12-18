@@ -238,6 +238,15 @@
       "status": "published",
       "updated": "2026-12-19",
       "repository": "kyoforbusiness-stack/ringo-game-hiroba"
+    },
+    {
+      "id": "hearing-test",
+      "title": "保健室の聴力テスト",
+      "path": "games/no025.html",
+      "description": "極小のピー音を聞き取る聴覚反応テスト（オシロスコープモード付き）",
+      "status": "published",
+      "updated": "2026-12-19",
+      "repository": "kyoforbusiness-stack/ringo-game-hiroba"
     }
   ]
 }
