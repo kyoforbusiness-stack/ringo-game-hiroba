@@ -300,6 +300,15 @@
       "status": "published",
       "title": "手のひら・ホウキ立て",
       "updated": "2026-12-19"
+    },
+    {
+      "description": "風や手ブレでズレる虫眼鏡の焦点を黒い紙の一点に留め、熱量100%で発火させるゲーム",
+      "id": "mushimegane-kogashi",
+      "path": "games/no032.html",
+      "repository": "kyoforbusiness-stack/ringo-game-hiroba",
+      "status": "published",
+      "title": "虫眼鏡・太陽で紙焦がし",
+      "updated": "2026-12-19"
     }
   ],
   "site": "デジログ"
