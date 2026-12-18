@@ -247,6 +247,15 @@
       "status": "published",
       "updated": "2026-12-19",
       "repository": "kyoforbusiness-stack/ringo-game-hiroba"
+    },
+    {
+      "id": "match-strike",
+      "title": "一発着火・マッチ擦り",
+      "path": "games/no026.html",
+      "description": "ちょうどいい勢いでマッチを擦る30秒着火ゲーム",
+      "status": "published",
+      "updated": "2026-12-19",
+      "repository": "kyoforbusiness-stack/ringo-game-hiroba"
     }
   ]
 }
