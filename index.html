@@ -90,6 +90,16 @@
     <a href="#game">ゲーム</a><a href="#ranking">ハイスコア</a><a href="#list">ゲーム一覧</a><a href="#share">シェア</a>
   </nav>
   <hr class="rainbow">
+  <section id="todayBox" style="margin:14px 0;padding:14px;background:#fffbe8;color:#333;border:3px ridge #c9a227;text-align:left">
+    <h2 style="margin:0 0 8px;font-size:20px">📅 今日は何の日？ <span id="todayDate"></span></h2>
+    <div id="todayList">読み込み中…</div>
+    <div style="margin-top:10px;display:flex;gap:6px;flex-wrap:wrap">
+      <button type="button" id="todayPrev">◀ 前の日</button>
+      <button type="button" id="todayNow">今日</button>
+      <button type="button" id="todayNext">次の日 ▶</button>
+      <button type="button" id="todayShare">この日をシェア</button>
+    </div>
+  </section>
 
   <h2 class="sec" id="game">ゲーム No.001「リンゴ仕分け」<span class="new">NEW!</span></h2>
   <div class="hud">
@@ -173,6 +183,7 @@
   <table>
     <tr><th style="width:120px">日付</th><th>内容</th></tr>
     <tr><td>2026/12/18</td><td>「リンゴ仕分け」を改良。時間経過で落下速度とスピードレベルが上がるようになりました。</td></tr>
+    <tr><td>2026/12/18</td><td>トップに「今日は何の日？」を追加。過去30年分の日本の出来事を表示します。</td></tr>
     <tr><td>2026/12/18</td><td>ゲームNo.022「縁日の射的」公開。候補20本すべて完成！</td></tr>
     <tr><td>2026/12/18</td><td>ゲームNo.021「積み上げタワー」公開。</td></tr>
     <tr><td>2026/12/18</td><td>ゲームNo.020「だるま落とし・一閃」公開。</td></tr>
@@ -435,6 +446,39 @@ document.getElementById('topic-x').href='https://twitter.com/intent/tweet?text='
 document.getElementById('topic-threads').href='https://www.threads.net/intent/post?text='+encodeURIComponent(text+' '+url);
 document.getElementById('topic-line').href='https://line.me/R/share?text='+encodeURIComponent(text+'\n'+url);
 document.getElementById('topic-copy').onclick=function(){if(navigator.clipboard)navigator.clipboard.writeText(text+' '+url).then(function(){document.getElementById('topic-msg').textContent='コピーしました'})};})();
+</script>
+<script src="calendar-data.js"></script>
+<script>
+(function(){
+ var offset=0,currentText='';
+ function jstDate(){var parts=new Intl.DateTimeFormat('ja-JP',{timeZone:'Asia/Tokyo',year:'numeric',month:'numeric',day:'numeric'}).formatToParts(new Date());
+  var o={};parts.forEach(function(p){o[p.type]=+p.value});return new Date(o.year,o.month-1,o.day)}
+ function render(){
+  var d=jstDate();d.setDate(d.getDate()+offset);
+  var y=d.getFullYear(),m=d.getMonth()+1,day=d.getDate();
+  document.getElementById('todayDate').textContent=m+'月'+day+'日';
+  var list=(window.CALENDAR_DATA||{})[m+'-'+day]||[];
+  var box=document.getElementById('todayList');box.textContent='';
+  if(!list.length){box.textContent='この日の記録は準備中です。';currentText=m+'月'+day+'日｜デジアナ 今日は何の日';return}
+  currentText=m+'月'+day+'日は… '+list.map(function(e){return (y-e[0])+'年前（'+e[0]+'年）'+e[2]}).join('／')+'｜デジアナ';
+  list.slice().sort(function(a,b){return b[0]-a[0]}).forEach(function(e){
+   var div=document.createElement('div');div.style.cssText='padding:9px 0;border-top:1px dashed #c9a227';
+   var head=document.createElement('div');head.style.fontWeight='900';
+   head.textContent=(y-e[0])+'年前（'+e[0]+'年）・'+e[1]+'｜'+e[2];
+   var desc=document.createElement('div');desc.textContent=e[3];
+   var memo=document.createElement('div');memo.style.cssText='color:#7a5a00;font-size:13px';memo.textContent='💭 '+e[4];
+   div.append(head,desc,memo);
+   if(e[5]){var a=document.createElement('a');a.href=e[5];a.target='_blank';a.rel='noopener';a.textContent='出典';a.style.fontSize='12px';div.appendChild(a)}
+   box.appendChild(div)});
+ }
+ document.getElementById('todayPrev').onclick=function(){offset--;render()};
+ document.getElementById('todayNext').onclick=function(){offset++;render()};
+ document.getElementById('todayNow').onclick=function(){offset=0;render()};
+ document.getElementById('todayShare').onclick=function(){
+  var url='https://kyoforbusiness-stack.github.io/ringo-game-hiroba/';
+  window.open('https://twitter.com/intent/tweet?text='+encodeURIComponent(currentText)+'&url='+encodeURIComponent(url),'_blank','noopener')};
+ render();
+})();
 </script>
 </body>
 </html>
