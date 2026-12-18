@@ -229,6 +229,15 @@
       "status": "published",
       "updated": "2026-12-19",
       "repository": "kyoforbusiness-stack/ringo-game-hiroba"
+    },
+    {
+      "id": "yokan-cut",
+      "title": "ようかん・ぴったり等分カット",
+      "path": "games/no024.html",
+      "description": "棒ようかんを目測だけで均等に切り分ける目測ゲーム",
+      "status": "published",
+      "updated": "2026-12-19",
+      "repository": "kyoforbusiness-stack/ringo-game-hiroba"
     }
   ]
 }
