@@ -73,6 +73,10 @@
   footer a{color:#ffff99}
   .nameform{display:flex;gap:6px;justify-content:center;flex-wrap:wrap}
   .nameform input{font-size:16px;padding:8px;border:3px inset #c0c0c0;width:180px;font-family:inherit}
+  .hud div{white-space:nowrap;font-size:12px}
+  .game{cursor:pointer}
+  .game a{display:inline-block;padding:8px 14px;margin-top:6px;background:#000080;color:#fff!important;text-decoration:none;font-weight:900;border-radius:6px}
+  @media(max-width:520px){.hud{gap:4px}.hud div{padding:5px 2px}}
 </style>
 </head>
 <body>
@@ -87,7 +91,7 @@
     <div style="font-size:12px;margin-top:4px">あなたは <span id="counterNum">1</span> 人目の訪問者です（この端末での回数）</div>
   </header>
   <nav class="nav">
-    <a href="#game">ゲーム</a><a href="#ranking">ハイスコア</a><a href="#list">ゲーム一覧</a><a href="#share">シェア</a>
+    <a href="#todayBox">今日は何の日</a><a href="#list">ゲーム一覧</a><a href="#game">リンゴ仕分け</a><a href="#share">シェア</a>
   </nav>
   <hr class="rainbow">
   <section id="todayBox" style="margin:14px 0;padding:14px;background:#fffbe8;color:#333;border:3px ridge #c9a227;text-align:left">
@@ -100,6 +104,38 @@
       <button type="button" id="todayShare">この日をシェア</button>
     </div>
   </section>
+
+  <h2 class="sec" id="list">ゲーム一覧（全22本）</h2>
+  <div style="display:flex;gap:6px;flex-wrap:wrap;margin:10px 0">
+    <input id="gameSearch" type="search" placeholder="ゲーム名で探す" style="flex:1;min-width:170px;font-size:16px;padding:10px;border:3px inset #c0c0c0">
+    <button type="button" id="randomGame" style="font-size:16px;font-weight:900;padding:10px 14px">🎲 ランダムであそぶ</button>
+  </div>
+  <p id="gameCount" style="font-size:13px;margin:0 0 8px"></p>
+  <div class="games">
+    <div class="game"><div class="icon">🍎</div><b>No.001 リンゴ仕分け</b><span>反射神経ゲーム</span><br><a href="#game">▶ あそぶ</a></div>
+    <div class="game"><div class="icon">👊</div><b>No.002 殴る前に止めろ！</b><span>チキンレース寸止め</span><br><a href="games/no002.html">▶ あそぶ</a></div>
+    <div class="game"><div class="icon">⏱️</div><b>No.003 ぴったり10秒</b><span>体内時計ストップウォッチ</span><br><a href="games/no003.html">▶ あそぶ</a></div>
+    <div class="game"><div class="icon">🔴</div><b>No.004 光るボタン記憶</b><span>4色サイモン記憶</span><br><a href="games/no004.html">▶ あそぶ</a></div>
+    <div class="game"><div class="icon">⚔️</div><b>No.005 居合抜き・合図を待て</b><span>反射神経五人抜き</span><br><a href="games/no005.html">▶ あそぶ</a></div>
+    <div class="game"><div class="icon">🪙</div><b>No.006 10円玉はじき</b><span>駄菓子屋の新幹線ゲーム</span><br><a href="games/no006.html">▶ あそぶ</a></div>
+    <div class="game"><div class="icon">🐠</div><b>No.007 ポイ破れ寸前・金魚すくい</b><span>ゆっくり丁寧にすくえ</span><br><a href="games/no007.html">▶ あそぶ</a></div>
+    <div class="game"><div class="icon">💧</div><b>No.008 ギリギリ表面張力</b><span>溢れる限界まで注げ</span><br><a href="games/no008.html">▶ あそぶ</a></div>
+    <div class="game"><div class="icon">🐙</div><b>No.009 ロシアンたこ焼き</b><span>1個だけハバネロ入り</span><br><a href="games/no009.html">▶ あそぶ</a></div>
+    <div class="game"><div class="icon">🗡️</div><b>No.010 樽ダルマ危機一発</b><span>飛び出す前にやめられるか</span><br><a href="games/no010.html">▶ あそぶ</a></div>
+    <div class="game"><div class="icon">📏</div><b>No.011 落ちてくる定規キャッチ</b><span>何cmで掴めるか</span><br><a href="games/no011.html">▶ あそぶ</a></div>
+    <div class="game"><div class="icon">🪰</div><b>No.012 ハエ叩き・縁側の午後</b><span>30秒で何匹叩けるか</span><br><a href="games/no012.html">▶ あそぶ</a></div>
+    <div class="game"><div class="icon">🍬</div><b>No.013 駄菓子屋レジ暗算</b><span>合計を暗算で当てろ</span><br><a href="games/no013.html">▶ あそぶ</a></div>
+    <div class="game"><div class="icon">🚩</div><b>No.014 赤上げろ白上げろ</b><span>指示どおり旗を動かせ</span><br><a href="games/no014.html">▶ あそぶ</a></div>
+    <div class="game"><div class="icon">🪧</div><b>No.015 看板まちがい探し</b><span>1つだけ違う看板を探せ</span><br><a href="games/no015.html">▶ あそぶ</a></div>
+    <div class="game"><div class="icon">🍜</div><b>No.016 3秒メニュー注文</b><span>注文を3秒で覚えろ</span><br><a href="games/no016.html">▶ あそぶ</a></div>
+    <div class="game"><div class="icon">🥤</div><b>No.017 紙コップ・玉隠し</b><span>玉の行方を追え</span><br><a href="games/no017.html">▶ あそぶ</a></div>
+    <div class="game"><div class="icon">⭐</div><b>No.018 縁日の型抜き</b><span>割らずに星を抜け</span><br><a href="games/no018.html">▶ あそぶ</a></div>
+    <div class="game"><div class="icon">🪡</div><b>No.019 針の穴・イライラ棒</b><span>壁に触れずにゴールせよ</span><br><a href="games/no019.html">▶ あそぶ</a></div>
+    <div class="game"><div class="icon">🔨</div><b>No.020 だるま落とし・一閃</b><span>真ん中で叩き抜け</span><br><a href="games/no020.html">▶ あそぶ</a></div>
+    <div class="game"><div class="icon">🏗️</div><b>No.021 積み上げタワー</b><span>ぴったり重ねて高く積め</span><br><a href="games/no021.html">▶ あそぶ</a></div>
+    <div class="game"><div class="icon">🎯</div><b>No.022 縁日の射的</b><span>揺れる照準で景品を落とせ</span><br><a href="games/no022.html">▶ あそぶ</a></div>
+    <div class="game soon"><div class="icon">🚧</div><b>次のゲーム</b><span>鋭意制作中…</span></div>
+  </div>
 
   <h2 class="sec" id="game">ゲーム No.001「リンゴ仕分け」<span class="new">NEW!</span></h2>
   <div class="hud">
@@ -133,55 +169,11 @@
     <button class="s-copy" id="shareCopy" type="button">リンクをコピー</button>
   </div>
 
-  <!-- 広告枠（将来Google AdSenseを置く場所） -->
-  <div class="adslot">広告スペース（準備中）</div>
-
-  <h2 class="sec" id="ranking">ハイスコア ランキング</h2>
-  <p style="font-size:13px;margin:0 0 8px">※この端末に保存された記録です。友達と競うときはシェアボタンでスコアを送ってね。</p>
-  <table>
-    <thead><tr><th style="width:52px">順位</th><th>名前</th><th class="num">スコア</th><th style="width:110px">日付</th></tr></thead>
-    <tbody id="rankBody"></tbody>
-  </table>
-
-  <h2 class="sec">遊び方</h2>
-  <ul class="how">
-    <li>リンゴが落ちてきたら、<b>左右タップ／スワイプ／←→キー</b>で同じ色の木箱に入れよう。</li>
-    <li>連続成功で<b>コンボ</b>が増え、10コンボで<b>FEVER</b>（得点2倍）！</li>
-    <li>時間が経つほどリンゴは重力で速く落ち、<b>スピードレベル</b>も上がります。ときどき<b>箱の左右が入れ替わる</b>ので注意。</li>
-    <li><b>金のリンゴ</b>はどちらの箱でもOKで高得点。</li>
-    <li>ミス3回でゲーム終了。スコアでランクが決まります。</li>
-  </ul>
-
-  <h2 class="sec" id="list">ゲーム一覧</h2>
-  <div class="games">
-    <div class="game"><div class="icon">🍎</div><b>No.001 リンゴ仕分け</b><span>反射神経ゲーム</span><br><a href="#game">▶ あそぶ</a></div>
-    <div class="game"><div class="icon">👊</div><b>No.002 殴る前に止めろ！</b><span>チキンレース寸止め</span><br><a href="games/no002.html">▶ あそぶ</a></div>
-    <div class="game"><div class="icon">⏱️</div><b>No.003 ぴったり10秒</b><span>体内時計ストップウォッチ</span><br><a href="games/no003.html">▶ あそぶ</a></div>
-    <div class="game"><div class="icon">🔴</div><b>No.004 光るボタン記憶</b><span>4色サイモン記憶</span><br><a href="games/no004.html">▶ あそぶ</a></div>
-    <div class="game"><div class="icon">⚔️</div><b>No.005 居合抜き・合図を待て</b><span>反射神経五人抜き</span><br><a href="games/no005.html">▶ あそぶ</a></div>
-    <div class="game"><div class="icon">🪙</div><b>No.006 10円玉はじき</b><span>駄菓子屋の新幹線ゲーム</span><br><a href="games/no006.html">▶ あそぶ</a></div>
-    <div class="game"><div class="icon">🐠</div><b>No.007 ポイ破れ寸前・金魚すくい</b><span>ゆっくり丁寧にすくえ</span><br><a href="games/no007.html">▶ あそぶ</a></div>
-    <div class="game"><div class="icon">💧</div><b>No.008 ギリギリ表面張力</b><span>溢れる限界まで注げ</span><br><a href="games/no008.html">▶ あそぶ</a></div>
-    <div class="game"><div class="icon">🐙</div><b>No.009 ロシアンたこ焼き</b><span>1個だけハバネロ入り</span><br><a href="games/no009.html">▶ あそぶ</a></div>
-    <div class="game"><div class="icon">🗡️</div><b>No.010 樽ダルマ危機一発</b><span>飛び出す前にやめられるか</span><br><a href="games/no010.html">▶ あそぶ</a></div>
-    <div class="game"><div class="icon">📏</div><b>No.011 落ちてくる定規キャッチ</b><span>何cmで掴めるか</span><br><a href="games/no011.html">▶ あそぶ</a></div>
-    <div class="game"><div class="icon">🪰</div><b>No.012 ハエ叩き・縁側の午後</b><span>30秒で何匹叩けるか</span><br><a href="games/no012.html">▶ あそぶ</a></div>
-    <div class="game"><div class="icon">🍬</div><b>No.013 駄菓子屋レジ暗算</b><span>合計を暗算で当てろ</span><br><a href="games/no013.html">▶ あそぶ</a></div>
-    <div class="game"><div class="icon">🚩</div><b>No.014 赤上げろ白上げろ</b><span>指示どおり旗を動かせ</span><br><a href="games/no014.html">▶ あそぶ</a></div>
-    <div class="game"><div class="icon">🪧</div><b>No.015 看板まちがい探し</b><span>1つだけ違う看板を探せ</span><br><a href="games/no015.html">▶ あそぶ</a></div>
-    <div class="game"><div class="icon">🍜</div><b>No.016 3秒メニュー注文</b><span>注文を3秒で覚えろ</span><br><a href="games/no016.html">▶ あそぶ</a></div>
-    <div class="game"><div class="icon">🥤</div><b>No.017 紙コップ・玉隠し</b><span>玉の行方を追え</span><br><a href="games/no017.html">▶ あそぶ</a></div>
-    <div class="game"><div class="icon">⭐</div><b>No.018 縁日の型抜き</b><span>割らずに星を抜け</span><br><a href="games/no018.html">▶ あそぶ</a></div>
-    <div class="game"><div class="icon">🪡</div><b>No.019 針の穴・イライラ棒</b><span>壁に触れずにゴールせよ</span><br><a href="games/no019.html">▶ あそぶ</a></div>
-    <div class="game"><div class="icon">🔨</div><b>No.020 だるま落とし・一閃</b><span>真ん中で叩き抜け</span><br><a href="games/no020.html">▶ あそぶ</a></div>
-    <div class="game"><div class="icon">🏗️</div><b>No.021 積み上げタワー</b><span>ぴったり重ねて高く積め</span><br><a href="games/no021.html">▶ あそぶ</a></div>
-    <div class="game"><div class="icon">🎯</div><b>No.022 縁日の射的</b><span>揺れる照準で景品を落とせ</span><br><a href="games/no022.html">▶ あそぶ</a></div>
-    <div class="game soon"><div class="icon">🚧</div><b>次のゲーム</b><span>鋭意制作中…</span></div>
-  </div>
 
   <h2 class="sec">更新履歴</h2>
   <table>
     <tr><th style="width:120px">日付</th><th>内容</th></tr>
+    <tr><td>2026/12/18</td><td>トップを見やすく整理。ゲーム一覧を上へ移し、検索とランダムであそぶを追加しました。</td></tr>
     <tr><td>2026/12/18</td><td>「リンゴ仕分け」を改良。時間経過で落下速度とスピードレベルが上がるようになりました。</td></tr>
     <tr><td>2026/12/18</td><td>トップに「今日は何の日？」を追加。過去30年分の日本の出来事を表示します。</td></tr>
     <tr><td>2026/12/18</td><td>ゲームNo.022「縁日の射的」公開。候補20本すべて完成！</td></tr>
@@ -244,7 +236,7 @@ function saveRank(name,score){
   renderRanks();
 }
 function renderRanks(){
-  const ranks=loadRanks(),body=document.getElementById('rankBody');
+  const ranks=loadRanks(),body=document.getElementById('rankBody');if(!body)return;
   body.textContent='';
   if(!ranks.length){
     const tr=document.createElement('tr'),td=document.createElement('td');
@@ -446,6 +438,20 @@ document.getElementById('topic-x').href='https://twitter.com/intent/tweet?text='
 document.getElementById('topic-threads').href='https://www.threads.net/intent/post?text='+encodeURIComponent(text+' '+url);
 document.getElementById('topic-line').href='https://line.me/R/share?text='+encodeURIComponent(text+'\n'+url);
 document.getElementById('topic-copy').onclick=function(){if(navigator.clipboard)navigator.clipboard.writeText(text+' '+url).then(function(){document.getElementById('topic-msg').textContent='コピーしました'})};})();
+</script>
+<script>
+(function(){
+ var cards=[].slice.call(document.querySelectorAll('.games .game:not(.soon)'));
+ var count=document.getElementById('gameCount');
+ function show(){var q=(document.getElementById('gameSearch').value||'').trim();var n=0;
+  cards.forEach(function(c){var hit=!q||c.textContent.indexOf(q)>=0;c.style.display=hit?'':'none';if(hit)n++});
+  var soon=document.querySelector('.games .game.soon');if(soon)soon.style.display=q?'none':'';count.textContent=q?n+'本見つかりました':'全'+cards.length+'本。カードをタップですぐ遊べます。'}
+ document.getElementById('gameSearch').addEventListener('input',show);show();
+ document.getElementById('randomGame').onclick=function(){
+  var c=cards[Math.floor(Math.random()*cards.length)];var a=c.querySelector('a');if(a)location.href=a.href};
+ cards.forEach(function(c){c.addEventListener('click',function(e){
+  if(e.target.tagName==='A')return;var a=c.querySelector('a');if(a)location.href=a.href})});
+})();
 </script>
 <script src="calendar-data.js"></script>
 <script>
