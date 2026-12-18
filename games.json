@@ -1,279 +1,288 @@
 {
-  "site": "デジログ",
   "games": [
     {
       "description": "青いリンゴと赤いリンゴを左右に仕分ける反射神経ゲーム",
       "id": "ringo-shiwake",
       "path": "games/no001.html",
+      "remake": "done",
       "repository": "kyoforbusiness-stack/ringo-game-hiroba",
       "status": "published",
       "title": "リンゴ仕分け",
-      "updated": "2026-12-18",
-      "remake": "done"
+      "updated": "2026-12-18"
     },
     {
       "description": "殴ったら負け。顔面ギリギリで拳を止めるチキンレース",
       "id": "naguru-mae-ni-tomero",
       "path": "games/no002.html",
+      "remake": "done",
       "repository": "kyoforbusiness-stack/ringo-game-hiroba",
       "status": "published",
       "title": "殴る前に止めろ！",
-      "updated": "2026-12-18",
-      "remake": "done"
+      "updated": "2026-12-18"
     },
     {
-      "id": "pittari-10",
-      "title": "ぴったり10秒",
-      "path": "games/no003.html",
       "description": "3秒で数字が消える体内時計ストップウォッチ",
-      "status": "published",
-      "updated": "2026-12-18",
+      "id": "pittari-10",
+      "path": "games/no003.html",
+      "remake": "done",
       "repository": "kyoforbusiness-stack/ringo-game-hiroba",
-      "remake": "done"
+      "status": "published",
+      "title": "ぴったり10秒",
+      "updated": "2026-12-18"
     },
     {
-      "id": "hikaru-button",
-      "title": "光るボタン記憶",
-      "path": "games/no004.html",
       "description": "4色の光と音を覚えて押し返す記憶ゲーム",
-      "status": "published",
-      "updated": "2026-12-18",
+      "id": "hikaru-button",
+      "path": "games/no004.html",
+      "remake": "done",
       "repository": "kyoforbusiness-stack/ringo-game-hiroba",
-      "remake": "done"
+      "status": "published",
+      "title": "光るボタン記憶",
+      "updated": "2026-12-18"
     },
     {
-      "id": "iai-nuki",
-      "title": "居合抜き・合図を待て",
-      "path": "games/no005.html",
       "description": "合図の瞬間に斬る反射神経五人抜き",
-      "status": "published",
-      "updated": "2026-12-18",
+      "id": "iai-nuki",
+      "path": "games/no005.html",
+      "remake": "done",
       "repository": "kyoforbusiness-stack/ringo-game-hiroba",
-      "remake": "done"
+      "status": "published",
+      "title": "居合抜き・合図を待て",
+      "updated": "2026-12-18"
     },
     {
-      "id": "ju-en-hajiki",
-      "title": "10円玉はじき",
-      "path": "games/no006.html",
       "description": "駄菓子屋の新幹線ゲーム、長押しではじいて景品ラインを狙う",
-      "status": "published",
-      "updated": "2026-12-18",
+      "id": "ju-en-hajiki",
+      "path": "games/no006.html",
+      "remake": "done",
       "repository": "kyoforbusiness-stack/ringo-game-hiroba",
-      "remake": "done"
+      "status": "published",
+      "title": "10円玉はじき",
+      "updated": "2026-12-18"
     },
     {
-      "id": "kingyo-sukui",
-      "title": "ポイ破れ寸前・金魚すくい",
-      "path": "games/no007.html",
       "description": "ポイの耐久を守りながら金魚をすくう集中力ゲーム",
-      "status": "published",
-      "updated": "2026-12-18",
+      "id": "kingyo-sukui",
+      "path": "games/no007.html",
+      "remake": "done",
       "repository": "kyoforbusiness-stack/ringo-game-hiroba",
-      "remake": "done"
+      "status": "published",
+      "title": "ポイ破れ寸前・金魚すくい",
+      "updated": "2026-12-18"
     },
     {
-      "id": "hyomen-choryoku",
-      "title": "ギリギリ表面張力",
-      "path": "games/no008.html",
       "description": "コップのフチを超えて盛り上げる度胸ゲーム",
-      "status": "published",
-      "updated": "2026-12-18",
+      "id": "hyomen-choryoku",
+      "path": "games/no008.html",
+      "remake": "done",
       "repository": "kyoforbusiness-stack/ringo-game-hiroba",
-      "remake": "done"
+      "status": "published",
+      "title": "ギリギリ表面張力",
+      "updated": "2026-12-18"
     },
     {
-      "id": "russian-takoyaki",
-      "title": "ロシアンたこ焼き",
-      "path": "games/no009.html",
       "description": "1個だけハバネロ入りのチキンレース",
-      "status": "published",
-      "updated": "2026-12-18",
+      "id": "russian-takoyaki",
+      "path": "games/no009.html",
+      "remake": "done",
       "repository": "kyoforbusiness-stack/ringo-game-hiroba",
-      "remake": "done"
+      "status": "published",
+      "title": "ロシアンたこ焼き",
+      "updated": "2026-12-18"
     },
     {
-      "id": "taru-daruma",
-      "title": "樽ダルマ危機一発",
-      "path": "games/no010.html",
       "description": "剣を刺す度胸試し",
-      "status": "published",
-      "updated": "2026-12-18",
+      "id": "taru-daruma",
+      "path": "games/no010.html",
+      "remake": "done",
       "repository": "kyoforbusiness-stack/ringo-game-hiroba",
-      "remake": "done"
+      "status": "published",
+      "title": "樽ダルマ危機一発",
+      "updated": "2026-12-18"
     },
     {
-      "id": "ruler-catch",
-      "title": "落ちてくる定規キャッチ",
-      "path": "games/no011.html",
       "description": "反射神経で定規を掴む",
-      "status": "published",
-      "updated": "2026-12-18",
+      "id": "ruler-catch",
+      "path": "games/no011.html",
+      "remake": "done",
       "repository": "kyoforbusiness-stack/ringo-game-hiroba",
-      "remake": "done"
+      "status": "published",
+      "title": "落ちてくる定規キャッチ",
+      "updated": "2026-12-18"
     },
     {
-      "id": "hae-tataki",
-      "title": "ハエ叩き・縁側の午後",
-      "path": "games/no012.html",
       "description": "30秒ハエ叩き",
-      "status": "published",
-      "updated": "2026-12-18",
+      "id": "hae-tataki",
+      "path": "games/no012.html",
+      "remake": "done",
       "repository": "kyoforbusiness-stack/ringo-game-hiroba",
-      "remake": "done"
+      "status": "published",
+      "title": "ハエ叩き・縁側の午後",
+      "updated": "2026-12-18"
     },
     {
-      "id": "dagashi-register",
-      "title": "駄菓子屋レジ暗算",
-      "path": "games/no013.html",
       "description": "駄菓子の合計を暗算",
-      "status": "published",
-      "updated": "2026-12-18",
+      "id": "dagashi-register",
+      "path": "games/no013.html",
+      "remake": "done",
       "repository": "kyoforbusiness-stack/ringo-game-hiroba",
-      "remake": "done"
+      "status": "published",
+      "title": "駄菓子屋レジ暗算",
+      "updated": "2026-12-18"
     },
     {
-      "id": "aka-shiro",
-      "title": "赤上げろ白上げろ",
-      "path": "games/no014.html",
       "description": "旗上げ判断ゲーム",
-      "status": "published",
-      "updated": "2026-12-18",
+      "id": "aka-shiro",
+      "path": "games/no014.html",
+      "remake": "done",
       "repository": "kyoforbusiness-stack/ringo-game-hiroba",
-      "remake": "done"
+      "status": "published",
+      "title": "赤上げろ白上げろ",
+      "updated": "2026-12-18"
     },
     {
-      "id": "kanban-machigai",
-      "title": "看板まちがい探し",
-      "path": "games/no015.html",
       "description": "違う看板を探す",
-      "status": "published",
-      "updated": "2026-12-18",
+      "id": "kanban-machigai",
+      "path": "games/no015.html",
+      "remake": "done",
       "repository": "kyoforbusiness-stack/ringo-game-hiroba",
-      "remake": "done"
+      "status": "published",
+      "title": "看板まちがい探し",
+      "updated": "2026-12-18"
     },
     {
-      "id": "menu-3sec",
-      "title": "3秒メニュー注文",
-      "path": "games/no016.html",
       "description": "注文を瞬間記憶",
-      "status": "published",
-      "updated": "2026-12-18",
+      "id": "menu-3sec",
+      "path": "games/no016.html",
+      "remake": "done",
       "repository": "kyoforbusiness-stack/ringo-game-hiroba",
-      "remake": "done"
+      "status": "published",
+      "title": "3秒メニュー注文",
+      "updated": "2026-12-18"
     },
     {
-      "id": "cup-ball",
-      "title": "紙コップ・玉隠し",
-      "path": "games/no017.html",
       "description": "玉の行方を追う",
-      "status": "published",
-      "updated": "2026-12-18",
+      "id": "cup-ball",
+      "path": "games/no017.html",
+      "remake": "done",
       "repository": "kyoforbusiness-stack/ringo-game-hiroba",
-      "remake": "done"
+      "status": "published",
+      "title": "紙コップ・玉隠し",
+      "updated": "2026-12-18"
     },
     {
-      "id": "kata-nuki",
-      "title": "縁日の型抜き",
-      "path": "games/no018.html",
       "description": "型をなぞって抜く",
-      "status": "published",
-      "updated": "2026-12-18",
+      "id": "kata-nuki",
+      "path": "games/no018.html",
+      "remake": "done",
       "repository": "kyoforbusiness-stack/ringo-game-hiroba",
-      "remake": "done"
+      "status": "published",
+      "title": "縁日の型抜き",
+      "updated": "2026-12-18"
     },
     {
-      "id": "iraiara-bo",
-      "title": "針の穴・イライラ棒",
-      "path": "games/no019.html",
       "description": "壁に触れずに進む",
-      "status": "published",
-      "updated": "2026-12-18",
+      "id": "iraiara-bo",
+      "path": "games/no019.html",
+      "remake": "done",
       "repository": "kyoforbusiness-stack/ringo-game-hiroba",
-      "remake": "done"
+      "status": "published",
+      "title": "針の穴・イライラ棒",
+      "updated": "2026-12-18"
     },
     {
-      "id": "daruma-otoshi",
-      "title": "だるま落とし・一閃",
-      "path": "games/no020.html",
       "description": "タイミングで叩き抜く",
-      "status": "published",
-      "updated": "2026-12-18",
+      "id": "daruma-otoshi",
+      "path": "games/no020.html",
+      "remake": "done",
       "repository": "kyoforbusiness-stack/ringo-game-hiroba",
-      "remake": "done"
+      "status": "published",
+      "title": "だるま落とし・一閃",
+      "updated": "2026-12-18"
     },
     {
-      "id": "tower",
-      "title": "積み上げタワー",
-      "path": "games/no021.html",
       "description": "ブロックを積み上げる",
-      "status": "published",
-      "updated": "2026-12-18",
+      "id": "tower",
+      "path": "games/no021.html",
+      "remake": "done",
       "repository": "kyoforbusiness-stack/ringo-game-hiroba",
-      "remake": "done"
+      "status": "published",
+      "title": "積み上げタワー",
+      "updated": "2026-12-18"
     },
     {
-      "id": "shateki",
-      "title": "縁日の射的",
-      "path": "games/no022.html",
       "description": "景品を狙って撃つ",
-      "status": "published",
-      "updated": "2026-12-18",
+      "id": "shateki",
+      "path": "games/no022.html",
+      "remake": "done",
       "repository": "kyoforbusiness-stack/ringo-game-hiroba",
-      "remake": "done"
+      "status": "published",
+      "title": "縁日の射的",
+      "updated": "2026-12-18"
     },
     {
-      "id": "flash-001",
-      "title": "ブラウン管・0.01秒フラッシュ",
-      "path": "games/no023.html",
       "description": "一瞬だけ光る数字を残像で読み取る瞬間視ゲーム",
+      "id": "flash-001",
+      "path": "games/no023.html",
+      "repository": "kyoforbusiness-stack/ringo-game-hiroba",
       "status": "published",
-      "updated": "2026-12-19",
-      "repository": "kyoforbusiness-stack/ringo-game-hiroba"
+      "title": "ブラウン管・0.01秒フラッシュ",
+      "updated": "2026-12-19"
     },
     {
-      "id": "yokan-cut",
-      "title": "ようかん・ぴったり等分カット",
-      "path": "games/no024.html",
       "description": "棒ようかんを目測だけで均等に切り分ける目測ゲーム",
+      "id": "yokan-cut",
+      "path": "games/no024.html",
+      "repository": "kyoforbusiness-stack/ringo-game-hiroba",
       "status": "published",
-      "updated": "2026-12-19",
-      "repository": "kyoforbusiness-stack/ringo-game-hiroba"
+      "title": "ようかん・ぴったり等分カット",
+      "updated": "2026-12-19"
     },
     {
-      "id": "hearing-test",
-      "title": "保健室の聴力テスト",
-      "path": "games/no025.html",
       "description": "極小のピー音を聞き取る聴覚反応テスト（オシロスコープモード付き）",
+      "id": "hearing-test",
+      "path": "games/no025.html",
+      "repository": "kyoforbusiness-stack/ringo-game-hiroba",
       "status": "published",
-      "updated": "2026-12-19",
-      "repository": "kyoforbusiness-stack/ringo-game-hiroba"
+      "title": "保健室の聴力テスト",
+      "updated": "2026-12-19"
     },
     {
-      "id": "match-strike",
-      "title": "一発着火・マッチ擦り",
-      "path": "games/no026.html",
       "description": "ちょうどいい勢いでマッチを擦る30秒着火ゲーム",
+      "id": "match-strike",
+      "path": "games/no026.html",
+      "repository": "kyoforbusiness-stack/ringo-game-hiroba",
       "status": "published",
-      "updated": "2026-12-19",
-      "repository": "kyoforbusiness-stack/ringo-game-hiroba"
+      "title": "一発着火・マッチ擦り",
+      "updated": "2026-12-19"
     },
     {
-      "id": "fusuma-stealth",
-      "title": "夜中のふすま・そーっと開閉",
-      "path": "games/no027.html",
       "description": "騒音を出さずにふすまを開け切るステルス操作ゲーム",
+      "id": "fusuma-stealth",
+      "path": "games/no027.html",
+      "repository": "kyoforbusiness-stack/ringo-game-hiroba",
       "status": "published",
-      "updated": "2026-12-19",
-      "repository": "kyoforbusiness-stack/ringo-game-hiroba"
+      "title": "夜中のふすま・そーっと開閉",
+      "updated": "2026-12-19"
     },
     {
-      "id": "cassette-rewind",
-      "title": "カセットテープ・鉛筆巻き戻し",
-      "path": "games/no028.html",
       "description": "鉛筆でグルグル回して巻き戻す、テンション管理ゲーム",
+      "id": "cassette-rewind",
+      "path": "games/no028.html",
+      "repository": "kyoforbusiness-stack/ringo-game-hiroba",
       "status": "published",
-      "updated": "2026-12-19",
-      "repository": "kyoforbusiness-stack/ringo-game-hiroba"
+      "title": "カセットテープ・鉛筆巻き戻し",
+      "updated": "2026-12-19"
+    },
+    {
+      "description": "ノイズの中からダイヤル微調整で放送局を探る、3局チューニングゲーム",
+      "id": "radio-tuning",
+      "path": "games/no029.html",
+      "repository": "kyoforbusiness-stack/ringo-game-hiroba",
+      "status": "published",
+      "title": "ラジオ・周波数チューニング",
+      "updated": "2026-12-19"
     }
-  ]
+  ],
+  "site": "デジログ"
 }
