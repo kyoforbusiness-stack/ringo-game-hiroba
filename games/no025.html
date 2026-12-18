@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="ja"><head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-D11VPDPCDN"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-D11VPDPCDN');
+</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>保健室の聴力テスト｜デジログ No.025</title>
+<meta name="description" content="いつ鳴るか分からない極小のピー音を聞き取って押す聴覚反応テスト。全5問、音はだんだん小さく。音が出せない時はオシロスコープモードでも遊べます。">
+<meta property="og:title" content="保健室の聴力テスト｜デジログ">
+<meta property="og:description" content="極小のピー音、聞こえた瞬間に押せる？全5問の聴覚反応テスト。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://digilog-jp.com/games/no025.html">
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;font-family:"Hiragino Maru Gothic ProN","M PLUS Rounded 1c",sans-serif;background:linear-gradient(#17352e,#24584c);color:#eafff6;text-align:center;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+#wrap{max-width:480px;margin:0 auto;padding:10px}
+h1{font-size:21px;margin:8px 0}
+#hud{display:flex;justify-content:space-around;background:#f4fff9;color:#17453a;border:3px ridge #57b08c;padding:6px 2px;font-weight:900;font-size:13px;white-space:nowrap}
+#hud span{display:block;font-size:19px;color:#0d7a5c}
+#stage{position:relative;height:52vh;min-height:360px;border:6px ridge #57b08c;border-radius:18px;overflow:hidden;margin-top:8px;background:linear-gradient(#eafff3,#cdeedd);box-shadow:inset 0 0 40px rgba(10,70,50,.25);touch-action:none}
+#stage.perfect{box-shadow:inset 0 0 0 4px #ffe26a,0 0 34px #ffd447}
+#chart{position:absolute;left:5%;right:5%;top:5%;background:#fffdf4;color:#24584c;border:2px solid #9fd3ba;border-radius:10px;padding:8px 10px;font-weight:900;font-size:14px;line-height:1.5}
+#chart small{display:block;font-weight:700;color:#5b8577}
+#scopeWrap{position:absolute;left:6%;right:6%;top:27%;height:34%;background:#06231b;border:5px ridge #335c4f;border-radius:16px;overflow:hidden;box-shadow:inset 0 0 28px #000}
+#scope{width:100%;height:100%;display:block}
+#modeLabel{position:absolute;left:10px;top:7px;color:#8dffc8;font-size:12px;font-weight:900;letter-spacing:.08em;text-shadow:0 0 8px #19ff8c}
+#msg{position:absolute;left:0;right:0;bottom:8px;min-height:54px;font-size:16px;font-weight:900;color:#17453a;text-align:center;z-index:5;padding:0 12px;line-height:1.5}
+#msg.good{color:#087a4d}#msg.bad{color:#c2410c}
+#overlay{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;background:rgba(234,255,243,.96);color:#17453a;padding:16px;z-index:20}
+#overlay h2{margin:4px 0;font-size:27px}
+#overlay p{line-height:1.7;margin:7px 0}
+.warn{background:#fff7d6;border:2px dashed #d9a400;border-radius:10px;padding:7px 10px;font-size:13px;font-weight:900}
+button{font:inherit;font-weight:900;cursor:pointer}
+.start{font-size:22px;padding:12px 34px;background:#0d9b6c;color:#fff;border:4px outset #63d6a4;border-radius:10px;margin-top:8px}
+.start:active{border-style:inset}
+.subbtn{font-size:15px;padding:9px 16px;background:#fff;color:#17453a;border:3px outset #9fd3ba;border-radius:10px;margin-top:8px}
+.dist{font-size:clamp(34px,9vw,48px);font-weight:900;color:#0d7a5c;line-height:1.15;text-shadow:2px 2px 0 #bfe9d4}
+.rank{display:inline-block;margin-top:6px;padding:3px 14px;background:#ffe600;color:#111;border:3px solid #111;border-radius:999px;font-weight:900}
+.rank.newbest{background:#ff2e4c;color:#fff;margin-left:6px}
+#banner{position:absolute;inset:0;display:none;align-items:center;justify-content:center;flex-direction:column;background:radial-gradient(circle,rgba(255,238,150,.78),rgba(255,145,0,.22));z-index:15;pointer-events:none;color:#3a2200}
+#banner.show{display:flex}
+#banner .big{font-size:48px;font-weight:900;color:#fff;text-shadow:0 3px 0 #b87600,0 0 30px #ffdd44;animation:pop .6s}
+@keyframes pop{0%{transform:scale(.2) rotate(-8deg)}60%{transform:scale(1.3) rotate(3deg)}100%{transform:scale(1)}}
+#mute{position:absolute;top:6px;right:6px;z-index:21;background:#fff;border:2px outset #ccc;border-radius:8px;padding:4px 10px}
+#controls{display:flex;gap:8px;margin-top:10px}
+#controls button{padding:14px 0;background:#17453a;color:#eafff6;border:3px outset #57b08c;border-radius:12px}
+#controls button:active{border-style:inset}
+#controls button:disabled{opacity:.35;cursor:default}
+#modeBtn{flex:1;font-size:15px}
+#pressBtn{flex:2.2;font-size:24px;background:#e63946!important;color:#fff;border-color:#ff8fa3!important;border-radius:999px!important;box-shadow:0 6px 0 #8f1d2c}
+#pressBtn:active{transform:translateY(4px);box-shadow:0 2px 0 #8f1d2c}
+.foot{margin:12px 0;font-size:14px}.foot a{color:#b7f4d8;margin:0 8px}
+</style><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8757344984407172" crossorigin="anonymous"></script>
+</head><body><div id="wrap">
+<h1>🩺 No.025 保健室の聴力テスト</h1>
+<div id="hud"><div>問題<span id="quest">1/5</span></div><div>スコア<span id="score">0</span></div><div>自己ベスト<span id="best">0</span></div></div>
+<div id="stage">
+<div id="chart">聴力検査中…静かにしてください<small>ピー音が聞こえたら、すぐ赤いボタンを押してね</small></div>
+<div id="scopeWrap"><canvas id="scope" width="640" height="260"></canvas><div id="modeLabel">AUDIO MODE</div></div>
+<div id="msg"></div>
+<button id="mute" type="button" aria-label="音のオンオフ">🔊</button>
+<div id="banner"><div class="big">PERFECT！</div><b>全問聞き取り成功！</b></div>
+<div id="overlay"></div>
+</div>
+<div id="controls">
+<button id="modeBtn" type="button">📈 オシロスコープ</button>
+<button id="pressBtn" type="button" disabled>聞こえた！</button>
+</div>
+<section class="game-guide" style="max-width:480px;margin:14px auto 4px;padding:12px 14px;background:rgba(244,255,249,.96);color:#234;border:3px ridge #57b08c;text-align:left;line-height:1.75;font-size:14px"><h2 style="font-size:17px;margin:0 0 6px">遊び方とコツ</h2><p style="margin:0">いつ鳴るか分からない「ピー」音が聞こえた瞬間に、赤い「聞こえた！」ボタンを押してください。全5問で、回を追うごとに音は小さくなります。鳴る前に押す早押しと、聞き逃しはその問の失敗です。速く押すほど得点が高く、全5問成功でPERFECT。音が出せない場所では「オシロスコープ」モードに切り替えると、砂嵐波形の中に微かなサイン波が浮かぶので、それが見えた瞬間に押してください。イヤホンの音量は控えめから始めるのがおすすめです。</p></section>
+<div class="foot"><a href="https://digilog-jp.com/">🏠 デジログ トップ</a><a id="shareX" target="_blank" rel="noopener">𝕏でシェア</a><a id="shareLine" target="_blank" rel="noopener">LINE</a><button id="shareCopy" type="button">リンクをコピー</button></div>
+</div>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const lsGet=(k,f)=>{try{return localStorage.getItem(k)??f}catch(e){return f}};
+const lsSet=(k,v)=>{try{localStorage.setItem(k,String(v))}catch(e){}};
+// 全5問。音量(gain)は最大0.08の控えめ設定から段階的に小さくする。
+// 得点=レベル基礎点(200〜600)+速度ボーナス(最大300)。全5問成功でPERFECT。
+const LEVELS=[
+ {gain:.080,freq:1000,base:200,amp:30,label:'レベル1（いちばん大きい）'},
+ {gain:.052,freq:1250,base:300,amp:24,label:'レベル2'},
+ {gain:.034,freq:800, base:400,amp:18,label:'レベル3'},
+ {gain:.021,freq:1500,base:500,amp:13,label:'レベル4'},
+ {gain:.013,freq:1000,base:600,amp:9, label:'レベル5（極小）'}
+];
+const PRESS_WINDOW=1600; // 鳴り始めてから押せる時間ms
+let state='TITLE',phase='idle',round=0,score=0,successes=0,results=[],timers=[],muted=false,audio=null,oscNodes=null,signalAt=0,mode='audio',raf=null,scopeT=0;
+const best=()=>parseInt(lsGet('no025_best','0'),10)||0;
+const perfectTotal=()=>parseInt(lsGet('no025_perfects','0'),10)||0;
+function ensureAudio(){try{audio=audio||new(window.AudioContext||window.webkitAudioContext)();if(audio.state==='suspended')audio.resume()}catch(e){}}
+function beep(f,d=.1,delay=0,type='square',v=.06){if(muted)return;ensureAudio();if(!audio)return;try{const o=audio.createOscillator(),g=audio.createGain(),t=audio.currentTime+delay;o.type=type;o.frequency.value=f;g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g).connect(audio.destination);o.start(t);o.stop(t+d)}catch(e){}}
+function stopSignalTone(){if(oscNodes){try{oscNodes.g.gain.cancelScheduledValues(audio.currentTime);oscNodes.g.gain.setValueAtTime(.0001,audio.currentTime);oscNodes.o.stop(audio.currentTime+.03)}catch(e){}oscNodes=null}}
+function playSignalTone(lv){
+ if(muted||mode!=='audio')return;
+ ensureAudio();if(!audio)return;
+ stopSignalTone();
+ try{
+  const o=audio.createOscillator(),g=audio.createGain(),t=audio.currentTime;
+  o.type='sine';o.frequency.value=lv.freq;
+  g.gain.setValueAtTime(.0001,t);
+  g.gain.exponentialRampToValueAtTime(lv.gain,t+.015);
+  g.gain.setValueAtTime(lv.gain,t+.55);
+  g.gain.exponentialRampToValueAtTime(.0001,t+.75);
+  o.connect(g).connect(audio.destination);
+  o.start(t);o.stop(t+.8);
+  oscNodes={o,g};
+ }catch(e){}
+}
+$('mute').onclick=e=>{e.stopPropagation();muted=!muted;$('mute').textContent=muted?'🔇':'🔊';if(muted)stopSignalTone()};
+function later(fn,ms){timers.push(setTimeout(fn,ms))}
+function clearTimers(){timers.forEach(clearTimeout);timers=[]}
+function drawHud(){
+ $('quest').textContent=Math.min(round+1,5)+'/5';
+ $('score').textContent=score;
+ $('best').textContent=best();
+}
+function setMode(m){
+ mode=m;
+ $('modeLabel').textContent=mode==='scope'?'OSCILLOSCOPE MODE':'AUDIO MODE';
+ $('modeBtn').textContent=mode==='scope'?'👂 音で聞く':'📈 オシロスコープ';
+}
+$('modeBtn').onclick=()=>{setMode(mode==='audio'?'scope':'audio');beep(760,.05)};
+// オシロスコープ描画: 砂嵐ノイズ+（scopeモードで信号中だけ）微かなサイン波
+function drawScope(){
+ const cv=$('scope'),ctx=cv.getContext('2d'),W=cv.width,H=cv.height,mid=H/2;
+ ctx.fillStyle='#06231b';ctx.fillRect(0,0,W,H);
+ ctx.strokeStyle='rgba(90,255,170,.18)';ctx.lineWidth=1;
+ for(let x=0;x<=W;x+=64){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,H);ctx.stroke()}
+ for(let y=0;y<=H;y+=52){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(W,y);ctx.stroke()}
+ ctx.beginPath();
+ const lv=LEVELS[Math.min(round,4)];
+ const showSine=mode==='scope'&&phase==='signal';
+ for(let x=0;x<W;x+=4){
+  let y=mid+(Math.random()-.5)*16;
+  if(showSine)y+=Math.sin(x/28+scopeT*9)*lv.amp;
+  if(x===0)ctx.moveTo(x,y);else ctx.lineTo(x,y);
+ }
+ ctx.strokeStyle=showSine?'#5cff9d':'rgba(92,255,157,.55)';
+ ctx.lineWidth=3;ctx.shadowColor='#19ff8c';ctx.shadowBlur=showSine?10:4;
+ ctx.stroke();ctx.shadowBlur=0;
+ scopeT+=1/60;
+ raf=requestAnimationFrame(drawScope);
+}
+function reset(){
+ clearTimers();stopSignalTone();
+ state='TITLE';phase='idle';round=0;score=0;successes=0;results=[];signalAt=0;
+ $('msg').textContent='';$('msg').className='';
+ $('stage').classList.remove('perfect');$('banner').classList.remove('show');
+ $('pressBtn').disabled=true;drawHud();
+}
+function showTitle(){
+ reset();
+ const o=$('overlay');o.textContent='';o.style.display='flex';
+ const h=document.createElement('h2');h.textContent='保健室の聴力テスト';
+ const p=document.createElement('p');
+ p.append('いつ鳴るか分からない極小の「ピー」音。',document.createElement('br'),
+  '聞こえた瞬間に赤いボタンを押そう。全5問、音はだんだん小さく！',document.createElement('br'),
+  '音が出せない時はオシロスコープモードで波形を見て押してね。');
+ const warn=document.createElement('div');warn.className='warn';
+ warn.textContent='⚠ 音量注意：イヤホンは控えめの音量から。最大でも小さい音で鳴ります。';
+ const pb=document.createElement('p');
+ pb.textContent='自己ベスト：'+best()+'点'+(perfectTotal()?'／PERFECT通算 '+perfectTotal()+'回':'');
+ const check=document.createElement('button');check.className='subbtn';check.type='button';check.textContent='🔔 音量チェック（レベル1の音）';
+ check.onclick=()=>{ensureAudio();playSignalTone(LEVELS[0])};
+ const btn=document.createElement('button');btn.className='start';btn.type='button';btn.textContent='▶ スタート';
+ btn.onclick=start;
+ o.append(h,p,warn,pb,check,document.createElement('br'),btn);
+}
+function start(){
+ reset();
+ $('overlay').style.display='none';
+ ensureAudio();
+ state='PLAYING';
+ beep(880,.06);
+ nextRound();
+}
+function nextRound(){
+ phase='waiting';
+ $('pressBtn').disabled=false;
+ drawHud();
+ const lv=LEVELS[round];
+ $('msg').textContent='第'+(round+1)+'問 '+lv.label+'…静かに待ってね';
+ $('msg').className='';
+ const wait=1200+Math.random()*2300;
+ later(startSignal,wait);
+}
+function startSignal(){
+ if(state!=='PLAYING'||phase!=='waiting')return;
+ phase='signal';
+ signalAt=performance.now();
+ playSignalTone(LEVELS[round]);
+ later(()=>{if(state==='PLAYING'&&phase==='signal')judge(false,'miss')},PRESS_WINDOW);
+}
+function press(){
+ if(state!=='PLAYING')return;
+ if(phase==='waiting'){judge(false,'early')}
+ else if(phase==='signal'){
+  const reaction=Math.round(performance.now()-signalAt);
+  judge(true,'hit',reaction);
+ }
+}
+function judge(ok,kind,reaction){
+ if(phase==='feedback')return;
+ phase='feedback';
+ clearTimers();stopSignalTone();
+ $('pressBtn').disabled=true;
+ const lv=LEVELS[round];
+ let pts=0;
+ if(ok){
+  successes++;
+  const bonus=Math.max(0,Math.round(300-(reaction-180)*.45));
+  pts=lv.base+bonus;score+=pts;
+  results.push('第'+(round+1)+'問 ○ '+reaction+'ms（+'+pts+'点）');
+  $('msg').textContent='聞こえた！ 反応 '+reaction+'ms ／ +'+pts+'点';
+  $('msg').className='good';
+  beep(1046,.12,0,'square',.05);beep(1318,.16,.09,'square',.05);
+ }else if(kind==='early'){
+  results.push('第'+(round+1)+'問 × 早押し');
+  $('msg').textContent='早押し！ まだ音は鳴っていませんでした';
+  $('msg').className='bad';
+  beep(196,.22,0,'sawtooth',.05);
+ }else{
+  results.push('第'+(round+1)+'問 × 聞き逃し');
+  $('msg').textContent='聞き逃し…今の音は '+lv.label+' でした';
+  $('msg').className='bad';
+  beep(220,.22,0,'sawtooth',.05);
+ }
+ drawHud();
+ later(()=>{
+  if(round>=4)finish();
+  else{round++;nextRound()}
+ },1500);
+}
+function rankOf(){
+ if(successes===5)return'PERFECT！保健室の優等生';
+ if(successes===4)return'かなり耳がいい';
+ if(successes===3)return'ふつうに聞こえている';
+ if(successes>=1)return'もう少し静かな所で再挑戦';
+ return'今日は耳がお休み中';
+}
+function finish(){
+ state='RESULT';phase='idle';clearTimers();stopSignalTone();
+ $('pressBtn').disabled=true;
+ const perfect=successes===5;
+ let isBest=false;
+ if(score>best()){isBest=true;lsSet('no025_best',score)}
+ if(perfect){
+  lsSet('no025_perfects',perfectTotal()+1);
+  $('stage').classList.add('perfect');$('banner').classList.add('show');
+  [523,659,784,1046,1318].forEach((f,j)=>beep(f,.25,j*.09,'square',.05));
+ }
+ drawHud();
+ const detail=results.join('／')+'。成功 '+successes+'/5問'+(perfect?'。全問成功のPERFECT！':'')+' 自己ベスト：'+best()+'点';
+ $('msg').textContent=score+'点。'+rankOf();
+ $('msg').className=successes>=3?'good':'bad';
+ later(()=>{
+  $('banner').classList.remove('show');$('stage').classList.remove('perfect');
+  showResult(score+'点',rankOf(),isBest,detail);
+ },perfect?1700:700);
+}
+function showResult(headline,rank,isBest,detail){
+ const o=$('overlay');o.textContent='';o.style.display='flex';
+ const d=document.createElement('div');d.className='dist';d.textContent=headline;
+ const line=document.createElement('div');
+ const rk=document.createElement('span');rk.className='rank';rk.textContent=rank;line.appendChild(rk);
+ if(isBest){const nb=document.createElement('span');nb.className='rank newbest';nb.textContent='NEW BEST!';line.appendChild(nb)}
+ const p=document.createElement('p');p.textContent=detail;
+ const btn=document.createElement('button');btn.className='start';btn.type='button';btn.textContent='もう1回 ▶';
+ btn.onclick=start;
+ o.append(d,line,p,btn);
+ updateShare();
+}
+$('pressBtn').addEventListener('pointerdown',e=>{e.preventDefault();press()});
+document.addEventListener('keydown',e=>{
+ if(e.repeat)return;
+ if(state==='PLAYING'&&(e.code==='Space'||e.key==='Enter')){e.preventDefault();press()}
+ else if(e.code==='Space'||e.key==='Enter'){
+  e.preventDefault();
+  const b=$('overlay').querySelector('.start');if(b&&$('overlay').style.display!=='none')b.click();
+ }
+});
+const SITE_URL='https://digilog-jp.com/games/no025.html';
+function shareText(){return '『保健室の聴力テスト』自己ベスト'+best()+'点！極小のピー音、聞き取れる？ #デジログ'}
+function updateShare(){
+ $('shareX').href='https://twitter.com/intent/tweet?text='+encodeURIComponent(shareText())+'&url='+encodeURIComponent(SITE_URL);
+ $('shareLine').href='https://line.me/R/msg/text/?'+encodeURIComponent(shareText()+'\n'+SITE_URL);
+}
+updateShare();
+$('shareCopy').onclick=async()=>{try{await navigator.clipboard.writeText(shareText()+' '+SITE_URL);$('shareCopy').textContent='コピーしました！'}catch(e){prompt('コピーしてね',SITE_URL)}setTimeout(()=>$('shareCopy').textContent='リンクをコピー',2000)};
+setMode('audio');
+drawScope();
+showTitle();
+// テスト用状態確認（表示のみ、スコア操作はできない）
+window.__no025={snapshot:()=>({state,phase,round,score,successes,mode,muted})};
+</script></body></html>
