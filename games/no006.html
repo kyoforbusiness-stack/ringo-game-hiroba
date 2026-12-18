@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="ja"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><title>10円玉はじき | アナログなデジタル No.006</title><style>
+<!DOCTYPE html><html lang="ja"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><title>10円玉はじき | デジアナ No.006</title><style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none}html,body{margin:0;height:100dvh;overflow:hidden;background:linear-gradient(#2b1608,#5a3410);color:#fff6e0;font-family:sans-serif;touch-action:none}
 .shell{height:100%;display:flex;flex-direction:column;align-items:center;padding:8px;gap:6px}
 .frame{flex:1;width:100%;max-width:460px;display:flex;flex-direction:column;border:3px solid #c98a3d;border-radius:10px;overflow:hidden;background:#7a4a16}
@@ -20,7 +20,7 @@ footer{width:100%;max-width:460px;display:flex;gap:6px}footer a,footer button{fl
 #perfect.show{display:flex}#perfect div{font-size:48px;font-weight:900;color:#fff;text-shadow:0 3px 0 #b87600,0 0 30px #ffdd44;animation:pop .6s}
 @keyframes pop{0%{transform:scale(.2) rotate(-8deg)}60%{transform:scale(1.3) rotate(3deg)}100%{transform:scale(1)}}
 </style></head><body><div class="shell"><main class="frame">
-<header class="title"><small>アナログなデジタル No.006</small><h1>10円玉はじき</h1></header>
+<header class="title"><small>デジアナ No.006</small><h1>10円玉はじき</h1></header>
 <div id="hud"><span>のこり <b id="left">10</b>枚</span><span>スコア <b id="score">0</b></span><span>ベスト <b id="best">0</b></span></div>
 <section id="stage"><div id="rail"></div>
 <div class="zone" id="z10">10点</div><div class="zone" id="z30">30点</div><div class="zone" id="z50">50点</div><div class="zone" id="z100">景品 100点</div>
@@ -66,7 +66,7 @@ else{$('guide').textContent='長押しでためて、離してはじけ！'}
 draw();setTimeout(()=>{if(state==='ready')pos=0.06,draw()},900)}
 $('stage').addEventListener('pointerdown',e=>{e.preventDefault();charge()});
 addEventListener('pointerup',()=>release());
-document.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{const text='『10円玉はじき』自己ベスト：'+get()+'点！｜アナログなデジタル No.006';
+document.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{const text='『10円玉はじき』自己ベスト：'+get()+'点！｜デジアナ No.006';
 if(b.dataset.s==='x')open('https://twitter.com/intent/tweet?text='+encodeURIComponent(text)+'&url='+encodeURIComponent(URL),'_blank','noopener');
 else if(b.dataset.s==='line')open('https://line.me/R/share?text='+encodeURIComponent(text+'\n'+URL),'_blank','noopener');
 else if(b.dataset.s==='fb')open('https://www.facebook.com/sharer/sharer.php?u='+encodeURIComponent(URL),'_blank','noopener');

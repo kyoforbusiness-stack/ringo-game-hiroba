@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="ja"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><title>光るボタン記憶 | アナログなデジタル No.004</title><style>
+<!DOCTYPE html><html lang="ja"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><title>光るボタン記憶 | デジアナ No.004</title><style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none}html,body{margin:0;height:100dvh;overflow:hidden;background:linear-gradient(#050816,#101d4a);color:#eef2ff;font-family:sans-serif;touch-action:none}
 .shell{height:100%;display:flex;flex-direction:column;align-items:center;padding:8px;gap:6px}
 .case{flex:1;width:100%;max-width:400px;display:flex;flex-direction:column;padding:12px;border-radius:22px;background:linear-gradient(160deg,#3f4659,#1d212c);border:2px solid #555e75;box-shadow:0 14px 32px #000}
@@ -18,7 +18,7 @@ h1{margin:2px 0;text-align:center;font-size:21px;color:#fff7d6;letter-spacing:.1
 @keyframes pop{0%{transform:scale(.2) rotate(-8deg)}60%{transform:scale(1.3) rotate(3deg)}100%{transform:scale(1)}}
 footer{width:100%;max-width:400px;display:flex;gap:6px}footer a,footer button{flex:1;padding:9px 2px;text-align:center;border-radius:9px;border:1px solid #475685;background:#19213d;color:#fff;font-weight:800;text-decoration:none}
 </style></head><body><div class="shell"><main class="case" id="case">
-<small>アナログなデジタル No.004</small><h1>光るボタン記憶</h1>
+<small>デジアナ No.004</small><h1>光るボタン記憶</h1>
 <div class="scores"><div class="score"><span>到達手数</span><b id="cur">0</b></div><div class="score"><span>自己ベスト</span><b class="best" id="best">0</b></div></div>
 <div class="modes"><button id="mN" class="on">通常</button><button id="mD">日替わり</button></div>
 <div id="status">画面タップでスタート</div>
@@ -54,7 +54,7 @@ else{state='show';$('status').textContent='ナイス！ '+cleared+'手クリア'
 $('overlay').addEventListener('pointerdown',e=>{e.preventDefault();start()});
 $('mN').onclick=()=>{mode='normal';$('mN').className='on';$('mD').className='';cleared=0;show()};
 $('mD').onclick=()=>{mode='daily';$('mD').className='on';$('mN').className='';cleared=0;show()};
-document.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{const text='『光るボタン記憶』自己ベスト '+get(bestKey())+'手！｜アナログなデジタル No.004';
+document.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{const text='『光るボタン記憶』自己ベスト '+get(bestKey())+'手！｜デジアナ No.004';
 if(b.dataset.s==='x')open('https://twitter.com/intent/tweet?text='+encodeURIComponent(text)+'&url='+encodeURIComponent(URL),'_blank','noopener');
 else if(b.dataset.s==='line')open('https://line.me/R/share?text='+encodeURIComponent(text+'\n'+URL),'_blank','noopener');
 else if(b.dataset.s==='fb')open('https://www.facebook.com/sharer/sharer.php?u='+encodeURIComponent(URL),'_blank','noopener');

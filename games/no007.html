@@ -1,0 +1,84 @@
+<!DOCTYPE html><html lang="ja"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><title>ポイ破れ寸前・金魚すくい | デジアナ No.007</title><style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none}html,body{margin:0;height:100dvh;overflow:hidden;background:linear-gradient(#0a1a3a,#123a6e);color:#eef6ff;font-family:sans-serif;touch-action:none}
+.shell{height:100%;display:flex;flex-direction:column;align-items:center;padding:8px;gap:6px}
+.frame{flex:1;width:100%;max-width:460px;display:flex;flex-direction:column;border:3px solid #6fb6ff;border-radius:10px;overflow:hidden;background:#0d2c56}
+.title{padding:7px 10px;background:linear-gradient(#1c5fa8,#0d2c56);border-bottom:2px solid #6fb6ff;display:flex;align-items:center;gap:8px}
+.title img{height:38px}.title small{color:#b7dcff}.title h1{margin:0;font-size:17px}
+#hud{display:flex;justify-content:space-between;padding:6px 10px;background:#081c3a;font-size:13px}#hud b{color:#ffe36e;font-family:monospace;font-size:16px}
+#hpbar{height:12px;background:#081c3a;padding:0 10px 6px}#hpfill{height:100%;width:100%;background:linear-gradient(90deg,#ff5030,#ffe36e,#7df28a);border-radius:6px}
+#stage{flex:1;position:relative;overflow:hidden;cursor:pointer;background:linear-gradient(#2e7fc2,#7fc6e8)}
+#stage .deco{position:absolute;pointer-events:none;opacity:.9}
+.fish{position:absolute;font-size:34px;pointer-events:none;transform:translate(-50%,-50%)}
+#poi{position:absolute;width:86px;pointer-events:none;transform:translate(-50%,-50%);display:none;z-index:5;filter:drop-shadow(2px 3px 4px rgba(0,0,0,.4))}
+#msg{position:absolute;left:0;right:0;top:6%;text-align:center;font-size:28px;font-weight:900;color:#fff;text-shadow:0 2px 0 #0d2c56,0 0 16px rgba(255,220,90,.9);z-index:6;pointer-events:none}
+#guide{position:absolute;left:0;right:0;bottom:3%;text-align:center;font-weight:900;color:#fff;text-shadow:0 1px 3px #000;z-index:6;pointer-events:none}
+footer{width:100%;max-width:460px;display:flex;gap:6px}footer a,footer button{flex:1;padding:9px 2px;text-align:center;border-radius:9px;border:1px solid #6fb6ff;background:#123a6e;color:#fff;font-weight:800;text-decoration:none}
+#perfect{position:fixed;inset:0;display:none;align-items:center;justify-content:center;flex-direction:column;background:radial-gradient(circle,rgba(255,238,150,.85),rgba(255,145,0,.3));z-index:8;pointer-events:none;color:#3a2200}
+#perfect.show{display:flex}#perfect div{font-size:46px;font-weight:900;color:#fff;text-shadow:0 3px 0 #b87600,0 0 30px #ffdd44;animation:pop .6s}
+@keyframes pop{0%{transform:scale(.2) rotate(-8deg)}60%{transform:scale(1.3) rotate(3deg)}100%{transform:scale(1)}}
+</style></head><body><div class="shell"><main class="frame">
+<header class="title"><img src="assets7/chochin.png" alt=""><div><small>デジアナ No.007</small><h1>ポイ破れ寸前・金魚すくい</h1></div><img src="assets7/kingyo-chochin.png" alt="" style="margin-left:auto"></header>
+<div id="hud"><span>のこり <b id="time">45</b>秒</span><span>スコア <b id="score">0</b></span><span>ベスト <b id="best">0</b></span></div>
+<div id="hpbar"><div id="hpfill"></div></div>
+<section id="stage">
+<img class="deco" src="assets7/yatai.png" style="right:2px;top:2px;width:92px;opacity:.55">
+<img class="deco" src="assets7/ramune.png" style="left:4px;bottom:34px;width:44px">
+<img class="deco" src="assets7/ball.png" style="right:6px;bottom:34px;width:48px">
+<img class="deco" src="assets7/yoyo.png" style="left:52px;bottom:30px;width:46px">
+<div id="msg"></div><img id="poi" src="assets7/poi.png" alt="">
+<div id="guide">タップで開始。ゆっくり動かして、離してすくえ！</div></section></main>
+<footer><a href="../index.html">Home</a><button data-s="x">X</button><button data-s="line">LINE</button><button data-s="fb">FB</button><button data-s="copy">コピー</button></footer></div>
+<div id="perfect"><div>PERFECT！</div><b>破れ寸前ですくった！</b></div>
+<script>
+'use strict';const $=id=>document.getElementById(id),URL='https://kyoforbusiness-stack.github.io/ringo-game-hiroba/games/no007.html';
+const TYPES=[{e:'🐠',pts:10,w:8,sp:1,p:.55},{e:'🐟',pts:20,w:14,sp:.7,p:.8},{e:'🐡',pts:35,w:22,sp:.5,p:.95},{e:'✨🐠',pts:50,w:16,sp:1.8,p:1}];
+let state='ready',score=0,count=0,hp=100,time=45,fish=[],raf=0,last=0,px=0,py=0,lx=0,ly=0,lt=0,ac=null;
+const get=()=>{try{return +localStorage.getItem('no007_best')||0}catch(e){return 0}},set=v=>{try{localStorage.setItem('no007_best',v)}catch(e){}};
+function tone(f,t=0,d=.1,type='sine'){try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();const o=ac.createOscillator(),g=ac.createGain();o.type=type;o.frequency.value=f;g.gain.setValueAtTime(.13,ac.currentTime+t);g.gain.exponentialRampToValueAtTime(.0001,ac.currentTime+t+d);o.connect(g).connect(ac.destination);o.start(ac.currentTime+t);o.stop(ac.currentTime+t+d)}catch(e){}}
+function spawn(){const r=Math.random(),t=TYPES.find(x=>r<x.p),el=document.createElement('div');el.className='fish';el.textContent=t.e;
+const f={el,t,x:.1+Math.random()*.8,y:.15+Math.random()*.65,a:Math.random()*6.28};$('stage').appendChild(el);fish.push(f)}
+function hud(){$('time').textContent=Math.ceil(time);$('score').textContent=score;$('best').textContent=get();$('hpfill').style.width=Math.max(0,hp)+'%'}
+function start(){fish.forEach(f=>f.el.remove());fish=[];score=0;count=0;hp=100;time=45;state='play';
+for(let i=0;i<10;i++)spawn();$('msg').textContent='';$('guide').textContent='ゆっくり動かして、離してすくえ！';last=performance.now();loop()}
+function end(why){state='over';$('poi').style.display='none';const b=get(),rec=score>b;if(rec)set(score);
+$('msg').textContent=why+' '+score+'点・'+count+'匹'+(rec?' NEW RECORD！':'');$('guide').textContent='タップでもう一度';hud()}
+function loop(){if(state!=='play')return;const now=performance.now(),dt=Math.min(.05,(now-last)/1000);last=now;time-=dt;
+const W=$('stage').clientWidth,H=$('stage').clientHeight;
+fish.forEach(f=>{f.a+=(Math.random()-.5)*.08;f.x+=Math.cos(f.a)*f.t.sp*dt*.12;f.y+=Math.sin(f.a)*f.t.sp*dt*.12;
+if(f.x<.05||f.x>.95)f.a=Math.PI-f.a;if(f.y<.08||f.y>.85)f.a=-f.a;
+f.x=Math.max(.04,Math.min(.96,f.x));f.y=Math.max(.06,Math.min(.88,f.y));
+f.el.style.left=f.x*W+'px';f.el.style.top=f.y*H+'px';f.el.style.transform='translate(-50%,-50%) scaleX('+(Math.cos(f.a)>=0?-1:1)+')'});
+if($('poi').style.display==='block'){hp-=3.5*dt;if(hp<=0){hp=0;hud();tone(300,0,.3,'sawtooth');end('ポイが破れた！');return}}
+hud();if(time<=0){time=0;hud();end('時間切れ！');return}
+raf=requestAnimationFrame(loop)}
+$('stage').addEventListener('pointerdown',e=>{e.preventDefault();if(state!=='play'){start();return}
+const r=$('stage').getBoundingClientRect();px=e.clientX-r.left;py=e.clientY-r.top;lx=px;ly=py;lt=performance.now();
+const poi=$('poi');poi.style.display='block';poi.style.left=px+'px';poi.style.top=py+'px';tone(330,0,.08);tone(520,.05,.08)});
+$('stage').addEventListener('pointermove',e=>{if(state!=='play'||$('poi').style.display!=='block')return;
+const r=$('stage').getBoundingClientRect();px=e.clientX-r.left;py=e.clientY-r.top;
+const now=performance.now(),dt=Math.max(1,now-lt)/1000,v=Math.hypot(px-lx,py-ly)/dt;
+if(v>220)hp-=(v-220)*.03*dt*10;
+lx=px;ly=py;lt=now;const poi=$('poi');poi.style.left=px+'px';poi.style.top=py+'px';
+poi.style.opacity=hp<40?.55:1;hud();
+if(hp<=0){hp=0;tone(300,0,.3,'sawtooth');end('ポイが破れた！')}});
+addEventListener('pointerup',()=>{if(state!=='play'||$('poi').style.display!=='block')return;
+$('poi').style.display='none';const W=$('stage').clientWidth,H=$('stage').clientHeight;
+const caught=fish.filter(f=>Math.hypot(f.x*W-px,f.y*H-py)<52);
+if(!caught.length){$('msg').textContent='空振り…';return}
+const weight=caught.reduce((a,f)=>a+f.t.w,0);hp-=weight;
+if(hp<=0){hp=0;tone(300,0,.3,'sawtooth');end('重さでポイが破れた！');return}
+let pts=caught.reduce((a,f)=>a+f.t.pts,0)+(caught.length-1)*10;
+const perfect=hp<=15;
+if(perfect){pts+=15;$('perfect').classList.add('show');[523,659,784,1046].forEach((f,i)=>tone(f,i*.09,.25));
+setTimeout(()=>$('perfect').classList.remove('show'),1600)}
+else{tone(1046,0,.1);tone(1568,.08,.15)}
+score+=pts;count+=caught.length;
+caught.forEach(f=>{f.el.remove();fish=fish.filter(x=>x!==f);spawn()});
+$('msg').textContent=caught.length+'匹 +'+pts+'点！';hud()});
+document.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{const text='『ポイ破れ寸前・金魚すくい』自己ベスト：'+get()+'点！｜デジアナ No.007';
+if(b.dataset.s==='x')open('https://twitter.com/intent/tweet?text='+encodeURIComponent(text)+'&url='+encodeURIComponent(URL),'_blank','noopener');
+else if(b.dataset.s==='line')open('https://line.me/R/share?text='+encodeURIComponent(text+'\n'+URL),'_blank','noopener');
+else if(b.dataset.s==='fb')open('https://www.facebook.com/sharer/sharer.php?u='+encodeURIComponent(URL),'_blank','noopener');
+else navigator.clipboard&&navigator.clipboard.writeText(text+' '+URL)});
+hud();
+</script></body></html>
