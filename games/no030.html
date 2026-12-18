@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="ja"><head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-D11VPDPCDN"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-D11VPDPCDN');
+</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>だるまさんがころんだ・縁側版｜デジログ No.030</title>
+<meta name="description" content="鬼が振り返る前兆を読んでピタッと止まる、だるまさんがころんだ。画面長押しで前進、離すと慣性で少し滑る。縁側のゴールまで30秒以内にたどり着けるか。">
+<meta property="og:title" content="だるまさんがころんだ・縁側版｜デジログ">
+<meta property="og:description" content="長押しで進んで、振り返る前に止まれ！慣性ブレーキの駆け引きゲーム。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://digilog-jp.com/games/no030.html">
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;font-family:"Hiragino Maru Gothic ProN","M PLUS Rounded 1c",sans-serif;background:linear-gradient(#10141f,#26304a);color:#eef2ff;text-align:center;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+#wrap{max-width:480px;margin:0 auto;padding:10px}
+h1{font-size:21px;margin:8px 0}
+#hud{display:flex;justify-content:space-around;background:#f4f1e6;color:#33304d;border:3px ridge #8a7f5c;padding:6px 2px;font-weight:900;font-size:13px;white-space:nowrap}
+#hud span{display:block;font-size:19px;color:#b03a2e}
+#stage{position:relative;height:52vh;min-height:360px;border:6px ridge #5c4a2d;border-radius:18px;overflow:hidden;margin-top:8px;background:linear-gradient(#bfe3f2,#e8f6d8);box-shadow:inset 0 0 40px rgba(0,0,0,.25);touch-action:none;cursor:pointer}
+#stage.perfect{box-shadow:inset 0 0 0 4px #ffe26a,0 0 34px #ffd447}
+#cv{position:absolute;inset:0;width:100%;height:100%;display:block}
+#msg{position:absolute;left:0;right:0;bottom:8px;min-height:54px;font-size:16px;font-weight:900;color:#33304d;text-align:center;z-index:5;padding:0 12px;line-height:1.5;text-shadow:0 1px 0 #fff}
+#msg.good{color:#1e7a34}#msg.bad{color:#c0392b}#msg.warn{color:#b87600}
+#overlay{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;background:rgba(244,241,230,.96);color:#33304d;padding:16px;z-index:20}
+#overlay h2{margin:4px 0;font-size:25px}
+#overlay p{line-height:1.7;margin:7px 0}
+button{font:inherit;font-weight:900;cursor:pointer}
+.start{font-size:22px;padding:12px 34px;background:#b03a2e;color:#fff;border:4px outset #e08a7d;border-radius:10px;margin-top:8px}
+.start:active{border-style:inset}
+.dist{font-size:clamp(34px,9vw,48px);font-weight:900;color:#b03a2e;line-height:1.15;text-shadow:2px 2px 0 #ffd9d2}
+.rank{display:inline-block;margin-top:6px;padding:3px 14px;background:#ffe600;color:#111;border:3px solid #111;border-radius:999px;font-weight:900}
+.rank.newbest{background:#ff2e4c;color:#fff;margin-left:6px}
+#banner{position:absolute;inset:0;display:none;align-items:center;justify-content:center;flex-direction:column;background:radial-gradient(circle,rgba(255,238,150,.78),rgba(255,200,60,.22));z-index:15;pointer-events:none;color:#3a2f00}
+#banner.show{display:flex}
+#banner .big{font-size:48px;font-weight:900;color:#fff;text-shadow:0 3px 0 #b87600,0 0 30px #ffdd44;animation:pop .6s}
+@keyframes pop{0%{transform:scale(.2) rotate(-8deg)}60%{transform:scale(1.3) rotate(3deg)}100%{transform:scale(1)}}
+#mute{position:absolute;top:6px;right:6px;z-index:21;background:#fff;border:2px outset #ccc;border-radius:8px;padding:4px 10px}
+.foot{margin:12px 0;font-size:14px}.foot a{color:#d4e0ff;margin:0 8px}
+</style><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8757344984407172" crossorigin="anonymous"></script>
+</head><body><div id="wrap">
+<h1>👹 No.030 だるまさんがころんだ・縁側版</h1>
+<div id="hud"><div>残り<span id="time">30.0</span></div><div>ゴールまで<span id="remain">10.0m</span></div><div>鬼<span id="oni">…</span></div><div>自己ベスト<span id="best">0</span></div></div>
+<div id="stage">
+<canvas id="cv"></canvas>
+<div id="msg"></div>
+<button id="mute" type="button" aria-label="音のオンオフ">🔊</button>
+<div id="banner"><div class="big">PERFECT！</div><b>12秒以内に鬼へタッチ！</b></div>
+<div id="overlay"></div>
+</div>
+<section class="game-guide" style="max-width:480px;margin:14px auto 4px;padding:12px 14px;background:rgba(244,241,230,.96);color:#33304d;border:3px ridge #8a7f5c;text-align:left;line-height:1.75;font-size:14px"><h2 style="font-size:17px;margin:0 0 6px">遊び方とコツ</h2><p style="margin:0">画面を長押ししている間だけ前進し、指を離すとブレーキがかかりますが、慣性で少し滑って止まります。鬼が「だるまさんがころんだ」と言い終わって振り返った瞬間に動いているとアウト。制限30秒以内に縁側のゴールへ着けばクリアで、12秒以内ならPERFECTです。鬼のセリフは最後のほうで速くなり、振り返る直前には肩がピクッと動くので、音が出せない時もその前兆で離すタイミングを測れます。コツは、滑る分を見込んで早めに離すこと。止まり切る前に次の合図で進み直すとタイムが縮みます。キーボードではスペースキー長押しでも進めます。</p></section>
+<div class="foot"><a href="https://digilog-jp.com/">🏠 デジログ トップ</a><a id="shareX" target="_blank" rel="noopener">𝕏でシェア</a><a id="shareLine" target="_blank" rel="noopener">LINE</a><button id="shareCopy" type="button">リンクをコピー</button></div>
+</div>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const lsGet=(k,f)=>{try{return localStorage.getItem(k)??f}catch(e){return f}};
+const lsSet=(k,v)=>{try{localStorage.setItem(k,String(v))}catch(e){}};
+// 判定: 距離0〜100。長押しで加速（最高22/秒）、離すと摩擦45/秒²で慣性滑走して停止。
+// 鬼は「だるまさんがころんだ」を2.2〜3.6秒で言い（後半の文字は速い）、直前に肩がピクつく前兆。
+// 振り返り中（0.9〜1.4秒）に速度3超で動いていたらアウト。制限30秒、12秒以内ゴールでPERFECT。
+const GAME_TIME=30,PERFECT_TIME=12,MAX_SPEED=22,ACCEL=60,FRICTION=45,OUT_SPEED=3;
+const PHRASE='だるまさんがころんだ';
+let state='TITLE',timeLeft=GAME_TIME,pos=0,speed=0,holding=false,muted=false,audio=null;
+let phase='chant',phaseT=0,chantDur=3,turnDur=1.1,charsShown=0,score=0,clearTime=0,stepAt=0;
+let raf=null,lastT=0,timers=[];
+const best=()=>parseInt(lsGet('no030_best','0'),10)||0;
+const perfectTotal=()=>parseInt(lsGet('no030_perfects','0'),10)||0;
+function ensureAudio(){try{audio=audio||new(window.AudioContext||window.webkitAudioContext)();if(audio.state==='suspended')audio.resume()}catch(e){}}
+function beep(f,d=.1,delay=0,type='sine',v=.05){if(muted)return;ensureAudio();if(!audio)return;try{const o=audio.createOscillator(),g=audio.createGain(),t=audio.currentTime+delay;o.type=type;o.frequency.value=f;g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g).connect(audio.destination);o.start(t);o.stop(t+d)}catch(e){}}
+$('mute').onclick=e=>{e.stopPropagation();muted=!muted;$('mute').textContent=muted?'🔇':'🔊'};
+function later(fn,ms){timers.push(setTimeout(fn,ms))}
+function clearTimers(){timers.forEach(clearTimeout);timers=[]}
+function drawHud(){
+ $('time').textContent=Math.max(0,timeLeft).toFixed(1);
+ $('remain').textContent=Math.max(0,(100-pos)/10).toFixed(1)+'m';
+ $('oni').textContent=state==='PLAYING'?(phase==='turned'?'見てる！':phaseT/chantDur>.78?'ピクッ':'言ってる'):'…';
+ $('best').textContent=best();
+}
+function draw(){
+ const st=$('stage'),cv=$('cv'),r=st.getBoundingClientRect();
+ const dpr=Math.min(2,window.devicePixelRatio||1);
+ if(cv.width!==Math.round(r.width*dpr)){cv.width=Math.round(r.width*dpr);cv.height=Math.round(r.height*dpr)}
+ const ctx=cv.getContext('2d');ctx.setTransform(dpr,0,0,dpr,0,0);
+ const W=r.width,H=r.height;
+ ctx.clearRect(0,0,W,H);
+ // 空と庭
+ ctx.fillStyle='#bfe3f2';ctx.fillRect(0,0,W,H*.55);
+ ctx.fillStyle='#8fce6e';ctx.fillRect(0,H*.55,W,H*.2);
+ ctx.fillStyle='#6db84f';
+ for(let i=0;i<26;i++){const x=(i*47)%W;ctx.fillRect(x,H*.55+((i*29)%40),3,10)}
+ // 縁側（板張り）
+ const ey=H*.75;
+ ctx.fillStyle='#c99a63';ctx.fillRect(0,ey,W,H*.25);
+ ctx.strokeStyle='#9a7443';ctx.lineWidth=2;
+ for(let i=0;i<7;i++){ctx.beginPath();ctx.moveTo(0,ey+i*(H*.25/6));ctx.lineTo(W,ey+i*(H*.25/6));ctx.stroke()}
+ for(let i=0;i<10;i++){ctx.beginPath();ctx.moveTo(i*W/9,ey);ctx.lineTo(i*W/9-14,H);ctx.stroke()}
+ // ゴール線
+ const startX=W*.08,goalX=W*.80;
+ ctx.fillStyle='#d42a1e';ctx.fillRect(goalX,ey-6,5,H*.25+6);
+ ctx.fillStyle='#fff';ctx.font='900 12px sans-serif';ctx.textAlign='center';
+ ctx.fillText('ゴール',goalX+2,ey-12);
+ // 進捗バー
+ ctx.fillStyle='rgba(255,255,255,.6)';ctx.fillRect(W*.06,H*.05,W*.72,10);
+ ctx.fillStyle='#39b75f';ctx.fillRect(W*.06,H*.05,W*.72*Math.min(1,pos/100),10);
+ ctx.strokeStyle='#5c4a2d';ctx.lineWidth=2;ctx.strokeRect(W*.06,H*.05,W*.72,10);
+ // 鬼（右端）
+ const turned=phase==='turned'&&state!=='TITLE';
+ const warn=state==='PLAYING'&&phase==='chant'&&phaseT/chantDur>.78;
+ const twitch=warn?Math.sin(performance.now()/28)*3:0;
+ const ox=W*.90,oy=ey-6;
+ ctx.save();ctx.translate(ox+twitch,oy);
+ // 体
+ ctx.fillStyle='#3a4a8c';ctx.beginPath();ctx.roundRect(-26,-78,52,78,14);ctx.fill();
+ ctx.strokeStyle='#232c52';ctx.lineWidth=3;ctx.stroke();
+ // 肩（前兆でピクつく）
+ ctx.fillStyle='#3a4a8c';
+ ctx.beginPath();ctx.arc(-28,-70+(warn?-4:0),11,0,Math.PI*2);ctx.fill();
+ ctx.beginPath();ctx.arc(28,-70+(warn?-4:0),11,0,Math.PI*2);ctx.fill();
+ // 頭
+ ctx.fillStyle='#f2c99a';ctx.beginPath();ctx.arc(0,-98,24,0,Math.PI*2);ctx.fill();
+ ctx.strokeStyle='#b98a5a';ctx.stroke();
+ if(turned){
+  // 正面: 目と口
+  ctx.fillStyle='#222';
+  ctx.beginPath();ctx.arc(-9,-102,3.4,0,Math.PI*2);ctx.fill();
+  ctx.beginPath();ctx.arc(9,-102,3.4,0,Math.PI*2);ctx.fill();
+  ctx.strokeStyle='#222';ctx.lineWidth=3;
+  ctx.beginPath();ctx.moveTo(-13,-114);ctx.lineTo(-4,-109);ctx.stroke();
+  ctx.beginPath();ctx.moveTo(13,-114);ctx.lineTo(4,-109);ctx.stroke();
+  ctx.beginPath();ctx.arc(0,-86,7,Math.PI*.15,Math.PI*.85);ctx.stroke();
+ }else{
+  // 後ろ姿: 髪
+  ctx.fillStyle='#2b2b33';ctx.beginPath();ctx.arc(0,-100,24,Math.PI*.95,Math.PI*2.05);ctx.fill();
+  ctx.fillRect(-24,-100,48,16);
+ }
+ ctx.restore();
+ // 吹き出し（セリフ）
+ if(state==='PLAYING'||state==='RESULT'){
+  const shown=turned?PHRASE:PHRASE.slice(0,charsShown);
+  ctx.fillStyle='rgba(255,255,255,.95)';
+  ctx.beginPath();ctx.roundRect(W*.30,H*.13,W*.52,44,14);ctx.fill();
+  ctx.strokeStyle='#5c4a2d';ctx.lineWidth=3;ctx.stroke();
+  ctx.beginPath();ctx.moveTo(W*.78,H*.13+40);ctx.lineTo(W*.86,H*.13+58);ctx.lineTo(W*.70,H*.13+42);ctx.closePath();
+  ctx.fillStyle='rgba(255,255,255,.95)';ctx.fill();ctx.stroke();
+  ctx.fillStyle=turned?'#c0392b':'#33304d';
+  ctx.font='900 '+Math.round(Math.min(24,W*.052))+'px sans-serif';ctx.textAlign='center';
+  ctx.fillText(shown||'…',W*.56,H*.13+30);
+  if(warn){
+   ctx.fillStyle='#b87600';ctx.font='900 15px sans-serif';
+   ctx.fillText('⚠ 肩がピクッ…！',W*.56,H*.13+66);
+  }
+ }
+ // プレイヤー
+ const px=startX+(goalX-startX)*Math.min(1,pos/100),py=ey-4;
+ const run=speed>1?Math.sin(performance.now()/70)*7:0;
+ ctx.save();ctx.translate(px,py);
+ ctx.strokeStyle='#33304d';ctx.lineWidth=6;ctx.lineCap='round';
+ ctx.beginPath();ctx.moveTo(0,-34);ctx.lineTo(-8+run,0);ctx.stroke();
+ ctx.beginPath();ctx.moveTo(0,-34);ctx.lineTo(8-run,0);ctx.stroke();
+ ctx.beginPath();ctx.moveTo(0,-52);ctx.lineTo(-13-run*.7,-38);ctx.stroke();
+ ctx.beginPath();ctx.moveTo(0,-52);ctx.lineTo(13+run*.7,-38);ctx.stroke();
+ ctx.fillStyle='#e2574c';ctx.beginPath();ctx.roundRect(-11,-62,22,32,8);ctx.fill();
+ ctx.fillStyle='#f2c99a';ctx.beginPath();ctx.arc(0,-74,14,0,Math.PI*2);ctx.fill();
+ ctx.fillStyle='#2b2b33';ctx.beginPath();ctx.arc(0,-78,14,Math.PI,Math.PI*2);ctx.fill();
+ ctx.restore();
+ if(holding&&state==='PLAYING'){
+  ctx.fillStyle='rgba(51,48,77,.85)';ctx.font='900 14px sans-serif';ctx.textAlign='center';
+  ctx.fillText('▶ 前進中…離すとブレーキ',W/2,H*.68);
+ }
+}
+function newChant(){
+ phase='chant';phaseT=0;charsShown=0;
+ chantDur=2.2+Math.random()*1.4;
+}
+function loop(t){
+ if(state!=='PLAYING')return;
+ const dt=Math.min(.05,(t-lastT)/1000);lastT=t;
+ timeLeft-=dt;
+ // 移動（慣性）
+ if(holding)speed=Math.min(MAX_SPEED,speed+ACCEL*dt);
+ else speed=Math.max(0,speed-FRICTION*dt);
+ pos+=speed*dt;
+ if(speed>4&&performance.now()-stepAt>170){stepAt=performance.now();beep(180,.05,0,'triangle',.025)}
+ // 鬼フェーズ
+ phaseT+=dt;
+ if(phase==='chant'){
+  const p=phaseT/chantDur;
+  // 前半7文字はゆっくり、後半3文字は速く
+  const chars=p<.7?Math.floor(p/.7*7):7+Math.floor((p-.7)/.3*3);
+  const c=Math.min(10,chars);
+  if(c>charsShown){charsShown=c;beep(c>=8?760:620,.07,0,'sine',.035)}
+  const m=$('msg');
+  if(p>.78){m.textContent='肩がピクッ…そろそろ振り返る！離して！';m.className='warn'}
+  else if(holding){m.textContent='今のうちに進め！';m.className='good'}
+  else{m.textContent='長押しで前進！';m.className=''}
+  if(phaseT>=chantDur){
+   phase='turned';phaseT=0;turnDur=.9+Math.random()*.5;charsShown=10;
+   beep(990,.16,0,'square',.04);
+   const m2=$('msg');m2.textContent='振り返った！止まって…！';m2.className='bad';
+  }
+ }else{ // turned
+  if(pos<100&&speed>OUT_SPEED){drawHud();draw();failMove();return}
+  if(phaseT>=turnDur){
+   newChant();
+   const m=$('msg');m.textContent='背を向けた！今だ、長押し！';m.className='good';
+   beep(520,.09,0,'sine',.04);
+  }
+ }
+ if(pos>=100){pos=100;drawHud();draw();clear();return}
+ if(timeLeft<=0){timeLeft=0;drawHud();draw();failTime();return}
+ drawHud();draw();
+ raf=requestAnimationFrame(loop);
+}
+function reset(){
+ clearTimers();
+ if(raf)cancelAnimationFrame(raf);raf=null;
+ state='TITLE';timeLeft=GAME_TIME;pos=0;speed=0;holding=false;score=0;clearTime=0;
+ newChant();
+ $('msg').textContent='';$('msg').className='';
+ $('stage').classList.remove('perfect');$('banner').classList.remove('show');
+ drawHud();draw();
+}
+function showTitle(){
+ reset();
+ const o=$('overlay');o.textContent='';o.style.display='flex';
+ const h=document.createElement('h2');h.textContent='だるまさんがころんだ';
+ const p=document.createElement('p');
+ p.append('画面長押しで前進、離すと慣性で少し滑って止まる。',document.createElement('br'),
+  '鬼が振り返った瞬間に動いていたらアウト！',document.createElement('br'),
+  '制限30秒。12秒以内ゴールでPERFECT！');
+ const pb=document.createElement('p');
+ pb.textContent='自己ベスト：'+best()+'点'+(perfectTotal()?'／PERFECT通算 '+perfectTotal()+'回':'');
+ const btn=document.createElement('button');btn.className='start';btn.type='button';btn.textContent='▶ スタート';
+ btn.onclick=start;
+ o.append(h,p,pb,btn);
+}
+function start(){
+ reset();
+ $('overlay').style.display='none';
+ ensureAudio();
+ state='PLAYING';
+ newChant();
+ $('msg').textContent='長押しで前進！鬼のセリフを聞いて…';
+ $('msg').className='';
+ lastT=performance.now();
+ raf=requestAnimationFrame(loop);
+}
+$('stage').addEventListener('pointerdown',e=>{
+ if(e.target.closest('#mute'))return;
+ if(state!=='PLAYING')return;
+ e.preventDefault();
+ try{$('stage').setPointerCapture(e.pointerId)}catch(err){}
+ holding=true;
+});
+function release(){holding=false}
+$('stage').addEventListener('pointerup',release);
+$('stage').addEventListener('pointercancel',release);
+$('stage').addEventListener('pointerleave',release);
+function rankOf(cleared){
+ if(cleared&&clearTime<=PERFECT_TIME)return'PERFECT！縁側の忍者';
+ if(cleared&&clearTime<=20)return'ピタッと止まれる名人';
+ if(cleared)return'なんとかタッチ成功';
+ return'鬼に見つかった…';
+}
+function finish(cleared,headline,detail){
+ state='RESULT';clearTimers();holding=false;
+ if(raf)cancelAnimationFrame(raf);raf=null;
+ const perfect=cleared&&clearTime<=PERFECT_TIME;
+ let isBest=false;
+ if(cleared&&score>best()){isBest=true;lsSet('no030_best',score)}
+ if(perfect){
+  lsSet('no030_perfects',perfectTotal()+1);
+  $('stage').classList.add('perfect');$('banner').classList.add('show');
+  [523,659,784,1046].forEach((f,j)=>beep(f,.25,j*.09,'sine',.05));
+ }
+ drawHud();draw();
+ later(()=>{
+  $('banner').classList.remove('show');$('stage').classList.remove('perfect');
+  showResult(headline,rankOf(cleared),isBest,detail);
+ },perfect?1700:800);
+}
+function clear(){
+ clearTime=GAME_TIME-timeLeft;
+ score=Math.max(100,1500-Math.round(clearTime*35));
+ $('msg').textContent='タッチ！ゴール！ '+clearTime.toFixed(1)+'秒';
+ $('msg').className='good';
+ beep(784,.15,0,'sine',.05);beep(1046,.2,.12,'sine',.05);
+ finish(true,score+'点','クリアタイム '+clearTime.toFixed(1)+'秒'+(clearTime<=PERFECT_TIME?'。12秒以内のPERFECT！':'')+' 自己ベスト：'+best()+'点');
+}
+function failMove(){
+ const reason='アウト！振り返った瞬間にまだ動いてた（滑走中）';
+ $('msg').textContent=reason;
+ $('msg').className='bad';
+ beep(220,.3,0,'square',.04);
+ finish(false,'見つかった！',reason+'。ゴールまであと'+((100-pos)/10).toFixed(1)+'m。滑る分を見込んで、肩がピクッとしたらすぐ離そう。自己ベスト：'+best()+'点');
+}
+function failTime(){
+ const reason='時間切れ…ゴールまであと'+((100-pos)/10).toFixed(1)+'m';
+ $('msg').textContent=reason;
+ $('msg').className='bad';
+ beep(330,.25,0,'sine',.05);
+ finish(false,'時間切れ',reason+'。止まり切る前に次の合図で進み直すと速くなるよ。自己ベスト：'+best()+'点');
+}
+function showResult(headline,rank,isBest,detail){
+ const o=$('overlay');o.textContent='';o.style.display='flex';
+ const d=document.createElement('div');d.className='dist';d.textContent=headline;
+ const line=document.createElement('div');
+ const rk=document.createElement('span');rk.className='rank';rk.textContent=rank;line.appendChild(rk);
+ if(isBest){const nb=document.createElement('span');nb.className='rank newbest';nb.textContent='NEW BEST!';line.appendChild(nb)}
+ const p=document.createElement('p');p.textContent=detail;
+ const btn=document.createElement('button');btn.className='start';btn.type='button';btn.textContent='もう1回 ▶';
+ btn.onclick=start;
+ o.append(d,line,p,btn);
+ updateShare();
+}
+document.addEventListener('keydown',e=>{
+ if(e.code==='Space'){
+  e.preventDefault();
+  if(e.repeat)return;
+  if(state==='PLAYING'){holding=true;return}
+  const b=$('overlay').querySelector('.start');
+  if(b&&$('overlay').style.display!=='none')b.click();
+ }
+ if(e.key==='Enter'&&state!=='PLAYING'){
+  const b=$('overlay').querySelector('.start');
+  if(b&&$('overlay').style.display!=='none')b.click();
+ }
+});
+document.addEventListener('keyup',e=>{if(e.code==='Space')holding=false});
+const SITE_URL='https://digilog-jp.com/games/no030.html';
+function shareText(){return '『だるまさんがころんだ・縁側版』自己ベスト'+best()+'点！鬼に見つからずタッチできる？ #デジログ'}
+function updateShare(){
+ $('shareX').href='https://twitter.com/intent/tweet?text='+encodeURIComponent(shareText())+'&url='+encodeURIComponent(SITE_URL);
+ $('shareLine').href='https://line.me/R/msg/text/?'+encodeURIComponent(shareText()+'\n'+SITE_URL);
+}
+updateShare();
+$('shareCopy').onclick=async()=>{try{await navigator.clipboard.writeText(shareText()+' '+SITE_URL);$('shareCopy').textContent='コピーしました！'}catch(e){prompt('コピーしてね',SITE_URL)}setTimeout(()=>$('shareCopy').textContent='リンクをコピー',2000)};
+showTitle();
+// テスト用状態確認（表示のみ、スコア操作はできない）
+window.__no030={snapshot:()=>({state,phase,pos:Math.round(pos*10)/10,speed:Math.round(speed*10)/10,holding,phaseRatio:phase==='chant'?Math.round(phaseT/chantDur*100)/100:1,timeLeft:Math.round(timeLeft*10)/10,score,muted})};
+</script></body></html>
