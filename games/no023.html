@@ -11,9 +11,9 @@ gtag('config', 'G-D11VPDPCDN');
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <title>ブラウン管・0.01秒フラッシュ｜デジログ No.023</title>
-<meta name="description" content="真っ暗なブラウン管に一瞬だけ焼き付く数字を残像で読み取る瞬間視ゲーム。最後は1フレーム表示、読み切ればPERFECT！">
+<meta name="description" content="真っ暗なブラウン管に一瞬だけ焼き付く数字を残像で読み取る瞬間視ゲーム。最後は約0.05秒表示、読み切ればPERFECT！">
 <meta property="og:title" content="ブラウン管・0.01秒フラッシュ｜デジログ">
-<meta property="og:description" content="一瞬だけ光る数字を残像で読め。最終段階は1フレーム表示！">
+<meta property="og:description" content="一瞬だけ光る数字を残像で読め。最終段階は約0.05秒表示！">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://digilog-jp.com/games/no023.html">
 <style>
@@ -26,7 +26,7 @@ h1{font-size:21px;margin:8px 0}
 #stage{position:relative;height:44vh;min-height:300px;border:6px ridge #3a4a3a;border-radius:26px;overflow:hidden;margin-top:8px;background:radial-gradient(ellipse at center,#1c2b1c 0%,#060a06 78%);box-shadow:inset 0 0 60px #000}
 #stage:before{content:'';position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(0,0,0,.28) 0 2px,transparent 2px 4px);pointer-events:none;z-index:3}
 #stage.perfect{box-shadow:inset 0 0 0 4px #ffe26a,0 0 34px #ffd447}
-#flashNum{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:monospace;font-weight:900;font-size:clamp(64px,20vw,110px);letter-spacing:.08em;color:#baffc0;text-shadow:0 0 6px #4dff6a,0 0 26px #2ee65a,0 0 60px #17b843;opacity:0;z-index:2}
+#flashNum{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:monospace;font-weight:900;font-size:clamp(64px,20vw,110px);letter-spacing:.08em;color:#eaffea;text-shadow:0 0 6px #7dff8d,0 0 26px #2ee65a,0 0 60px #17b843;opacity:0;z-index:4}
 #msg{position:absolute;left:0;right:0;bottom:8px;min-height:30px;font-size:17px;font-weight:900;color:#eaffea;text-align:center;text-shadow:0 2px 4px #000;z-index:5;padding:0 10px}
 #msg.good{color:#9dff9d}#msg.bad{color:#ffb3b3}
 #overlay{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;background:rgba(8,14,8,.95);color:#dff5df;padding:16px;z-index:20}
@@ -59,12 +59,12 @@ button{font:inherit;font-weight:900;cursor:pointer}
 <div id="flashNum"></div>
 <div id="msg"></div>
 <button id="mute" type="button" aria-label="音のオンオフ">🔊</button>
-<div id="banner"><div class="big">PERFECT！</div><b id="bannerSub">1フレームを読み切った！</b></div>
+<div id="banner"><div class="big">PERFECT！</div><b id="bannerSub">約0.05秒を読み切った！</b></div>
 <div id="overlay"></div>
 </div>
 <div id="answerBox">＿</div>
 <div id="keypad"></div>
-<section class="game-guide" style="max-width:480px;margin:14px auto 4px;padding:12px 14px;background:rgba(255,251,232,.95);color:#333;border:3px ridge #c9a227;text-align:left;line-height:1.75;font-size:14px"><h2 style="font-size:17px;margin:0 0 6px">遊び方とコツ</h2><p style="margin:0">真っ暗なブラウン管に一瞬だけ数字が焼き付きます。残像で読み取って、テンキーで入力してください。正解するごとに桁数が増え、表示時間は短くなります。最終段階は1フレーム（約0.016秒）表示で、読み切ればPERFECTです。ミス3回で終了。画面の真ん中をぼんやり見て、数字の形をそのまま覚えるのがコツです。</p></section>
+<section class="game-guide" style="max-width:480px;margin:14px auto 4px;padding:12px 14px;background:rgba(255,251,232,.95);color:#333;border:3px ridge #c9a227;text-align:left;line-height:1.75;font-size:14px"><h2 style="font-size:17px;margin:0 0 6px">遊び方とコツ</h2><p style="margin:0">真っ暗なブラウン管に一瞬だけ数字が焼き付きます。残像で読み取って、テンキーで入力してください。正解するごとに桁数が増え、表示時間は短くなります。最終段階は約0.05秒表示で、読み切ればPERFECTです。ミス3回で終了。画面の真ん中をぼんやり見て、数字の形をそのまま覚えるのがコツです。</p></section>
 <div class="foot"><a href="https://digilog-jp.com/">🏠 デジログ トップ</a><a id="shareX" target="_blank" rel="noopener">𝕏でシェア</a><a id="shareLine" target="_blank" rel="noopener">LINE</a><button id="shareCopy" type="button">リンクをコピー</button></div>
 </div>
 <script>
@@ -72,14 +72,15 @@ button{font:inherit;font-weight:900;cursor:pointer}
 const $=id=>document.getElementById(id);
 const lsGet=(k,f)=>{try{return localStorage.getItem(k)??f}catch(e){return f}};
 const lsSet=(k,v)=>{try{localStorage.setItem(k,String(v))}catch(e){}};
-// 全17段階。桁数アップ＆表示時間短縮、最終は1フレーム（約16ms）。ミス3回で終了。
-// 表示はrequestAnimationFrameのフレーム数で制御し、1フレーム表示を保証する。
+// 全17段階。桁数アップ＆表示時間短縮、最終は約50ms（約3フレーム）。ミス3回で終了。
+// 旧実装はrAFコールバックで消していたため1〜2フレーム設定が描画前に消え、実機で見えなかった。
+// 二重rAFで「描画された後」から時間を数え、最低50msは必ず画面に出るようにする。
 const LEVELS=[
  {d:1,ms:800},{d:1,ms:400},
  {d:2,ms:600},{d:2,ms:300},{d:2,ms:150},
  {d:3,ms:500},{d:3,ms:250},{d:3,ms:120},{d:3,ms:60},
- {d:4,ms:300},{d:4,ms:150},{d:4,ms:80},{d:4,ms:33},
- {d:5,ms:200},{d:5,ms:100},{d:5,ms:50},{d:5,ms:16}];
+ {d:4,ms:300},{d:4,ms:150},{d:4,ms:90},{d:4,ms:60},
+ {d:5,ms:200},{d:5,ms:120},{d:5,ms:80},{d:5,ms:50}];
 const MAX_MISS=3;
 let state='TITLE',level=0,score=0,misses=0,answer='',input='',timers=[],muted=false,audio=null;
 const best=()=>parseInt(lsGet('no023_best','0'),10)||0;
@@ -135,7 +136,7 @@ function showTitle(){
  p.append('真っ暗な画面に一瞬だけ数字が光る。',document.createElement('br'),
   '残像で読み取ってテンキーで入力！',document.createElement('br'),
   '正解ごとに桁数アップ＆表示が短くなる。',document.createElement('br'),
-  '最終段階は1フレーム表示。ミス3回で終了。');
+  '最終段階は約0.05秒表示。ミス3回で終了。');
  const pb=document.createElement('p');
  pb.textContent='自己ベスト：'+best()+'問正解'+(perfectTotal()?'／PERFECT通算 '+perfectTotal()+'回':'');
  const btn=document.createElement('button');btn.className='start';btn.type='button';btn.textContent='▶ スタート';
@@ -165,20 +166,16 @@ function flash(){
  el.textContent=answer;
  el.style.opacity='1';
  beep(1568,.08);
- const frames=Math.max(1,Math.round(lv.ms/16.7));
- let shown=0;
- const tick=()=>{
-  shown++;
-  if(shown>=frames){
+ // 二重rAF: 1回目のrAF後に描画され、2回目で「画面に出た」ことが保証される。
+ // そこからlv.ms数えて消すので、最低50msは確実に表示される。
+ requestAnimationFrame(()=>requestAnimationFrame(()=>{
+  later(()=>{
    el.style.opacity='0';
    state='INPUT';input='';drawInput();setKeypadEnabled(true);
    $('msg').textContent='何が見えた？テンキーで入力！';
    $('msg').className='';
-   return;
-  }
-  requestAnimationFrame(tick);
- };
- requestAnimationFrame(tick);
+  },lv.ms);
+ }));
 }
 function submit(){
  if(state!=='INPUT'||input.length!==LEVELS[level].d)return;
@@ -219,7 +216,7 @@ function finish(perfect){
  drawHud();
  const reached=LEVELS[Math.min(level,LEVELS.length-1)];
  const reason=perfect
-  ?'最終段階5桁・1フレーム表示を読み切った！'
+  ?'最終段階5桁・約0.05秒表示を読み切った！'
   :'ミス3回で終了。到達レベル'+(level+1)+'（'+reached.d+'桁／表示 約'+reached.ms+'ms）';
  $('msg').textContent=reason;
  $('msg').className=perfect?'good':'bad';

@@ -23,22 +23,33 @@ body{margin:0;font-family:"Hiragino Maru Gothic ProN","M PLUS Rounded 1c",sans-s
 h1{font-size:22px;margin:8px 0}
 #hud{display:flex;justify-content:space-around;background:#fffbe8;color:#333;border:3px ridge #c98a3d;padding:6px 2px;font-weight:900;font-size:13px;white-space:nowrap}
 #hud span{display:block;font-size:19px}
-#stage{position:relative;height:62vh;min-height:420px;border:4px ridge #c98a3d;overflow:hidden;touch-action:none;margin-top:8px;background:linear-gradient(#f7ecd2,#ecd9ae);color:#5a4310}
+#stage{position:relative;display:flex;flex-direction:column;height:min(62dvh,520px);min-height:360px;border:4px ridge #c98a3d;overflow:hidden;touch-action:none;margin-top:8px;background:linear-gradient(#f7ecd2,#ecd9ae);color:#5a4310}
 #stage.perfect{box-shadow:inset 0 0 0 4px #ffe26a,0 0 34px #ffd447}
-.deco{position:absolute;height:58px;z-index:1;pointer-events:none;opacity:.95}
+.deco{position:absolute;height:46px;z-index:1;pointer-events:none;opacity:.95}
 #decoShop{top:4px;left:6px}
 #decoRamune{top:4px;right:56px}
-#guide{position:relative;z-index:3;font-weight:900;font-size:19px;padding:12px 70px 2px;min-height:42px}
-#tray{position:relative;z-index:3;display:flex;gap:10px;flex-wrap:wrap;justify-content:center;padding:8px 12px;min-height:128px;align-content:center}
-.item{background:#fffdf4;border:2px solid #c98a3d;border-radius:10px;padding:9px 6px;text-align:center;min-width:74px;box-shadow:2px 3px 0 rgba(122,74,22,.25)}
-.item .emo{font-size:33px;line-height:1.15}
-.item .name{display:block;font-size:13px;font-weight:900}
-.item .price{color:#d02a10;font-size:18px;font-weight:900}
-.plus{align-self:center;font-size:22px;font-weight:900;color:#8a5a1e}
-#msg{position:relative;z-index:3;min-height:34px;font-size:21px;font-weight:900;padding:2px 12px}
+#guide{position:relative;z-index:3;font-weight:900;font-size:18px;padding:10px 62px 0;min-height:36px;white-space:nowrap}
+#tray{position:relative;z-index:3;display:flex;gap:5px;flex-wrap:nowrap;justify-content:center;align-items:stretch;padding:6px 8px;min-height:104px}
+.item{flex:1 1 0;min-width:0;max-width:92px;background:#fffdf4;border:2px solid #c98a3d;border-radius:10px;padding:7px 2px;text-align:center;box-shadow:2px 3px 0 rgba(122,74,22,.25)}
+.item .emo{font-size:30px;line-height:1.15}
+.item .name{display:block;font-size:12px;font-weight:900;white-space:nowrap}
+.item .price{color:#d02a10;font-size:17px;font-weight:900;white-space:nowrap}
+.plus{align-self:center;flex:0 0 auto;font-size:17px;font-weight:900;color:#8a5a1e}
+#msg{position:relative;z-index:3;min-height:30px;font-size:19px;font-weight:900;padding:2px 8px}
 #msg.good{color:#1a7a2e}#msg.bad{color:#d02a10}
-#choices{position:relative;z-index:3;display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:8px 16px 16px;max-width:380px;margin:0 auto}
-#choices button{padding:15px 4px;border-radius:12px;border:3px outset #e0a24e;background:#ffe36e;color:#5a4310;font-weight:900;font-size:20px;cursor:pointer}
+#choices{position:relative;z-index:3;display:grid;grid-template-columns:1fr 1fr;gap:9px;padding:6px 14px 14px;width:100%;max-width:380px;margin:auto auto 0}
+#choices button{padding:13px 4px;border-radius:12px;border:3px outset #e0a24e;background:#ffe36e;color:#5a4310;font-weight:900;font-size:20px;cursor:pointer}
+@media (max-height:700px){
+ h1{font-size:18px;margin:2px 0}
+ #hud{padding:4px 2px}#hud span{font-size:16px}
+ #stage{height:calc(100dvh - 118px);min-height:330px;margin-top:6px}
+ #guide{min-height:32px;padding-top:8px}
+ #tray{min-height:92px;padding:4px 6px}
+ .item{padding:5px 1px}.item .emo{font-size:26px}.item .name{font-size:11px}.item .price{font-size:15px}
+ #msg{min-height:27px;font-size:17px}
+ #choices{gap:8px;padding:4px 12px 10px}
+ #choices button{padding:11px 4px;font-size:19px}
+}
 #choices button:active{border-style:inset}
 #choices button.correct{background:#7ed957;border-color:#1a7a2e;color:#083d12}
 #choices button.wrong{background:#ff8a7a;border-color:#d02a10;color:#5c0d02}
