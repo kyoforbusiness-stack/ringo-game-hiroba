@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="ja"><head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-D11VPDPCDN"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-D11VPDPCDN');
+</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>手のひら・ホウキ立て｜デジログ No.031</title>
+<meta name="description" content="手のひらの上でホウキを立て続ける倒立バランスゲーム。左右ドラッグで支点を動かし、倒れる前に潜り込め。突風にも耐えて30秒立てばPERFECT。">
+<meta property="og:title" content="手のひら・ホウキ立て｜デジログ">
+<meta property="og:description" content="倒れそうなホウキの下に手のひらを潜り込ませろ！30秒立てばPERFECT。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://digilog-jp.com/games/no031.html">
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;font-family:"Hiragino Maru Gothic ProN","M PLUS Rounded 1c",sans-serif;background:linear-gradient(#10141f,#26304a);color:#eef2ff;text-align:center;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+#wrap{max-width:480px;margin:0 auto;padding:10px}
+h1{font-size:21px;margin:8px 0}
+#hud{display:flex;justify-content:space-around;background:#f4f1e6;color:#33304d;border:3px ridge #8a7f5c;padding:6px 2px;font-weight:900;font-size:13px;white-space:nowrap}
+#hud span{display:block;font-size:19px;color:#b03a2e}
+#stage{position:relative;height:52vh;min-height:360px;border:6px ridge #5c4a2d;border-radius:18px;overflow:hidden;margin-top:8px;background:linear-gradient(#bfe3f2,#e8f6d8);box-shadow:inset 0 0 40px rgba(0,0,0,.25);touch-action:none;cursor:pointer}
+#stage.perfect{box-shadow:inset 0 0 0 4px #ffe26a,0 0 34px #ffd447}
+#cv{position:absolute;inset:0;width:100%;height:100%;display:block}
+#msg{position:absolute;left:0;right:0;bottom:8px;min-height:54px;font-size:16px;font-weight:900;color:#33304d;text-align:center;z-index:5;padding:0 12px;line-height:1.5;text-shadow:0 1px 0 #fff}
+#msg.good{color:#1e7a34}#msg.bad{color:#c0392b}#msg.warn{color:#b87600}
+#overlay{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;background:rgba(244,241,230,.96);color:#33304d;padding:16px;z-index:20}
+#overlay h2{margin:4px 0;font-size:25px}
+#overlay p{line-height:1.7;margin:7px 0}
+button{font:inherit;font-weight:900;cursor:pointer}
+.start{font-size:22px;padding:12px 34px;background:#b03a2e;color:#fff;border:4px outset #e08a7d;border-radius:10px;margin-top:8px}
+.start:active{border-style:inset}
+.dist{font-size:clamp(34px,9vw,48px);font-weight:900;color:#b03a2e;line-height:1.15;text-shadow:2px 2px 0 #ffd9d2}
+.rank{display:inline-block;margin-top:6px;padding:3px 14px;background:#ffe600;color:#111;border:3px solid #111;border-radius:999px;font-weight:900}
+.rank.newbest{background:#ff2e4c;color:#fff;margin-left:6px}
+#banner{position:absolute;inset:0;display:none;align-items:center;justify-content:center;flex-direction:column;background:radial-gradient(circle,rgba(255,238,150,.78),rgba(255,200,60,.22));z-index:15;pointer-events:none;color:#3a2f00}
+#banner.show{display:flex}
+#banner .big{font-size:48px;font-weight:900;color:#fff;text-shadow:0 3px 0 #b87600,0 0 30px #ffdd44;animation:pop .6s}
+@keyframes pop{0%{transform:scale(.2) rotate(-8deg)}60%{transform:scale(1.3) rotate(3deg)}100%{transform:scale(1)}}
+#mute{position:absolute;top:6px;right:6px;z-index:21;background:#fff;border:2px outset #ccc;border-radius:8px;padding:4px 10px}
+.foot{margin:12px 0;font-size:14px}.foot a{color:#d4e0ff;margin:0 8px}
+</style><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8757344984407172" crossorigin="anonymous"></script>
+</head><body><div id="wrap">
+<h1>🧹 No.031 手のひら・ホウキ立て</h1>
+<div id="hud"><div>生存時間<span id="time">0.00</span></div><div>傾き<span id="tilt">0°</span></div><div>風<span id="wind">…</span></div><div>自己ベスト<span id="best">0.00</span></div></div>
+<div id="stage">
+<canvas id="cv"></canvas>
+<div id="msg"></div>
+<button id="mute" type="button" aria-label="音のオンオフ">🔊</button>
+<div id="banner"><div class="big">PERFECT！</div><b>30秒立てた！手のひら名人</b></div>
+<div id="overlay"></div>
+</div>
+<section class="game-guide" style="max-width:480px;margin:14px auto 4px;padding:12px 14px;background:rgba(244,241,230,.96);color:#33304d;border:3px ridge #8a7f5c;text-align:left;line-height:1.75;font-size:14px"><h2 style="font-size:17px;margin:0 0 6px">遊び方とコツ</h2><p style="margin:0">手のひらの上でホウキを立て続けるバランスゲームです。画面を左右にドラッグすると手のひら（支点）が動き、画面の左右を長押ししても移動できます。キーボードでは←→キーです。ホウキが倒れる方向へ手のひらを潜り込ませ、少し行き過ぎるくらいまで追いかけると傾きが戻ります。傾きが42°を超えると倒れて終了。8秒を過ぎると突風が吹き始め、時間とともに強くなります。30秒立てばPERFECTで、そのまま記録更新に挑めます。コツは、大きく振り回さず小刻みに支点を動かすこと。端まで追い込まれると立て直せないので、早めに中央へ戻す意識が大事です。</p></section>
+<div class="foot"><a href="https://digilog-jp.com/">🏠 デジログ トップ</a><a id="shareX" target="_blank" rel="noopener">𝕏でシェア</a><a id="shareLine" target="_blank" rel="noopener">LINE</a><button id="shareCopy" type="button">リンクをコピー</button></div>
+</div>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const lsGet=(k,f)=>{try{return localStorage.getItem(k)??f}catch(e){return f}};
+const lsSet=(k,v)=>{try{localStorage.setItem(k,String(v))}catch(e){}};
+// 判定: 倒立振子 θ'' = g(t)sinθ − 0.04×手のひら位置 + 突風 − 0.25ω。θは右倒れが正。
+// 手のひらを倒れる側へ出すほど復元トルクが働く。ドラッグへ即追従（最大700px/秒）、←→・左右長押しは±420px/秒。
+// |θ|>42°で倒れて終了。8秒後から4〜7秒ごとに突風0.8秒（強さは経過で増加）。
+// 生存30秒でPERFECT（1プレイ1回加算、そのまま継続）。ベストは0.01秒単位（センチ秒で保存）。
+const PERFECT_TIME=30,LIMIT=Math.PI*42/180;
+let state='TITLE',elapsed=0,theta=0,omega=0,handX=0,dragTarget=null,keyDir=0,holdDir=0;
+let gust=0,gustEnd=0,nextGust=8,gustWarnAt=0,perfectDone=false,muted=false,audio=null;
+let raf=null,lastT=0,timers=[],creakAt=0;
+const bestCs=()=>parseInt(lsGet('no031_best','0'),10)||0;
+const perfectTotal=()=>parseInt(lsGet('no031_perfects','0'),10)||0;
+function ensureAudio(){try{audio=audio||new(window.AudioContext||window.webkitAudioContext)();if(audio.state==='suspended')audio.resume()}catch(e){}}
+function beep(f,d=.1,delay=0,type='sine',v=.05){if(muted)return;ensureAudio();if(!audio)return;try{const o=audio.createOscillator(),g=audio.createGain(),t=audio.currentTime+delay;o.type=type;o.frequency.value=f;g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g).connect(audio.destination);o.start(t);o.stop(t+d)}catch(e){}}
+$('mute').onclick=e=>{e.stopPropagation();muted=!muted;$('mute').textContent=muted?'🔇':'🔊'};
+function later(fn,ms){timers.push(setTimeout(fn,ms))}
+function clearTimers(){timers.forEach(clearTimeout);timers=[]}
+function stageW(){return $('stage').getBoundingClientRect().width}
+function handBound(){return stageW()*0.44}
+function drawHud(){
+ $('time').textContent=elapsed.toFixed(2);
+ $('tilt').textContent=Math.round(Math.abs(theta)*180/Math.PI)+'°';
+ $('wind').textContent=state!=='PLAYING'?'…':(elapsed<gustEnd?(gust>0?'突風→':'←突風'):(elapsed>=gustWarnAt&&elapsed<nextGust&&nextGust<1e8?'そよ…':'穏やか'));
+ $('best').textContent=(bestCs()/100).toFixed(2);
+}
+function draw(){
+ const st=$('stage'),cv=$('cv'),r=st.getBoundingClientRect();
+ const dpr=Math.min(2,window.devicePixelRatio||1);
+ if(cv.width!==Math.round(r.width*dpr)){cv.width=Math.round(r.width*dpr);cv.height=Math.round(r.height*dpr)}
+ const ctx=cv.getContext('2d');ctx.setTransform(dpr,0,0,dpr,0,0);
+ const W=r.width,H=r.height;
+ ctx.clearRect(0,0,W,H);
+ // 空・校舎・校庭
+ ctx.fillStyle='#bfe3f2';ctx.fillRect(0,0,W,H*.62);
+ ctx.fillStyle='#f6e3c2';ctx.fillRect(W*.06,H*.16,W*.34,H*.34);
+ ctx.fillStyle='#c96f4a';ctx.beginPath();ctx.moveTo(W*.03,H*.16);ctx.lineTo(W*.23,H*.07);ctx.lineTo(W*.43,H*.16);ctx.closePath();ctx.fill();
+ ctx.fillStyle='#9fd0e8';
+ for(let i=0;i<3;i++)for(let j=0;j<2;j++)ctx.fillRect(W*(.10+i*.10),H*(.22+j*.14),W*.06,H*.09);
+ ctx.fillStyle='#e8d9ae';ctx.fillRect(0,H*.62,W,H*.38);
+ ctx.strokeStyle='rgba(160,130,80,.5)';ctx.lineWidth=2;
+ ctx.beginPath();ctx.ellipse(W/2,H*.82,W*.42,H*.10,0,0,Math.PI*2);ctx.stroke();
+ // 突風の木の葉
+ if(state==='PLAYING'&&elapsed<gustEnd){
+  ctx.fillStyle='#5da24a';
+  const dir=gust>0?1:-1,now=performance.now();
+  for(let i=0;i<16;i++){
+   const sp=((now/6+i*97)%(W+80))-40;
+   const x=dir>0?sp:W-sp,y=H*.18+((i*53)%Math.round(H*.5))+Math.sin(now/180+i)*8;
+   ctx.save();ctx.translate(x,y);ctx.rotate(now/300+i);
+   ctx.beginPath();ctx.ellipse(0,0,7,3.4,0,0,Math.PI*2);ctx.fill();ctx.restore();
+  }
+ }
+ const baseY=H*.80,cx=W/2+handX,L=H*.60;
+ // 傾きメーター（上部）
+ const mx=W/2,my=H*.10,mr=Math.min(64,W*.17);
+ ctx.lineWidth=7;ctx.lineCap='round';
+ ctx.strokeStyle='rgba(51,48,77,.25)';
+ ctx.beginPath();ctx.arc(mx,my,mr,Math.PI*1.25,Math.PI*1.75);ctx.stroke();
+ ctx.strokeStyle='#c0392b';
+ ctx.beginPath();ctx.arc(mx,my,mr,Math.PI*1.25,Math.PI*(1.25+0.5*(1-28/45)));ctx.stroke();
+ ctx.beginPath();ctx.arc(mx,my,mr,Math.PI*(1.75-0.5*(1-28/45)),Math.PI*1.75);ctx.stroke();
+ const na=-Math.PI/2+theta*(45/42);
+ ctx.strokeStyle='#33304d';ctx.lineWidth=4;
+ ctx.beginPath();ctx.moveTo(mx,my);ctx.lineTo(mx+Math.cos(na)*mr,my+Math.sin(na)*mr);ctx.stroke();
+ ctx.fillStyle='#33304d';ctx.beginPath();ctx.arc(mx,my,5,0,Math.PI*2);ctx.fill();
+ // 影
+ ctx.fillStyle='rgba(0,0,0,.16)';
+ ctx.beginPath();ctx.ellipse(cx+Math.sin(theta)*L*.4,baseY+16,L*.42,9,0,0,Math.PI*2);ctx.fill();
+ // ホウキ（支点から傾いて立つ）
+ const topX=cx+Math.sin(theta)*L,topY=baseY-Math.cos(theta)*L;
+ ctx.lineCap='round';
+ ctx.strokeStyle='#a9743f';ctx.lineWidth=9;
+ ctx.beginPath();ctx.moveTo(cx,baseY);ctx.lineTo(topX,topY);ctx.stroke();
+ ctx.strokeStyle='#c98d54';ctx.lineWidth=4;
+ ctx.beginPath();ctx.moveTo(cx,baseY);ctx.lineTo(topX,topY);ctx.stroke();
+ // 穂先（扇）
+ ctx.save();ctx.translate(topX,topY);ctx.rotate(theta);
+ ctx.fillStyle='#e3c26a';
+ ctx.beginPath();ctx.moveTo(0,6);ctx.lineTo(-30,-44);ctx.quadraticCurveTo(0,-56,30,-44);ctx.lineTo(0,6);ctx.fill();
+ ctx.strokeStyle='#b8943e';ctx.lineWidth=2;
+ for(let i=-4;i<=4;i++){ctx.beginPath();ctx.moveTo(0,2);ctx.lineTo(i*7,-46+Math.abs(i)*2);ctx.stroke()}
+ ctx.fillStyle='#8a5a2b';ctx.fillRect(-9,-8,18,12);
+ ctx.restore();
+ // 手のひら
+ ctx.save();ctx.translate(cx,baseY+4);
+ ctx.fillStyle='#f2c99a';ctx.strokeStyle='#b98a5a';ctx.lineWidth=2.4;
+ ctx.beginPath();ctx.ellipse(0,8,30,15,0,0,Math.PI*2);ctx.fill();ctx.stroke();
+ for(let i=-2;i<=2;i++){
+  ctx.beginPath();ctx.ellipse(i*11,-4-Math.abs(i)*1.5,5.4,11,i*.14,0,Math.PI*2);ctx.fill();ctx.stroke();
+ }
+ ctx.restore();
+ // 左右長押しゾーン表示
+ if(state==='PLAYING'&&dragTarget===null){
+  ctx.fillStyle='rgba(51,48,77,.45)';ctx.font='900 20px sans-serif';ctx.textAlign='center';
+  ctx.fillText('◀',W*.07,H*.86);ctx.fillText('▶',W*.93,H*.86);
+ }
+}
+function loop(t){
+ if(state!=='PLAYING')return;
+ const dt=Math.min(.033,(t-lastT)/1000);lastT=t;
+ elapsed+=dt;
+ // 突風スケジュール
+ if(elapsed>=nextGust){
+  gust=(Math.random()<.5?-1:1)*(0.55+Math.min(1.1,elapsed*0.028));
+  gustEnd=elapsed+0.8;nextGust=elapsed+4+Math.random()*3;gustWarnAt=nextGust-0.7;
+  beep(300,.35,0,'sawtooth',.018);
+ }
+ if(elapsed>=gustEnd)gust=0;
+ // 支点移動
+ const dir=keyDir||holdDir;
+ if(dir&&dragTarget===null||dir&&!moved&&holdDir)handX+=dir*420*dt;
+ else if(dragTarget!==null){
+  const step=Math.max(-700*dt,Math.min(700*dt,(dragTarget-handX)*14*dt));
+  handX+=step;
+ }
+ const bound=handBound();
+ handX=Math.max(-bound,Math.min(bound,handX));
+ // 倒立振子
+ const g=(9+Math.min(4.2,elapsed*0.13))*Math.min(1,elapsed/0.6+0.3);
+ omega+=(g*Math.sin(theta)-0.04*handX+gust-0.25*omega)*dt;
+ theta+=omega*dt;
+ // きしみ音（傾き大）
+ if(Math.abs(theta)>0.42&&performance.now()-creakAt>260){creakAt=performance.now();beep(160+Math.abs(theta)*160,.09,0,'triangle',.03)}
+ // メッセージ
+ const m=$('msg'),deg=Math.abs(theta)*180/Math.PI;
+ if(elapsed<gustEnd){m.textContent=gust>0?'突風！右へあおられる！':'突風！左へあおられる！';m.className='warn'}
+ else if(deg>26){m.textContent=theta>0?'右へ倒れる！手のひらを右へ！':'左へ倒れる！手のひらを左へ！';m.className='bad'}
+ else if(deg>12){m.textContent=theta>0?'右に傾いてる…追いかけて':'左に傾いてる…追いかけて';m.className='warn'}
+ else{m.textContent='いいバランス…小刻みに調整';m.className='good'}
+ // PERFECT
+ if(!perfectDone&&elapsed>=PERFECT_TIME){
+  perfectDone=true;
+  lsSet('no031_perfects',perfectTotal()+1);
+  $('stage').classList.add('perfect');$('banner').classList.add('show');
+  [523,659,784,1046].forEach((f,j)=>beep(f,.25,j*.09,'sine',.05));
+  later(()=>{$('banner').classList.remove('show');$('stage').classList.remove('perfect')},1700);
+ }
+ if(Math.abs(theta)>LIMIT){drawHud();draw();fail();return}
+ drawHud();draw();
+ raf=requestAnimationFrame(loop);
+}
+function reset(){
+ clearTimers();
+ if(raf)cancelAnimationFrame(raf);raf=null;
+ state='TITLE';elapsed=0;theta=0;omega=0;handX=0;dragTarget=null;keyDir=0;holdDir=0;
+ gust=0;gustEnd=0;nextGust=8;gustWarnAt=7.3;perfectDone=false;
+ $('msg').textContent='';$('msg').className='';
+ $('stage').classList.remove('perfect');$('banner').classList.remove('show');
+ drawHud();draw();
+}
+function showTitle(){
+ reset();
+ const o=$('overlay');o.textContent='';o.style.display='flex';
+ const h=document.createElement('h2');h.textContent='手のひら・ホウキ立て';
+ const p=document.createElement('p');
+ p.append('左右ドラッグで手のひらを動かし、',document.createElement('br'),
+  '倒れるホウキの下に潜り込ませて立て続けろ！',document.createElement('br'),
+  '8秒後から突風。30秒立てばPERFECT！');
+ const pb=document.createElement('p');
+ pb.textContent='自己ベスト：'+(bestCs()/100).toFixed(2)+'秒'+(perfectTotal()?'／PERFECT通算 '+perfectTotal()+'回':'');
+ const btn=document.createElement('button');btn.className='start';btn.type='button';btn.textContent='▶ スタート';
+ btn.onclick=start;
+ o.append(h,p,pb,btn);
+}
+function start(){
+ reset();
+ $('overlay').style.display='none';
+ ensureAudio();
+ state='PLAYING';
+ theta=(Math.random()<.5?-1:1)*(0.04+Math.random()*0.03);
+ $('msg').textContent='倒れる方向へ手のひらを潜り込ませて！';
+ $('msg').className='';
+ lastT=performance.now();
+ raf=requestAnimationFrame(loop);
+}
+function pointerPos(e){
+ const r=$('stage').getBoundingClientRect();
+ return {x:e.clientX-r.left-r.width/2,rel:(e.clientX-r.left)/r.width};
+}
+let activePointer=null,downAt=0,downX=0,moved=false;
+$('stage').addEventListener('pointerdown',e=>{
+ if(e.target.closest('#mute'))return;
+ if(state!=='PLAYING')return;
+ e.preventDefault();
+ try{$('stage').setPointerCapture(e.pointerId)}catch(err){}
+ activePointer=e.pointerId;downAt=performance.now();downX=e.clientX;moved=false;
+ const p=pointerPos(e);
+ dragTarget=Math.max(-handBound(),Math.min(handBound(),p.x));
+ holdDir=p.rel<0.28?-1:p.rel>0.72?1:0;
+});
+$('stage').addEventListener('pointermove',e=>{
+ if(state!=='PLAYING'||e.pointerId!==activePointer)return;
+ if(Math.abs(e.clientX-downX)>8){moved=true;holdDir=0}
+ const p=pointerPos(e);
+ dragTarget=Math.max(-handBound(),Math.min(handBound(),p.x));
+});
+function releasePointer(e){
+ if(e.pointerId!==activePointer)return;
+ activePointer=null;dragTarget=null;holdDir=0;
+}
+$('stage').addEventListener('pointerup',releasePointer);
+$('stage').addEventListener('pointercancel',releasePointer);
+function rankOf(){
+ if(elapsed>=PERFECT_TIME)return'PERFECT！手のひら名人';
+ if(elapsed>=20)return'掃除当番のエース';
+ if(elapsed>=12)return'なかなかのバランス感覚';
+ if(elapsed>=6)return'ほうきと仲良くなってきた';
+ return'すぐ倒れた…';
+}
+function fail(){
+ state='RESULT';clearTimers();dragTarget=null;holdDir=0;keyDir=0;
+ if(raf)cancelAnimationFrame(raf);raf=null;
+ const cs=Math.round(elapsed*100);
+ let isBest=false;
+ if(cs>bestCs()){isBest=true;lsSet('no031_best',cs)}
+ const side=theta>0?'右':'左';
+ let reason=side+'へ倒れた';
+ if(elapsed<gustEnd+0.4&&gust!==0)reason='突風にあおられて'+side+'へ倒れた';
+ else if(Math.abs(handX)>handBound()*0.92)reason='手のひらが端まで行って追いつけず、'+side+'へ倒れた';
+ $('msg').textContent=reason+'… '+elapsed.toFixed(2)+'秒';
+ $('msg').className='bad';
+ beep(220,.3,0,'square',.04);beep(140,.4,.15,'triangle',.05);
+ drawHud();draw();
+ later(()=>showResult(elapsed.toFixed(2)+'秒',rankOf(),isBest,
+  reason+'。生存 '+elapsed.toFixed(2)+'秒'+(perfectDone?'。30秒PERFECT達成！':'（30秒でPERFECT）')+' 自己ベスト：'+(bestCs()/100).toFixed(2)+'秒'),800);
+}
+function showResult(headline,rank,isBest,detail){
+ const o=$('overlay');o.textContent='';o.style.display='flex';
+ const d=document.createElement('div');d.className='dist';d.textContent=headline;
+ const line=document.createElement('div');
+ const rk=document.createElement('span');rk.className='rank';rk.textContent=rank;line.appendChild(rk);
+ if(isBest){const nb=document.createElement('span');nb.className='rank newbest';nb.textContent='NEW BEST!';line.appendChild(nb)}
+ const p=document.createElement('p');p.textContent=detail;
+ const btn=document.createElement('button');btn.className='start';btn.type='button';btn.textContent='もう1回 ▶';
+ btn.onclick=start;
+ o.append(d,line,p,btn);
+ updateShare();
+}
+document.addEventListener('keydown',e=>{
+ if(e.key==='ArrowLeft'||e.key==='ArrowRight'){
+  e.preventDefault();
+  if(state==='PLAYING')keyDir=e.key==='ArrowLeft'?-1:1;
+  return;
+ }
+ if(e.code==='Space'||e.key==='Enter'){
+  e.preventDefault();
+  if(e.repeat)return;
+  if(state!=='PLAYING'){
+   const b=$('overlay').querySelector('.start');
+   if(b&&$('overlay').style.display!=='none')b.click();
+  }
+ }
+});
+document.addEventListener('keyup',e=>{
+ if(e.key==='ArrowLeft'&&keyDir<0)keyDir=0;
+ if(e.key==='ArrowRight'&&keyDir>0)keyDir=0;
+});
+const SITE_URL='https://digilog-jp.com/games/no031.html';
+function shareText(){return '『手のひら・ホウキ立て』自己ベスト'+(bestCs()/100).toFixed(2)+'秒！30秒立てられる？ #デジログ'}
+function updateShare(){
+ $('shareX').href='https://twitter.com/intent/tweet?text='+encodeURIComponent(shareText())+'&url='+encodeURIComponent(SITE_URL);
+ $('shareLine').href='https://line.me/R/msg/text/?'+encodeURIComponent(shareText()+'\n'+SITE_URL);
+}
+updateShare();
+$('shareCopy').onclick=async()=>{try{await navigator.clipboard.writeText(shareText()+' '+SITE_URL);$('shareCopy').textContent='コピーしました！'}catch(e){prompt('コピーしてね',SITE_URL)}setTimeout(()=>$('shareCopy').textContent='リンクをコピー',2000)};
+showTitle();
+// テスト用状態確認（表示のみ、スコア操作はできない）
+window.__no031={snapshot:()=>({state,elapsed:Math.round(elapsed*100)/100,thetaDeg:Math.round(theta*180/Math.PI*10)/10,omega:Math.round(omega*100)/100,handX:Math.round(handX),gust:Math.round(gust*100)/100,perfectDone,muted})};
+</script></body></html>
