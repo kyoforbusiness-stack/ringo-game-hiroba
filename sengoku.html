@@ -39,7 +39,7 @@ gtag('config', 'G-D11VPDPCDN');
       container-type: inline-size;
       overflow: hidden;
       box-shadow: 0 0 80px #000;
-      touch-action: none;
+      touch-action: pan-y;
       user-select: none;
     }
     canvas,
@@ -157,7 +157,7 @@ gtag('config', 'G-D11VPDPCDN');
     }
     #pad #hit {
       right: 4%;
-      bottom: 7%;
+      bottom: 5%;
       width: 23cqw;
       height: 23cqw;
       background: #9e321e;
@@ -189,6 +189,49 @@ gtag('config', 'G-D11VPDPCDN');
       width: 100%;
       left: 0;
     }
+    footer {
+      max-height: 149cqw;
+      overflow: auto;
+      touch-action: pan-y;
+      padding: 2cqw 0;
+      grid-auto-rows: max-content;
+    }
+    footer button {
+      height: auto;
+      padding: 2cqw 1cqw;
+      letter-spacing: 0.04em;
+    }
+    footer button.detail {
+      width: 92%;
+      font-size: 3.6cqw;
+      white-space: pre-line;
+    }
+    textarea {
+      width: 85%;
+      height: 32cqw;
+      user-select: text;
+      background: #161315;
+      color: #ffe2ba;
+    }
+    #pad .tool {
+      width: 18cqw;
+      bottom: 17%;
+      height: 14cqw;
+      border-radius: 5px;
+      font-size: 3.6cqw;
+    }
+    #pad #sound {
+      right: 4%;
+    }
+    #pad #shake {
+      right: 46%;
+      bottom: 17%;
+    }
+    #pad #heal {
+      right: 46%;
+      bottom: 6%;
+      color: #b7edbb;
+    }
   </style>
   <main>
     <canvas width="800" height="1600"></canvas>
@@ -197,7 +240,9 @@ gtag('config', 'G-D11VPDPCDN');
       <div id="stick"><i></i></div>
       <button id="hit">斬る</button><button id="roll">回避</button
       ><button id="art">奥義</button
-      ><small>移動 WASD / 矢印　斬る J 長押し　回避 K　奥義 L</small>
+      ><button class="tool" id="sound"></button>
+      <button class="tool" id="shake"></button>
+      <button class="tool" id="heal"></button><small>移動 WASD / 矢印　斬る J 長押し　回避 K　奥義 L</small>
     </section>
   </main>
   <script>
@@ -235,9 +280,10 @@ gtag('config', 'G-D11VPDPCDN');
       ctx.fillStyle = c;
       ctx.fillText(str, x, y);
     }
-    function warrior(x, y, s, color, hero = false) {
+    function warrior(x, y, s, color, hero = false, tilt = 0) {
       ctx.save();
       ctx.translate(x, y);
+      ctx.rotate(tilt);
       ctx.scale(s, s);
       disc(0, 0, 11, "#0006");
       poly(ink, -9, -16, 7, -16, 15, 1, 6, 0, 0, -8, -7, 1, -16, 1);
@@ -245,21 +291,7 @@ gtag('config', 'G-D11VPDPCDN');
       for (let j = 0; j < 3; j++) rect(-12, -19 + j * 4, 24, 1, "#ffc27660");
       disc(0, -34, 9, ink);
       if (hero) {
-        poly(
-          "#ab2418",
-          -4,
-          -28,
-          -31,
-          -33,
-          -47,
-          -28,
-          -34,
-          -29,
-          -25,
-          -25,
-          -8,
-          -24,
-        );
+        poly("#ab2418", -4, -28, -31, -33, -47, -28, -34, -29, -25, -25, -8, -24);
         poly(ink, -18, -34, 0, -46, 18, -34);
         poly("#aa794b", -18, -34, 0, -46, -9, -36, 18, -34);
       } else poly(gold, -10, -46, 0, -39, 10, -46, 6, -37, -6, -37);
@@ -332,8 +364,7 @@ gtag('config', 'G-D11VPDPCDN');
         let y = 412 + rand() * 34;
         rect(x - 25, y, 50, 60, ink);
         poly(ink, x - 39, y, x, y - 21, x + 39, y);
-        for (let j = 0; j < 9; j++)
-          rect(x + rand() * 25, y + 5, 2, 10, "#e45223");
+        for (let j = 0; j < 9; j++) rect(x + rand() * 25, y + 5, 2, 10, "#e45223");
       }
       poly(ink, 0, 470, 130, 446, 226, 442, 400, 490, 400, 800, 0, 800);
       for (let j = 0; j < 170; j++) {
@@ -362,7 +393,8 @@ gtag('config', 'G-D11VPDPCDN');
       playing = false,
       storageOK = true;
     try {
-      p = JSON.parse(localStorage.getItem(key));
+      const raw = localStorage.getItem(key);
+      if (raw) p = readSave(JSON.parse(raw));
     } catch {
       storageOK = false;
     }
@@ -373,8 +405,8 @@ gtag('config', 'G-D11VPDPCDN');
         storageOK = false;
       }
     }
-    const maxHP = () => 100 + p.lv * 5,
-      power = () => 10 + p.lv + 4 * p.weapon + 2 * p.forge;
+    const maxHP = () => 100 + p.lv * 5 + bonus(1),
+      power = () => 10 + p.lv + 4 * p.weapon + 2 * p.forge + bonus(0);
     function menu(top, title, body, buttons) {
       playing = false;
       pad.hidden = true;
@@ -411,12 +443,16 @@ gtag('config', 'G-D11VPDPCDN');
         "<h1>落ち武者ノ<em>灯</em></h1><p>死してなお、灯は消えぬ。</p>",
         '<input aria-label="名前" placeholder="名を刻む（任意）" maxlength="8">',
         [
-          ["続きから", p && (() => (p.battle ? resume() : town(p.message)))],
+          [
+            "続きから" +
+              (p ? "　Lv." + p.lv + "　金" + p.money + "　" + areas[p.best] : ""),
+            p && (() => (p.battle ? resume() : town(p.message))),
+          ],
           [
             "はじめから",
             () => {
               if (p && !confirm("今の記録を消して始めますか？")) return;
-              p = {
+              p = readSave({
                 name: $("input").value.trim() || "還り人",
                 lv: 1,
                 xp: 0,
@@ -425,14 +461,17 @@ gtag('config', 'G-D11VPDPCDN');
                 weapon: 0,
                 owned: 0,
                 forge: 0,
-              };
+              });
               town("焼け跡の下に、幽城が眠る。");
             },
           ],
+          ["記録の書き出し・読み込み", transfer],
         ],
       );
+      $("footer button").classList.add("detail");
     }
     function town(message = "灯のそばは、暖かい。") {
+      p.potions = 3;
       p.message = message;
       save();
       let cost = 40 * (1 + p.forge);
@@ -440,7 +479,7 @@ gtag('config', 'G-D11VPDPCDN');
         "焼け落ちた城下",
         "<h2>灯ノ里</h2><p></p>",
         "<p>" +
-          message +
+          escapeText(message).replace("&lt;br&gt;", "<br>") +
           "<br>刀・" +
           grades[p.weapon] +
           " ＋" +
@@ -469,6 +508,7 @@ gtag('config', 'G-D11VPDPCDN');
                 town("刃が冴えた。");
               }),
           ],
+          ["依頼板・行商人", market],
           ["表題へ", title],
         ],
       );
@@ -490,8 +530,612 @@ gtag('config', 'G-D11VPDPCDN');
               town(g + "を佩いた。");
             }),
         ]),
+        ["武器・防具・お守り", () => inventory(false)],
         ["戻る", () => town()],
       ]);
+    }
+    function escapeText(str) {
+      const el = document.createElement("span");
+      el.textContent = str;
+      return el.innerHTML;
+    }
+    function readSave(q) {
+      function check(ok) {
+        if (!ok) throw Error("記録が読めない。");
+      }
+      function integer(n, max = 1e10) {
+        return Number.isSafeInteger(n) && n >= 0 && n <= max;
+      }
+      function numbers(o, names) {
+        check(
+          names
+            .split(" ")
+            .every((k) => Number.isFinite(o[k]) && Math.abs(o[k]) < 1e10),
+        );
+      }
+      function tuple(a, n, max) {
+        check(
+          Array.isArray(a) && a.length === n && a.every((v) => integer(v, max)),
+        );
+      }
+      check(q.message === undefined || typeof q.message === "string");
+      check(typeof q.name === "string" && q.name.length <= 8);
+      tuple([q.lv, q.hp, q.money, q.forge], 4);
+      check(
+        q.lv > 0 &&
+          q.hp > 0 &&
+          integer(q.xp, 99) &&
+          integer(q.owned, 2) &&
+          integer(q.weapon, q.owned),
+      );
+      const a = q.battle;
+      if (a != null) {
+        numbers(a, "x y wave delay hit roll art safe flash time notice");
+        check(
+          typeof a.msg === "string" &&
+            typeof a.chest === "boolean" &&
+            integer(a.area, 2) &&
+            integer(a.wave, waves[a.area]) &&
+            Array.isArray(a.enemies) &&
+            a.enemies.length <= 10,
+        );
+        check(a.x >= 20 && a.x <= 380 && a.y >= 151 && a.y <= 545);
+        for (const k of ["banner", "end", "hurt"]) if (k in a) numbers(a, k);
+        if (a.glow !== undefined) {
+          numbers(a, "glow");
+          check(typeof a.drop === "string" && a.drop.length <= 60);
+        }
+        if (a.end !== undefined)
+          check(a.area === 2 && a.wave === 8 && a.end > 0 && a.end <= 2);
+        for (const e of a.enemies) {
+          numbers(e, "hp max x y wait wind");
+          check(
+            integer(e.type, 4) &&
+              e.hp > 0 &&
+              e.hp <= e.max &&
+              e.x >= 0 &&
+              e.x <= 400 &&
+              e.y >= 100 &&
+              e.y <= 570,
+          );
+          for (const k of [
+            "stun",
+            "phase",
+            "chain",
+            "dash",
+            "ux",
+            "uy",
+            "duration",
+          ])
+            if (k in e) numbers(e, k);
+          if (e.duration !== undefined) check(e.duration >= 0.6 && e.duration <= 1);
+          if (e.type >= 3 && (e.wind > 0 || e.dash > 0)) {
+            numbers(e, "ux uy");
+            check(Math.abs(Math.hypot(e.ux, e.uy) - 1) < 0.001);
+          }
+        }
+      }
+      q.best ??= a?.area ?? 0;
+      // v1 saves predate equipment, board progress and per-run totals.
+      q.tasks ??= [0, 0];
+      q.run ??= [0, 0, 0];
+      q.bag ??= [];
+      q.potions ??= 3;
+      q.shake ??= true;
+      q.muted ??= false;
+      tuple(q.tasks, 2);
+      tuple(q.run, 3);
+      check(
+        integer(q.best, 2) &&
+          integer(q.potions, 3) &&
+          typeof q.shake === "boolean" &&
+          typeof q.muted === "boolean",
+      );
+      check(Array.isArray(q.bag) && q.bag.length <= 60);
+      const worn = new Set();
+      for (const g of q.bag) {
+        check(
+          integer(g.slot, 2) &&
+            integer(g.origin, 2) &&
+            integer(g.state, 2) &&
+            typeof g.on === "boolean",
+        );
+        check(Array.isArray(g.mods) && g.mods.length >= 1 && g.mods.length <= 3);
+        for (const m of g.mods) {
+          tuple(m, 2, 3);
+          check(m[0] < 3 && m[1] > 0);
+        }
+        if (g.on) {
+          check(!worn.has(g.slot));
+          worn.add(g.slot);
+        }
+      }
+      check(
+        q.hp <=
+          100 + 5 * q.lv + q.bag.reduce((n, g) => n + (g.on ? value(g, 1) : 0), 0),
+      );
+      return q;
+    }
+    function transfer() {
+      menu(
+        "端末の記録",
+        "<h2>灯を移す</h2>",
+        '<textarea aria-label="記録" maxlength="200000"></textarea><p id="status">文字列を控えるか、貼り付ける。</p>',
+        [
+          [
+            "書き出し",
+            p &&
+              (() => {
+                const field = $("textarea");
+                field.value = btoa(
+                  Array.from(new TextEncoder().encode(JSON.stringify(p)), (v) =>
+                    String.fromCharCode(v),
+                  ).join(""),
+                );
+                field.select();
+              }),
+          ],
+          [
+            "読み込み",
+            () => {
+              try {
+                const bytes = Uint8Array.from(atob($("textarea").value), (c) =>
+                  c.charCodeAt(0),
+                );
+                const data = readSave(
+                  JSON.parse(
+                    new TextDecoder("utf-8", { fatal: true }).decode(bytes),
+                  ),
+                );
+                if (p && !confirm("今の記録を上書きしますか？")) return;
+                p = data;
+                save();
+                title();
+              } catch {
+                $("#status").textContent = "記録が読めない。";
+              }
+            },
+          ],
+          ["戻る", title],
+        ],
+      );
+    }
+    const slots = ["武器", "防具", "お守り"],
+      stats = ["攻撃", "体力", "守り"],
+      colors = [white, "#89dfca", "#ffbf60"];
+    const rollInt = (n) => Math.floor(Math.random() * n);
+    function modifiers(n) {
+      return Array.from({ length: n }, () => [rollInt(3), 1 + rollInt(3)]);
+    }
+    function itemName(g) {
+      return (
+        ["煤けた", "欠けた", "血染めの"][g.state] +
+        ["太刀", "胴丸", "勾玉"][g.slot] +
+        "・" +
+        ["名もなき侍の形見", "門番の遺品", "幽将の忘れ物"][g.origin]
+      );
+    }
+    function value(g, i) {
+      if (!g) return 0;
+      return (
+        g.mods.reduce((v, [k, n]) => v + (i === k ? n : 0), 0) * (i === 1 ? 10 : 1)
+      );
+    }
+    function bonus(i) {
+      return p.bag.reduce((n, g) => n + (g.on ? value(g, i) : 0), 0);
+    }
+    function acquire(slot, n) {
+      const g = {
+        slot,
+        mods: modifiers(n),
+        origin: rollInt(3),
+        state: rollInt(3),
+        on: false,
+      };
+      p.bag.push(g);
+      return g;
+    }
+    function loot(e) {
+      if (p.bag.length >= 60) {
+        p.money += 10;
+        p.run[1] += 10;
+        notice("袋が満ちた。金十に換えた。");
+        return;
+      }
+      const g = acquire(rollInt(3), e.type === 2 ? 3 : 1 + rollInt(3));
+      b.drop = itemName(g) + " 入手";
+      b.glow = 2.2;
+      notice(b.drop);
+      soundFX("drop");
+      effects.push({ x: e.x, y: e.y, life: 1.25, gem: colors[g.mods.length - 1] });
+    }
+    function inventory(sell, slot = 0, msg = "") {
+      const current = p.bag.find((g) => g.on && g.slot === slot);
+      const items = p.bag
+        .filter((g) => g.slot === slot)
+        .sort((a, b) => Number(b.on) - Number(a.on));
+      const describe = (g) =>
+        grades[g.mods.length - 1] +
+        "　" +
+        stats.map((s, i) => s + value(g, i)).join("　");
+      menu(
+        "金 " + p.money + "　袋 " + p.bag.length + "/60",
+        "<h2>" + slots[slot] + "</h2>",
+        "<p>" + (msg || (current ? describe(current) : "未装備")) + "</p>",
+        [
+          ["戻る", sell ? market : equip],
+          ...slots.map((name, i) => [
+            name,
+            i !== slot && (() => inventory(sell, i)),
+          ]),
+          ...items.map((g) => {
+            const price = g.mods.length * 12;
+            return [
+              (g.on ? "装備中　" : "") +
+                itemName(g) +
+                "\n" +
+                describe(g) +
+                (sell ? "　売る " + price : ""),
+              sell
+                ? !g.on &&
+                  (() => {
+                    p.money += price;
+                    p.bag.splice(p.bag.indexOf(g), 1);
+                    save();
+                    inventory(true, slot, "売った。");
+                  })
+                : !g.on &&
+                  (() => {
+                    if (current) current.on = false;
+                    g.on = true;
+                    p.hp = Math.min(p.hp, maxHP());
+                    save();
+                    inventory(false, slot);
+                  }),
+            ];
+          }),
+          ...(!sell && current
+            ? [
+                [
+                  "鍛冶　付与を振り直す　金 20",
+                  p.money >= 20 &&
+                    (() => {
+                      p.money -= 20;
+                      current.mods = modifiers(current.mods.length);
+                      p.hp = Math.min(p.hp, maxHP());
+                      save();
+                      inventory(false, slot, "打ち直した。");
+                    }),
+                ],
+              ]
+            : []),
+        ],
+      );
+      items.forEach((g, i) => {
+        const btn = $("footer").querySelectorAll("button")[4 + i];
+        btn.className = "detail";
+        btn.style.color = colors[g.mods.length - 1];
+        if (!sell && !g.on)
+          stats.forEach((s, k) => {
+            const d = value(g, k) - value(current, k);
+            if (!d) return;
+            const span = document.createElement("span");
+            span.style.color = d > 0 ? "#8cee99" : "#ff7766";
+            span.textContent = " " + s + (d > 0 ? "▲" : "▼") + Math.abs(d);
+            btn.append(span);
+          });
+      });
+    }
+    function market(msg = "依頼は出陣ごとに積み上がる。") {
+      menu("金 " + p.money, "<h2>市と依頼板</h2>", "<p>" + msg + "</p>", [
+        ...[10, 1].map((goal, i) => {
+          const pay = i ? 100 : 30;
+          return [
+            (i ? "幽将" : "討伐") +
+              " " +
+              p.tasks[i] +
+              "/" +
+              goal +
+              "　受取 金" +
+              pay,
+            p.tasks[i] >= goal &&
+              (() => {
+                p.tasks[i] -= goal;
+                p.money += pay;
+                save();
+                market("報酬を受け取った。");
+              }),
+          ];
+        }),
+        ...slots.map((s, i) => [
+          "買う　" + s + "　金 35",
+          p.money >= 35 &&
+            p.bag.length < 60 &&
+            (() => {
+              p.money -= 35;
+              const g = acquire(i, 1 + rollInt(3));
+              save();
+              market(itemName(g) + " 入手");
+            }),
+        ]),
+        ["売る", () => inventory(true)],
+        ["戻る", () => town()],
+      ]);
+    }
+    let audio,
+      beat = 0;
+    function tone(freq, duration, delay = 0, drum = false) {
+      if (!audio || p?.muted || document.hidden) return;
+      const osc = audio.createOscillator(),
+        amp = audio.createGain(),
+        t = audio.currentTime + delay;
+      osc.type = drum ? "sine" : "triangle";
+      osc.frequency.setValueAtTime(freq, t);
+      if (drum) osc.frequency.exponentialRampToValueAtTime(44, t + duration);
+      amp.gain.setValueAtTime(0.001, t);
+      amp.gain.linearRampToValueAtTime(0.075, t + 0.008);
+      amp.gain.exponentialRampToValueAtTime(0.0001, t + duration);
+      osc.connect(amp).connect(audio.destination);
+      osc.start(t);
+      osc.stop(t + duration);
+    }
+    function soundFX(kind) {
+      const notes = {
+        slash: [950],
+        hurt: [180, 96],
+        kill: [300, 120],
+        drop: [660, 880],
+        level: [330, 440, 550, 880],
+      };
+      notes[kind].forEach((f, i) =>
+        tone(f, 0.16, i * 0.075, ["slash", "hurt", "kill"].includes(kind)),
+      );
+    }
+    function unlock() {
+      if (!window.AudioContext) return;
+      if (!audio) {
+        audio = new AudioContext();
+        setInterval(() => {
+          if (!playing || b.end || document.hidden) return;
+          if (beat % 4 === 0 || beat % 8 === 5) tone(125, 0.32, 0, true);
+          if (beat % 2 === 0)
+            tone([220, 247, 277, 330, 370, 330, 277, 247][beat / 2], 0.55);
+          beat = (beat + 1) % 16;
+        }, 330);
+      }
+      if (audio.state === "suspended") audio.resume().catch(() => {});
+    }
+    addEventListener("pointerdown", unlock);
+    addEventListener("keydown", unlock);
+    function toolsHUD() {
+      $("#sound").textContent = p.muted ? "音 切" : "音 入";
+      $("#shake").textContent = p.shake ? "揺 入" : "揺 切";
+      $("#heal").textContent = "薬 " + p.potions;
+    }
+    $("#sound").onclick = () => {
+      p.muted = !p.muted;
+      toolsHUD();
+      save();
+    };
+    $("#shake").onclick = () => {
+      p.shake = !p.shake;
+      toolsHUD();
+      save();
+    };
+    $("#heal").onclick = () => {
+      if (!playing || b.end || !p.potions || p.hp >= maxHP()) return;
+      p.hp = Math.min(maxHP(), p.hp + 50);
+      p.potions--;
+      toolsHUD();
+      notice("傷が塞がった。");
+      save();
+    };
+    let effects = [],
+      stopTime = 0,
+      shakeTime = 0;
+    function move(e, x, y) {
+      e.x = Math.max(22, Math.min(378, e.x + x));
+      e.y = Math.max(155, Math.min(544, e.y + y));
+    }
+    function impact(e, amount, dead) {
+      const hero = e === b;
+      stopTime = Math.max(stopTime, dead ? 0.068 : 0.038);
+      shakeTime = dead ? 0.16 : 0.09;
+      if (!hero) {
+        e.stun = 0.15;
+        const scale = (e.type === 2 ? 3 : 10) / Math.max(1, distance(e, b));
+        move(e, (e.x - b.x) * scale, (e.y - b.y) * scale);
+      }
+      if (dead) {
+        soundFX("kill");
+        effects.push({ x: e.x, y: e.y, life: 0.48, ring: true });
+      }
+      effects.push({ x: e.x, y: e.y - 38, life: 0.62, amount, hero });
+      for (let i = 0; i < (dead ? 18 : 6); i++) {
+        const a = Math.random() * Math.PI * 2,
+          v = 50 + Math.random() * 115;
+        effects.push({
+          x: e.x,
+          y: e.y - 17,
+          vx: v * Math.cos(a),
+          vy: v * Math.sin(a),
+          life: dead ? 0.52 : 0.23,
+          size: dead ? 5 : 2,
+        });
+      }
+    }
+    function updateEffects(dt) {
+      shakeTime -= dt;
+      effects = effects.filter((f) => {
+        f.life -= dt;
+        if (f.size) {
+          f.x += f.vx * dt;
+          f.y += f.vy * dt;
+          f.vy += 360 * dt;
+        }
+        if (f.amount) f.y -= dt * 58;
+        return f.life > 0;
+      });
+    }
+    function paintEffects() {
+      for (const f of effects) {
+        ctx.globalAlpha = Math.min(1, f.life * 5);
+        if (f.arrow) {
+          ctx.save();
+          ctx.translate(f.x, f.y);
+          ctx.rotate(Math.atan2(f.uy, f.ux));
+          const tip = 600 * (1 - f.life / 0.18);
+          rect(0, -1, 600, 2, "#ffcd7577");
+          rect(tip - 32, -2, 32, 4, gold);
+          poly(white, tip + 9, 0, tip - 4, -5, tip - 4, 5);
+          ctx.restore();
+        } else if (f.gem) {
+          ctx.shadowColor = f.gem;
+          ctx.shadowBlur = 22;
+          const y = f.y - 22 + Math.sin(f.life * 9) * 4;
+          poly(f.gem, f.x, y - 13, f.x + 8, y, f.x, y + 13, f.x - 8, y);
+          ctx.shadowBlur = 0;
+        } else if (f.amount)
+          label(
+            "−" + f.amount,
+            f.x,
+            Math.max(115, f.y),
+            16 + Math.max(0, f.life - 0.45) * 55,
+            f.hero ? red : gold,
+          );
+        else if (f.ring) ring(f.x, f.y, 135 * (0.49 - f.life), gold);
+        else rect(f.x, f.y, f.size, f.size * 1.6, f.vy > 0 ? red : gold);
+      }
+      ctx.globalAlpha = 1;
+      if (b.banner > 0 && !b.end) {
+        rect(0, 208, 400, 70, "#100b0ee6");
+        label("灰城の番人", 200, 230, 13, gold);
+        label("幽将　朽火", 200, 263, 26);
+      }
+      if (b.end) {
+        ctx.globalAlpha = Math.min(1, (1.91 - b.end) * 0.75);
+        rect(0, 96, 400, 472, ink);
+        disc(200, 330, 3 + b.end * 3, gold);
+        label("灯が、ひとつ消えた。", 200, 377, 15, gold);
+        ctx.globalAlpha = 1;
+      }
+    }
+    function separate() {
+      // The chest is traversable. Reapply pair correction after clipping to walls.
+      for (let pass = 0; pass < 5; pass++)
+        b.enemies.forEach((e, i) => {
+          for (let j = 0; j < i; j++) {
+            const other = b.enemies[j],
+              d = distance(e, other);
+            const gap = (e.type === 2 || other.type === 2 ? 46 : 33) - d;
+            if (gap <= 0) continue;
+            const a = Math.atan2(e.y - other.y, e.x - other.x);
+            const x = Math.cos(a) * gap * 0.53,
+              y = Math.sin(a) * gap * 0.53;
+            move(e, x, y);
+            move(other, -x, -y);
+          }
+        });
+    }
+    function lane(e) {
+      ctx.save();
+      ctx.translate(e.x, e.y);
+      ctx.rotate(Math.atan2(e.uy, e.ux));
+      const length = e.type === 3 ? 600 : 240;
+      rect(0, -12, length, 24, "#ff322455");
+      rect(0, -12, length, 2, red);
+      rect(0, 10, length, 2, red);
+      rect(0, -2, length * (1 - e.wind / 0.95), 4, gold);
+      ctx.restore();
+    }
+    function hurt(n) {
+      if (b.safe > 0) return;
+      const damage = Math.max(1, n - bonus(2));
+      p.hp -= damage;
+      b.safe = 0.74;
+      b.hurt = b.time;
+      soundFX("hurt");
+      impact(b, damage, false);
+    }
+    function think(e, dt) {
+      const t = e.type,
+        d = distance(e, b),
+        r = radius[t],
+        boss = t === 2;
+      e.wait -= dt;
+      if (e.stun > 0) {
+        e.stun -= dt;
+        return;
+      }
+      if (e.dash > 0) {
+        const step = Math.min(dt, e.dash) * 800;
+        e.dash -= dt;
+        for (let j = 0; j < step; j += 10) {
+          const v = Math.min(10, step - j);
+          const x = e.x + v * e.ux,
+            y = e.y + v * e.uy;
+          move(e, v * e.ux, v * e.uy);
+          if (distance(e, b) < 25) hurt(9);
+          if (e.x !== x || e.y !== y) {
+            e.dash = 0;
+            break;
+          }
+        }
+        return;
+      }
+      if (e.wind > 0) {
+        e.wind -= dt;
+        if (e.wind > 0) return;
+        if (t === 3) {
+          const x = b.x - e.x,
+            y = b.y - e.y;
+          if (x * e.ux + y * e.uy >= 0 && Math.abs(x * e.uy - y * e.ux) < 19)
+            hurt(7);
+          effects.push({
+            x: e.x,
+            y: e.y,
+            ux: e.ux,
+            uy: e.uy,
+            arrow: true,
+            life: 0.18,
+          });
+        } else if (t === 4) e.dash = 0.3;
+        else if (d <= r) hurt([5, 7, 16][t]);
+        if (e.chain > 0) {
+          e.chain--;
+          e.wind = e.duration = 0.65;
+        } else e.wait = boss ? 1.35 - (e.phase || 0) * 0.22 : 1.65;
+        return;
+      }
+      const reach = t === 3 ? 300 : t === 4 ? 210 : Math.min(55, r - 10);
+      if (e.wait <= 0 && d <= reach) {
+        e.wind = e.duration = t >= 3 ? 0.95 : boss ? 1 : 0.78;
+        const angle = Math.atan2(b.y - e.y, b.x - e.x);
+        e.ux = Math.cos(angle);
+        e.uy = Math.sin(angle);
+        return;
+      }
+      const retreat = t === 3 && d < 145;
+      if (!retreat && d <= (t >= 3 ? reach * 0.7 : reach - 4)) return;
+      const angle = Math.atan2(b.y - e.y, b.x - e.x) + (retreat ? Math.PI : 0);
+      const speed = dt * [54, 46, 61, 47, 70][t];
+      // Steer around allies, preferring open paths inside the arena.
+      let best = -Infinity,
+        heading = angle;
+      for (const offset of [0, 0.65, -0.65, 1.25, -1.25, 1.75, -1.75]) {
+        const h = angle + offset;
+        const target = { x: e.x + 18 * Math.cos(h), y: e.y + 18 * Math.sin(h) };
+        let score = -Math.abs(offset) * 6;
+        if (target.x < 22 || target.x > 378 || target.y < 155 || target.y > 544)
+          score -= retreat ? 40 : 4;
+        for (const other of b.enemies)
+          if (other !== e) score -= Math.max(0, 35 - distance(target, other));
+        if (score > best) {
+          heading = h;
+          best = score;
+        }
+      }
+      move(e, speed * Math.cos(heading), speed * Math.sin(heading));
     }
     const keys = new Set(),
       holds = new Map(),
@@ -518,7 +1162,7 @@ gtag('config', 'G-D11VPDPCDN');
       }
     };
     onkeyup = (e) => keys.delete(e.code);
-    for (let [j, el] of [...pad.querySelectorAll("button")].entries()) {
+    for (let [j, el] of [...pad.querySelectorAll("button:not(.tool)")].entries()) {
       el.onpointerdown = (e) => {
         el.setPointerCapture(e.pointerId);
         holds.set(e.pointerId, ["KeyJ", "KeyK", "KeyL"][j]);
@@ -550,6 +1194,8 @@ gtag('config', 'G-D11VPDPCDN');
       return keys.has(k) || [...holds.values()].includes(k);
     }
     function start(area) {
+      if (!area) p.run = [0, 0, 0];
+      p.best = Math.max(p.best, area);
       p.defeated = false;
       b = p.battle = {
         area,
@@ -572,6 +1218,9 @@ gtag('config', 'G-D11VPDPCDN');
     }
     function resume() {
       b = p.battle;
+      effects = [];
+      stopTime = shakeTime = 0;
+      toolsHUD();
       if (!playing) reset();
       playing = true;
       ui.hidden = true;
@@ -582,9 +1231,14 @@ gtag('config', 'G-D11VPDPCDN');
     function spawn() {
       b.wave++;
       let boss = b.area === 2 && b.wave === waves[2];
+      if (boss) b.banner = 1.7;
       for (let j = 0; j < (boss ? 1 : 3 + b.area); j++) {
-        let type = boss ? 2 : (j + b.wave) % 2,
-          hp = boss ? 2050 : 55 + 5 * b.area + type * 11;
+        let type = boss
+            ? 2
+            : j === 0 && b.wave > 1
+              ? 3 + (b.wave % 2)
+              : (j + b.wave) % 2,
+          hp = boss ? 2050 : 55 + 5 * b.area + (type % 2) * 11;
         b.enemies.push({
           type,
           hp,
@@ -603,19 +1257,27 @@ gtag('config', 'G-D11VPDPCDN');
       b.msg = msg;
       b.notice = 2.2;
     }
-    function reward() {
+    function reward(e) {
+      p.run[0]++;
+      p.run[1] += 5;
+      p.run[2] += 10;
+      p.tasks[0]++;
+      if (e.type === 2) p.tasks[1]++;
+      if (e.type === 2 || Math.random() < 0.1) loot(e);
       p.money += 5;
       p.xp += 10;
       if (p.xp >= 100) {
         p.xp -= 100;
         p.lv++;
+        soundFX("level");
         p.hp = Math.min(maxHP(), p.hp + 32);
         notice("段位上昇　Lv." + p.lv);
       }
     }
-    const rollCooldown = 1.25, dashDuration = 0.25;
+    const rollCooldown = 1.25,
+      dashDuration = 0.25;
     function act() {
-      if (!playing) return;
+      if (!playing || stopTime > 0 || b.end) return;
       if (down("KeyK") && b.roll <= 0) {
         b.roll = rollCooldown;
         b.safe = 0.85;
@@ -627,11 +1289,39 @@ gtag('config', 'G-D11VPDPCDN');
         b.safe = 0.8;
         b.flash = 0.45;
       } else b.hit = 0.43;
-      for (let e of b.enemies)
-        if (distance(e, b) < (art ? 168 : 78)) {
-          e.hp -= power() * (art ? 5 : 1);
-          if (e.hp <= 0) reward();
+      soundFX("slash");
+      for (let e of b.enemies) {
+        if (distance(e, b) >= (art ? 168 : 78)) continue;
+        const damage = power() * (art ? 5 : 1);
+        e.hp -= damage;
+        impact(e, damage, e.hp <= 0);
+        if (e.hp <= 0) {
+          reward(e);
+          if (e.type === 2) {
+            b.end = 1.9;
+            b.enemies = [];
+            break;
+          }
+        } else if (e.type === 2) {
+          const phase = e.hp <= e.max * 0.33 ? 2 : e.hp <= e.max * 0.66 ? 1 : 0;
+          if (phase > (e.phase || 0)) {
+            e.phase = phase;
+            e.chain = phase + 1;
+            e.wait = e.wind = 0;
+            notice(phase === 1 ? "灰が舞う。" : "最後の火。");
+            for (let i = 0; i < phase; i++)
+              b.enemies.push({
+                type: i,
+                hp: 55,
+                max: 55,
+                x: i ? 350 : 50,
+                y: 180,
+                wind: 0,
+                wait: 1,
+              });
+          }
         }
+      }
       b.enemies = b.enemies.filter((e) => e.hp > 0);
     }
     function finish(dead) {
@@ -639,9 +1329,19 @@ gtag('config', 'G-D11VPDPCDN');
       if (dead) {
         p.defeated = true;
         p.hp = maxHP();
-        town("…また灯の前だ。悪くない負けっぷりだった。");
+        town(
+          "まだ、息がある。　" +
+            areas[b.area] +
+            "<br>討伐 " +
+            p.run[0] +
+            "　金 +" +
+            p.run[1] +
+            "　経験 +" +
+            p.run[2],
+        );
         return;
       }
+      p.potions = 3;
       p.message = "幽城に、夜明けが来た。";
       p.money += 100;
       save();
@@ -655,9 +1355,19 @@ gtag('config', 'G-D11VPDPCDN');
     const radius = [48, 66, 108],
       chest = { x: 72, y: 300 };
     function step(dt) {
+      updateEffects(dt);
+      if (b.glow > 0) b.glow -= dt;
+      if (stopTime > 0) {
+        stopTime -= dt;
+        return;
+      }
+      if (b.end) {
+        if ((b.end -= dt) <= 0) finish(false);
+        return;
+      }
+      if (b.banner > 0) b.banner -= dt;
       b.time += dt;
-      for (let k of ["hit", "art", "roll", "safe", "flash", "notice"])
-        b[k] -= dt;
+      for (let k of ["hit", "art", "roll", "safe", "flash", "notice"]) b[k] -= dt;
       let x =
           dx +
           (down("KeyD") || down("ArrowRight")) -
@@ -667,19 +1377,25 @@ gtag('config', 'G-D11VPDPCDN');
           (down("KeyS") || down("ArrowDown")) -
           (down("KeyW") || down("ArrowUp"));
       let speed =
-        ((b.roll > rollCooldown - dashDuration ? 320 : 148) * dt) / Math.max(1, Math.hypot(x, y));
+        ((b.roll > rollCooldown - dashDuration ? 320 : 148) * dt) /
+        Math.max(1, Math.hypot(x, y));
       b.x = Math.max(20, Math.min(380, b.x + x * speed));
       b.y = Math.max(151, Math.min(545, b.y + y * speed));
       if (b.chest && distance(b, chest) < 38) {
         b.chest = false;
         p.money += 50;
+        p.run[1] += 50;
+        loot(chest);
         p.owned = Math.max(p.owned, Math.min(2, b.area + 1));
-        notice("金五十・" + grades[Math.min(2, b.area + 1)] + " 入手");
+        notice("金五十　" + b.msg);
+        if (b.glow > 0) b.drop = b.msg;
         save();
       }
       act();
+      if (stopTime > 0 || b.end) return;
       if (!b.enemies.length) {
         if (b.wave === waves[b.area]) {
+          if (b.glow > 1.1) return;
           if (b.area === 2) return finish(false);
           p.hp = Math.min(maxHP(), p.hp + 40);
           return start(b.area + 1);
@@ -689,28 +1405,11 @@ gtag('config', 'G-D11VPDPCDN');
           b.delay = 2;
         }
       }
-      for (let e of b.enemies) {
-        let t = e.type,
-          d = distance(e, b),
-          r = radius[t];
-        e.wait -= dt;
-        if (e.wind > 0) {
-          e.wind -= dt;
-          if (e.wind <= 0) {
-            if (d <= r && b.safe <= 0) {
-              p.hp -= [5, 7, 16][t];
-              b.safe = 0.74;
-              b.hurt = b.time;
-              if (p.hp <= 0) return finish(true);
-            }
-            e.wait = t === 2 ? 1.35 : 1.65;
-          }
-        } else if (d > Math.min(55, r - 17)) {
-          let v = (dt * [54, 43, 61][t]) / d;
-          e.x += (b.x - e.x) * v;
-          e.y += (b.y - e.y) * v;
-        } else if (e.wait <= 0) e.wind = t === 2 ? 1 : 0.78;
+      for (const e of b.enemies) {
+        think(e, dt);
+        if (p.hp <= 0) return finish(true);
       }
+      separate();
     }
     function ring(x, y, r, c, w = 2, end = 7) {
       ctx.beginPath();
@@ -724,13 +1423,7 @@ gtag('config', 'G-D11VPDPCDN');
       rect(0, 89, 400, 490, ["#713426", "#384358", "#58202e"][b.area]);
       for (let y = 125; y < 568; y += 36)
         for (let x = -40; x < 400; x += 80) {
-          rect(
-            x + (y % 72),
-            y,
-            79,
-            35,
-            (x + y) % 3 ? "#160f18a0" : "#19151ba6",
-          );
+          rect(x + (y % 72), y, 79, 35, (x + y) % 3 ? "#160f18a0" : "#19151ba6");
         }
       for (let x of [19, 381]) {
         rect(x - 7, 90, 14, 479, "#221619");
@@ -746,6 +1439,8 @@ gtag('config', 'G-D11VPDPCDN');
       ctx.beginPath();
       ctx.rect(0, 96, 400, 472);
       ctx.clip();
+      if (p.shake && shakeTime > 0)
+        ctx.translate(Math.sin(shakeTime * 155) * 2, Math.cos(shakeTime * 130) * 2);
       if (b.chest) {
         rect(56, 278, 32, 23, gold);
         rect(58, 280, 28, 19, "#872f19");
@@ -755,10 +1450,19 @@ gtag('config', 'G-D11VPDPCDN');
       }
       for (let e of b.enemies)
         if (e.wind > 0) {
+          if (e.type >= 3) {
+            lane(e);
+            continue;
+          }
           let r = radius[e.type];
           disc(e.x, e.y, r, "#ff322442");
           ring(e.x, e.y, r, red);
-          ring(e.x, e.y, r * (1 - e.wind), gold);
+          ring(
+            e.x,
+            e.y,
+            r * (1 - e.wind / (e.duration || (e.type === 2 ? 1 : 0.78))),
+            gold,
+          );
         }
       for (let e of b.enemies) {
         let boss = e.type === 2;
@@ -766,18 +1470,17 @@ gtag('config', 'G-D11VPDPCDN');
           e.x,
           e.y,
           boss ? 1.45 : 0.8,
-          ["#be4830", "#77619e", "#b48636"][e.type],
+          e.stun > 0.09
+            ? white
+            : e.stun > 0
+              ? red
+              : ["#be4830", "#77619e", "#b48636", "#59a786", "#ef8135"][e.type],
+          false,
+          e.stun > 0 ? Math.sin(e.stun * 29) * 0.32 : 0,
         );
+        if (e.type >= 3) label(e.type === 3 ? "弓" : "突", e.x, e.y - 48, 12, gold);
         if (e.type === 1)
-          poly(
-            white,
-            e.x - 14,
-            e.y + 1,
-            e.x + 17,
-            e.y - 50,
-            e.x + 19,
-            e.y - 50,
-          );
+          poly(white, e.x - 14, e.y + 1, e.x + 17, e.y - 50, e.x + 19, e.y - 50);
         if (!boss) rect(e.x - 15, e.y - 43, (30 * e.hp) / e.max, 3, red);
       }
       if (b.safe > 0) disc(b.x, b.y - 16, 30, "#79ffff55");
@@ -787,6 +1490,7 @@ gtag('config', 'G-D11VPDPCDN');
         disc(b.x, b.y, 168, "#ffd34340");
         ring(b.x, b.y, 168, gold, 6);
       }
+      paintEffects();
       if (b.time - b.hurt < 0.2) rect(0, 0, 400, 570, "#ff302246");
       ctx.restore();
       rect(0, 0, 400, 96, ink);
@@ -802,20 +1506,30 @@ gtag('config', 'G-D11VPDPCDN');
       );
       label("金 " + p.money + "　経験 " + p.xp + "/100", 91, 62, 13, gold);
       label(
-        b.enemies.length ? "残敵　" + b.enemies.length : "敵影、接近",
+        b.end
+          ? "静寂"
+          : b.enemies.length
+            ? "残敵　" + b.enemies.length
+            : "敵影、接近",
         303,
         60,
       );
-      const general = b.enemies.find(e => e.type === 2);
-      if (general) {
+      const general = b.enemies.find((e) => e.type === 2);
+      if (general && !b.end) {
         label("幽将　朽火", 56, 87, 14, gold);
         rect(106, 78, 278, 8, "#543332");
-        rect(106, 78, 278 * general.hp / general.max, 8, red);
+        rect(106, 78, (278 * general.hp) / general.max, 8, red);
       }
       rect(0, 568, 400, 232, ink);
       rect(0, 568, 400, 1, "#926643");
       label(
-        b.notice > 0 ? b.msg : "赤い輪が満ちる前に回避",
+        b.glow > 0
+          ? b.drop
+          : b.end
+            ? "灯が、ひとつ消えた。"
+            : b.notice > 0
+              ? b.msg
+              : "赤が満ちる前に回避",
         200,
         594,
         15,
@@ -914,7 +1628,7 @@ btn.addEventListener('click',function(){
 });
 document.getElementById('dnavCopy').addEventListener('click',function(){
  var b=this;
- function done(){b.textContent='コピーしました！';setTimeout(function(){b.textContent='URLをコピー';close()},1200)}
+ function done(){b.textContent='コピーしました。';setTimeout(function(){b.textContent='URLをコピー';close()},1200)}
  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(url).then(done).catch(function(){prompt('コピーしてね',url)})}
  else prompt('コピーしてね',url);
 });
