@@ -1,0 +1,944 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-D11VPDPCDN"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-D11VPDPCDN');
+</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>パズルゲーム100問｜デジログ</title>
+<meta name="description" content="初級〜超級の各25問、全100問・21種類の頭脳パズル。ヒント・解説・進捗保存付き。">
+<style>
+  :root {
+    --bg: #0f172a;
+    --panel: #1e293b;
+    --panel-2: #0b1220;
+    --border: #334155;
+    --text: #f8fafc;
+    --muted: #94a3b8;
+    --accent: #38bdf8;
+    --ok: #10b981;
+    --ng: #f43f5e;
+    --warn: #f59e0b;
+  }
+
+  * { box-sizing: border-box; }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: system-ui, -apple-system, "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .app {
+    max-width: 520px;
+    margin: 0 auto;
+    padding: 10px 10px 24px;
+  }
+
+  /* ヘッダー */
+  .topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+
+  .btn-nav {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 44px;
+    min-height: 44px;
+    padding: 0 12px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    background: var(--panel);
+    color: var(--text);
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    touch-action: manipulation;
+  }
+
+  .app-title {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 800;
+    text-align: center;
+    flex: 1;
+  }
+
+  /* 進捗バー */
+  .progress-card {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 10px 12px;
+    margin-bottom: 10px;
+  }
+
+  .progress-head {
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+    font-weight: 700;
+    margin-bottom: 6px;
+  }
+
+  .progress-track {
+    height: 8px;
+    border-radius: 999px;
+    background: var(--panel-2);
+    overflow: hidden;
+  }
+
+  .progress-fill {
+    height: 100%;
+    width: 0%;
+    background: var(--ok);
+    transition: width 0.25s ease;
+  }
+
+  /* 難易度フィルタ */
+  .filter-bar {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 4px;
+    margin-bottom: 8px;
+  }
+
+  .filter-btn {
+    min-height: 44px;
+    padding: 4px 2px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: var(--panel);
+    color: var(--muted);
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    touch-action: manipulation;
+  }
+
+  .filter-btn.is-active {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #0f172a;
+  }
+
+  .filter-sub {
+    font-size: 10px;
+    opacity: 0.85;
+  }
+
+  .sub-controls {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+
+  .toggle-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 44px;
+    font-size: 12px;
+    color: var(--muted);
+    cursor: pointer;
+  }
+
+  .toggle-label input {
+    width: 18px;
+    height: 18px;
+  }
+
+  /* 問題一覧 */
+  .puzzle-list {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+
+  .puzzle-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    min-height: 54px;
+    padding: 10px 12px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    background: var(--panel);
+    color: var(--text);
+    text-align: left;
+    cursor: pointer;
+    touch-action: manipulation;
+  }
+
+  .puzzle-item.is-cleared {
+    border-color: rgba(16, 185, 129, 0.55);
+  }
+
+  .item-num {
+    min-width: 40px;
+    font-size: 12px;
+    font-weight: 800;
+    color: var(--accent);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .item-body {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .item-title {
+    display: block;
+    font-size: 14px;
+    font-weight: 700;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .item-meta {
+    display: block;
+    font-size: 11px;
+    color: var(--muted);
+    margin-top: 2px;
+  }
+
+  .item-status {
+    font-size: 12px;
+    font-weight: 800;
+    padding: 3px 8px;
+    border-radius: 999px;
+    background: var(--panel-2);
+    color: var(--muted);
+  }
+
+  .puzzle-item.is-cleared .item-status {
+    background: rgba(16, 185, 129, 0.2);
+    color: var(--ok);
+  }
+
+  /* 問題プレイビュー */
+  .play-view {
+    display: none;
+  }
+
+  .play-view.is-active,
+  .list-view.is-active {
+    display: block;
+  }
+
+  .list-view {
+    display: none;
+  }
+
+  .play-nav {
+    display: flex;
+    justify-content: space-between;
+    gap: 6px;
+    margin-bottom: 10px;
+  }
+
+  .question-card {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 14px;
+    margin-bottom: 10px;
+  }
+
+  .q-badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 8px;
+  }
+
+  .badge {
+    font-size: 11px;
+    font-weight: 700;
+    padding: 3px 8px;
+    border-radius: 999px;
+    background: var(--panel-2);
+    color: var(--accent);
+    border: 1px solid var(--border);
+  }
+
+  .q-title {
+    margin: 0 0 8px;
+    font-size: 17px;
+    line-height: 1.35;
+  }
+
+  .q-text {
+    margin: 0;
+    font-size: 14px;
+    line-height: 1.7;
+    white-space: pre-wrap;
+    color: #e2e8f0;
+  }
+
+  /* 盤面グリッド描画 */
+  .board-container {
+    margin-top: 12px;
+    padding: 10px;
+    border-radius: 10px;
+    background: var(--panel-2);
+    border: 1px solid var(--border);
+    overflow-x: auto;
+    display: none;
+  }
+
+  .board-container.is-visible {
+    display: block;
+  }
+
+  .board-grid {
+    display: grid;
+    gap: 4px;
+    margin: 0 auto;
+    width: fit-content;
+    max-width: 100%;
+  }
+
+  .board-cell {
+    min-width: 32px;
+    min-height: 32px;
+    padding: 4px 6px;
+    border-radius: 6px;
+    background: var(--panel);
+    border: 1px solid #475569;
+    display: grid;
+    place-items: center;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--text);
+    text-align: center;
+  }
+
+  .board-cell--blank {
+    background: rgba(56, 189, 248, 0.16);
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+
+  .board-cell--empty {
+    background: transparent;
+    border-color: transparent;
+  }
+
+  /* 解答フォーム */
+  .answer-form {
+    display: flex;
+    gap: 6px;
+    margin-bottom: 8px;
+  }
+
+  .answer-input {
+    flex: 1;
+    min-width: 0;
+    min-height: 46px;
+    padding: 0 12px;
+    border-radius: 10px;
+    border: 1px solid #475569;
+    background: var(--panel-2);
+    color: var(--text);
+    font-size: 16px;
+  }
+
+  .answer-input:focus {
+    outline: 2px solid var(--accent);
+    border-color: var(--accent);
+  }
+
+  .btn-submit {
+    min-width: 84px;
+    min-height: 46px;
+    padding: 0 14px;
+    border-radius: 10px;
+    border: none;
+    background: var(--accent);
+    color: #0f172a;
+    font-size: 14px;
+    font-weight: 800;
+    cursor: pointer;
+    touch-action: manipulation;
+  }
+
+  .feedback {
+    min-height: 24px;
+    margin: 0 0 10px;
+    font-size: 14px;
+    font-weight: 700;
+  }
+
+  .feedback.is-ok { color: var(--ok); }
+  .feedback.is-ng { color: var(--ng); }
+
+  /* ヒント・答えエリア */
+  .assist-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+
+  .btn-assist {
+    min-height: 44px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    background: var(--panel);
+    color: var(--text);
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    touch-action: manipulation;
+  }
+
+  .assist-box {
+    display: none;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 12px;
+    margin-bottom: 10px;
+    font-size: 13px;
+    line-height: 1.65;
+  }
+
+  .assist-box.is-open {
+    display: block;
+  }
+
+  .assist-box h3 {
+    margin: 0 0 6px;
+    font-size: 13px;
+    color: var(--warn);
+  }
+
+  .assist-box p {
+    margin: 0;
+    white-space: pre-wrap;
+  }
+
+  .empty-state {
+    text-align: center;
+    padding: 28px 12px;
+    color: var(--muted);
+    font-size: 13px;
+  }
+</style>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8757344984407172" crossorigin="anonymous"></script>
+</head>
+<body>
+<main class="app">
+  <header class="topbar">
+    <a href="index.html#puzzle" class="btn-nav">← トップ</a>
+    <h1 class="app-title">デジログ・パズル100</h1>
+    <button type="button" class="btn-nav" id="btn-reset-progress">記録消去</button>
+  </header>
+
+  <section class="progress-card" aria-label="全体の進捗">
+    <div class="progress-head">
+      <span>クリア進捗</span>
+      <span id="progress-text">0 / 0 問</span>
+    </div>
+    <div class="progress-track">
+      <div class="progress-fill" id="progress-fill"></div>
+    </div>
+  </section>
+
+  <!-- 一覧ビュー -->
+  <section id="list-view" class="list-view is-active">
+    <nav class="filter-bar" id="filter-bar" aria-label="難易度フィルタ"></nav>
+    <div class="sub-controls">
+      <label class="toggle-label">
+        <input type="checkbox" id="chk-unsolved"> 未クリアのみ表示
+      </label>
+      <span id="list-count" style="font-size:12px; color:var(--muted);"></span>
+    </div>
+    <div class="puzzle-list" id="puzzle-list"></div>
+  </section>
+
+  <!-- 問題プレイビュー -->
+  <section id="play-view" class="play-view" aria-live="polite">
+    <div class="play-nav">
+      <button type="button" class="btn-nav" id="btn-back-list">← 問題一覧</button>
+      <div style="display:flex; gap:6px;">
+        <button type="button" class="btn-nav" id="btn-prev">前へ</button>
+        <button type="button" class="btn-nav" id="btn-next">次へ</button>
+      </div>
+    </div>
+
+    <article class="question-card">
+      <div class="q-badges">
+        <span class="badge" id="q-id">No.001</span>
+        <span class="badge" id="q-diff">初級</span>
+        <span class="badge" id="q-type">種類</span>
+      </div>
+      <h2 class="q-title" id="q-title">タイトル</h2>
+      <p class="q-text" id="q-text"></p>
+      <div class="board-container" id="board-container">
+        <div class="board-grid" id="board-grid"></div>
+      </div>
+    </article>
+
+    <form class="answer-form" id="answer-form" autocomplete="off">
+      <input type="text" class="answer-input" id="answer-input" placeholder="答えを入力..." aria-label="答えを入力">
+      <button type="submit" class="btn-submit">判定</button>
+    </form>
+    <p class="feedback" id="feedback"></p>
+
+    <div class="assist-actions">
+      <button type="button" class="btn-assist" id="btn-hint">ヒントを見る</button>
+      <button type="button" class="btn-assist" id="btn-reveal">答え・解説を見る</button>
+    </div>
+
+    <div class="assist-box" id="hint-box">
+      <h3>ヒント</h3>
+      <p id="hint-text"></p>
+    </div>
+
+    <div class="assist-box" id="answer-box">
+      <h3>正解・解説</h3>
+      <p id="answer-text"></p>
+    </div>
+  </section>
+<section style="background:#1e293b;border:1px solid #334155;border-radius:10px;padding:12px;font-size:13px;line-height:1.7;color:#cbd5e1;margin-top:12px"><h2 style="font-size:15px;margin:0 0 6px;color:#f8fafc">パズルゲームの遊び方</h2><p style="margin:0">初級・中級・上級・超級の各25問、全100問・21種類の頭脳パズルです。迷路・数独・数列・論理・言葉・暗号・魔方陣・ノノグラムなどを収録し、全問「解けること」を検証済みです。答えを入力して判定ボタンを押すと正誤が分かり、表記ゆれ（全角・半角、カタカナ・ひらがな、単位の有無など）は吸収します。詰まったらヒント、それでも分からなければ答え・解説を見られます。クリア進捗はこの端末のブラウザ内にだけ保存されます。</p></section>
+</main>
+
+<!-- ▼ 100問のJSON配列をここにそのまま埋め込み（サンプル4問入り） ▼ -->
+<script id="puzzle-data" type="application/json">
+[{"id": 1, "difficulty": "初級", "type": "迷路", "title": "9×9迷路", "question": "SからGまで、壁（黒）を通らずに進んでください。最短で何歩ですか？（上下左右に1マス＝1歩）", "board": ["#########", "#S#.....#", "#.#.###.#", "#...#.#.#", "#####.#.#", "#.....#.#", "#.#.###.#", "#.#....G#", "#########"], "answer": "最短16歩", "explanation": "BFS（幅優先探索）で全経路を検証済み。最短距離は16歩です。"}, {"id": 2, "difficulty": "初級", "type": "数独", "title": "4×4数独", "question": "各行・各列・各ブロックに1〜4が1回ずつ入るように、空欄（.）を埋めてください。", "board": ["34..", "1..3", ".3.4", "4132"], "answer": "3421 / 1243 / 2314 / 4132", "explanation": "解が1通りだけであることをソルバーで検証済みです。"}, {"id": 3, "difficulty": "初級", "type": "数列", "title": "次の数", "question": "数列 2, 5, 8, 11, 14, 17, □ の□に入る数を答えてください。等差数列です。", "board": null, "answer": "20", "explanation": "等差数列で、毎回3ずつ増えます。"}, {"id": 4, "difficulty": "初級", "type": "計算パズル", "title": "目標数を作る", "question": "数 4, 6, 9 をすべて1回ずつ使い、四則演算と括弧で 60 を作ってください。", "board": null, "answer": "((9+6)×4) = 60", "explanation": "式を実際に計算して目標数になることを検証済みです。"}, {"id": 5, "difficulty": "初級", "type": "論理パズル", "title": "並び順", "question": "一列に並んでいます。ベンはアオイより前にいます。 ダイはベンより前にいます。 アオイはチカより前にいます。 先頭から順に答えてください。", "board": null, "answer": "ダイ → ベン → アオイ → チカ", "explanation": "手がかりを連鎖させると順序が1通りに決まります。"}, {"id": 6, "difficulty": "初級", "type": "言葉パズル", "title": "アナグラム", "question": "文字 A C T を並べ替えて英単語を作ってください。ヒント：ねこ", "board": null, "answer": "CAT", "explanation": "文字の集合が答えの単語と一致することを検証済みです。"}, {"id": 7, "difficulty": "初級", "type": "図形を数える", "title": "マス目の図形", "question": "2×2のマス目の中にある正方形は全部で何個ですか？（大きさの違うものも数えます）", "board": ["+---+---+", "|   |   |", "+---+---+", "|   |   |", "+---+---+"], "answer": "5", "explanation": "大きさ1×1から2×2までの正方形を数え、1+4 です。"}, {"id": 8, "difficulty": "初級", "type": "暗号", "title": "シーザー暗号", "question": "暗号文「KHOOR」は、アルファベットを一定数ずらしたシーザー暗号です。元の英文を答えてください。（ずらす数は伏せます）", "board": null, "answer": "HELLO（3文字ずらし）", "explanation": "各文字を3文字戻すと元の文になります。"}, {"id": 9, "difficulty": "初級", "type": "天秤・重さ", "title": "重いコイン", "question": "見た目が同じコイン3枚の中に、1枚だけ重いものがあります。天秤を最少何回使えば、必ず見つけられますか？", "board": null, "answer": "1回", "explanation": "天秤1回で3グループに分けられるので、1回で3^1=3枚まで判別できます。"}, {"id": 10, "difficulty": "初級", "type": "魔方陣", "title": "魔方陣を完成させる", "question": "数 1, 2, 3, 4, 5, 6, 7, 8, 9 を1回ずつ使い、縦・横・斜めの和がすべて同じになるよう空欄を埋めてください。", "board": [".  9  4", "7  5  3", "6  1  8"], "answer": "2 9 4 / 7 5 3 / 6 1 8", "explanation": "すべての列の和は15です。解が1通りであることを全探索で検証済みです。"}, {"id": 11, "difficulty": "初級", "type": "数の性質", "title": "条件に合う数", "question": "3でも5でも割り切れる、最も小さい正の整数は何ですか？", "board": null, "answer": "15", "explanation": "条件を満たし、それより小さい候補がないことを探索で検証済みです。"}, {"id": 12, "difficulty": "初級", "type": "ライトパズル", "title": "全部消灯", "question": "3×3のランプです。1マス押すと、そのマスと上下左右が反転します。全部○（消灯）にする押し方を答えてください。", "board": ["●●●", "●●●", "○○●"], "answer": "(1行1列)、(2行3列)", "explanation": "答えの押し方を実際に適用すると全部消灯することを検証済みです。"}, {"id": 13, "difficulty": "初級", "type": "ノノグラム", "title": "絵かきロジック", "question": "4×4マスを塗ってください。ヒントの数字は、連続して塗るマスの長さを表します。", "board": ["行のヒント（上から）: 1 / 4 / 1 / 2-1", "列のヒント（左から）: 3 / 1-1 / 2 / 1-1"], "answer": "□□■□ / ■■■■ / ■□□□ / ■■□■", "explanation": "解が1通りだけであることを全探索で検証済みです。"}, {"id": 14, "difficulty": "初級", "type": "計算パズル", "title": "行と列の和", "question": "?に入る数を、行と列の和から求めてください。", "board": ["?  4  | 行の和 11", "1  ?  | 行の和 10", "列の和: 8 13"], "answer": "(1行1列)=7、(2行2列)=9", "explanation": "行・列の和がすべて合うことを検証済みです。"}, {"id": 15, "difficulty": "初級", "type": "時計", "title": "針の角度", "question": "10時30分に、時計の長針と短針が作る小さい方の角度は何度ですか？", "board": null, "answer": "135度", "explanation": "短針は1分に0.5度、長針は1分に6度進みます。計算結果は135度です。"}, {"id": 16, "difficulty": "初級", "type": "割合・比", "title": "割合の計算", "question": "14個のあめを、3：4の比で分けます。多い方ではなく、3の割合の人は何個もらいますか？", "board": null, "answer": "6", "explanation": "14×3/(3+4)=6個です。"}, {"id": 17, "difficulty": "初級", "type": "文章題", "title": "年齢算", "question": "親は子より33歳年上で、子の年齢は8歳です。親は何歳ですか？", "board": null, "answer": "41", "explanation": "8+33=41歳です。"}, {"id": 18, "difficulty": "初級", "type": "図形・規則", "title": "記号の並び", "question": "記号が ▲ ■ ● ▲ ■ ● ▲ □ と並んでいます。□に入る記号は何ですか？（同じ順序の繰り返しです）", "board": null, "answer": "■", "explanation": "繰り返しの周期から次の記号が決まります。"}, {"id": 19, "difficulty": "初級", "type": "数の性質", "title": "余りなく分ける", "question": "3個ずつ分けても5個ずつ分けても余らない、最も小さい正の個数は何個ですか？", "board": null, "answer": "15", "explanation": "3と5の最小公倍数です。"}, {"id": 20, "difficulty": "初級", "type": "言葉パズル", "title": "虫食い単語", "question": "英単語 ORAN□E の□を埋めてください。ヒント：みかん", "board": null, "answer": "ORANGE", "explanation": "ヒントと残りの文字から単語が決まります。"}, {"id": 21, "difficulty": "初級", "type": "図形", "title": "L字型の面積", "question": "次のL字型の面積は何cm²ですか？", "board": ["全体: 横5cm × 縦7cm の長方形", "右上から 横1cm × 縦1cm の長方形を切り取った形"], "answer": "34cm²", "explanation": "全体35cm²から切り取り部分1cm²を引いて34cm²です。"}, {"id": 22, "difficulty": "初級", "type": "確率", "title": "確率を求める", "question": "袋に赤玉3個、青玉4個が入っています。1個取り出して赤玉である確率を分数で答えてください。", "board": null, "answer": "3/7", "explanation": "3/(3+4)を約分して3/7です。"}, {"id": 23, "difficulty": "初級", "type": "暗号・符号", "title": "進数変換", "question": "10進数の9を2進数で表してください。", "board": null, "answer": "1001", "explanation": "2で割った余りを逆順に並べます。"}, {"id": 24, "difficulty": "初級", "type": "論理パズル", "title": "強さの順位", "question": "AはDより強い。DはCより強い。BはAより強い。 最も強いのは誰ですか？また、強い順に並べてください。", "board": null, "answer": "B > A > D > C", "explanation": "不等号を連鎖させると順位が1通りに決まります。"}, {"id": 25, "difficulty": "初級", "type": "方程式", "title": "未知数を求める", "question": "3x＋19＝28 のとき、xはいくつですか？", "board": null, "answer": "3", "explanation": "両辺から19を引き、3で割ります。"}, {"id": 26, "difficulty": "中級", "type": "迷路", "title": "13×13迷路", "question": "SからGまで、壁（黒）を通らずに進んでください。最短で何歩ですか？（上下左右に1マス＝1歩）", "board": ["#############", "#S..#.....#.#", "###.#.#.#.#.#", "#.#.#.#.#...#", "#.#.#.#.#####", "#.#.#.#.....#", "#.#.#.#####.#", "#...#.....#.#", "#.#####.###.#", "#.#...#.#...#", "#.#.#.###.#.#", "#...#.....#G#", "#############"], "answer": "最短32歩", "explanation": "BFS（幅優先探索）で全経路を検証済み。最短距離は32歩です。"}, {"id": 27, "difficulty": "中級", "type": "数独", "title": "6×6数独", "question": "各行・各列・各ブロックに1〜6が1回ずつ入るように、空欄（.）を埋めてください。", "board": ["4..635", "5361.4", "..4513", ".15...", "14.2.6", "65...1"], "answer": "421635 / 536124 / 264513 / 315462 / 143256 / 652341", "explanation": "解が1通りだけであることをソルバーで検証済みです。"}, {"id": 28, "difficulty": "中級", "type": "数列", "title": "次の数", "question": "数列 3, 6, 11, 18, 27, 38, □ の□に入る数を答えてください。平方数が関係します。", "board": null, "answer": "51", "explanation": "1,4,9,16,…という平方数を足した数列です。"}, {"id": 29, "difficulty": "中級", "type": "計算パズル", "title": "目標数を作る", "question": "数 9, 4, 6, 7 をすべて1回ずつ使い、四則演算と括弧で 26 を作ってください。", "board": null, "answer": "((6+4)+(9+7)) = 26", "explanation": "式を実際に計算して目標数になることを検証済みです。"}, {"id": 30, "difficulty": "中級", "type": "論理パズル", "title": "並び順", "question": "一列に並んでいます。ベンはチカより前にいます。 チカはエマより前にいます。 エマはアオイより前にいます。 アオイはダイより前にいます。 先頭から順に答えてください。", "board": null, "answer": "ベン → チカ → エマ → アオイ → ダイ", "explanation": "手がかりを連鎖させると順序が1通りに決まります。"}, {"id": 31, "difficulty": "中級", "type": "言葉パズル", "title": "アナグラム", "question": "文字 E P P L A を並べ替えて英単語を作ってください。ヒント：りんご", "board": null, "answer": "APPLE", "explanation": "文字の集合が答えの単語と一致することを検証済みです。"}, {"id": 32, "difficulty": "中級", "type": "図形を数える", "title": "マス目の図形", "question": "3×3のマス目の中にある正方形は全部で何個ですか？（大きさの違うものも数えます）", "board": ["+---+---+---+", "|   |   |   |", "+---+---+---+", "|   |   |   |", "+---+---+---+", "|   |   |   |", "+---+---+---+"], "answer": "14", "explanation": "大きさ1×1から3×3までの正方形を数え、1+4+9 です。"}, {"id": 33, "difficulty": "中級", "type": "暗号", "title": "シーザー暗号", "question": "暗号文「TUJS ITTW」は、アルファベットを一定数ずらしたシーザー暗号です。元の英文を答えてください。（ずらす数は伏せます）", "board": null, "answer": "OPEN DOOR（5文字ずらし）", "explanation": "各文字を5文字戻すと元の文になります。"}, {"id": 34, "difficulty": "中級", "type": "天秤・重さ", "title": "重いコイン", "question": "見た目が同じコイン9枚の中に、1枚だけ重いものがあります。天秤を最少何回使えば、必ず見つけられますか？", "board": null, "answer": "2回", "explanation": "天秤1回で3グループに分けられるので、2回で3^2=9枚まで判別できます。"}, {"id": 35, "difficulty": "中級", "type": "魔方陣", "title": "魔方陣を完成させる", "question": "数 3, 5, 7, 9, 11, 13, 15, 17, 19 を1回ずつ使い、縦・横・斜めの和がすべて同じになるよう空欄を埋めてください。", "board": ["5 19  9", "15  .  .", "13  3  ."], "answer": "5 19 9 / 15 11 7 / 13 3 17", "explanation": "すべての列の和は33です。解が1通りであることを全探索で検証済みです。"}, {"id": 36, "difficulty": "中級", "type": "数の性質", "title": "条件に合う数", "question": "10より大きく、4で割っても6で割っても1余る最も小さい整数は何ですか？", "board": null, "answer": "13", "explanation": "条件を満たし、それより小さい候補がないことを探索で検証済みです。"}, {"id": 37, "difficulty": "中級", "type": "ライトパズル", "title": "全部消灯", "question": "3×3のランプです。1マス押すと、そのマスと上下左右が反転します。全部○（消灯）にする押し方を答えてください。", "board": ["●○●", "○●○", "●●○"], "answer": "(1行2列)、(1行3列)、(2行3列)、(3行2列)", "explanation": "答えの押し方を実際に適用すると全部消灯することを検証済みです。"}, {"id": 38, "difficulty": "中級", "type": "ノノグラム", "title": "絵かきロジック", "question": "5×5マスを塗ってください。ヒントの数字は、連続して塗るマスの長さを表します。", "board": ["行のヒント（上から）: 3 / 1-1-1 / 1-3 / 1 / 1-3", "列のヒント（左から）: 3-1 / 1 / 3-1 / 3 / 2-1"], "answer": "■■■□□ / ■□■□■ / ■□■■■ / □□□■□ / ■□■■■", "explanation": "解が1通りだけであることを全探索で検証済みです。"}, {"id": 39, "difficulty": "中級", "type": "計算パズル", "title": "行と列の和", "question": "?に入る数を、行と列の和から求めてください。", "board": ["?  1  9  | 行の和 13", "8  ? 12  | 行の和 29", "5  8  ?  | 行の和 16", "列の和: 16 18 24"], "answer": "(1行1列)=3、(2行2列)=9、(3行3列)=3", "explanation": "行・列の和がすべて合うことを検証済みです。"}, {"id": 40, "difficulty": "中級", "type": "時計", "title": "針の角度", "question": "1時15分に、時計の長針と短針が作る小さい方の角度は何度ですか？", "board": null, "answer": "52.5度", "explanation": "短針は1分に0.5度、長針は1分に6度進みます。計算結果は52.5度です。"}, {"id": 41, "difficulty": "中級", "type": "割合・比", "title": "割合の計算", "question": "1200円の品物が30%引きです。支払額は何円ですか？", "board": null, "answer": "840", "explanation": "1200×70/100=840円です。"}, {"id": 42, "difficulty": "中級", "type": "文章題", "title": "年齢算", "question": "親の年齢は子の4倍で、2人の年齢の和は45歳です。子は何歳ですか？", "board": null, "answer": "9", "explanation": "和を5で割ると9歳です。"}, {"id": 43, "difficulty": "中級", "type": "図形・規則", "title": "記号の並び", "question": "記号が ▲ ● ■ ★ ▲ ● ■ ★ ▲ □ と並んでいます。□に入る記号は何ですか？（同じ順序の繰り返しです）", "board": null, "answer": "●", "explanation": "繰り返しの周期から次の記号が決まります。"}, {"id": 44, "difficulty": "中級", "type": "数の性質", "title": "余りなく分ける", "question": "4個ずつ分けても7個ずつ分けても余らない、最も小さい正の個数は何個ですか？", "board": null, "answer": "28", "explanation": "4と7の最小公倍数です。"}, {"id": 45, "difficulty": "中級", "type": "言葉パズル", "title": "虫食い単語", "question": "英単語 D□LP□IN の□を埋めてください。ヒント：イルカ", "board": null, "answer": "DOLPHIN", "explanation": "ヒントと残りの文字から単語が決まります。"}, {"id": 46, "difficulty": "中級", "type": "図形", "title": "L字型の面積", "question": "次のL字型の面積は何cm²ですか？", "board": ["全体: 横7cm × 縦7cm の長方形", "右上から 横2cm × 縦3cm の長方形を切り取った形"], "answer": "43cm²", "explanation": "全体49cm²から切り取り部分6cm²を引いて43cm²です。"}, {"id": 47, "difficulty": "中級", "type": "確率", "title": "確率を求める", "question": "サイコロを2個振って、目の和が8になる確率を分数で答えてください。", "board": null, "answer": "5/36", "explanation": "全36通り中5通りなので5/36です。"}, {"id": 48, "difficulty": "中級", "type": "暗号・符号", "title": "進数変換", "question": "10進数の27を2進数で表してください。", "board": null, "answer": "11011", "explanation": "位の重み32,16,8,4,2,1に分解します。"}, {"id": 49, "difficulty": "中級", "type": "論理パズル", "title": "強さの順位", "question": "EはDより強い。DはAより強い。CはEより強い。BはCより強い。 最も強いのは誰ですか？また、強い順に並べてください。", "board": null, "answer": "B > C > E > D > A", "explanation": "不等号を連鎖させると順位が1通りに決まります。"}, {"id": 50, "difficulty": "中級", "type": "方程式", "title": "未知数を求める", "question": "x＋y＝21、x－y＝3 のとき、xとyを求めてください。", "board": null, "answer": "x=12, y=9", "explanation": "2式を足すと2xが求まります。"}, {"id": 51, "difficulty": "上級", "type": "迷路", "title": "17×17迷路", "question": "SからGまで、壁（黒）を通らずに進んでください。最短で何歩ですか？（上下左右に1マス＝1歩）", "board": ["#################", "#S....#.........#", "#####.#.#######.#", "#.....#...#...#.#", "#.#####.#.#.#.#.#", "#.#...#.#...#.#.#", "#.#.#.#####.#.#.#", "#.#.#.....#.#.#.#", "#.#.#####.###.###", "#.#.#...#...#...#", "#.#.#.#.###.###.#", "#...#.#...#.#...#", "#####.###.#.#.#.#", "#...#...#.#...#.#", "#.###.#.#######.#", "#.....#........G#", "#################"], "answer": "最短52歩", "explanation": "BFS（幅優先探索）で全経路を検証済み。最短距離は52歩です。"}, {"id": 52, "difficulty": "上級", "type": "数独", "title": "9×9数独", "question": "各行・各列・各ブロックに1〜9が1回ずつ入るように、空欄（.）を埋めてください。", "board": ["21..9.5..", "..935.4.2", "....41.67", "..64...29", "921.6..3.", ".3..1..7.", "8..13429.", "..3.2.7.8", "69..75.41"], "answer": "214796583 / 769358412 / 385241967 / 576483129 / 921567834 / 438912675 / 857134296 / 143629758 / 692875341", "explanation": "解が1通りだけであることをソルバーで検証済みです。"}, {"id": 53, "difficulty": "上級", "type": "数列", "title": "次の数", "question": "数列 3, 6, 9, 15, 24, 39, □ の□に入る数を答えてください。前の項同士の関係を見てください。", "board": null, "answer": "63", "explanation": "前の2項の和が次の項になります。"}, {"id": 54, "difficulty": "上級", "type": "計算パズル", "title": "目標数を作る", "question": "数 9, 7, 8, 4 をすべて1回ずつ使い、四則演算と括弧で 45 を作ってください。", "board": null, "answer": "(9×(7-(8÷4))) = 45", "explanation": "式を実際に計算して目標数になることを検証済みです。"}, {"id": 55, "difficulty": "上級", "type": "論理パズル", "title": "並び順", "question": "一列に並んでいます。アオイはダイより前にいます。 エマはベンより前にいます。 チカはフミより前にいます。 フミはアオイより前にいます。 ベンはチカより前にいます。 先頭から順に答えてください。", "board": null, "answer": "エマ → ベン → チカ → フミ → アオイ → ダイ", "explanation": "手がかりを連鎖させると順序が1通りに決まります。"}, {"id": 56, "difficulty": "上級", "type": "言葉パズル", "title": "アナグラム", "question": "文字 E G R B I D を並べ替えて英単語を作ってください。ヒント：橋", "board": null, "answer": "BRIDGE", "explanation": "文字の集合が答えの単語と一致することを検証済みです。"}, {"id": 57, "difficulty": "上級", "type": "図形を数える", "title": "マス目の図形", "question": "4×4のマス目の中にある正方形は全部で何個ですか？（大きさの違うものも数えます）", "board": ["+---+---+---+---+", "|   |   |   |   |", "+---+---+---+---+", "|   |   |   |   |", "+---+---+---+---+", "|   |   |   |   |", "+---+---+---+---+", "|   |   |   |   |", "+---+---+---+---+"], "answer": "30", "explanation": "大きさ1×1から4×4までの正方形を数え、1+4+9+16 です。"}, {"id": 58, "difficulty": "上級", "type": "暗号", "title": "シーザー暗号", "question": "暗号文「TPKUPNOA AYHPU」は、アルファベットを一定数ずらしたシーザー暗号です。元の英文を答えてください。（ずらす数は伏せます）", "board": null, "answer": "MIDNIGHT TRAIN（7文字ずらし）", "explanation": "各文字を7文字戻すと元の文になります。"}, {"id": 59, "difficulty": "上級", "type": "天秤・重さ", "title": "重いコイン", "question": "見た目が同じコイン27枚の中に、1枚だけ重いものがあります。天秤を最少何回使えば、必ず見つけられますか？", "board": null, "answer": "3回", "explanation": "天秤1回で3グループに分けられるので、3回で3^3=27枚まで判別できます。"}, {"id": 60, "difficulty": "上級", "type": "魔方陣", "title": "魔方陣を完成させる", "question": "数 5, 8, 11, 14, 17, 20, 23, 26, 29 を1回ずつ使い、縦・横・斜めの和がすべて同じになるよう空欄を埋めてください。", "board": ["20  .  .", ". 17 11", "8  .  ."], "answer": "20 5 26 / 23 17 11 / 8 29 14", "explanation": "すべての列の和は51です。解が1通りであることを全探索で検証済みです。"}, {"id": 61, "difficulty": "上級", "type": "数の性質", "title": "条件に合う数", "question": "5で割ると2余り、7で割ると3余り、9で割ると4余る最も小さい正の整数は何ですか？", "board": null, "answer": "157", "explanation": "条件を満たし、それより小さい候補がないことを探索で検証済みです。"}, {"id": 62, "difficulty": "上級", "type": "ライトパズル", "title": "全部消灯", "question": "4×4のランプです。1マス押すと、そのマスと上下左右が反転します。全部○（消灯）にする押し方を答えてください。", "board": ["○●●●", "●○○●", "●●○●", "○●●○"], "answer": "(1行1列)、(1行3列)、(2行1列)、(2行2列)、(3行4列)、(4行3列)", "explanation": "答えの押し方を実際に適用すると全部消灯することを検証済みです。"}, {"id": 63, "difficulty": "上級", "type": "ノノグラム", "title": "絵かきロジック", "question": "5×5マスを塗ってください。ヒントの数字は、連続して塗るマスの長さを表します。", "board": ["行のヒント（上から）: 2-2 / 2-1 / 2 / 4 / 2", "列のヒント（左から）: 2 / 2-2 / 3 / 4 / 1-1"], "answer": "■■□■■ / ■■□■□ / □□■■□ / □■■■■ / □■■□□", "explanation": "解が1通りだけであることを全探索で検証済みです。"}, {"id": 64, "difficulty": "上級", "type": "計算パズル", "title": "行と列の和", "question": "?に入る数を、行と列の和から求めてください。", "board": ["?  7  ?  | 行の和 30", "15  ? 14  | 行の和 41", "9 13  ?  | 行の和 28", "列の和: 34 32 33"], "answer": "(1行1列)=10、(2行2列)=12、(3行3列)=6、(1行3列)=13", "explanation": "行・列の和がすべて合うことを検証済みです。"}, {"id": 65, "difficulty": "上級", "type": "時計", "title": "針の角度", "question": "9時50分に、時計の長針と短針が作る小さい方の角度は何度ですか？", "board": null, "answer": "5度", "explanation": "短針は1分に0.5度、長針は1分に6度進みます。計算結果は5度です。"}, {"id": 66, "difficulty": "上級", "type": "割合・比", "title": "割合の計算", "question": "水80gに食塩20gを溶かしました。濃度は何%ですか？", "board": null, "answer": "20", "explanation": "20/(80+20)×100=20%です。"}, {"id": 67, "difficulty": "上級", "type": "文章題", "title": "年齢算", "question": "親の年齢は子の3倍より5歳少なく、2人の和は47歳です。親は何歳ですか？", "board": null, "answer": "34", "explanation": "子をxとするとx+(3x-5)=47、x=13、親は34歳です。"}, {"id": 68, "difficulty": "上級", "type": "図形・規則", "title": "記号の並び", "question": "記号が ◆ ■ ▲ ★ ● ◆ ■ ▲ ★ ● ◆ □ と並んでいます。□に入る記号は何ですか？（同じ順序の繰り返しです）", "board": null, "answer": "■", "explanation": "繰り返しの周期から次の記号が決まります。"}, {"id": 69, "difficulty": "上級", "type": "数の性質", "title": "余りなく分ける", "question": "6個ずつ分けても8個ずつ分けても余らない、最も小さい正の個数は何個ですか？", "board": null, "answer": "24", "explanation": "6と8の最小公倍数です。"}, {"id": 70, "difficulty": "上級", "type": "言葉パズル", "title": "虫食い単語", "question": "英単語 C□OC□L□TE の□を埋めてください。ヒント：チョコレート", "board": null, "answer": "CHOCOLATE", "explanation": "ヒントと残りの文字から単語が決まります。"}, {"id": 71, "difficulty": "上級", "type": "図形", "title": "L字型の面積", "question": "次のL字型の面積は何cm²ですか？", "board": ["全体: 横9cm × 縦6cm の長方形", "右上から 横6cm × 縦4cm の長方形を切り取った形"], "answer": "30cm²", "explanation": "全体54cm²から切り取り部分24cm²を引いて30cm²です。"}, {"id": 72, "difficulty": "上級", "type": "確率", "title": "確率を求める", "question": "袋に赤玉3個、青玉6個が入っています。戻さずに2個取り出して、2個とも赤玉である確率を分数で答えてください。", "board": null, "answer": "1/12", "explanation": "3/9×2/8=1/12です。"}, {"id": 73, "difficulty": "上級", "type": "暗号・符号", "title": "進数変換", "question": "2進数の10111＋10111を2進数で答えてください。", "board": null, "answer": "101110", "explanation": "10進数では23+23=46です。"}, {"id": 74, "difficulty": "上級", "type": "論理パズル", "title": "強さの順位", "question": "AはDより強い。EはFより強い。CはEより強い。DはBより強い。BはCより強い。 最も強いのは誰ですか？また、強い順に並べてください。", "board": null, "answer": "A > D > B > C > E > F", "explanation": "不等号を連鎖させると順位が1通りに決まります。"}, {"id": 75, "difficulty": "上級", "type": "方程式", "title": "未知数を求める", "question": "x＋y＝25、2x＋3y＝60 のとき、xとyを求めてください。", "board": null, "answer": "x=15, y=10", "explanation": "連立方程式を解きます。代入して検証済みです。"}, {"id": 76, "difficulty": "超級", "type": "迷路", "title": "21×21迷路", "question": "SからGまで、壁（黒）を通らずに進んでください。最短で何歩ですか？（上下左右に1マス＝1歩）", "board": ["#####################", "#S....#.............#", "#####.#.#########.###", "#.#...#.#.......#...#", "#.#.###.###.###.###.#", "#...#.....#.#...#...#", "#.#######.###.###.#.#", "#.#...#.#.#...#...#.#", "#.#.#.#.#.#.###.#####", "#.#.#.#.#.#.#...#...#", "#.#.#.#.#.#.#.###.#.#", "#...#.#.....#.#...#.#", "#####.#####.#.#.###.#", "#...#.....#.#...#.#.#", "#.#.#####.#####.#.#.#", "#.#.....#.....#...#.#", "#.###########.#####.#", "#.#.....#...#...#...#", "#.#.###.#.#.###.#.#.#", "#.....#...#.......#G#", "#####################"], "answer": "最短56歩", "explanation": "BFS（幅優先探索）で全経路を検証済み。最短距離は56歩です。"}, {"id": 77, "difficulty": "超級", "type": "数独", "title": "9×9数独", "question": "各行・各列・各ブロックに1〜9が1回ずつ入るように、空欄（.）を埋めてください。", "board": ["..49...86", ".1...24..", "6.2.34...", "..9..6..8", "...349.5.", ".56......", "..827...4", ".7.4.1.6.", "...568..."], "answer": "734915286 / 915682437 / 682734519 / 349156728 / 827349651 / 156827943 / 568273194 / 273491865 / 491568372", "explanation": "解が1通りだけであることをソルバーで検証済みです。"}, {"id": 78, "difficulty": "超級", "type": "数列", "title": "次の数", "question": "数列 2, 10, 30, 68, 130, 222, □ の□に入る数を答えてください。立方数が関係します。", "board": null, "answer": "350", "explanation": "第n項は 1×n³＋n です。"}, {"id": 79, "difficulty": "超級", "type": "計算パズル", "title": "目標数を作る", "question": "数 2, 3, 4, 9, 4 をすべて1回ずつ使い、四則演算と括弧で 54 を作ってください。", "board": null, "answer": "((9×(4+2))÷(4-3)) = 54", "explanation": "式を実際に計算して目標数になることを検証済みです。"}, {"id": 80, "difficulty": "超級", "type": "論理パズル", "title": "並び順", "question": "一列に並んでいます。エマはフミより前にいます。 アオイはダイより前にいます。 フミはゴウより前にいます。 ベンはチカより前にいます。 ダイはベンより前にいます。 ゴウはアオイより前にいます。 先頭から順に答えてください。", "board": null, "answer": "エマ → フミ → ゴウ → アオイ → ダイ → ベン → チカ", "explanation": "手がかりを連鎖させると順序が1通りに決まります。"}, {"id": 81, "difficulty": "超級", "type": "言葉パズル", "title": "アナグラム", "question": "文字 L A T N H P E E を並べ替えて英単語を作ってください。ヒント：象", "board": null, "answer": "ELEPHANT", "explanation": "文字の集合が答えの単語と一致することを検証済みです。"}, {"id": 82, "difficulty": "超級", "type": "図形を数える", "title": "マス目の図形", "question": "6×6のマス目の中にある長方形（正方形を含む）は全部で何個ですか？", "board": ["+---+---+---+---+---+---+", "|   |   |   |   |   |   |", "+---+---+---+---+---+---+", "|   |   |   |   |   |   |", "+---+---+---+---+---+---+", "|   |   |   |   |   |   |", "+---+---+---+---+---+---+", "|   |   |   |   |   |   |", "+---+---+---+---+---+---+", "|   |   |   |   |   |   |", "+---+---+---+---+---+---+", "|   |   |   |   |   |   |", "+---+---+---+---+---+---+"], "answer": "441", "explanation": "縦の辺の選び方21通り×横の辺の選び方21通りです。"}, {"id": 83, "difficulty": "超級", "type": "暗号", "title": "シーザー暗号", "question": "暗号文「DTWPYNP TD RZWOPY」は、アルファベットを一定数ずらしたシーザー暗号です。元の英文を答えてください。（ずらす数は伏せます）", "board": null, "answer": "SILENCE IS GOLDEN（11文字ずらし）", "explanation": "各文字を11文字戻すと元の文になります。"}, {"id": 84, "difficulty": "超級", "type": "天秤・重さ", "title": "重いコイン", "question": "見た目が同じコイン81枚の中に、1枚だけ重いものがあります。天秤を最少何回使えば、必ず見つけられますか？", "board": null, "answer": "4回", "explanation": "天秤1回で3グループに分けられるので、4回で3^4=81枚まで判別できます。"}, {"id": 85, "difficulty": "超級", "type": "魔方陣", "title": "魔方陣を完成させる", "question": "数 8, 13, 18, 23, 28, 33, 38, 43, 48 を1回ずつ使い、縦・横・斜めの和がすべて同じになるよう空欄を埋めてください。", "board": ["33  .  .", ".  . 18", "13  .  ."], "answer": "33 8 43 / 38 28 18 / 13 48 23", "explanation": "すべての列の和は84です。解が1通りであることを全探索で検証済みです。"}, {"id": 86, "difficulty": "超級", "type": "数の性質", "title": "条件に合う数", "question": "7で割ると3余り、11で割ると5余り、13で割ると7余る最も小さい正の整数は何ですか？", "board": null, "answer": "423", "explanation": "条件を満たし、それより小さい候補がないことを探索で検証済みです。"}, {"id": 87, "difficulty": "超級", "type": "ライトパズル", "title": "全部消灯", "question": "5×5のランプです。1マス押すと、そのマスと上下左右が反転します。全部○（消灯）にする押し方を答えてください。", "board": ["○○●○○", "○●●○○", "○○○●●", "○○●●●", "●●●○○"], "answer": "(1行1列)、(1行2列)、(3行1列)、(3行3列)、(4行1列)、(4行3列)、(4行5列)、(5行3列)、(5行4列)", "explanation": "答えの押し方を実際に適用すると全部消灯することを検証済みです。"}, {"id": 88, "difficulty": "超級", "type": "ノノグラム", "title": "絵かきロジック", "question": "6×6マスを塗ってください。ヒントの数字は、連続して塗るマスの長さを表します。", "board": ["行のヒント（上から）: 1-1 / 6 / 2 / 2 / 1-2 / 1-3", "列のヒント（左から）: 1-1 / 1-2 / 1-1 / 3-2 / 2-2 / 2-1"], "answer": "□□□■□■ / ■■■■■■ / □□□■■□ / □■■□□□ / □■□■■□ / ■□□■■■", "explanation": "解が1通りだけであることを全探索で検証済みです。"}, {"id": 89, "difficulty": "超級", "type": "計算パズル", "title": "行と列の和", "question": "?に入る数を、行と列の和から求めてください。", "board": ["?  1 11  ?  | 行の和 41", "8  ?  1 17  | 行の和 38", "10  1  ? 15  | 行の和 37", "16 14 11  ?  | 行の和 53", "列の和: 51 28 34 56"], "answer": "(1行1列)=17、(2行2列)=12、(3行3列)=11、(4行4列)=12、(1行4列)=12", "explanation": "行・列の和がすべて合うことを検証済みです。"}, {"id": 90, "difficulty": "超級", "type": "時計", "title": "針の角度", "question": "10時12分に、時計の長針と短針が作る小さい方の角度は何度ですか？", "board": null, "answer": "126度", "explanation": "短針は1分に0.5度、長針は1分に6度進みます。計算結果は126度です。"}, {"id": 91, "difficulty": "超級", "type": "割合・比", "title": "割合の計算", "question": "ある数が20%増えた後、50%減りました。元の数を1000とすると、最後はいくつですか？", "board": null, "answer": "600", "explanation": "1000×120/100×50/100=600です。"}, {"id": 92, "difficulty": "超級", "type": "文章題", "title": "年齢算", "question": "現在、親は38歳、子は12歳です。親の年齢が子のちょうど2倍になるのは何年後ですか？", "board": null, "answer": "14", "explanation": "14年後、親は52歳、子は26歳でちょうど2倍です。"}, {"id": 93, "difficulty": "超級", "type": "図形・規則", "title": "記号の並び", "question": "記号が ◆ ▲ ★ ■ ● ♥ ◆ ▲ ★ ■ ● ♥ ◆ □ と並んでいます。□に入る記号は何ですか？（同じ順序の繰り返しです）", "board": null, "answer": "▲", "explanation": "繰り返しの周期から次の記号が決まります。"}, {"id": 94, "difficulty": "超級", "type": "数の性質", "title": "余りなく分ける", "question": "9個ずつ分けても12個ずつ分けても余らない、最も小さい正の個数は何個ですか？", "board": null, "answer": "36", "explanation": "9と12の最小公倍数です。"}, {"id": 95, "difficulty": "超級", "type": "言葉パズル", "title": "虫食い単語", "question": "英単語 REFRIG□R□□□R の□を埋めてください。ヒント：冷蔵庫", "board": null, "answer": "REFRIGERATOR", "explanation": "ヒントと残りの文字から単語が決まります。"}, {"id": 96, "difficulty": "超級", "type": "図形", "title": "L字型の面積", "question": "次のL字型の面積は何cm²ですか？", "board": ["全体: 横13cm × 縦6cm の長方形", "右上から 横9cm × 縦5cm の長方形を切り取った形"], "answer": "33cm²", "explanation": "全体78cm²から切り取り部分45cm²を引いて33cm²です。"}, {"id": 97, "difficulty": "超級", "type": "確率", "title": "確率を求める", "question": "コインを4回投げて、少なくとも1回表が出る確率を分数で答えてください。", "board": null, "answer": "15/16", "explanation": "全部裏の確率1/16を1から引いて15/16です。"}, {"id": 98, "difficulty": "超級", "type": "暗号・符号", "title": "進数変換", "question": "10進数の193を16進数で表してください。", "board": null, "answer": "C1", "explanation": "193÷16=12余り1です。"}, {"id": 99, "difficulty": "超級", "type": "論理パズル", "title": "強さの順位", "question": "GはBより強い。AはCより強い。FはDより強い。DはEより強い。BはAより強い。CはFより強い。 最も強いのは誰ですか？また、強い順に並べてください。", "board": null, "answer": "G > B > A > C > F > D > E", "explanation": "不等号を連鎖させると順位が1通りに決まります。"}, {"id": 100, "difficulty": "超級", "type": "方程式", "title": "未知数を求める", "question": "x＋y＋z＝21、x＋y＝13、y＋z＝13 のとき、x、y、zを求めてください。", "board": null, "answer": "x=8, y=5, z=8", "explanation": "全体の和から各ペアの和を引くと残り1つが求まります。"}]
+</script>
+
+<script>
+(function () {
+  "use strict";
+
+  var STORAGE_KEY = "digilog_puzzle_progress_v1";
+  var DIFFS = ["すべて", "初級", "中級", "上級", "超級"];
+
+  // JSONデータ読み込み
+  var puzzles = [];
+  try {
+    var rawJson = document.getElementById("puzzle-data").textContent;
+    var parsed = JSON.parse(rawJson);
+    if (Array.isArray(parsed)) puzzles = parsed;
+  } catch (e) {
+    puzzles = [];
+  }
+
+  // DOM
+  var elProgressText = document.getElementById("progress-text");
+  var elProgressFill = document.getElementById("progress-fill");
+  var elListView = document.getElementById("list-view");
+  var elPlayView = document.getElementById("play-view");
+  var elFilterBar = document.getElementById("filter-bar");
+  var elChkUnsolved = document.getElementById("chk-unsolved");
+  var elListCount = document.getElementById("list-count");
+  var elPuzzleList = document.getElementById("puzzle-list");
+
+  var elQId = document.getElementById("q-id");
+  var elQDiff = document.getElementById("q-diff");
+  var elQType = document.getElementById("q-type");
+  var elQTitle = document.getElementById("q-title");
+  var elQText = document.getElementById("q-text");
+  var elBoardWrap = document.getElementById("board-container");
+  var elBoardGrid = document.getElementById("board-grid");
+
+  var elForm = document.getElementById("answer-form");
+  var elInput = document.getElementById("answer-input");
+  var elFeedback = document.getElementById("feedback");
+  var elHintBox = document.getElementById("hint-box");
+  var elHintText = document.getElementById("hint-text");
+  var elAnswerBox = document.getElementById("answer-box");
+  var elAnswerText = document.getElementById("answer-text");
+  var elBtnPrev = document.getElementById("btn-prev");
+  var elBtnNext = document.getElementById("btn-next");
+
+  // 状態
+  var activeDiff = "すべて";
+  var filteredList = [];
+  var currentFilteredIdx = 0;
+  var progress = loadProgress();
+
+  function loadProgress() {
+    try {
+      var raw = localStorage.getItem(STORAGE_KEY);
+      var data = raw ? JSON.parse(raw) : {};
+      return {
+        cleared: Array.isArray(data && data.cleared) ? data.cleared : [],
+        revealed: Array.isArray(data && data.revealed) ? data.revealed : []
+      };
+    } catch (e) {
+      return { cleared: [], revealed: [] };
+    }
+  }
+
+  function saveProgress() {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(progress));
+    } catch (e) { /* storage disabled */ }
+  }
+
+  function isCleared(id) {
+    return progress.cleared.indexOf(id) !== -1;
+  }
+
+  function markCleared(id) {
+    if (!isCleared(id)) {
+      progress.cleared.push(id);
+      saveProgress();
+    }
+  }
+
+  function markRevealed(id) {
+    if (progress.revealed.indexOf(id) === -1) {
+      progress.revealed.push(id);
+      saveProgress();
+    }
+  }
+
+  // 表記ゆれ吸収（全角半角・大小・カナひら・空白・記号）
+  function normalizeText(str, stripSymbols) {
+    var s = String(str == null ? "" : str);
+    if (typeof s.normalize === "function") {
+      s = s.normalize("NFKC");
+    }
+    s = s.trim().toLowerCase();
+    // 空白類を除去
+    s = s.replace(/[\s\u3000]+/g, "");
+    // カタカナ→ひらがな
+    s = s.replace(/[\u30a1-\u30f6]/g, function (ch) {
+      return String.fromCharCode(ch.charCodeAt(0) - 0x60);
+    });
+    if (stripSymbols) {
+      s = s.replace(/[、。・,.\-ー−―!！?？「」『』()（）\[\]【】]/g, "");
+    }
+    return s;
+  }
+
+  function answerForms(str) {
+    var raw = String(str == null ? "" : str);
+    var forms = [];
+    function add(s){ var n = normalizeText(s, true); if (n && forms.indexOf(n) === -1) forms.push(n); }
+    add(raw);
+    add(raw.replace(/[（(].*?[）)]/g, ""));
+    add(raw.split("=")[0]);
+    var nums = raw.match(/\d+(?:\.\d+)?/g);
+    if (nums) { add(nums.join(",")); if (nums.length === 1) add(nums[0]); }
+    var words = raw.match(/[A-Za-z]+/g);
+    if (words) add(words.join(" "));
+    return forms;
+  }
+  function checkAnswer(userInput, correctAnswer) {
+    var answers = Array.isArray(correctAnswer) ? correctAnswer : [correctAnswer];
+    var userForms = answerForms(userInput);
+    if (!userForms.length) return false;
+    for (var i = 0; i < answers.length; i++) {
+      var ansForms = answerForms(answers[i]);
+      for (var j = 0; j < userForms.length; j++) {
+        if (ansForms.indexOf(userForms[j]) !== -1) return true;
+      }
+    }
+    return false;
+  }
+
+  function renderBoard(board) {
+    elBoardGrid.innerHTML = "";
+    elBoardGrid.style.display = "";
+    if (!board || (Array.isArray(board) && !board.length)) {
+      elBoardWrap.classList.remove("is-visible");
+      return;
+    }
+    var rows = Array.isArray(board) ? board.map(String) : String(board).split(/\r?\n/);
+    var isGrid = rows.length > 1 && rows.every(function(r){ return r.length === rows[0].length && /^[#\.SG●○0-9?？■□]+$/.test(r); });
+    if (!isGrid) {
+      elBoardGrid.style.display = "block";
+      var pre = document.createElement("pre");
+      pre.style.cssText = "margin:0;white-space:pre-wrap;word-break:break-all;font-family:'Courier New',monospace;font-size:15px;line-height:1.6;color:#e2e8f0;text-align:left";
+      pre.textContent = rows.join("\n");
+      elBoardGrid.appendChild(pre);
+      elBoardWrap.classList.add("is-visible");
+      return;
+    }
+    var cols = rows[0].length;
+    var cell = Math.max(13, Math.min(34, Math.floor(300 / cols)));
+    elBoardGrid.style.gridTemplateColumns = "repeat(" + cols + ", " + cell + "px)";
+    elBoardGrid.style.gap = cols > 12 ? "1px" : "3px";
+    rows.forEach(function (row) {
+      row.split("").forEach(function (val) {
+        var c = document.createElement("div");
+        c.className = "board-cell";
+        c.style.minWidth = cell + "px"; c.style.minHeight = cell + "px";
+        c.style.padding = "0"; c.style.fontSize = Math.max(10, cell - 8) + "px";
+        if (val === "#") { c.style.background = "#475569"; c.style.borderColor = "#475569"; c.textContent = ""; }
+        else if (val === ".") { c.classList.add("board-cell--blank"); c.textContent = "・"; }
+        else if (val === "S") { c.style.background = "#0284c7"; c.textContent = "S"; }
+        else if (val === "G") { c.style.background = "#10b981"; c.style.color = "#052e16"; c.textContent = "G"; }
+        else if (val === "■") { c.style.background = "#38bdf8"; c.textContent = ""; }
+        else if (val === "□") { c.textContent = ""; }
+        else c.textContent = val;
+        elBoardGrid.appendChild(c);
+      });
+    });
+    elBoardWrap.classList.add("is-visible");
+  }
+
+  function updateOverallProgress() {
+    var total = puzzles.length;
+    var clearedCount = puzzles.filter(function (p) { return isCleared(p.id); }).length;
+    elProgressText.textContent = clearedCount + " / " + total + " 問";
+    elProgressFill.style.width = total ? Math.round((clearedCount / total) * 100) + "%" : "0%";
+  }
+
+  function renderFilterBar() {
+    elFilterBar.innerHTML = "";
+    DIFFS.forEach(function (diff) {
+      var subset = diff === "すべて" ? puzzles : puzzles.filter(function (p) { return p.difficulty === diff; });
+      var done = subset.filter(function (p) { return isCleared(p.id); }).length;
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "filter-btn" + (activeDiff === diff ? " is-active" : "");
+      btn.innerHTML =
+        "<span>" + diff + "</span>" +
+        '<span class="filter-sub">' + done + "/" + subset.length + "</span>";
+      btn.addEventListener("click", function () {
+        activeDiff = diff;
+        renderFilterBar();
+        renderList();
+      });
+      elFilterBar.appendChild(btn);
+    });
+  }
+
+  function renderList() {
+    var onlyUnsolved = elChkUnsolved.checked;
+    filteredList = puzzles.filter(function (p) {
+      var diffOk = activeDiff === "すべて" || p.difficulty === activeDiff;
+      var solvedOk = !onlyUnsolved || !isCleared(p.id);
+      return diffOk && solvedOk;
+    });
+
+    elListCount.textContent = filteredList.length + "問表示中";
+    elPuzzleList.innerHTML = "";
+
+    if (!filteredList.length) {
+      elPuzzleList.innerHTML = '<div class="empty-state">該当する問題がありません。</div>';
+      return;
+    }
+
+    filteredList.forEach(function (item, idx) {
+      var cleared = isCleared(item.id);
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "puzzle-item" + (cleared ? " is-cleared" : "");
+
+      var numStr = "No." + String(item.id).padStart(3, "0");
+      btn.innerHTML =
+        '<span class="item-num">' + numStr + "</span>" +
+        '<span class="item-body">' +
+          '<span class="item-title"></span>' +
+          '<span class="item-meta"></span>' +
+        "</span>" +
+        '<span class="item-status">' + (cleared ? "済" : "未") + "</span>";
+
+      btn.querySelector(".item-title").textContent = item.title;
+      btn.querySelector(".item-meta").textContent = item.difficulty + " ・ " + item.type;
+
+      btn.addEventListener("click", function () {
+        openPuzzle(idx);
+      });
+      elPuzzleList.appendChild(btn);
+    });
+  }
+
+  function openPuzzle(filteredIdx) {
+    if (filteredIdx < 0 || filteredIdx >= filteredList.length) return;
+    currentFilteredIdx = filteredIdx;
+    var item = filteredList[filteredIdx];
+
+    elListView.classList.remove("is-active");
+    elPlayView.classList.add("is-active");
+
+    elQId.textContent = "No." + String(item.id).padStart(3, "0");
+    elQDiff.textContent = item.difficulty;
+    elQType.textContent = item.type;
+    elQTitle.textContent = item.title;
+    elQText.textContent = item.question;
+    renderBoard(item.board);
+
+    elInput.value = "";
+    elFeedback.textContent = isCleared(item.id) ? "★ この問題はクリア済みです" : "";
+    elFeedback.className = "feedback" + (isCleared(item.id) ? " is-ok" : "");
+    elHintBox.classList.remove("is-open");
+    elAnswerBox.classList.remove("is-open");
+
+    // ヒント生成（item.hint があれば優先、なければ文字数と頭文字ヒント）
+    var primaryAns = Array.isArray(item.answer) ? String(item.answer[0]) : String(item.answer);
+    if (item.hint) {
+      elHintText.textContent = item.hint;
+    } else {
+      elHintText.textContent =
+        "ジャンル: " + item.type + "\n" +
+        "答えの長さ: 約" + primaryAns.length + "文字。盤面や条件をもう一度見直してみてください。";
+    }
+
+    var ansDisplay = Array.isArray(item.answer) ? item.answer.join(" / ") : String(item.answer);
+    elAnswerText.textContent = "答え: " + ansDisplay + "\n\n" + (item.explanation || "");
+
+    elBtnPrev.disabled = filteredIdx === 0;
+    elBtnNext.disabled = filteredIdx >= filteredList.length - 1;
+    window.scrollTo(0, 0);
+  }
+
+  function showList() {
+    elPlayView.classList.remove("is-active");
+    elListView.classList.add("is-active");
+    updateOverallProgress();
+    renderFilterBar();
+    renderList();
+  }
+
+  // イベント登録
+  elForm.addEventListener("submit", function (e) {
+    e.preventDefault();
+    var item = filteredList[currentFilteredIdx];
+    if (!item) return;
+
+    if (checkAnswer(elInput.value, item.answer)) {
+      markCleared(item.id);
+      updateOverallProgress();
+      elFeedback.textContent = "正解！クリアを記録しました。";
+      elFeedback.className = "feedback is-ok";
+      elAnswerBox.classList.add("is-open");
+    } else {
+      elFeedback.textContent = "ちがうようです。表記や考え方を変えて試してみてください。";
+      elFeedback.className = "feedback is-ng";
+    }
+  });
+
+  document.getElementById("btn-hint").addEventListener("click", function () {
+    elHintBox.classList.toggle("is-open");
+  });
+
+  document.getElementById("btn-reveal").addEventListener("click", function () {
+    var item = filteredList[currentFilteredIdx];
+    if (item) markRevealed(item.id);
+    elAnswerBox.classList.toggle("is-open");
+  });
+
+  document.getElementById("btn-back-list").addEventListener("click", showList);
+  elBtnPrev.addEventListener("click", function () { openPuzzle(currentFilteredIdx - 1); });
+  elBtnNext.addEventListener("click", function () { openPuzzle(currentFilteredIdx + 1); });
+  elChkUnsolved.addEventListener("change", renderList);
+
+  document.getElementById("btn-reset-progress").addEventListener("click", function () {
+    if (!window.confirm("パズルのクリア記録をすべて消去しますか？")) return;
+    progress = { cleared: [], revealed: [] };
+    saveProgress();
+    showList();
+  });
+
+  // 初期化
+  updateOverallProgress();
+  renderFilterBar();
+  renderList();
+})();
+</script>
+<script>
+/* プレイ数カウンター（個人情報なし・同一セッション1回） */
+(function(){try{
+var id='puzzle',k='digilog_played_'+id;
+try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');}catch(e){}
+var base='https://firestore.googleapis.com/v1/projects/digilog-jp/databases/(default)/documents/plays/'+id;
+var key='?key=AIzaSyBJC0hcGAc72oaBRDO_kOjqx1sSdoNql9o';
+fetch(base+key).then(function(r){return r.ok?r.json():null;}).then(function(d){
+var c=1;
+if(d&&d.fields&&d.fields.count&&d.fields.count.integerValue)c=parseInt(d.fields.count.integerValue,10)+1;
+return fetch(base+key+'&updateMask.fieldPaths=count',{method:'PATCH',headers:{'Content-Type':'application/json'},body:JSON.stringify({fields:{count:{integerValue:String(c)}}})});
+}).catch(function(){});
+}catch(e){}})();
+</script>
+<!-- digilog-nav -->
+<style>
+#dnav{position:fixed;z-index:9999;display:flex;gap:6px;font-family:sans-serif}
+#dnav a,#dnav button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;background:rgba(18,18,38,.85);color:#fff;border:2px solid #c9a227;border-radius:12px;text-decoration:none;font-weight:900;cursor:pointer;backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);box-sizing:border-box}
+#dnav a:active,#dnav button:active{background:rgba(80,60,10,.9)}
+#dnav .ic{font-size:17px;line-height:1}
+#dnav .lb{font-size:10px;line-height:1.1;white-space:nowrap}
+#dnavMenu{position:absolute;display:none;flex-direction:column;gap:6px;background:rgba(18,18,38,.95);border:2px solid #c9a227;border-radius:12px;padding:8px;min-width:176px}
+#dnavMenu.open{display:flex}
+#dnavMenu a,#dnavMenu button{flex-direction:row;font-size:13px;padding:9px 12px;border-radius:8px;white-space:nowrap}
+@media(min-width:769px){
+ #dnav{right:10px;top:50%;transform:translateY(-50%);flex-direction:column}
+ #dnav a,#dnav button{width:66px;padding:9px 2px}
+ #dnavMenu{right:calc(100% + 8px);top:50%;transform:translateY(-50%)}
+ #dnavMenu a,#dnavMenu button{width:auto}
+}
+@media(max-width:768px){
+ body{padding-bottom:70px}
+ #dnav{left:50%;transform:translateX(-50%);bottom:calc(8px + env(safe-area-inset-bottom));flex-direction:row}
+ #dnav a,#dnav button{flex-direction:row;gap:5px;padding:9px 14px;border-radius:999px;min-height:44px}
+ #dnav .lb{font-size:12px}
+ #dnavMenu{bottom:calc(100% + 8px);left:50%;transform:translateX(-50%)}
+}
+</style>
+<nav id="dnav" aria-label="サイトナビ">
+<a href="index.html" aria-label="Home トップへ"><span class="ic">⌂</span><span class="lb">Home</span></a>
+<button id="dnavShare" type="button" aria-label="Share シェア" aria-haspopup="true" aria-expanded="false"><span class="ic">↗</span><span class="lb">Share</span></button>
+<a href="contact.html" aria-label="お問い合わせ"><span class="ic">✉</span><span class="lb">お問い合わせ</span></a>
+<div id="dnavMenu" role="menu">
+<a id="dnavX" target="_blank" rel="noopener">Xでシェア</a>
+<a id="dnavThreads" target="_blank" rel="noopener">Threadsでシェア</a>
+<a id="dnavLine" target="_blank" rel="noopener">LINEでシェア</a>
+<button id="dnavCopy" type="button">URLをコピー</button>
+</div>
+</nav>
+<script>
+(function(){
+var btn=document.getElementById('dnavShare'),menu=document.getElementById('dnavMenu');
+var url=location.href,title=document.title;
+document.getElementById('dnavX').href='https://twitter.com/intent/tweet?text='+encodeURIComponent(title)+'&url='+encodeURIComponent(url);
+document.getElementById('dnavThreads').href='https://www.threads.net/intent/post?text='+encodeURIComponent(title+' '+url);
+document.getElementById('dnavLine').href='https://line.me/R/share?text='+encodeURIComponent(title+'\n'+url);
+function close(){menu.classList.remove('open');btn.setAttribute('aria-expanded','false')}
+btn.addEventListener('click',function(){
+ if(navigator.share){navigator.share({title:title,url:url}).catch(function(){});return}
+ var open=menu.classList.toggle('open');btn.setAttribute('aria-expanded',open?'true':'false');
+});
+document.getElementById('dnavCopy').addEventListener('click',function(){
+ var b=this;
+ function done(){b.textContent='コピーしました！';setTimeout(function(){b.textContent='URLをコピー';close()},1200)}
+ if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(url).then(done).catch(function(){prompt('コピーしてね',url)})}
+ else prompt('コピーしてね',url);
+});
+document.addEventListener('click',function(e){if(!e.target.closest('#dnav'))close()});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')close()});
+})();
+</script>
+</body>
+</html>

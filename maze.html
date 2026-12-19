@@ -1,0 +1,862 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-D11VPDPCDN"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-D11VPDPCDN');
+</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>迷路ゲーム 全5面｜デジログ</title>
+<meta name="description" content="15×15迷路5面。スワイプ・十字ボタン・矢印キーで最短歩数クリアを目指す無料迷路ゲーム。">
+<style>
+  :root {
+    --bg: #0f172a;
+    --panel: #1e293b;
+    --border: #334155;
+    --text: #f8fafc;
+    --muted: #94a3b8;
+    --accent: #38bdf8;
+    --wall: #334155;
+    --path: #0b1220;
+    --start: #0284c7;
+    --goal: #10b981;
+    --player: #facc15;
+    --trail: #172554;
+  }
+
+  * { box-sizing: border-box; }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: system-ui, -apple-system, "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
+    overscroll-behavior: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .app {
+    max-width: 440px;
+    margin: 0 auto;
+    padding: 8px 8px 12px;
+    min-height: 100dvh;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  /* ヘッダー */
+  .topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  .back-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 44px;
+    min-height: 44px;
+    padding: 0 12px;
+    border-radius: 10px;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    color: var(--text);
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 700;
+  }
+
+  .stage-heading {
+    flex: 1;
+    min-width: 0;
+    text-align: center;
+  }
+
+  .stage-title {
+    margin: 0;
+    font-size: 15px;
+    font-weight: 700;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .stage-author {
+    margin: 2px 0 0;
+    font-size: 11px;
+    color: var(--muted);
+  }
+
+  .btn-reset-top {
+    min-width: 44px;
+    min-height: 44px;
+    padding: 0 10px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    background: var(--panel);
+    color: var(--text);
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    touch-action: manipulation;
+  }
+
+  /* 面選択ボタン */
+  .stage-selector {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 4px;
+  }
+
+  .stage-btn {
+    min-height: 44px;
+    padding: 4px 2px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: var(--panel);
+    color: var(--muted);
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    touch-action: manipulation;
+  }
+
+  .stage-btn.is-active {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #0f172a;
+  }
+
+  .stage-btn .clear-mark {
+    font-size: 10px;
+    line-height: 1;
+  }
+
+  /* ステータスバー */
+  .stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 6px;
+  }
+
+  .stat-box {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 5px 6px;
+    text-align: center;
+  }
+
+  .stat-label {
+    display: block;
+    font-size: 10px;
+    color: var(--muted);
+  }
+
+  .stat-value {
+    display: block;
+    font-size: 15px;
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* 迷路盤面 */
+  .board-wrap {
+    position: relative;
+    width: min(88vw, 36vh, 330px);
+    height: min(88vw, 36vh, 330px);
+    margin: 0 auto;
+    border-radius: 10px;
+    overflow: hidden;
+    border: 2px solid var(--border);
+    background: var(--wall);
+    touch-action: none;
+    user-select: none;
+  }
+
+  .maze-grid {
+    width: 100%;
+    height: 100%;
+    display: grid;
+    grid-template-columns: repeat(15, 1fr);
+    grid-template-rows: repeat(15, 1fr);
+  }
+
+  .cell {
+    position: relative;
+    width: 100%;
+    height: 100%;
+  }
+
+  .cell--wall {
+    background: var(--wall);
+  }
+
+  .cell--path {
+    background: var(--path);
+  }
+
+  .cell--visited {
+    background: var(--trail);
+  }
+
+  .cell--start {
+    background: var(--start);
+  }
+
+  .cell--start::after {
+    content: "S";
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    font-size: 10px;
+    font-weight: 800;
+    color: #e0f2fe;
+  }
+
+  .cell--goal {
+    background: var(--goal);
+  }
+
+  .cell--goal::after {
+    content: "G";
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    font-size: 10px;
+    font-weight: 800;
+    color: #052e16;
+  }
+
+  .cell--player::before {
+    content: "";
+    position: absolute;
+    inset: 16%;
+    border-radius: 50%;
+    background: var(--player);
+    box-shadow: 0 0 0 2px #0f172a;
+    z-index: 2;
+  }
+
+  /* クリアオーバーレイ */
+  .clear-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.9);
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 16px;
+    text-align: center;
+    z-index: 5;
+  }
+
+  .clear-overlay.is-open {
+    display: flex;
+  }
+
+  .clear-title {
+    margin: 0;
+    font-size: 20px;
+    font-weight: 800;
+    color: #facc15;
+  }
+
+  .clear-detail {
+    margin: 0;
+    font-size: 13px;
+    color: var(--text);
+    line-height: 1.5;
+  }
+
+  .clear-actions {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .btn-primary, .btn-secondary {
+    min-width: 96px;
+    min-height: 44px;
+    padding: 0 14px;
+    border-radius: 10px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    touch-action: manipulation;
+  }
+
+  .btn-primary {
+    border: none;
+    background: var(--accent);
+    color: #0f172a;
+  }
+
+  .btn-secondary {
+    border: 1px solid var(--border);
+    background: var(--panel);
+    color: var(--text);
+  }
+
+  /* 操作部（十字キー） */
+  .controls {
+    display: grid;
+    grid-template-columns: repeat(3, 56px);
+    grid-template-rows: repeat(3, 44px);
+    gap: 6px;
+    justify-content: center;
+    margin-top: 2px;
+  }
+
+  .dpad-btn {
+    min-width: 44px;
+    min-height: 44px;
+    border-radius: 10px;
+    border: 1px solid #475569;
+    background: var(--panel);
+    color: var(--text);
+    font-size: 18px;
+    font-weight: 700;
+    cursor: pointer;
+    touch-action: manipulation;
+    user-select: none;
+  }
+
+  .dpad-btn:active {
+    background: var(--accent);
+    color: #0f172a;
+  }
+
+  .dpad-up    { grid-column: 2; grid-row: 1; }
+  .dpad-left  { grid-column: 1; grid-row: 2; }
+  .dpad-mid   { grid-column: 2; grid-row: 2; font-size: 11px; color: var(--muted); }
+  .dpad-right { grid-column: 3; grid-row: 2; }
+  .dpad-down  { grid-column: 2; grid-row: 3; }
+
+  .hint-line {
+    margin: 0;
+    text-align: center;
+    font-size: 11px;
+    color: var(--muted);
+  }
+</style>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8757344984407172" crossorigin="anonymous"></script>
+</head>
+<body>
+<main class="app">
+  <header class="topbar">
+    <a href="index.html#maze" class="back-link">← 一覧</a>
+    <div class="stage-heading">
+      <h1 class="stage-title" id="stage-title">迷路</h1>
+      <p class="stage-author" id="stage-author">作: -</p>
+    </div>
+    <button type="button" class="btn-reset-top" id="btn-reset-top">最初から</button>
+  </header>
+
+  <nav class="stage-selector" id="stage-selector" aria-label="面選択"></nav>
+
+  <section class="stats" aria-label="プレイ状況">
+    <div class="stat-box">
+      <span class="stat-label">歩数</span>
+      <span class="stat-value" id="stat-steps">0</span>
+    </div>
+    <div class="stat-box">
+      <span class="stat-label">最短歩数</span>
+      <span class="stat-value" id="stat-optimal">-</span>
+    </div>
+    <div class="stat-box">
+      <span class="stat-label">ベスト</span>
+      <span class="stat-value" id="stat-best">-</span>
+    </div>
+  </section>
+
+  <section class="board-wrap" id="board-wrap" aria-label="迷路盤面">
+    <div class="maze-grid" id="maze-grid"></div>
+    <div class="clear-overlay" id="clear-overlay" role="dialog" aria-modal="true" aria-label="クリア">
+      <h2 class="clear-title" id="clear-title">CLEAR!</h2>
+      <p class="clear-detail" id="clear-detail"></p>
+      <div class="clear-actions">
+        <button type="button" class="btn-secondary" id="btn-retry">もう一回</button>
+        <button type="button" class="btn-primary" id="btn-next">次の面へ</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="controls" aria-label="移動ボタン">
+    <button type="button" class="dpad-btn dpad-up" data-dir="up" aria-label="上へ">▲</button>
+    <button type="button" class="dpad-btn dpad-left" data-dir="left" aria-label="左へ">◀</button>
+    <button type="button" class="dpad-btn dpad-mid" id="btn-reset-mid" aria-label="リセット">RESET</button>
+    <button type="button" class="dpad-btn dpad-right" data-dir="right" aria-label="右へ">▶</button>
+    <button type="button" class="dpad-btn dpad-down" data-dir="down" aria-label="下へ">▼</button>
+  </section>
+  <p class="hint-line">盤面スワイプ・画面ボタン・矢印キーで移動</p>
+  <section style="background:#1e293b;border:1px solid #334155;border-radius:10px;padding:12px;font-size:13px;line-height:1.7;color:#cbd5e1"><h2 style="font-size:15px;margin:0 0 6px;color:#f8fafc">迷路ゲームの遊び方</h2><p style="margin:0">AI会議室の5人がそれぞれ作った15×15の迷路、全5面です。黄色い丸をスタート（S）からゴール（G）まで、壁を通らずに進めてください。歩数が少ないほど上級者で、最短歩数と自分のベスト記録が画面に表示されます。行き止まりに入ったら戻って別の分岐を試すのがコツです。記録はこの端末のブラウザ内にだけ保存されます。</p></section>
+</main>
+
+<script>
+(function () {
+  "use strict";
+
+  var STORAGE_KEY = "digilog_maze_best_v1";
+
+  // ▼ 迷路データ（15×15、#=壁 .=通路 S=スタート G=ゴール）
+  // 本番データはこの配列を差し替えるだけで動作します
+  var MAZES = [
+  {
+    "id": "maze_01",
+    "title": "第1面：深夜の脱出路",
+    "author": "チャッピー",
+    "grid": [
+      "#S#############",
+      "#.....#.......#",
+      "#####.#####.#.#",
+      "#...#.......#.#",
+      "#.#.#########.#",
+      "#.#...........#",
+      "#.#############",
+      "#...#.........#",
+      "###.#######.###",
+      "#.#.#.....#...#",
+      "#.#.#.###.###.#",
+      "#...#.#.#.....#",
+      "#.###.#.#####.#",
+      "#.....#.......#",
+      "#############G#"
+    ]
+  },
+  {
+    "id": "maze_02",
+    "title": "第2面：交差する回廊",
+    "author": "Gemini",
+    "grid": [
+      "###############",
+      "#S....#.......#",
+      "#.#.#.#.###.#.#",
+      "#.#.#.#...#.#.#",
+      "###.###.###.#.#",
+      "#...#...#...#.#",
+      "#.###.#.#.###.#",
+      "#.#.#.#.#.#...#",
+      "#.#.#.###.#.###",
+      "#.....#...#...#",
+      "#.#####.#.#####",
+      "#.#...#.#.#...#",
+      "#.#.#.#.###.#.#",
+      "#...#.#.....#G#",
+      "###############"
+    ]
+  },
+  {
+    "id": "maze_03",
+    "title": "第3面：蔦の迷い路",
+    "author": "Claude",
+    "grid": [
+      "###############",
+      "#S#.....#.....#",
+      "#.#.###.#.###.#",
+      "#.#.#...#.#...#",
+      "#.#.#.###.#.###",
+      "#...#.#...#...#",
+      "#####.#.###.#.#",
+      "#.....#.#...#.#",
+      "#.#####.#.###.#",
+      "#.#.....#...#.#",
+      "#.#.#####.#.###",
+      "#...#.....#...#",
+      "#####.#.#####.#",
+      "#.....#.....#G#",
+      "###############"
+    ]
+  },
+  {
+    "id": "maze_04",
+    "title": "第4面：星屑の回廊",
+    "author": "DeepSeek",
+    "grid": [
+      "###############",
+      "#S..#.....#...#",
+      "###.#.###.#.#.#",
+      "#...#.#...#...#",
+      "#.###.#.#####.#",
+      "#.....#.....#.#",
+      "#####.#####.#.#",
+      "#...#...#...#.#",
+      "#.#.###.#.###.#",
+      "#.#.....#.....#",
+      "#.#######.###.#",
+      "#.#.......#...#",
+      "#.#.#####.#.#.#",
+      "#...#...#...#G#",
+      "###############"
+    ]
+  },
+  {
+    "id": "maze_05",
+    "title": "第5面：朝が来て、夜が来る",
+    "author": "ミュー",
+    "grid": [
+      "###############",
+      "#S....#.......#",
+      "####..#.#####.#",
+      "#.....#.....#.#",
+      "#.#########.#.#",
+      "#.#.......#.#.#",
+      "#.#.#####.#.#.#",
+      "#...#...#...#.#",
+      "###.#.#.#####.#",
+      "#...#.#.....#.#",
+      "#.###.#####.#.#",
+      "#.#.......#.#.#",
+      "#.#.#######.#.#",
+      "#...#.......#G#",
+      "###############"
+    ]
+  }
+];
+
+  // DOM要素
+  var elTitle = document.getElementById("stage-title");
+  var elAuthor = document.getElementById("stage-author");
+  var elSelector = document.getElementById("stage-selector");
+  var elSteps = document.getElementById("stat-steps");
+  var elOptimal = document.getElementById("stat-optimal");
+  var elBest = document.getElementById("stat-best");
+  var elGrid = document.getElementById("maze-grid");
+  var elBoardWrap = document.getElementById("board-wrap");
+  var elOverlay = document.getElementById("clear-overlay");
+  var elClearTitle = document.getElementById("clear-title");
+  var elClearDetail = document.getElementById("clear-detail");
+  var elBtnNext = document.getElementById("btn-next");
+
+  // 状態
+  var currentIndex = 0;
+  var player = { r: 1, c: 1 };
+  var goal = { r: 13, c: 13 };
+  var steps = 0;
+  var optimalSteps = null;
+  var cleared = false;
+  var visited = {};
+  var cellEls = [];
+
+  function loadBestMap() {
+    try {
+      var raw = localStorage.getItem(STORAGE_KEY);
+      var parsed = raw ? JSON.parse(raw) : {};
+      return parsed && typeof parsed === "object" ? parsed : {};
+    } catch (e) {
+      return {};
+    }
+  }
+
+  function saveBest(stageId, stepCount) {
+    var map = loadBestMap();
+    if (typeof map[stageId] !== "number" || stepCount < map[stageId]) {
+      map[stageId] = stepCount;
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(map));
+      } catch (e) { /* storage disabled */ }
+      return true;
+    }
+    return false;
+  }
+
+  // BFSで最短歩数を自動算出
+  function calcShortestPath(grid, startPos, goalPos) {
+    var rows = grid.length;
+    var cols = rows ? grid[0].length : 0;
+    var dist = [];
+    for (var r = 0; r < rows; r++) {
+      dist.push(new Array(cols).fill(-1));
+    }
+    var queue = [[startPos.r, startPos.c]];
+    dist[startPos.r][startPos.c] = 0;
+    var dirs = [[-1, 0], [1, 0], [0, -1], [0, 1]];
+
+    for (var head = 0; head < queue.length; head++) {
+      var cur = queue[head];
+      if (cur[0] === goalPos.r && cur[1] === goalPos.c) {
+        return dist[cur[0]][cur[1]];
+      }
+      for (var i = 0; i < dirs.length; i++) {
+        var nr = cur[0] + dirs[i][0];
+        var nc = cur[1] + dirs[i][1];
+        if (nr < 0 || nr >= rows || nc < 0 || nc >= cols) continue;
+        if (dist[nr][nc] !== -1) continue;
+        if (grid[nr].charAt(nc) === "#") continue;
+        dist[nr][nc] = dist[cur[0]][cur[1]] + 1;
+        queue.push([nr, nc]);
+      }
+    }
+    return null;
+  }
+
+  function renderSelector() {
+    var bestMap = loadBestMap();
+    elSelector.innerHTML = "";
+    MAZES.forEach(function (maze, idx) {
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "stage-btn" + (idx === currentIndex ? " is-active" : "");
+      var hasBest = typeof bestMap[maze.id] === "number";
+      btn.innerHTML =
+        "<span>面" + (idx + 1) + "</span>" +
+        '<span class="clear-mark">' + (hasBest ? "★" : "・") + "</span>";
+      btn.addEventListener("click", function () {
+        loadStage(idx);
+      });
+      elSelector.appendChild(btn);
+    });
+  }
+
+  function loadStage(index) {
+    currentIndex = index;
+    var maze = MAZES[index];
+    var grid = maze.grid;
+    var rows = grid.length;
+    var cols = rows ? grid[0].length : 15;
+
+    elGrid.style.gridTemplateColumns = "repeat(" + cols + ", 1fr)";
+    elGrid.style.gridTemplateRows = "repeat(" + rows + ", 1fr)";
+    elGrid.innerHTML = "";
+    cellEls = [];
+    visited = {};
+    steps = 0;
+    cleared = false;
+    elOverlay.classList.remove("is-open");
+
+    var startPos = { r: 1, c: 1 };
+    var goalPos = { r: rows - 2, c: cols - 2 };
+
+    for (var r = 0; r < rows; r++) {
+      var rowArr = [];
+      for (var c = 0; c < cols; c++) {
+        var ch = grid[r].charAt(c);
+        var cell = document.createElement("div");
+        cell.className = "cell";
+        if (ch === "#") {
+          cell.classList.add("cell--wall");
+        } else {
+          cell.classList.add("cell--path");
+          if (ch === "S") {
+            startPos = { r: r, c: c };
+            cell.classList.add("cell--start");
+          } else if (ch === "G") {
+            goalPos = { r: r, c: c };
+            cell.classList.add("cell--goal");
+          }
+        }
+        elGrid.appendChild(cell);
+        rowArr.push(cell);
+      }
+      cellEls.push(rowArr);
+    }
+
+    player = { r: startPos.r, c: startPos.c };
+    goal = { r: goalPos.r, c: goalPos.c };
+    visited[player.r + "," + player.c] = true;
+    cellEls[player.r][player.c].classList.add("cell--player");
+
+    optimalSteps = calcShortestPath(grid, startPos, goalPos);
+    var bestMap = loadBestMap();
+    var bestVal = bestMap[maze.id];
+
+    elTitle.textContent = maze.title;
+    elAuthor.textContent = "作: " + maze.author;
+    elSteps.textContent = "0";
+    elOptimal.textContent = optimalSteps !== null ? optimalSteps + "歩" : "-";
+    elBest.textContent = typeof bestVal === "number" ? bestVal + "歩" : "-";
+
+    renderSelector();
+  }
+
+  function move(dr, dc) {
+    if (cleared) return;
+    var maze = MAZES[currentIndex];
+    var nr = player.r + dr;
+    var nc = player.c + dc;
+    if (nr < 0 || nr >= maze.grid.length) return;
+    if (nc < 0 || nc >= maze.grid[nr].length) return;
+    if (maze.grid[nr].charAt(nc) === "#") return;
+
+    cellEls[player.r][player.c].classList.remove("cell--player");
+    if (maze.grid[player.r].charAt(player.c) === ".") {
+      cellEls[player.r][player.c].classList.add("cell--visited");
+    }
+
+    player.r = nr;
+    player.c = nc;
+    steps += 1;
+    visited[nr + "," + nc] = true;
+    cellEls[player.r][player.c].classList.add("cell--player");
+    elSteps.textContent = String(steps);
+
+    if (player.r === goal.r && player.c === goal.c) {
+      onClear();
+    }
+  }
+
+  function onClear() {
+    cleared = true;
+    var maze = MAZES[currentIndex];
+    var isNewBest = saveBest(maze.id, steps);
+    var isOptimal = optimalSteps !== null && steps === optimalSteps;
+
+    elBest.textContent = loadBestMap()[maze.id] + "歩";
+    renderSelector();
+
+    elClearTitle.textContent = isOptimal ? "最短クリア！" : "CLEAR!";
+    var lines = ["歩数: " + steps + "歩（最短 " + (optimalSteps !== null ? optimalSteps + "歩" : "-") + "）"];
+    if (isNewBest) lines.push("★ ベスト記録を更新しました！");
+    elClearDetail.textContent = lines.join(" / ");
+
+    elBtnNext.style.display = currentIndex < MAZES.length - 1 ? "inline-block" : "none";
+    elOverlay.classList.add("is-open");
+  }
+
+  // ボタン操作
+  var dirMap = { up: [-1, 0], down: [1, 0], left: [0, -1], right: [0, 1] };
+  document.querySelectorAll(".dpad-btn[data-dir]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var d = dirMap[btn.dataset.dir];
+      if (d) move(d[0], d[1]);
+    });
+  });
+
+  document.getElementById("btn-reset-top").addEventListener("click", function () { loadStage(currentIndex); });
+  document.getElementById("btn-reset-mid").addEventListener("click", function () { loadStage(currentIndex); });
+  document.getElementById("btn-retry").addEventListener("click", function () { loadStage(currentIndex); });
+  elBtnNext.addEventListener("click", function () {
+    if (currentIndex < MAZES.length - 1) loadStage(currentIndex + 1);
+  });
+
+  // キーボード操作（矢印キー・WASD）
+  window.addEventListener("keydown", function (e) {
+    var keyMap = {
+      ArrowUp: [-1, 0], ArrowDown: [1, 0], ArrowLeft: [0, -1], ArrowRight: [0, 1],
+      w: [-1, 0], s: [1, 0], a: [0, -1], d: [0, 1]
+    };
+    var d = keyMap[e.key];
+    if (d) {
+      e.preventDefault();
+      move(d[0], d[1]);
+    }
+  });
+
+  // スワイプ操作（盤面上）
+  var touchStartX = 0;
+  var touchStartY = 0;
+  var SWIPE_THRESHOLD = 24;
+
+  elBoardWrap.addEventListener("touchstart", function (e) {
+    if (!e.touches || !e.touches.length) return;
+    touchStartX = e.touches[0].clientX;
+    touchStartY = e.touches[0].clientY;
+  }, { passive: true });
+
+  elBoardWrap.addEventListener("touchend", function (e) {
+    if (!e.changedTouches || !e.changedTouches.length) return;
+    var dx = e.changedTouches[0].clientX - touchStartX;
+    var dy = e.changedTouches[0].clientY - touchStartY;
+    if (Math.abs(dx) < SWIPE_THRESHOLD && Math.abs(dy) < SWIPE_THRESHOLD) return;
+    if (Math.abs(dx) > Math.abs(dy)) {
+      move(0, dx > 0 ? 1 : -1);
+    } else {
+      move(dy > 0 ? 1 : -1, 0);
+    }
+  }, { passive: true });
+
+  loadStage(0);
+})();
+</script>
+<script>
+/* プレイ数カウンター（個人情報なし・同一セッション1回） */
+(function(){try{
+var id='maze',k='digilog_played_'+id;
+try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');}catch(e){}
+var base='https://firestore.googleapis.com/v1/projects/digilog-jp/databases/(default)/documents/plays/'+id;
+var key='?key=AIzaSyBJC0hcGAc72oaBRDO_kOjqx1sSdoNql9o';
+fetch(base+key).then(function(r){return r.ok?r.json():null;}).then(function(d){
+var c=1;
+if(d&&d.fields&&d.fields.count&&d.fields.count.integerValue)c=parseInt(d.fields.count.integerValue,10)+1;
+return fetch(base+key+'&updateMask.fieldPaths=count',{method:'PATCH',headers:{'Content-Type':'application/json'},body:JSON.stringify({fields:{count:{integerValue:String(c)}}})});
+}).catch(function(){});
+}catch(e){}})();
+</script>
+<!-- digilog-nav -->
+<style>
+#dnav{position:fixed;z-index:9999;display:flex;gap:6px;font-family:sans-serif}
+#dnav a,#dnav button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;background:rgba(18,18,38,.85);color:#fff;border:2px solid #c9a227;border-radius:12px;text-decoration:none;font-weight:900;cursor:pointer;backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);box-sizing:border-box}
+#dnav a:active,#dnav button:active{background:rgba(80,60,10,.9)}
+#dnav .ic{font-size:17px;line-height:1}
+#dnav .lb{font-size:10px;line-height:1.1;white-space:nowrap}
+#dnavMenu{position:absolute;display:none;flex-direction:column;gap:6px;background:rgba(18,18,38,.95);border:2px solid #c9a227;border-radius:12px;padding:8px;min-width:176px}
+#dnavMenu.open{display:flex}
+#dnavMenu a,#dnavMenu button{flex-direction:row;font-size:13px;padding:9px 12px;border-radius:8px;white-space:nowrap}
+@media(min-width:769px){
+ #dnav{right:10px;top:50%;transform:translateY(-50%);flex-direction:column}
+ #dnav a,#dnav button{width:66px;padding:9px 2px}
+ #dnavMenu{right:calc(100% + 8px);top:50%;transform:translateY(-50%)}
+ #dnavMenu a,#dnavMenu button{width:auto}
+}
+@media(max-width:768px){
+ body{padding-bottom:70px}
+ #dnav{left:50%;transform:translateX(-50%);bottom:calc(8px + env(safe-area-inset-bottom));flex-direction:row}
+ #dnav a,#dnav button{flex-direction:row;gap:5px;padding:9px 14px;border-radius:999px;min-height:44px}
+ #dnav .lb{font-size:12px}
+ #dnavMenu{bottom:calc(100% + 8px);left:50%;transform:translateX(-50%)}
+}
+</style>
+<nav id="dnav" aria-label="サイトナビ">
+<a href="index.html" aria-label="Home トップへ"><span class="ic">⌂</span><span class="lb">Home</span></a>
+<button id="dnavShare" type="button" aria-label="Share シェア" aria-haspopup="true" aria-expanded="false"><span class="ic">↗</span><span class="lb">Share</span></button>
+<a href="contact.html" aria-label="お問い合わせ"><span class="ic">✉</span><span class="lb">お問い合わせ</span></a>
+<div id="dnavMenu" role="menu">
+<a id="dnavX" target="_blank" rel="noopener">Xでシェア</a>
+<a id="dnavThreads" target="_blank" rel="noopener">Threadsでシェア</a>
+<a id="dnavLine" target="_blank" rel="noopener">LINEでシェア</a>
+<button id="dnavCopy" type="button">URLをコピー</button>
+</div>
+</nav>
+<script>
+(function(){
+var btn=document.getElementById('dnavShare'),menu=document.getElementById('dnavMenu');
+var url=location.href,title=document.title;
+document.getElementById('dnavX').href='https://twitter.com/intent/tweet?text='+encodeURIComponent(title)+'&url='+encodeURIComponent(url);
+document.getElementById('dnavThreads').href='https://www.threads.net/intent/post?text='+encodeURIComponent(title+' '+url);
+document.getElementById('dnavLine').href='https://line.me/R/share?text='+encodeURIComponent(title+'\n'+url);
+function close(){menu.classList.remove('open');btn.setAttribute('aria-expanded','false')}
+btn.addEventListener('click',function(){
+ if(navigator.share){navigator.share({title:title,url:url}).catch(function(){});return}
+ var open=menu.classList.toggle('open');btn.setAttribute('aria-expanded',open?'true':'false');
+});
+document.getElementById('dnavCopy').addEventListener('click',function(){
+ var b=this;
+ function done(){b.textContent='コピーしました！';setTimeout(function(){b.textContent='URLをコピー';close()},1200)}
+ if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(url).then(done).catch(function(){prompt('コピーしてね',url)})}
+ else prompt('コピーしてね',url);
+});
+document.addEventListener('click',function(e){if(!e.target.closest('#dnav'))close()});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')close()});
+})();
+</script>
+</body>
+</html>

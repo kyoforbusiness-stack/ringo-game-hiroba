@@ -8,7 +8,8 @@
       "repository": "kyoforbusiness-stack/ringo-game-hiroba",
       "status": "published",
       "title": "リンゴ仕分け",
-      "updated": "2026-12-18"
+      "updated": "2026-12-18",
+      "genre": "intuition"
     },
     {
       "description": "殴ったら負け。顔面ギリギリで拳を止めるチキンレース",
@@ -18,7 +19,8 @@
       "repository": "kyoforbusiness-stack/ringo-game-hiroba",
       "status": "published",
       "title": "殴る前に止めろ！",
-      "updated": "2026-12-18"
+      "updated": "2026-12-18",
+      "genre": "intuition"
     },
     {
       "description": "3秒で数字が消える体内時計ストップウォッチ",
@@ -28,7 +30,8 @@
       "repository": "kyoforbusiness-stack/ringo-game-hiroba",
       "status": "published",
       "title": "ぴったり10秒",
-      "updated": "2026-12-18"
+      "updated": "2026-12-18",
+      "genre": "intuition"
     },
     {
       "description": "4色の光と音を覚えて押し返す記憶ゲーム",
@@ -38,7 +41,8 @@
       "repository": "kyoforbusiness-stack/ringo-game-hiroba",
       "status": "published",
       "title": "光るボタン記憶",
-      "updated": "2026-12-18"
+      "updated": "2026-12-18",
+      "genre": "intuition"
     },
     {
       "description": "合図の瞬間に斬る反射神経五人抜き",
@@ -48,7 +52,8 @@
       "repository": "kyoforbusiness-stack/ringo-game-hiroba",
       "status": "published",
       "title": "居合抜き・合図を待て",
-      "updated": "2026-12-18"
+      "updated": "2026-12-18",
+      "genre": "intuition"
     },
     {
       "description": "駄菓子屋の新幹線ゲーム、長押しではじいて景品ラインを狙う",
@@ -58,7 +63,8 @@
       "repository": "kyoforbusiness-stack/ringo-game-hiroba",
       "status": "published",
       "title": "10円玉はじき",
-      "updated": "2026-12-18"
+      "updated": "2026-12-18",
+      "genre": "intuition"
     },
     {
       "description": "ポイの耐久を守りながら金魚をすくう集中力ゲーム",
@@ -68,7 +74,8 @@
       "repository": "kyoforbusiness-stack/ringo-game-hiroba",
       "status": "published",
       "title": "ポイ破れ寸前・金魚すくい",
-      "updated": "2026-12-18"
+      "updated": "2026-12-18",
+      "genre": "intuition"
     },
     {
       "description": "コップのフチを超えて盛り上げる度胸ゲーム",
@@ -78,7 +85,8 @@
       "repository": "kyoforbusiness-stack/ringo-game-hiroba",
       "status": "published",
       "title": "ギリギリ表面張力",
-      "updated": "2026-12-18"
+      "updated": "2026-12-18",
+      "genre": "intuition"
     },
     {
       "description": "1個だけハバネロ入りのチキンレース",
@@ -88,7 +96,8 @@
       "repository": "kyoforbusiness-stack/ringo-game-hiroba",
       "status": "published",
       "title": "ロシアンたこ焼き",
-      "updated": "2026-12-18"
+      "updated": "2026-12-18",
+      "genre": "intuition"
     },
     {
       "description": "剣を刺す度胸試し",
@@ -98,7 +107,8 @@
       "repository": "kyoforbusiness-stack/ringo-game-hiroba",
       "status": "published",
       "title": "樽ダルマ危機一発",
-      "updated": "2026-12-18"
+      "updated": "2026-12-18",
+      "genre": "intuition"
     },
     {
       "description": "反射神経で定規を掴む",
@@ -108,7 +118,8 @@
       "repository": "kyoforbusiness-stack/ringo-game-hiroba",
       "status": "published",
       "title": "落ちてくる定規キャッチ",
-      "updated": "2026-12-18"
+      "updated": "2026-12-18",
+      "genre": "intuition"
     },
     {
       "description": "30秒ハエ叩き",
@@ -118,7 +129,8 @@
       "repository": "kyoforbusiness-stack/ringo-game-hiroba",
       "status": "published",
       "title": "ハエ叩き・縁側の午後",
-      "updated": "2026-12-18"
+      "updated": "2026-12-18",
+      "genre": "intuition"
     },
     {
       "description": "駄菓子の合計を暗算",
@@ -128,7 +140,8 @@
       "repository": "kyoforbusiness-stack/ringo-game-hiroba",
       "status": "published",
       "title": "駄菓子屋レジ暗算",
-      "updated": "2026-12-18"
+      "updated": "2026-12-18",
+      "genre": "intuition"
     },
     {
       "description": "旗上げ判断ゲーム",
@@ -138,7 +151,8 @@
       "repository": "kyoforbusiness-stack/ringo-game-hiroba",
       "status": "published",
       "title": "赤上げろ白上げろ",
-      "updated": "2026-12-18"
+      "updated": "2026-12-18",
+      "genre": "intuition"
     },
     {
       "description": "違う看板を探す",
@@ -148,7 +162,8 @@
       "repository": "kyoforbusiness-stack/ringo-game-hiroba",
       "status": "published",
       "title": "看板まちがい探し",
-      "updated": "2026-12-18"
+      "updated": "2026-12-18",
+      "genre": "intuition"
     },
     {
       "description": "注文を瞬間記憶",
@@ -158,7 +173,8 @@
       "repository": "kyoforbusiness-stack/ringo-game-hiroba",
       "status": "published",
       "title": "3秒メニュー注文",
-      "updated": "2026-12-18"
+      "updated": "2026-12-18",
+      "genre": "intuition"
     },
     {
       "description": "玉の行方を追う",
@@ -168,7 +184,8 @@
       "repository": "kyoforbusiness-stack/ringo-game-hiroba",
       "status": "published",
       "title": "紙コップ・玉隠し",
-      "updated": "2026-12-18"
+      "updated": "2026-12-18",
+      "genre": "intuition"
     },
     {
       "description": "型をなぞって抜く",
@@ -178,7 +195,8 @@
       "repository": "kyoforbusiness-stack/ringo-game-hiroba",
       "status": "published",
       "title": "縁日の型抜き",
-      "updated": "2026-12-18"
+      "updated": "2026-12-18",
+      "genre": "intuition"
     },
     {
       "description": "壁に触れずに進む",
@@ -188,7 +206,8 @@
       "repository": "kyoforbusiness-stack/ringo-game-hiroba",
       "status": "published",
       "title": "針の穴・イライラ棒",
-      "updated": "2026-12-18"
+      "updated": "2026-12-18",
+      "genre": "intuition"
     },
     {
       "description": "タイミングで叩き抜く",
@@ -198,7 +217,8 @@
       "repository": "kyoforbusiness-stack/ringo-game-hiroba",
       "status": "published",
       "title": "だるま落とし・一閃",
-      "updated": "2026-12-18"
+      "updated": "2026-12-18",
+      "genre": "intuition"
     },
     {
       "description": "ブロックを積み上げる",
@@ -208,7 +228,8 @@
       "repository": "kyoforbusiness-stack/ringo-game-hiroba",
       "status": "published",
       "title": "積み上げタワー",
-      "updated": "2026-12-18"
+      "updated": "2026-12-18",
+      "genre": "intuition"
     },
     {
       "description": "景品を狙って撃つ",
@@ -218,7 +239,8 @@
       "repository": "kyoforbusiness-stack/ringo-game-hiroba",
       "status": "published",
       "title": "縁日の射的",
-      "updated": "2026-12-18"
+      "updated": "2026-12-18",
+      "genre": "intuition"
     },
     {
       "description": "一瞬だけ光る数字を残像で読み取る瞬間視ゲーム",
@@ -227,7 +249,8 @@
       "repository": "kyoforbusiness-stack/ringo-game-hiroba",
       "status": "published",
       "title": "ブラウン管・0.01秒フラッシュ",
-      "updated": "2026-12-19"
+      "updated": "2026-12-19",
+      "genre": "intuition"
     },
     {
       "description": "棒ようかんを目測だけで均等に切り分ける目測ゲーム",
@@ -236,7 +259,8 @@
       "repository": "kyoforbusiness-stack/ringo-game-hiroba",
       "status": "published",
       "title": "ようかん・ぴったり等分カット",
-      "updated": "2026-12-19"
+      "updated": "2026-12-19",
+      "genre": "intuition"
     },
     {
       "description": "極小のピー音を聞き取る聴覚反応テスト（オシロスコープモード付き）",
@@ -245,7 +269,8 @@
       "repository": "kyoforbusiness-stack/ringo-game-hiroba",
       "status": "published",
       "title": "保健室の聴力テスト",
-      "updated": "2026-12-19"
+      "updated": "2026-12-19",
+      "genre": "intuition"
     },
     {
       "description": "ちょうどいい勢いでマッチを擦る30秒着火ゲーム",
@@ -254,7 +279,8 @@
       "repository": "kyoforbusiness-stack/ringo-game-hiroba",
       "status": "published",
       "title": "一発着火・マッチ擦り",
-      "updated": "2026-12-19"
+      "updated": "2026-12-19",
+      "genre": "intuition"
     },
     {
       "description": "騒音を出さずにふすまを開け切るステルス操作ゲーム",
@@ -263,7 +289,8 @@
       "repository": "kyoforbusiness-stack/ringo-game-hiroba",
       "status": "published",
       "title": "夜中のふすま・そーっと開閉",
-      "updated": "2026-12-19"
+      "updated": "2026-12-19",
+      "genre": "intuition"
     },
     {
       "description": "鉛筆でグルグル回して巻き戻す、テンション管理ゲーム",
@@ -272,7 +299,8 @@
       "repository": "kyoforbusiness-stack/ringo-game-hiroba",
       "status": "published",
       "title": "カセットテープ・鉛筆巻き戻し",
-      "updated": "2026-12-19"
+      "updated": "2026-12-19",
+      "genre": "intuition"
     },
     {
       "description": "ノイズの中からダイヤル微調整で放送局を探る、3局チューニングゲーム",
@@ -281,7 +309,8 @@
       "repository": "kyoforbusiness-stack/ringo-game-hiroba",
       "status": "published",
       "title": "ラジオ・周波数チューニング",
-      "updated": "2026-12-19"
+      "updated": "2026-12-19",
+      "genre": "intuition"
     },
     {
       "description": "長押し前進・慣性ブレーキで鬼に見つからずゴールを目指す駆け引きゲーム",
@@ -290,7 +319,8 @@
       "repository": "kyoforbusiness-stack/ringo-game-hiroba",
       "status": "published",
       "title": "だるまさんがころんだ・縁側版",
-      "updated": "2026-12-19"
+      "updated": "2026-12-19",
+      "genre": "intuition"
     },
     {
       "description": "手のひらの上でホウキを立て続ける倒立バランスゲーム",
@@ -299,7 +329,8 @@
       "repository": "kyoforbusiness-stack/ringo-game-hiroba",
       "status": "published",
       "title": "手のひら・ホウキ立て",
-      "updated": "2026-12-19"
+      "updated": "2026-12-19",
+      "genre": "intuition"
     },
     {
       "description": "風や手ブレでズレる虫眼鏡の焦点を黒い紙の一点に留め、熱量100%で発火させるゲーム",
@@ -308,6 +339,25 @@
       "repository": "kyoforbusiness-stack/ringo-game-hiroba",
       "status": "published",
       "title": "虫眼鏡・太陽で紙焦がし",
+      "updated": "2026-12-19",
+      "genre": "intuition"
+    },
+    {
+      "description": "初級〜超級の各25問、全100問・21種類の頭脳パズル。ヒント・解説・進捗保存付き",
+      "genre": "puzzle",
+      "id": "puzzle-100",
+      "path": "puzzle.html",
+      "status": "published",
+      "title": "パズルゲーム100問",
+      "updated": "2026-12-19"
+    },
+    {
+      "description": "AI会議室の5人が作った15×15迷路、全5面。最短歩数とベスト記録付き",
+      "genre": "maze",
+      "id": "maze-collection",
+      "path": "maze.html",
+      "status": "published",
+      "title": "迷路ゲーム 全5面",
       "updated": "2026-12-19"
     }
   ],
