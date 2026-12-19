@@ -508,7 +508,7 @@ gtag('config', 'G-D11VPDPCDN');
                 town("刃が冴えた。");
               }),
           ],
-          ["依頼板・行商人", market],
+          ["依頼板・行商人", () => market()],
           ["表題へ", title],
         ],
       );
@@ -763,7 +763,7 @@ gtag('config', 'G-D11VPDPCDN');
         "<h2>" + slots[slot] + "</h2>",
         "<p>" + (msg || (current ? describe(current) : "未装備")) + "</p>",
         [
-          ["戻る", sell ? market : equip],
+          ["戻る", sell ? () => market() : equip],
           ...slots.map((name, i) => [
             name,
             i !== slot && (() => inventory(sell, i)),

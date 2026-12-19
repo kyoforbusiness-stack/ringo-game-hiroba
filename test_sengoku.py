@@ -212,9 +212,15 @@ def run(browser, w, h):
     assert 180 <= result[1] <= 300
     assert result[0] == [0, 1, 2, "boss"] and "落城" in result[2] and not errors
     assert page.evaluate("document.documentElement.scrollWidth<=innerWidth")
+    press("灯ノ里へ")
+    press("依頼板・行商人")
+    message = page.locator("footer p")
+    assert message.inner_text() == "依頼は出陣ごとに積み上がる。"
+    press("売る")
+    press("戻る")
+    assert message.inner_text() == "依頼は出陣ごとに積み上がる。"
+    assert not errors, errors
     if w == 360 and h == 640:
-        press("灯ノ里へ")
-        press("依頼板・行商人")
         press("幽将 1/1　受取 金100")
         press("買う　武器　金 35")
         press("戻る")
