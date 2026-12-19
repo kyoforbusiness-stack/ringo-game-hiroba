@@ -57,6 +57,7 @@ button{font:inherit;font-weight:900;cursor:pointer}
 #mute{position:absolute;top:6px;right:6px;z-index:21;background:#fff;border:2px outset #ccc;border-radius:8px;padding:4px 10px}
 .foot{margin:12px 0;font-size:14px}.foot a{color:#ffd9ae;margin:0 8px}
 </style><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8757344984407172" crossorigin="anonymous"></script>
+<link rel="stylesheet" href="feel.css">
 </head><body><div id="wrap">
 <h1>🗡️ No.010 樽ダルマ危機一発</h1>
 <div id="hud"><div>剣<span id="count">0本</span></div><div>スコア<span id="score">0pt</span></div><div>自己ベスト<span id="best">0本</span></div></div>
@@ -75,6 +76,7 @@ button{font:inherit;font-weight:900;cursor:pointer}
 <section class="game-guide" style="max-width:480px;margin:14px auto 4px;padding:12px 14px;background:rgba(255,251,232,.95);color:#333;border:3px ridge #c9a227;text-align:left;line-height:1.75;font-size:14px"><h2 style="font-size:17px;margin:0 0 6px">遊び方とコツ</h2><p style="margin:0">樽の穴を選んで剣を刺します。安全な穴は1本ごとに得点が増えますが、飛び出す穴に当たると得点は没収されます。途中でやめることもでき、11本すべて刺し切ると10000ptのPERFECTです。残りが少ないほど危険度が上がるので、やめ時が勝負です。</p></section>
 <div class="foot"><a href="../index.html">🏠 デジログ トップ</a><a id="shareX" target="_blank" rel="noopener">𝕏でシェア</a><a id="shareLine" target="_blank" rel="noopener">LINE</a><button id="shareCopy" type="button">リンクをコピー</button></div>
 </div>
+<script src="feel.js"></script>
 <script>
 'use strict';
 const $=id=>document.getElementById(id);
@@ -83,11 +85,11 @@ const lsSet=(k,v)=>{try{localStorage.setItem(k,String(v))}catch(e){}};
 // 穴12個4×3、飛び出し穴1個。スコアn×100、やめるで確定、飛び出しで没収0、11本でPERFECT10000pt
 const SWORDS=['🗡️','⚔️','🔪','🗡️'];
 let state='TITLE',hot=0,count=0,stuck=new Set(),locked=false,score=0;
-let timers=[],muted=false,audio=null;
+let timers=[];
 const best=()=>parseInt(lsGet('no010_best','0'),10)||0; // 既存キー引き継ぎ（本数）
 const perfects=()=>parseInt(lsGet('no010_perfects','0'),10)||0;
-function beep(f,d=.12,delay=0,type='sine'){if(muted)return;try{audio=audio||new(window.AudioContext||window.webkitAudioContext)();if(audio.state==='suspended')audio.resume();const o=audio.createOscillator(),g=audio.createGain(),t=audio.currentTime+delay;o.type=type;o.frequency.value=f;g.gain.setValueAtTime(.12,t);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g).connect(audio.destination);o.start(t);o.stop(t+d)}catch(e){}}
-$('mute').onclick=e=>{e.stopPropagation();muted=!muted;$('mute').textContent=muted?'🔇':'🔊'};
+function beep(f,d=.12,delay=0,type='sine'){feel.tone(f,d,delay,type,.12)}
+const feel=gameFeel();
 function later(fn,ms){timers.push(setTimeout(fn,ms))}
 function clearTimers(){timers.forEach(clearTimeout);timers=[]}
 function face(){
@@ -164,7 +166,7 @@ function stab(i,d){
   $('daruma').classList.add('fly');
   beep(700,.3,0,'sawtooth');beep(180,.5,.2,'sawtooth');
   const lost=count;count=0;score=0;
-  finish('飛び出した！'+(lost?lost+'本ぶん':'')+'没収…');
+  finish('飛び出した！'+(lost?lost+'本ぶん':'')+'没収…',false);
   return;
  }
  d.classList.add('stuck');d.textContent=SWORDS[count%4];
@@ -189,8 +191,10 @@ $('quit').addEventListener('pointerdown',e=>{
  beep(1174,.15);beep(1568,.2,.12);
  finish(count+'本で確定！'+score+'pt');
 });
-function finish(why){
- state='RESULT';locked=true;
+function finish(why,safe=true){
+ state='RESULT';
+ feel.result(safe,'へい、ダルマ一丁！');
+ locked=true;
  reveal();
  const isBest=count>best();
  if(isBest)lsSet('no010_best',count);
@@ -211,8 +215,7 @@ function showResult(isBest,why){
  const parts=[why,'自己ベスト：'+best()+'本'];
  if(perfects())parts.push('PERFECT '+perfects()+'回');
  p.textContent=parts.join('／');
- const btn=document.createElement('button');btn.className='start';btn.type='button';btn.textContent='もう1回 ▶';
- btn.onclick=start;
+ const btn=feel.retry(p,start);
  o.append(d,line,p,btn);
  updateShare();
 }

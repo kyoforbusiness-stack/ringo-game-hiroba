@@ -52,6 +52,7 @@ button{font:inherit;font-weight:900;cursor:pointer}
 #mute{position:absolute;top:6px;right:6px;z-index:21;background:#fff;border:2px outset #ccc;border-radius:8px;padding:4px 10px}
 .foot{margin:12px 0;font-size:14px}.foot a{color:#b7ccff;margin:0 8px}
 </style><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8757344984407172" crossorigin="anonymous"></script>
+<link rel="stylesheet" href="feel.css">
 </head><body><div id="wrap">
 <h1>🪰 No.012 ハエ叩き・縁側の午後</h1>
 <div id="hud"><div>のこり<span id="time">30秒</span></div><div>スコア<span id="score">0</span></div><div>自己ベスト<span id="best">0</span></div></div>
@@ -67,6 +68,7 @@ button{font:inherit;font-weight:900;cursor:pointer}
 <section class="game-guide" style="max-width:480px;margin:14px auto 4px;padding:12px 14px;background:rgba(255,251,232,.95);color:#333;border:3px ridge #c9a227;text-align:left;line-height:1.75;font-size:14px"><h2 style="font-size:17px;margin:0 0 6px">遊び方とコツ</h2><p style="margin:0">30秒の間に現れるハエをタップして叩きます。黒・赤・金のハエで得点が違い、空振りするとコンボが切れます。5コンボごとにボーナスが入り、空振りなしで15匹以上叩くとPERFECTです。端のハエを追いすぎず、近いものから確実に叩きましょう。</p></section>
 <div class="foot"><a href="../index.html">🏠 デジログ トップ</a><a id="shareX" target="_blank" rel="noopener">𝕏でシェア</a><a id="shareLine" target="_blank" rel="noopener">LINE</a><button id="shareCopy" type="button">リンクをコピー</button></div>
 </div>
+<script src="feel.js"></script>
 <script>
 'use strict';
 const $=id=>document.getElementById(id);
@@ -76,12 +78,12 @@ const lsSet=(k,v)=>{try{localStorage.setItem(k,String(v))}catch(e){}};
 const GAME_SEC=30,FLY_LIFE=3.5;
 let state='TITLE',score=0,hits=0,misses=0,escaped=0,combo=0,maxCombo=0;
 let timeLeft=GAME_SEC,spawnAcc=0,raf=null,lastT=0,flies=[];
-let timers=[],muted=false,audio=null;
+let timers=[];
 const best=()=>parseInt(lsGet('no012_best','0'),10)||0; // 既存キー引き継ぎ
 const perfects=()=>parseInt(lsGet('no012_perfects','0'),10)||0;
-function beep(f,d=.1,delay=0,type='square'){if(muted)return;try{audio=audio||new(window.AudioContext||window.webkitAudioContext)();if(audio.state==='suspended')audio.resume();const o=audio.createOscillator(),g=audio.createGain(),t=audio.currentTime+delay;o.type=type;o.frequency.value=f;g.gain.setValueAtTime(.12,t);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g).connect(audio.destination);o.start(t);o.stop(t+d)}catch(e){}}
+function beep(f,d=.1,delay=0,type='square'){feel.tone(f,d,delay,type,.12)}
 $('mute').addEventListener('pointerdown',e=>e.stopPropagation());
-$('mute').onclick=e=>{e.stopPropagation();muted=!muted;$('mute').textContent=muted?'🔇':'🔊'};
+const feel=gameFeel();
 function later(fn,ms){timers.push(setTimeout(fn,ms))}
 function clearTimers(){timers.forEach(clearTimeout);timers=[]}
 function draw(){
@@ -220,6 +222,8 @@ function rankOf(){
 }
 function finish(){
  state='RESULT';
+ feel.result(hits>0,'ハエもなかなかやるねえ！');
+
  clearTimers();
  if(raf)cancelAnimationFrame(raf);raf=null;
  clearFlies();
@@ -252,8 +256,7 @@ function showResult(isBest,perfect){
   :misses>0?'空振り'+misses+'回でPERFECT逃した'
   :'空振りなし！でも15匹に届かず（'+hits+'匹）';
  p.textContent=[why,'叩いた'+hits+'匹／逃げた'+escaped+'匹／最大'+maxCombo+'コンボ','自己ベスト：'+best()+'点'+(perfects()?'／PERFECT '+perfects()+'回':'')].join('　');
- const btn=document.createElement('button');btn.className='start';btn.type='button';btn.textContent='もう1回 ▶';
- btn.onclick=start;
+ const btn=feel.retry(p,start);
  o.append(d,line,p,btn);
  updateShare();
 }

@@ -42,6 +42,7 @@ button{font:inherit;font-weight:900;cursor:pointer}
 .foot{margin:12px 0;font-size:14px}.foot a{color:#b7ccff;margin:0 8px}
 .rank{font-size:34px;font-weight:900;color:#e65100}
 </style><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8757344984407172" crossorigin="anonymous"></script>
+<link rel="stylesheet" href="feel.css">
 </head><body><div id="wrap">
 <h1>🍎 No.001 リンゴ仕分け</h1>
 <div id="hud"><div>スコア<span id="score">0</span></div><div>コンボ<span id="combo">0</span></div><div>ミス<span id="miss">○○○</span></div><div>ベスト<span id="best">0</span></div><div>スピード<span id="speedLv">Lv.1</span></div></div>
@@ -65,6 +66,7 @@ button{font:inherit;font-weight:900;cursor:pointer}
 <section class="game-guide" style="max-width:480px;margin:14px auto 4px;padding:12px 14px;background:rgba(255,251,232,.95);color:#333;border:3px ridge #c9a227;text-align:left;line-height:1.75;font-size:14px"><h2 style="font-size:17px;margin:0 0 6px">遊び方とコツ</h2><p style="margin:0">落ちてくるリンゴの色を見て、青は青の箱、赤は赤の箱をタップします（PCは←→キー）。金リンゴはどちらの箱でも得点になり、ミス3回で終了です。連続成功でコンボが伸び、5コンボ以上はFEVERで点数が2倍になります。箱が入れ替わる合図を見逃さず、色ではなく箱の位置を毎回確認するのがコツです。</p></section>
 <div class="foot"><a href="../index.html">🏠 デジログ トップ</a><a id="shareX" target="_blank" rel="noopener">𝕏でシェア</a><button id="shareCopy" type="button">リンクをコピー</button></div>
 </div>
+<script src="feel.js"></script>
 <script>
 'use strict';
 const $=id=>document.getElementById(id);
@@ -73,11 +75,11 @@ const lsSet=(k,v)=>{try{localStorage.setItem(k,String(v))}catch(e){}};
 const stage=$('stage'),boxes=[$('boxL'),$('boxR')];
 const COLORS={blue:'#3d7bd9',red:'#e53935',gold:'#f9a825'};
 let state='TITLE',score=0,combo=0,miss=0,sorted=0,best=+lsGet('appleBest',0)||0;
-let apple=null,raf=null,spawnTimer=null,lastT=0,startAt=0,boxColors=['blue','red'],muted=false,audio=null,judgeTimer=null;
+let apple=null,raf=null,spawnTimer=null,lastT=0,startAt=0,boxColors=['blue','red'],judgeTimer=null;
 $('best').textContent=best;
 for(let i=0;i<4;i++){const c=document.createElement('div');c.className='cloud';c.style.cssText='left:'+(Math.random()*82)+'%;top:'+(4+Math.random()*30)+'%;width:'+(70+Math.random()*70)+'px';stage.appendChild(c)}
-function beep(f,d=.08,type='square',v=.045){if(muted)return;try{audio=audio||new(window.AudioContext||window.webkitAudioContext)();if(audio.state==='suspended')audio.resume();const o=audio.createOscillator(),g=audio.createGain();o.type=type;o.frequency.value=f;g.gain.value=v;o.connect(g).connect(audio.destination);o.start();g.gain.exponentialRampToValueAtTime(.0001,audio.currentTime+d);o.stop(audio.currentTime+d)}catch(e){}}
-$('mute').onclick=e=>{e.stopPropagation();muted=!muted;$('mute').textContent=muted?'🔇':'🔊'};
+function beep(f,d=.08,type='square',v=.045){feel.tone(f,d,0,type,v)}
+const feel=gameFeel();
 function speedLevel(){return Math.min(10,1+Math.floor(sorted/8)+Math.floor((performance.now()-startAt)/20000))}
 function judge(text,color){const j=$('judge');j.textContent=text;j.style.color=color;clearTimeout(judgeTimer);judgeTimer=setTimeout(()=>j.textContent='',650)}
 function hud(){$('score').textContent=score;$('combo').textContent=combo;$('miss').textContent='●'.repeat(miss)+'○'.repeat(3-miss);$('speedLv').textContent='Lv.'+speedLevel();$('fever').style.display=combo>=5?'block':'none'}
@@ -109,7 +111,7 @@ function pick(side){
  const box=boxes[side];
  if(apple.color==='gold'||boxColors[side]===apple.color){
   const fever=combo>=5,base=apple.color==='gold'?300:100;
-  score+=base*(fever?2:1);combo++;sorted++;
+  feel.hit();score+=base*(fever?2:1);combo++;sorted++;
   judge(apple.color==='gold'?'✨ 金リンゴ！':'OK! '+(base*(fever?2:1)),fever?'#ff4500':'#2e7d32');
   beep(apple.color==='gold'?1180:760+Math.min(combo,10)*40,.09);
   box.classList.add('hit');setTimeout(()=>box.classList.remove('hit'),140);
@@ -141,21 +143,23 @@ function rankText(){
 }
 function start(){
  if(raf)cancelAnimationFrame(raf);clearTimeout(spawnTimer);clearApple();
+ clearTimeout(judgeTimer);$('judge').textContent='';
  state='PLAYING';score=0;combo=0;miss=0;sorted=0;boxColors=['blue','red'];paintBoxes();
  $('overlay').style.display='none';startAt=performance.now();lastT=startAt;hud();spawn();
  raf=requestAnimationFrame(loop);beep(660,.08);
 }
 function finish(){
- state='RESULT';if(raf)cancelAnimationFrame(raf);raf=null;clearTimeout(spawnTimer);clearApple();
+ state='RESULT';
+ feel.result(sorted>0,'リンゴもたまには転がるさ！');
+ if(raf)cancelAnimationFrame(raf);raf=null;clearTimeout(spawnTimer);clearApple();
  const isBest=score>best;
  if(isBest){best=score;lsSet('appleBest',best);$('best').textContent=best}
  const o=$('overlay');o.textContent='';o.style.display='flex';
  const h=document.createElement('h2');h.textContent='終了！';
  const r=document.createElement('div');r.className='rank';r.textContent=rankText();
  const p=document.createElement('p');p.textContent='スコア '+score+'点 ／ 仕分け '+sorted+'個'+(isBest?'　🎉 ベスト更新！':'　ベスト '+best+'点');
- const b=document.createElement('button');b.className='start';b.type='button';b.textContent='もう1回';
- b.onclick=start;o.append(h,r,p,b);
- beep(523,.12);setTimeout(()=>beep(659,.12),120);setTimeout(()=>beep(784,.2),240);
+ const b=feel.retry(p,start);o.append(h,r,p,b);
+
  updateShare();
 }
 boxes[0].addEventListener('pointerdown',e=>{e.preventDefault();pick(0)});

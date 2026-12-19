@@ -45,6 +45,7 @@ button{font:inherit;font-weight:900;cursor:pointer}
 @media(max-width:380px){#overlay{padding:10px}#overlay h2{font-size:20px}#overlay p{font-size:14px;line-height:1.45;margin:4px 0}.start{font-size:20px;padding:10px 28px}.dist{font-size:34px}}
 .foot{margin:12px 0;font-size:14px}.foot a{color:#d4e0ff;margin:0 8px}
 </style><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8757344984407172" crossorigin="anonymous"></script>
+<link rel="stylesheet" href="feel.css">
 </head><body><div id="wrap">
 <h1>🧹 No.031 手のひら・ホウキ立て</h1>
 <div id="hud"><div>生存時間<span id="time">0.00</span></div><div>傾き<span id="tilt">0°</span></div><div>風<span id="wind">…</span></div><div>自己ベスト<span id="best">0.00</span></div></div>
@@ -58,6 +59,7 @@ button{font:inherit;font-weight:900;cursor:pointer}
 <section class="game-guide" style="max-width:480px;margin:14px auto 4px;padding:12px 14px;background:rgba(244,241,230,.96);color:#33304d;border:3px ridge #8a7f5c;text-align:left;line-height:1.75;font-size:14px"><h2 style="font-size:17px;margin:0 0 6px">遊び方とコツ</h2><p style="margin:0">手のひらの上でホウキを立て続けるバランスゲームです。画面を左右にドラッグすると手のひら（支点）が動き、画面の左右を長押ししても移動できます。キーボードでは←→キーです。ホウキが倒れる方向へ手のひらを潜り込ませ、少し行き過ぎるくらいまで追いかけると傾きが戻ります。傾きが42°を超えると倒れて終了。8秒を過ぎると突風が吹き始め、時間とともに強くなります。30秒立てばPERFECTで、そのまま記録更新に挑めます。コツは、大きく振り回さず小刻みに支点を動かすこと。端まで追い込まれると立て直せないので、早めに中央へ戻す意識が大事です。</p></section>
 <div class="foot"><a href="https://digilog-jp.com/">🏠 デジログ トップ</a><a id="shareX" target="_blank" rel="noopener">𝕏でシェア</a><a id="shareLine" target="_blank" rel="noopener">LINE</a><button id="shareCopy" type="button">リンクをコピー</button></div>
 </div>
+<script src="feel.js"></script>
 <script>
 'use strict';
 const $=id=>document.getElementById(id);
@@ -69,13 +71,13 @@ const lsSet=(k,v)=>{try{localStorage.setItem(k,String(v))}catch(e){}};
 // 生存30秒でPERFECT（1プレイ1回加算、そのまま継続）。ベストは0.01秒単位（センチ秒で保存）。
 const PERFECT_TIME=30,LIMIT=Math.PI*42/180;
 let state='TITLE',elapsed=0,theta=0,omega=0,handX=0,dragTarget=null,keyDir=0,holdDir=0;
-let gust=0,gustEnd=0,nextGust=8,gustWarnAt=0,perfectDone=false,muted=false,audio=null;
+let gust=0,gustEnd=0,nextGust=8,gustWarnAt=0,perfectDone=false;
 let raf=null,lastT=0,timers=[],creakAt=0;
 const bestCs=()=>parseInt(lsGet('no031_best','0'),10)||0;
 const perfectTotal=()=>parseInt(lsGet('no031_perfects','0'),10)||0;
-function ensureAudio(){try{audio=audio||new(window.AudioContext||window.webkitAudioContext)();if(audio.state==='suspended')audio.resume()}catch(e){}}
-function beep(f,d=.1,delay=0,type='sine',v=.05){if(muted)return;ensureAudio();if(!audio)return;try{const o=audio.createOscillator(),g=audio.createGain(),t=audio.currentTime+delay;o.type=type;o.frequency.value=f;g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g).connect(audio.destination);o.start(t);o.stop(t+d)}catch(e){}}
-$('mute').onclick=e=>{e.stopPropagation();muted=!muted;$('mute').textContent=muted?'🔇':'🔊'};
+function ensureAudio(){feel.unlock()}
+function beep(f,d=.1,delay=0,type='sine',v=.05){feel.tone(f,d,delay,type,v)}
+const feel=gameFeel();
 function later(fn,ms){timers.push(setTimeout(fn,ms))}
 function clearTimers(){timers.forEach(clearTimeout);timers=[]}
 function stageW(){return $('stage').getBoundingClientRect().width}
@@ -271,10 +273,12 @@ function rankOf(){
  if(elapsed>=20)return'掃除当番のエース';
  if(elapsed>=12)return'なかなかのバランス感覚';
  if(elapsed>=6)return'ほうきと仲良くなってきた';
- return'すぐ倒れた…';
+ return'ほうき見習い';
 }
 function fail(){
- state='RESULT';clearTimers();dragTarget=null;holdDir=0;keyDir=0;
+ state='RESULT';
+ feel.result(elapsed>=6,'ほうきがおじぎしたよ！');
+ clearTimers();dragTarget=null;holdDir=0;keyDir=0;
  if(raf)cancelAnimationFrame(raf);raf=null;
  const cs=Math.round(elapsed*100);
  let isBest=false;
@@ -297,8 +301,7 @@ function showResult(headline,rank,isBest,detail){
  const rk=document.createElement('span');rk.className='rank';rk.textContent=rank;line.appendChild(rk);
  if(isBest){const nb=document.createElement('span');nb.className='rank newbest';nb.textContent='NEW BEST!';line.appendChild(nb)}
  const p=document.createElement('p');p.textContent=detail;
- const btn=document.createElement('button');btn.className='start';btn.type='button';btn.textContent='もう1回 ▶';
- btn.onclick=start;
+ const btn=feel.retry(p,start);
  o.append(d,line,p,btn);
  updateShare();
 }

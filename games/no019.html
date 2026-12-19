@@ -48,6 +48,7 @@ button{font:inherit;font-weight:900;cursor:pointer}
 #mute{position:absolute;top:6px;right:6px;z-index:21;background:#fff;border:2px outset #ccc;border-radius:8px;padding:4px 10px}
 .foot{margin:12px 0;font-size:14px}.foot a{color:#9adcff;margin:0 8px}
 </style><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8757344984407172" crossorigin="anonymous"></script>
+<link rel="stylesheet" href="feel.css">
 </head><body><div id="wrap">
 <h1>⚡ No.019 針の穴・イライラ棒</h1>
 <div id="hud"><div>タイム<span id="time">0.0秒</span></div><div>のこりミス<span id="hp">3</span></div><div>自己ベスト<span id="best">--秒</span></div></div>
@@ -63,6 +64,7 @@ button{font:inherit;font-weight:900;cursor:pointer}
 <section class="game-guide" style="max-width:480px;margin:14px auto 4px;padding:12px 14px;background:rgba(255,251,232,.95);color:#333;border:3px ridge #c9a227;text-align:left;line-height:1.75;font-size:14px"><h2 style="font-size:17px;margin:0 0 6px">遊び方とコツ</h2><p style="margin:0">STARTを押さえたまま、壁に触れないようにコースを進みます。壁に触れると曲がり角まで戻され、ミス3回で終了です。ノーミスでゴールするとPERFECTになります。狭い曲がり角ではゆっくり進み、指を離して体勢を整えることもできます。</p></section>
 <div class="foot"><a href="../index.html">🏠 デジログ トップ</a><a id="shareX" target="_blank" rel="noopener">𝕏でシェア</a><a id="shareLine" target="_blank" rel="noopener">LINE</a><button id="shareCopy" type="button">リンクをコピー</button></div>
 </div>
+<script src="feel.js"></script>
 <script>
 'use strict';
 const $=id=>document.getElementById(id);
@@ -81,12 +83,12 @@ for(let i=0;i<PATH.length-1;i++){
 const cv=$('cv'),ctx=cv.getContext('2d');
 let state='TITLE',phase='wait',hp=3,misses=0,startAt=0,elapsed=0,raf=null;
 let player=PATH[0].slice(),respawn=PATH[0].slice(),checkpoint=0,maxArc=0,activePointer=null,locked=false;
-let timers=[],muted=false,audio=null;
+let timers=[];
 const best=()=>{const v=parseFloat(lsGet('no019_best',''));return isNaN(v)?null:v}; // 既存キー引き継ぎ（クリア秒）
 const perfects=()=>parseInt(lsGet('no019_perfects','0'),10)||0;
-function beep(f,d=.1,delay=0,type='square'){if(muted)return;try{audio=audio||new(window.AudioContext||window.webkitAudioContext)();if(audio.state==='suspended')audio.resume();const o=audio.createOscillator(),g=audio.createGain(),t=audio.currentTime+delay;o.type=type;o.frequency.value=f;g.gain.setValueAtTime(.12,t);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g).connect(audio.destination);o.start(t);o.stop(t+d)}catch(e){}}
+function beep(f,d=.1,delay=0,type='square'){feel.tone(f,d,delay,type,.12)}
 $('mute').addEventListener('pointerdown',e=>e.stopPropagation());
-$('mute').onclick=e=>{e.stopPropagation();muted=!muted;$('mute').textContent=muted?'🔇':'🔊'};
+const feel=gameFeel();
 function later(fn,ms){timers.push(setTimeout(fn,ms))}
 function clearTimers(){timers.forEach(clearTimeout);timers=[]}
 function progPct(){return Math.min(100,Math.floor(maxArc/TOTAL*100))}
@@ -255,7 +257,9 @@ function rankOf(t){
  return'ギリギリセーフ';
 }
 function clearGame(){
- state='RESULT';locked=true;activePointer=null;
+ state='RESULT';
+ feel.result(true);
+ locked=true;activePointer=null;
  if(raf)cancelAnimationFrame(raf);raf=null;
  maxArc=TOTAL;
  const t=Math.round(elapsed*10)/10;
@@ -278,14 +282,16 @@ function clearGame(){
   'ミス'+misses+'回／自己ベスト：'+best().toFixed(1)+'秒'+(perfects()?'／PERFECT '+perfects()+'回':'')),perfect?1600:800);
 }
 function failGame(){
- state='RESULT';locked=true;activePointer=null;
+ state='RESULT';
+ feel.result(false,'おっと、壁にごあいさつ！');
+ locked=true;activePointer=null;
  if(raf)cancelAnimationFrame(raf);raf=null;
  const pct=progPct();
  $('guide').textContent='ビビーッ！終了…';
  $('msg').textContent='壁に3回触れて終了（到達'+pct+'%）';
  $('msg').className='bad';
  draw();drawHud();
- later(()=>showResult(pct+'%で終了…','手の震えに負けた',false,
+ later(()=>showResult(pct+'%で終了…','曲がり角の洗礼',false,
   '失敗理由：壁に3回触れた／自己ベスト：'+(best()===null?'--':best().toFixed(1)+'秒')),900);
 }
 function showResult(headline,rank,isBest,detail){
@@ -299,8 +305,7 @@ function showResult(headline,rank,isBest,detail){
  if(isBest){const nb=document.createElement('span');nb.className='rank newbest';nb.textContent='NEW BEST!';line.appendChild(nb)}
  const p=document.createElement('p');
  p.textContent=detail;
- const btn=document.createElement('button');btn.className='start';btn.type='button';btn.textContent='もう1回 ▶';
- btn.onclick=start;
+ const btn=feel.retry(p,start);
  o.append(d,line,p,btn);
  updateShare();
 }

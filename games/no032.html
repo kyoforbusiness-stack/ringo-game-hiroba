@@ -45,6 +45,7 @@ button{font:inherit;font-weight:900;cursor:pointer}
 @media(max-width:380px){#overlay{padding:10px}#overlay h2{font-size:20px}#overlay p{font-size:14px;line-height:1.45;margin:4px 0}.start{font-size:20px;padding:10px 28px}.dist{font-size:34px}}
 .foot{margin:12px 0;font-size:14px}.foot a{color:#d4e0ff;margin:0 8px}
 </style><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8757344984407172" crossorigin="anonymous"></script>
+<link rel="stylesheet" href="feel.css">
 </head><body><div id="wrap">
 <h1>🔍 No.032 虫眼鏡・太陽で紙焦がし</h1>
 <div id="hud"><div>熱量<span id="heat">0%</span></div><div>経過<span id="time">0.00</span></div><div>焦点<span id="focus">…</span></div><div>自己ベスト<span id="best">--.--</span></div></div>
@@ -58,6 +59,7 @@ button{font:inherit;font-weight:900;cursor:pointer}
 <section class="game-guide" style="max-width:480px;margin:14px auto 4px;padding:12px 14px;background:rgba(244,241,230,.96);color:#33304d;border:3px ridge #8a7f5c;text-align:left;line-height:1.75;font-size:14px"><h2 style="font-size:17px;margin:0 0 6px">遊び方とコツ</h2><p style="margin:0">虫眼鏡で太陽光を集め、黒い紙を焦がして火をつけるゲームです。画面をドラッグすると虫眼鏡が動き、光の焦点（白い光点）がついてきます。キーボードでは矢印キーでも動かせます。焦点が紙の的（白い円）の中にある間だけ熱量ゲージが上がり、中心に近いほど速く溜まります。的から外れると冷めていくので注意。手ブレと風で焦点は勝手にズレ続け、熱量が上がるほど揺れも大きくなります。熱量100%で発火してクリア、40秒たつと雲が出て時間切れです。12秒以内に燃やせばPERFECT。コツは、焦点がズレた方向と反対へ虫眼鏡を先回りさせること。大きく振り回さず、小さく押し戻し続けるのが近道です。</p></section>
 <div class="foot"><a href="https://digilog-jp.com/">🏠 デジログ トップ</a><a id="shareX" target="_blank" rel="noopener">𝕏でシェア</a><a id="shareLine" target="_blank" rel="noopener">LINE</a><button id="shareCopy" type="button">リンクをコピー</button></div>
 </div>
+<script src="feel.js"></script>
 <script>
 'use strict';
 const $=id=>document.getElementById(id);
@@ -68,16 +70,16 @@ const lsSet=(k,v)=>{try{localStorage.setItem(k,String(v))}catch(e){}};
 // 外乱の大きさは熱量とともに増加（理不尽にならない上限あり）。熱量100%で発火。
 // 40秒で時間切れ（失敗）。12.00秒以内に発火でPERFECT。ベストは最短タイム（センチ秒）。
 const ZONE=42,PERFECT_TIME=12,TIME_LIMIT=40;
-let state='TITLE',elapsed=0,heat=0,perfectDone=false,muted=false,audio=null;
+let state='TITLE',elapsed=0,heat=0,perfectDone=false;
 let lens={x:0,y:0},lensTarget=null,keyDir={x:0,y:0};
 let drift={x:0,y:0},driftVel={x:0,y:0};
 let gust=0,gustEnd=0,nextGust=5,gustWarnAt=4.3;
 let raf=null,lastT=0,timers=[],smoke=[],sizzleAt=0,dist=999;
 const bestCs=()=>parseInt(lsGet('no032_best','0'),10)||0;
 const perfectTotal=()=>parseInt(lsGet('no032_perfects','0'),10)||0;
-function ensureAudio(){try{audio=audio||new(window.AudioContext||window.webkitAudioContext)();if(audio.state==='suspended')audio.resume()}catch(e){}}
-function beep(f,d=.1,delay=0,type='sine',v=.05){if(muted)return;ensureAudio();if(!audio)return;try{const o=audio.createOscillator(),g=audio.createGain(),t=audio.currentTime+delay;o.type=type;o.frequency.value=f;g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g).connect(audio.destination);o.start(t);o.stop(t+d)}catch(e){}}
-$('mute').onclick=e=>{e.stopPropagation();muted=!muted;$('mute').textContent=muted?'🔇':'🔊'};
+function ensureAudio(){feel.unlock()}
+function beep(f,d=.1,delay=0,type='sine',v=.05){feel.tone(f,d,delay,type,v)}
+const feel=gameFeel();
 function later(fn,ms){timers.push(setTimeout(fn,ms))}
 function clearTimers(){timers.forEach(clearTimeout);timers=[]}
 function stageRect(){return $('stage').getBoundingClientRect()}
@@ -329,7 +331,9 @@ function rankOf(){
  return'なんとか発火…';
 }
 function ignite(){
- state='RESULT';clearTimers();keyDir={x:0,y:0};
+ state='RESULT';
+ feel.result(true);
+ clearTimers();keyDir={x:0,y:0};
  if(raf)cancelAnimationFrame(raf);raf=null;
  const cs=Math.round(elapsed*100);
  let isBest=false;
@@ -349,7 +353,9 @@ function ignite(){
   elapsed.toFixed(2)+'秒で発火'+(isPerfect?'。12秒以内PERFECT達成！':'（12秒以内でPERFECT）')+' 自己ベスト：'+(bestCs()/100).toFixed(2)+'秒' )},1100);
 }
 function timeout(){
- state='RESULT';clearTimers();keyDir={x:0,y:0};
+ state='RESULT';
+ feel.result(false,'お日さま、雲でひと休み！');
+ clearTimers();keyDir={x:0,y:0};
  if(raf)cancelAnimationFrame(raf);raf=null;
  const reason='時間切れ。雲が出て太陽が隠れた（熱量'+Math.floor(heat)+'%）';
  $('msg').textContent=reason;
@@ -366,8 +372,7 @@ function showResult(headline,rank,isBest,detail){
  const rk=document.createElement('span');rk.className='rank';rk.textContent=rank;line.appendChild(rk);
  if(isBest){const nb=document.createElement('span');nb.className='rank newbest';nb.textContent='NEW BEST!';line.appendChild(nb)}
  const p=document.createElement('p');p.textContent=detail;
- const btn=document.createElement('button');btn.className='start';btn.type='button';btn.textContent='もう1回 ▶';
- btn.onclick=start;
+ const btn=feel.retry(p,start);
  o.append(d,line,p,btn);
  updateShare();
 }

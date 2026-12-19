@@ -52,6 +52,7 @@ button{font:inherit;font-weight:900;cursor:pointer}
 #mute{position:absolute;top:6px;right:6px;z-index:21;background:#fff;border:2px outset #ccc;border-radius:8px;padding:4px 10px}
 .foot{margin:12px 0;font-size:14px}.foot a{color:#b7ccff;margin:0 8px}
 </style><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8757344984407172" crossorigin="anonymous"></script>
+<link rel="stylesheet" href="feel.css">
 </head><body><div id="wrap">
 <h1>🐠 No.007 ポイ破れ寸前・金魚すくい</h1>
 <div id="hud"><div>のこり<span id="time">45秒</span></div><div>スコア<span id="score">0</span></div><div>自己ベスト<span id="best">0</span></div></div>
@@ -71,6 +72,7 @@ button{font:inherit;font-weight:900;cursor:pointer}
 <section class="game-guide" style="max-width:480px;margin:14px auto 4px;padding:12px 14px;background:rgba(255,251,232,.95);color:#333;border:3px ridge #c9a227;text-align:left;line-height:1.75;font-size:14px"><h2 style="font-size:17px;margin:0 0 6px">遊び方とコツ</h2><p style="margin:0">45秒の間にポイをドラッグして金魚をすくい、離して持ち上げます。速く動かしたり長く浸けたりするとポイが破れ、耐久が減ります。金魚の種類で得点が変わり、耐久が残りわずかな状態ですくうとPERFECTボーナスです。ゆっくり下からすくい、重い金魚ほど慎重に持ち上げましょう。</p></section>
 <div class="foot"><a href="../index.html">🏠 デジログ トップ</a><a id="shareX" target="_blank" rel="noopener">𝕏でシェア</a><a id="shareLine" target="_blank" rel="noopener">LINE</a><button id="shareCopy" type="button">リンクをコピー</button></div>
 </div>
+<script src="feel.js"></script>
 <script>
 'use strict';
 const $=id=>document.getElementById(id);
@@ -85,12 +87,12 @@ const TYPES=[
 ];
 const TIME=45,HP_MAX=100,CATCH_R=52;
 let state='TITLE',score=0,count=0,hp=HP_MAX,time=TIME,fish=[];
-let raf=null,lastT=0,timers=[],muted=false,audio=null;
+let raf=null,lastT=0,timers=[];
 let activePointer=null,poiDown=false,px=0,py=0,lx=0,ly=0,lt=0;
 let stats={perfect:0,miss:0,caught:0};
 const best=()=>parseInt(lsGet('no007_best','0'),10)||0; // 既存キー引き継ぎ
-function beep(f,d=.12,delay=0,type='sine'){if(muted)return;try{audio=audio||new(window.AudioContext||window.webkitAudioContext)();if(audio.state==='suspended')audio.resume();const o=audio.createOscillator(),g=audio.createGain(),t=audio.currentTime+delay;o.type=type;o.frequency.value=f;g.gain.setValueAtTime(.12,t);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g).connect(audio.destination);o.start(t);o.stop(t+d)}catch(e){}}
-$('mute').onclick=e=>{e.stopPropagation();muted=!muted;$('mute').textContent=muted?'🔇':'🔊'};
+function beep(f,d=.12,delay=0,type='sine'){feel.tone(f,d,delay,type,.12)}
+const feel=gameFeel();
 function later(fn,ms){timers.push(setTimeout(fn,ms))}
 function clearTimers(){timers.forEach(clearTimeout);timers=[]}
 function spawn(){
@@ -172,7 +174,9 @@ function loop(t){
  raf=requestAnimationFrame(loop);
 }
 function finish(why){
- state='RESULT';poiDown=false;activePointer=null;
+ state='RESULT';
+ feel.result(hp>0&&count>0,'ポイ、天に召されました！');
+ poiDown=false;activePointer=null;
  if(raf)cancelAnimationFrame(raf);raf=null;
  $('poi').style.display='none';
  const isBest=score>best();
@@ -196,8 +200,7 @@ function showResult(isBest,why){
  if(stats.perfect)parts.push('PERFECT '+stats.perfect+'回');
  if(stats.miss)parts.push('空振り '+stats.miss+'回');
  p.textContent=parts.join('／')+'。自己ベスト：'+best()+'点';
- const btn=document.createElement('button');btn.className='start';btn.type='button';btn.textContent='もう1回 ▶';
- btn.onclick=start;
+ const btn=feel.retry(p,start);
  o.append(d,line,p,btn);
  updateShare();
 }

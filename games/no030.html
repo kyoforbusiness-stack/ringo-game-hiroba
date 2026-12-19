@@ -45,6 +45,7 @@ button{font:inherit;font-weight:900;cursor:pointer}
 @media(max-width:380px){#overlay{padding:10px}#overlay h2{font-size:20px}#overlay p{font-size:14px;line-height:1.45;margin:4px 0}.start{font-size:20px;padding:10px 28px}.dist{font-size:34px}}
 .foot{margin:12px 0;font-size:14px}.foot a{color:#d4e0ff;margin:0 8px}
 </style><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8757344984407172" crossorigin="anonymous"></script>
+<link rel="stylesheet" href="feel.css">
 </head><body><div id="wrap">
 <h1>👹 No.030 だるまさんがころんだ・縁側版</h1>
 <div id="hud"><div>残り<span id="time">30.0</span></div><div>ゴールまで<span id="remain">10.0m</span></div><div>鬼<span id="oni">…</span></div><div>自己ベスト<span id="best">0</span></div></div>
@@ -58,6 +59,7 @@ button{font:inherit;font-weight:900;cursor:pointer}
 <section class="game-guide" style="max-width:480px;margin:14px auto 4px;padding:12px 14px;background:rgba(244,241,230,.96);color:#33304d;border:3px ridge #8a7f5c;text-align:left;line-height:1.75;font-size:14px"><h2 style="font-size:17px;margin:0 0 6px">遊び方とコツ</h2><p style="margin:0">画面を長押ししている間だけ前進し、指を離すとブレーキがかかりますが、慣性で少し滑って止まります。鬼が「だるまさんがころんだ」と言い終わって振り返った瞬間に動いているとアウト。制限30秒以内に縁側のゴールへ着けばクリアで、12秒以内ならPERFECTです。鬼のセリフは最後のほうで速くなり、振り返る直前には肩がピクッと動くので、音が出せない時もその前兆で離すタイミングを測れます。コツは、滑る分を見込んで早めに離すこと。止まり切る前に次の合図で進み直すとタイムが縮みます。キーボードではスペースキー長押しでも進めます。</p></section>
 <div class="foot"><a href="https://digilog-jp.com/">🏠 デジログ トップ</a><a id="shareX" target="_blank" rel="noopener">𝕏でシェア</a><a id="shareLine" target="_blank" rel="noopener">LINE</a><button id="shareCopy" type="button">リンクをコピー</button></div>
 </div>
+<script src="feel.js"></script>
 <script>
 'use strict';
 const $=id=>document.getElementById(id);
@@ -68,16 +70,16 @@ const lsSet=(k,v)=>{try{localStorage.setItem(k,String(v))}catch(e){}};
 // 振り返り中（0.9〜1.4秒）に速度3超で動いていたらアウト。制限30秒、12秒以内ゴールでPERFECT。
 const GAME_TIME=30,PERFECT_TIME=12,MAX_SPEED=22,ACCEL=60,FRICTION=45,OUT_SPEED=3;
 const PHRASE='だるまさんがころんだ';
-let state='TITLE',timeLeft=GAME_TIME,pos=0,speed=0,holding=false,spaceHeld=false,muted=false,audio=null;
+let state='TITLE',timeLeft=GAME_TIME,pos=0,speed=0,holding=false,spaceHeld=false;
 const pointers=new Set();
 function updateHolding(){holding=spaceHeld||pointers.size>0}
 let phase='chant',phaseT=0,chantDur=3,turnDur=1.1,charsShown=0,score=0,clearTime=0,stepAt=0;
 let raf=null,lastT=0,timers=[];
 const best=()=>parseInt(lsGet('no030_best','0'),10)||0;
 const perfectTotal=()=>parseInt(lsGet('no030_perfects','0'),10)||0;
-function ensureAudio(){try{audio=audio||new(window.AudioContext||window.webkitAudioContext)();if(audio.state==='suspended')audio.resume()}catch(e){}}
-function beep(f,d=.1,delay=0,type='sine',v=.05){if(muted)return;ensureAudio();if(!audio)return;try{const o=audio.createOscillator(),g=audio.createGain(),t=audio.currentTime+delay;o.type=type;o.frequency.value=f;g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g).connect(audio.destination);o.start(t);o.stop(t+d)}catch(e){}}
-$('mute').onclick=e=>{e.stopPropagation();muted=!muted;$('mute').textContent=muted?'🔇':'🔊'};
+function ensureAudio(){feel.unlock()}
+function beep(f,d=.1,delay=0,type='sine',v=.05){feel.tone(f,d,delay,type,v)}
+const feel=gameFeel();
 function later(fn,ms){timers.push(setTimeout(fn,ms))}
 function clearTimers(){timers.forEach(clearTimeout);timers=[]}
 function drawHud(){
@@ -275,7 +277,9 @@ function rankOf(cleared){
  return'鬼に見つかった…';
 }
 function finish(cleared,headline,detail){
- state='RESULT';clearTimers();holding=false;spaceHeld=false;pointers.clear();
+ state='RESULT';
+ feel.result(cleared,'だるまの目はごまかせないね！');
+ clearTimers();holding=false;spaceHeld=false;pointers.clear();
  if(raf)cancelAnimationFrame(raf);raf=null;
  const perfect=cleared&&clearTime<=PERFECT_TIME;
  let isBest=false;
@@ -320,8 +324,7 @@ function showResult(headline,rank,isBest,detail){
  const rk=document.createElement('span');rk.className='rank';rk.textContent=rank;line.appendChild(rk);
  if(isBest){const nb=document.createElement('span');nb.className='rank newbest';nb.textContent='NEW BEST!';line.appendChild(nb)}
  const p=document.createElement('p');p.textContent=detail;
- const btn=document.createElement('button');btn.className='start';btn.type='button';btn.textContent='もう1回 ▶';
- btn.onclick=start;
+ const btn=feel.retry(p,start);
  o.append(d,line,p,btn);
  updateShare();
 }

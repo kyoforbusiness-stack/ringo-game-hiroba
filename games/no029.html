@@ -45,6 +45,7 @@ button{font:inherit;font-weight:900;cursor:pointer}
 @media(max-width:380px){#overlay{padding:10px}#overlay h2{font-size:20px}#overlay p{font-size:14px;line-height:1.45;margin:4px 0}.start{font-size:20px;padding:10px 28px}.dist{font-size:34px}}
 .foot{margin:12px 0;font-size:14px}.foot a{color:#d4e0ff;margin:0 8px}
 </style><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8757344984407172" crossorigin="anonymous"></script>
+<link rel="stylesheet" href="feel.css">
 </head><body><div id="wrap">
 <h1>📻 No.029 ラジオ・周波数チューニング</h1>
 <div id="hud"><div>残り<span id="time">60.0</span></div><div>受信<span id="locked">0/3局</span></div><div>周波数<span id="freq">85.5</span></div><div>自己ベスト<span id="best">0</span></div></div>
@@ -58,6 +59,7 @@ button{font:inherit;font-weight:900;cursor:pointer}
 <section class="game-guide" style="max-width:480px;margin:14px auto 4px;padding:12px 14px;background:rgba(244,241,230,.96);color:#33304d;border:3px ridge #8a7f5c;text-align:left;line-height:1.75;font-size:14px"><h2 style="font-size:17px;margin:0 0 6px">遊び方とコツ</h2><p style="margin:0">画面を左右にドラッグしてアナログダイヤルを回し、砂嵐ノイズの中から放送局を探してください。正解の周波数に近づくほどノイズが減り、番組名が鮮明になり、受信ランプが緑に近づきます。±0.15MHz以内で少し止まると受信ロック。3局連続で受信するまでのタイムを競い、制限は60秒、12秒以内で3局そろえばPERFECTです。音が出せない時は、指針の振れ・ランプ・文字の鮮明さだけでも遊べます。コツは、まず大きく動かして番組名が濃くなる方向を見つけ、近づいたら小さく微調整すること。キーボードでは←→キー（Shiftで大きく）でも回せます。</p></section>
 <div class="foot"><a href="https://digilog-jp.com/">🏠 デジログ トップ</a><a id="shareX" target="_blank" rel="noopener">𝕏でシェア</a><a id="shareLine" target="_blank" rel="noopener">LINE</a><button id="shareCopy" type="button">リンクをコピー</button></div>
 </div>
+<script src="feel.js"></script>
 <script>
 'use strict';
 const $=id=>document.getElementById(id);
@@ -68,15 +70,15 @@ const lsSet=(k,v)=>{try{localStorage.setItem(k,String(v))}catch(e){}};
 // スコア=max(100,1500-クリア秒×15)。PERFECT=12秒以内に3局受信。
 const F_MIN=76,F_MAX=95,LOCK_DIFF=0.15,LOCK_HOLD=0.6,GAME_TIME=60,PERFECT_TIME=12;
 const STATIONS=['深夜のジャズ喫茶','縁日ラジオ体操','港町の天気予報','星空リクエスト','駄菓子屋ニュース','夕焼け歌謡ショー'];
-let state='TITLE',timeLeft=GAME_TIME,freq=85.5,targets=[],stationIdx=0,hold=0,muted=false,audio=null;
+let state='TITLE',timeLeft=GAME_TIME,freq=85.5,targets=[],stationIdx=0,hold=0;
 let raf=null,lastT=0,timers=[],drag=null,score=0,clearTime=0,noiseNode=null,noiseGain=null,toneOsc=null,toneGain=null,noteAt=0,noteIdx=0;
 const best=()=>parseInt(lsGet('no029_best','0'),10)||0;
 const perfectTotal=()=>parseInt(lsGet('no029_perfects','0'),10)||0;
 const target=()=>targets[stationIdx]||null;
 const diff=()=>target()?Math.abs(freq-target().f):99;
 const clarity=()=>Math.exp(-Math.pow(diff()/1.1,2));
-function ensureAudio(){try{audio=audio||new(window.AudioContext||window.webkitAudioContext)();if(audio.state==='suspended')audio.resume()}catch(e){}}
-function beep(f,d=.1,delay=0,type='sine',v=.05){if(muted)return;ensureAudio();if(!audio)return;try{const o=audio.createOscillator(),g=audio.createGain(),t=audio.currentTime+delay;o.type=type;o.frequency.value=f;g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g).connect(audio.destination);o.start(t);o.stop(t+d)}catch(e){}}
+function ensureAudio(){feel.unlock()}
+function beep(f,d=.1,delay=0,type='sine',v=.05){feel.tone(f,d,delay,type,v)}
 function startNoise(){
  if(muted)return;ensureAudio();if(!audio||noiseNode)return;
  try{
@@ -107,7 +109,7 @@ function updateAudio(){
   toneGain.gain.setTargetAtTime(c>.55?.018*c:0,audio.currentTime,.05);
  }
 }
-$('mute').onclick=e=>{e.stopPropagation();muted=!muted;$('mute').textContent=muted?'🔇':'🔊';if(muted)stopNoise();else if(state==='PLAYING')startNoise()};
+const feel=gameFeel(()=>{if(muted)stopNoise();else if(state==='PLAYING')startNoise()});
 function later(fn,ms){timers.push(setTimeout(fn,ms))}
 function clearTimers(){timers.forEach(clearTimeout);timers=[]}
 function drawHud(){
@@ -302,7 +304,9 @@ function rankOf(cleared){
  return'ノイズの海で迷子…';
 }
 function finish(cleared,headline,detail){
- state='RESULT';clearTimers();drag=null;stopNoise();
+ state='RESULT';
+ feel.result(cleared,'電波が迷子だねえ！');
+ clearTimers();drag=null;stopNoise();
  if(raf)cancelAnimationFrame(raf);raf=null;
  const perfect=cleared&&clearTime<=PERFECT_TIME;
  let isBest=false;
@@ -341,8 +345,7 @@ function showResult(headline,rank,isBest,detail){
  const rk=document.createElement('span');rk.className='rank';rk.textContent=rank;line.appendChild(rk);
  if(isBest){const nb=document.createElement('span');nb.className='rank newbest';nb.textContent='NEW BEST!';line.appendChild(nb)}
  const p=document.createElement('p');p.textContent=detail;
- const btn=document.createElement('button');btn.className='start';btn.type='button';btn.textContent='もう1回 ▶';
- btn.onclick=start;
+ const btn=feel.retry(p,start);
  o.append(d,line,p,btn);
  updateShare();
 }

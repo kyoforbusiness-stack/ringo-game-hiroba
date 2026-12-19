@@ -58,6 +58,7 @@ button{font:inherit;font-weight:900;cursor:pointer}
 #controls #cutBtn{flex:2;background:#c96a1e;color:#fff;border-color:#eda15c;font-size:21px}
 .foot{margin:12px 0;font-size:14px}.foot a{color:#f0d9ae;margin:0 8px}
 </style><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8757344984407172" crossorigin="anonymous"></script>
+<link rel="stylesheet" href="feel.css">
 </head><body><div id="wrap">
 <h1>🍮 No.024 ようかん・ぴったり等分カット</h1>
 <div id="hud"><div>お題<span id="quest">2等分</span></div><div>誤差合計<span id="err">0.00%</span></div><div>自己ベスト<span id="best">—</span></div></div>
@@ -77,6 +78,7 @@ button{font:inherit;font-weight:900;cursor:pointer}
 <section class="game-guide" style="max-width:480px;margin:14px auto 4px;padding:12px 14px;background:rgba(255,251,232,.95);color:#333;border:3px ridge #c9a227;text-align:left;line-height:1.75;font-size:14px"><h2 style="font-size:17px;margin:0 0 6px">遊び方とコツ</h2><p style="margin:0">棒ようかんを目測だけで均等に切り分けます。カット線をドラッグで動かし（タップで一番近い線がそこへ移動、◀▶で微調整）、「切る！」を押してください。お題は2等分→3等分→4等分の3ステージ。各切れ端が理想からどれだけズレたかの合計が誤差で、3ステージ合計1.0%以内なら「職人」、0.2%以内でPERFECTです。指で隠れる時は線を少しずらしてから微調整ボタンで寄せるのがコツです。</p></section>
 <div class="foot"><a href="https://digilog-jp.com/">🏠 デジログ トップ</a><a id="shareX" target="_blank" rel="noopener">𝕏でシェア</a><a id="shareLine" target="_blank" rel="noopener">LINE</a><button id="shareCopy" type="button">リンクをコピー</button></div>
 </div>
+<script src="feel.js"></script>
 <script>
 'use strict';
 const $=id=>document.getElementById(id);
@@ -86,12 +88,12 @@ const lsSet=(k,v)=>{try{localStorage.setItem(k,String(v))}catch(e){}};
 // 合計誤差1.0%以内=職人、0.2%以内=PERFECT。ベストは合計誤差の最小値。
 const QUESTS=[2,3,4];
 const MIN_PIECE=8; // 各片の最小幅%
-let state='TITLE',stage=0,cuts=[],sel=0,totalErr=0,stageErrs=[],timers=[],muted=false,audio=null,dragging=false,dragId=null;
+let state='TITLE',stage=0,cuts=[],sel=0,totalErr=0,stageErrs=[],timers=[],dragging=false,dragId=null;
 const best=()=>{const v=parseFloat(lsGet('no024_best',''));return isNaN(v)?null:v};
 const perfectTotal=()=>parseInt(lsGet('no024_perfects','0'),10)||0;
 const fmt=v=>v.toFixed(2)+'%';
-function beep(f,d=.1,delay=0,type='square'){if(muted)return;try{audio=audio||new(window.AudioContext||window.webkitAudioContext)();if(audio.state==='suspended')audio.resume();const o=audio.createOscillator(),g=audio.createGain(),t=audio.currentTime+delay;o.type=type;o.frequency.value=f;g.gain.setValueAtTime(.12,t);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g).connect(audio.destination);o.start(t);o.stop(t+d)}catch(e){}}
-$('mute').onclick=e=>{e.stopPropagation();muted=!muted;$('mute').textContent=muted?'🔇':'🔊'};
+function beep(f,d=.1,delay=0,type='square'){feel.tone(f,d,delay,type,.12)}
+const feel=gameFeel();
 function later(fn,ms){timers.push(setTimeout(fn,ms))}
 function clearTimers(){timers.forEach(clearTimeout);timers=[]}
 function drawHud(){
@@ -209,7 +211,9 @@ function rankOf(){
  return'おおらかな切り分け';
 }
 function finish(){
- state='RESULT';clearTimers();setControls(false);
+ state='RESULT';
+ feel.result(totalErr<=5,'大きいほうはおまけだよ！');
+ clearTimers();setControls(false);
  const perfect=totalErr<=0.2;
  let isBest=false;
  if(best()===null||totalErr<best()){isBest=true;lsSet('no024_best',totalErr.toFixed(4))}
@@ -239,8 +243,7 @@ function showResult(headline,rank,isBest,detail){
  if(isBest){const nb=document.createElement('span');nb.className='rank newbest';nb.textContent='NEW BEST!';line.appendChild(nb)}
  const p=document.createElement('p');
  p.textContent=detail;
- const btn=document.createElement('button');btn.className='start';btn.type='button';btn.textContent='もう1回 ▶';
- btn.onclick=start;
+ const btn=feel.retry(p,start);
  o.append(d,line,p,btn);
  updateShare();
 }

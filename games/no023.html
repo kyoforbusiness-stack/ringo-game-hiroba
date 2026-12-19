@@ -71,6 +71,7 @@ h1{font-size:clamp(15px,4.6vw,17px);margin:4px 0;white-space:nowrap}
 #keypad .wide{font-size:16px}
 }
 </style><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8757344984407172" crossorigin="anonymous"></script>
+<link rel="stylesheet" href="feel.css">
 </head><body><div id="wrap">
 <h1>📺 No.023 ブラウン管・0.01秒フラッシュ</h1>
 <div id="hud"><div>レベル<span id="level">1</span></div><div>正解<span id="score">0</span></div><div>ミス<span id="lives">0/3</span></div><div>自己ベスト<span id="best">0</span></div></div>
@@ -86,6 +87,7 @@ h1{font-size:clamp(15px,4.6vw,17px);margin:4px 0;white-space:nowrap}
 <section class="game-guide" style="max-width:480px;margin:14px auto 4px;padding:12px 14px;background:rgba(255,251,232,.95);color:#333;border:3px ridge #c9a227;text-align:left;line-height:1.75;font-size:14px"><h2 style="font-size:17px;margin:0 0 6px">遊び方とコツ</h2><p style="margin:0">真っ暗なブラウン管に一瞬だけ数字が焼き付きます。残像で読み取って、テンキーで入力してください。正解するごとに桁数が増え、表示時間は短くなります。最終段階は約0.05秒表示で、読み切ればPERFECTです。ミス3回で終了。画面の真ん中をぼんやり見て、数字の形をそのまま覚えるのがコツです。</p></section>
 <div class="foot"><a href="https://digilog-jp.com/">🏠 デジログ トップ</a><a id="shareX" target="_blank" rel="noopener">𝕏でシェア</a><a id="shareLine" target="_blank" rel="noopener">LINE</a><button id="shareCopy" type="button">リンクをコピー</button></div>
 </div>
+<script src="feel.js"></script>
 <script>
 'use strict';
 const $=id=>document.getElementById(id);
@@ -101,11 +103,11 @@ const LEVELS=[
  {d:4,ms:300},{d:4,ms:150},{d:4,ms:90},{d:4,ms:60},
  {d:5,ms:200},{d:5,ms:120},{d:5,ms:80},{d:5,ms:50}];
 const MAX_MISS=3;
-let state='TITLE',level=0,score=0,misses=0,answer='',input='',timers=[],muted=false,audio=null;
+let state='TITLE',level=0,score=0,misses=0,answer='',input='',timers=[];
 const best=()=>parseInt(lsGet('no023_best','0'),10)||0;
 const perfectTotal=()=>parseInt(lsGet('no023_perfects','0'),10)||0;
-function beep(f,d=.1,delay=0,type='square'){if(muted)return;try{audio=audio||new(window.AudioContext||window.webkitAudioContext)();if(audio.state==='suspended')audio.resume();const o=audio.createOscillator(),g=audio.createGain(),t=audio.currentTime+delay;o.type=type;o.frequency.value=f;g.gain.setValueAtTime(.12,t);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g).connect(audio.destination);o.start(t);o.stop(t+d)}catch(e){}}
-$('mute').onclick=e=>{e.stopPropagation();muted=!muted;$('mute').textContent=muted?'🔇':'🔊'};
+function beep(f,d=.1,delay=0,type='square'){feel.tone(f,d,delay,type,.12)}
+const feel=gameFeel();
 function later(fn,ms){timers.push(setTimeout(fn,ms))}
 function clearTimers(){timers.forEach(clearTimeout);timers=[]}
 function drawHud(){
@@ -224,7 +226,9 @@ function rankOf(){
  return'まだまだこれから';
 }
 function finish(perfect){
- state='RESULT';clearTimers();setKeypadEnabled(false);
+ state='RESULT';
+ feel.result(perfect,'数字、あっという間だねえ！');
+ clearTimers();setKeypadEnabled(false);
  let isBest=false;
  if(score>best()){isBest=true;lsSet('no023_best',score)}
  if(perfect){
@@ -256,8 +260,7 @@ function showResult(headline,rank,isBest,detail){
  if(isBest){const nb=document.createElement('span');nb.className='rank newbest';nb.textContent='NEW BEST!';line.appendChild(nb)}
  const p=document.createElement('p');
  p.textContent=detail;
- const btn=document.createElement('button');btn.className='start';btn.type='button';btn.textContent='もう1回 ▶';
- btn.onclick=start;
+ const btn=feel.retry(p,start);
  o.append(d,line,p,btn);
  updateShare();
 }

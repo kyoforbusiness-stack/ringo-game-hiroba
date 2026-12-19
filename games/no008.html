@@ -11,7 +11,7 @@ gtag('config', 'G-D11VPDPCDN');
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <title>ギリギリ表面張力｜デジログ No.008</title>
-<meta name="description" content="長押しで注いで、コップのフチを超えて盛り上げる度胸ゲーム。溢れたら終わり、ビビっても終わり。何杯いける？">
+<meta name="description" content="長押しで注いで、コップのフチを超えて盛り上げる度胸ゲーム。溢れたら終わり、足りなくても終わり。何杯いける？">
 <meta property="og:title" content="ギリギリ表面張力｜デジログ">
 <meta property="og:description" content="限界ギリギリまで盛り上げるとPERFECT。表面張力の度胸ゲーム。">
 <meta property="og:type" content="website">
@@ -56,6 +56,7 @@ button{font:inherit;font-weight:900;cursor:pointer}
 #mute{position:absolute;top:6px;right:6px;z-index:21;background:#fff;border:2px outset #ccc;border-radius:8px;padding:4px 10px}
 .foot{margin:12px 0;font-size:14px}.foot a{color:#b7ccff;margin:0 8px}
 </style><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8757344984407172" crossorigin="anonymous"></script>
+<link rel="stylesheet" href="feel.css">
 </head><body><div id="wrap">
 <h1>🥤 No.008 ギリギリ表面張力</h1>
 <div id="hud"><div>今<span id="cupnum">1杯目</span></div><div>クリア<span id="clears">0杯</span></div><div>自己ベスト<span id="best">0杯</span></div></div>
@@ -76,6 +77,7 @@ button{font:inherit;font-weight:900;cursor:pointer}
 <section class="game-guide" style="max-width:480px;margin:14px auto 4px;padding:12px 14px;background:rgba(255,251,232,.95);color:#333;border:3px ridge #c9a227;text-align:left;line-height:1.75;font-size:14px"><h2 style="font-size:17px;margin:0 0 6px">遊び方とコツ</h2><p style="margin:0">長押しでコップに水を注ぎ、離して止めます。縁のラインを超えるとクリアですが、注ぎすぎたり慣性で溢れたりすると失敗です。限界に近いほど高評価で、ギリギリで止めるとPERFECTになります。離した後も水位が少し上がるので、目標の少し手前で離すのがコツです。</p></section>
 <div class="foot"><a href="../index.html">🏠 デジログ トップ</a><a id="shareX" target="_blank" rel="noopener">𝕏でシェア</a><a id="shareLine" target="_blank" rel="noopener">LINE</a><button id="shareCopy" type="button">リンクをコピー</button></div>
 </div>
+<script src="feel.js"></script>
 <script>
 'use strict';
 const $=id=>document.getElementById(id);
@@ -85,10 +87,10 @@ const lsSet=(k,v)=>{try{localStorage.setItem(k,String(v))}catch(e){}};
 // 離した後、慣性で+2〜3増えてから判定。限界1.5以内でPERFECT
 let state='TITLE',phase='ready'; // phase: ready / pour / judge / wait
 let clears=0,level=0,limit=112,clearLine=100,perfects=0,lastLevel=0;
-let raf=null,lastT=0,timers=[],muted=false,audio=null,activePointer=null,spaceDown=false;
+let raf=null,lastT=0,timers=[],activePointer=null,spaceDown=false;
 const best=()=>parseInt(lsGet('no008_best','0'),10)||0; // 既存キー引き継ぎ
-function beep(f,d=.12,delay=0,type='sine'){if(muted)return;try{audio=audio||new(window.AudioContext||window.webkitAudioContext)();if(audio.state==='suspended')audio.resume();const o=audio.createOscillator(),g=audio.createGain(),t=audio.currentTime+delay;o.type=type;o.frequency.value=f;g.gain.setValueAtTime(.12,t);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g).connect(audio.destination);o.start(t);o.stop(t+d)}catch(e){}}
-$('mute').onclick=e=>{e.stopPropagation();muted=!muted;$('mute').textContent=muted?'🔇':'🔊'};
+function beep(f,d=.12,delay=0,type='sine'){feel.tone(f,d,delay,type,.12)}
+const feel=gameFeel();
 function later(fn,ms){timers.push(setTimeout(fn,ms))}
 function clearTimers(){timers.forEach(clearTimeout);timers=[]}
 function draw(){
@@ -120,7 +122,7 @@ function showTitle(){
  const h=document.createElement('h2');h.textContent='ギリギリ表面張力';
  const p=document.createElement('p');
  p.append('長押しで注いで、フチを超えて盛り上げろ。',document.createElement('br'),
-  '溢れたら終わり。ビビって足りなくても終わり。',document.createElement('br'),
+  '溢れたら終わり。足りなくても終わり。',document.createElement('br'),
   '離した後も少し増える。限界ギリギリでPERFECT！');
  const pb=document.createElement('p');pb.textContent=best()?'自己ベスト：'+best()+'杯':'まだ記録なし。';
  const btn=document.createElement('button');btn.className='start';btn.type='button';btn.textContent='▶ 注ぐ';
@@ -170,7 +172,7 @@ function pourEnd(){
   level+=2+Math.random(); // 慣性
   draw();
   if(level>limit){finish('溢れた！慣性で限界を超えた');return}
-  if(level<clearLine){finish('まだ入る！ビビり失敗（'+level.toFixed(1)+' / クリア'+clearLine.toFixed(1)+'）');return}
+  if(level<clearLine){finish('まだ入る！あとひと注ぎ（'+level.toFixed(1)+' / クリア'+clearLine.toFixed(1)+'）');return}
   const perfect=limit-level<=1.5;
   clears++;lastLevel=level;
   if(perfect){
@@ -186,7 +188,9 @@ function pourEnd(){
  },350);
 }
 function finish(why){
- state='RESULT';phase='ready';lastLevel=level;
+ state='RESULT';
+ feel.result(clears>0,'おっと、コップの勝ちだ！');
+ phase='ready';lastLevel=level;
  if(raf)cancelAnimationFrame(raf);raf=null;
  $('stream').style.height='0';$('bottle').classList.remove('pouring');
  const isBest=clears>best();
@@ -202,7 +206,7 @@ function showResult(isBest,why){
  const d=document.createElement('div');d.className='dist';d.textContent=clears+'杯クリア！';
  const line=document.createElement('div');
  const rk=document.createElement('span');rk.className='rank';
- rk.textContent=clears>=12?'物理法則の支配者':clears>=7?'表面張力マスター':clears>=3?'街の注ぎ師':'ビビり見習い';
+ rk.textContent=clears>=12?'物理法則の支配者':clears>=7?'表面張力マスター':clears>=3?'街の注ぎ師':'注ぎ見習い';
  line.appendChild(rk);
  if(isBest){const nb=document.createElement('span');nb.className='rank newbest';nb.textContent='NEW BEST!';line.appendChild(nb)}
  const p=document.createElement('p');
@@ -210,8 +214,7 @@ function showResult(isBest,why){
  if(perfects)parts.push('PERFECT '+perfects+'回');
  parts.push('自己ベスト：'+best()+'杯');
  p.textContent=parts.join('／');
- const btn=document.createElement('button');btn.className='start';btn.type='button';btn.textContent='もう1回 ▶';
- btn.onclick=start;
+ const btn=feel.retry(p,start);
  o.append(d,line,p,btn);
  updateShare();
 }
@@ -246,7 +249,7 @@ document.addEventListener('keyup',e=>{
 const SITE_URL='https://digilog-jp.com/games/no008.html';
 function shareText(){
  const b=best();
- return b?'『ギリギリ表面張力』自己ベスト'+b+'杯！フチを超えて盛り上げる度胸ゲーム #デジログ':'『ギリギリ表面張力』溢れたら終わり、ビビっても終わり #デジログ';
+ return b?'『ギリギリ表面張力』自己ベスト'+b+'杯！フチを超えて盛り上げる度胸ゲーム #デジログ':'『ギリギリ表面張力』溢れたら終わり、足りなくても終わり #デジログ';
 }
 function updateShare(){
  $('shareX').href='https://twitter.com/intent/tweet?text='+encodeURIComponent(shareText())+'&url='+encodeURIComponent(SITE_URL);

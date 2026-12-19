@@ -65,6 +65,7 @@ button{font:inherit;font-weight:900;cursor:pointer}
 #mute{position:absolute;top:6px;right:6px;z-index:21;background:#fff;border:2px outset #ccc;border-radius:8px;padding:4px 10px}
 .foot{margin:12px 0;font-size:14px}.foot a{color:#b7ccff;margin:0 8px}
 </style><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8757344984407172" crossorigin="anonymous"></script>
+<link rel="stylesheet" href="feel.css">
 </head><body><div id="wrap">
 <h1>👊 No.002 殴る前に止めろ！</h1>
 <div id="hud"><div>相手<span id="oppName">-</span></div><div>前回<span id="last">-</span></div><div>ベスト<span id="best">-</span></div></div>
@@ -88,6 +89,7 @@ button{font:inherit;font-weight:900;cursor:pointer}
 <section class="game-guide" style="max-width:480px;margin:14px auto 4px;padding:12px 14px;background:rgba(255,251,232,.95);color:#333;border:3px ridge #c9a227;text-align:left;line-height:1.75;font-size:14px"><h2 style="font-size:17px;margin:0 0 6px">遊び方とコツ</h2><p style="margin:0">スタート後、タップで拳を飛ばし、もう一度タップして相手の顔の手前で止めます。顔に当たれば失敗で、止めた距離が近いほど高評価、1mm以内ならPERFECTです。相手ごとに進む速さが違うので、最初の動きで速度を見切ってから止めましょう。</p></section>
 <div class="foot"><a href="../index.html">🏠 デジログ トップ</a><a id="shareX" target="_blank" rel="noopener">𝕏でシェア</a><a id="shareLine" target="_blank" rel="noopener">LINE</a><button id="shareCopy" type="button">リンクをコピー</button></div>
 </div>
+<script src="feel.js"></script>
 <script>
 'use strict';
 const $=id=>document.getElementById(id);
@@ -102,11 +104,11 @@ const OPP=[
 const stage=$('stage'),arm=$('arm'),fist=$('fist'),img=$('oppimg');
 let state='TITLE',progress=0,velocity=0,accel=1.6,lastT=0,raf=null,oppIdx=-1,opp=OPP[0];
 let best=parseFloat(lsGet('no002_best_mm',''));if(!isFinite(best))best=null;
-let lastMm=null,muted=false,audio=null;
+let lastMm=null;
 const fmt=mm=>(mm<10?mm.toFixed(2):mm.toFixed(1))+' mm';
-const titleOf=mm=>mm<=0.5?'神の寸止め':mm<=2?'空気の壁を操る者':mm<=5?'伝説の寸止め師':mm<=15?'寸止めの達人':mm<=40?'鉄壁のブレーキ':mm<=100?'ビビり寸止め':mm<=250?'安全第一':'殴る気ゼロ';
-function beep(f,d=.08,type='square',v=.05){if(muted)return;try{audio=audio||new(window.AudioContext||window.webkitAudioContext)();if(audio.state==='suspended')audio.resume();const o=audio.createOscillator(),g=audio.createGain();o.type=type;o.frequency.value=f;g.gain.value=v;o.connect(g).connect(audio.destination);o.start();g.gain.exponentialRampToValueAtTime(.0001,audio.currentTime+d);o.stop(audio.currentTime+d)}catch(e){}}
-$('mute').onclick=e=>{e.stopPropagation();muted=!muted;$('mute').textContent=muted?'🔇':'🔊'};
+const titleOf=mm=>mm<=0.5?'神の寸止め':mm<=2?'空気の壁を操る者':mm<=5?'伝説の寸止め師':mm<=15?'寸止めの達人':mm<=40?'鉄壁のブレーキ':mm<=100?'ゆとり寸止め':mm<=250?'安全第一':'殴る気ゼロ';
+function beep(f,d=.08,type='square',v=.05){feel.tone(f,d,0,type,v)}
+const feel=gameFeel();
 function hud(){$('oppName').textContent=opp[0];$('last').textContent=lastMm===null?'-':fmt(lastMm);$('best').textContent=best===null?'-':fmt(best)}
 function pick(){
  let i;do{i=Math.floor(Math.random()*OPP.length)}while(i===oppIdx);
@@ -171,14 +173,15 @@ function loop(now){
 function resultOverlay(build){
  const o=$('overlay');o.textContent='';o.style.display='flex';
  build(o);
- const btn=document.createElement('button');btn.className='start';btn.type='button';btn.textContent='次の相手へ ▶';
- btn.onclick=()=>showTitle(true);
+ const btn=feel.retry(o.querySelector('p'),()=>{lastMm=null;reset(true);start()});
  o.appendChild(btn);
  updateShare();
 }
 function stop(){
  if(state!=='PLAYING')return;
  if(raf)cancelAnimationFrame(raf);raf=null;state='RESULT';
+ feel.result(true);
+
  stage.classList.remove('moving');
  const r=render(progress),mm=Math.max(0.01,(1-progress)*MAXMM);lastMm=mm;
  const isBest=best===null||mm<best;
@@ -186,7 +189,7 @@ function stop(){
  const meas=$('measure');meas.style.left=r.front+'px';meas.style.width=Math.max(2,r.impact-r.front)+'px';meas.classList.add('show');
  $('pface').textContent=mm<=15?'😎':'🙂';sfx(mm<=15?'ピタッ!!':'ピタッ！');
  beep(mm<=5?1320:760,.14,'square',.06);
- if(mm<=5)setTimeout(()=>beep(1760,.2,'square',.06),130);
+
  hud();
  resultOverlay(o=>{
   if(mm<=1){const pf=document.createElement('div');pf.className='perfect';pf.textContent='✨ PERFECT！ ✨';o.appendChild(pf)}
@@ -200,6 +203,8 @@ function stop(){
 }
 function hit(){
  if(raf)cancelAnimationFrame(raf);raf=null;state='RESULT';
+ feel.result(false,'おっと、拳がひと足先だ！');
+
  stage.classList.remove('moving');stage.classList.add('hit','shake');
  $('pface').textContent='😱';sfx('ドゴォッ!!');beep(110,.3,'sawtooth',.08);
  hud();
@@ -207,7 +212,7 @@ function hit(){
   const d=document.createElement('div');d.className='dist fail';d.textContent='殴ってしまった！';
   const line=document.createElement('div');
   const rk=document.createElement('span');rk.className='rank';rk.textContent='失敗（'+opp[0]+'にヒット）';line.appendChild(rk);
-  const p=document.createElement('p');p.textContent='止めるのが遅すぎた…。'+(best===null?'まだ記録なし。':'自己ベスト：'+fmt(best));
+  const p=document.createElement('p');p.textContent='次はちょい早めに！'+(best===null?'まだ記録なし。':'自己ベスト：'+fmt(best));
   o.append(d,line,p);
  });
 }
