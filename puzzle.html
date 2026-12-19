@@ -12,443 +12,68 @@ gtag('config', 'G-D11VPDPCDN');
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>パズルゲーム100問｜デジログ</title>
-<meta name="description" content="初級〜超級の各25問、全100問・21種類の頭脳パズル。ヒント・解説・進捗保存付き。">
+<meta name="description" content="盤面をタップして遊ぶ定番パズル10種類×各10問、全100問。ナンバープレイス、ロジックアート、ライトアップ、ラインアートなど。進捗保存付き、登録不要・無料。">
 <style>
-  :root {
-    --bg: #0f172a;
-    --panel: #1e293b;
-    --panel-2: #0b1220;
-    --border: #334155;
-    --text: #f8fafc;
-    --muted: #94a3b8;
-    --accent: #38bdf8;
-    --ok: #10b981;
-    --ng: #f43f5e;
-    --warn: #f59e0b;
-  }
-
-  * { box-sizing: border-box; }
-
-  html, body {
-    margin: 0;
-    padding: 0;
-    background: var(--bg);
-    color: var(--text);
-    font-family: system-ui, -apple-system, "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
-    -webkit-tap-highlight-color: transparent;
-  }
-
-  .app {
-    max-width: 520px;
-    margin: 0 auto;
-    padding: 10px 10px 24px;
-  }
-
-  /* ヘッダー */
-  .topbar {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 8px;
-    margin-bottom: 10px;
-  }
-
-  .btn-nav {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    min-width: 44px;
-    min-height: 44px;
-    padding: 0 12px;
-    border-radius: 10px;
-    border: 1px solid var(--border);
-    background: var(--panel);
-    color: var(--text);
-    text-decoration: none;
-    font-size: 13px;
-    font-weight: 700;
-    cursor: pointer;
-    touch-action: manipulation;
-  }
-
-  .app-title {
-    margin: 0;
-    font-size: 16px;
-    font-weight: 800;
-    text-align: center;
-    flex: 1;
-  }
-
-  /* 進捗バー */
-  .progress-card {
-    background: var(--panel);
-    border: 1px solid var(--border);
-    border-radius: 10px;
-    padding: 10px 12px;
-    margin-bottom: 10px;
-  }
-
-  .progress-head {
-    display: flex;
-    justify-content: space-between;
-    font-size: 12px;
-    font-weight: 700;
-    margin-bottom: 6px;
-  }
-
-  .progress-track {
-    height: 8px;
-    border-radius: 999px;
-    background: var(--panel-2);
-    overflow: hidden;
-  }
-
-  .progress-fill {
-    height: 100%;
-    width: 0%;
-    background: var(--ok);
-    transition: width 0.25s ease;
-  }
-
-  /* 難易度フィルタ */
-  .filter-bar {
-    display: grid;
-    grid-template-columns: repeat(5, 1fr);
-    gap: 4px;
-    margin-bottom: 8px;
-  }
-
-  .filter-btn {
-    min-height: 44px;
-    padding: 4px 2px;
-    border-radius: 8px;
-    border: 1px solid var(--border);
-    background: var(--panel);
-    color: var(--muted);
-    font-size: 12px;
-    font-weight: 700;
-    cursor: pointer;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 2px;
-    touch-action: manipulation;
-  }
-
-  .filter-btn.is-active {
-    background: var(--accent);
-    border-color: var(--accent);
-    color: #0f172a;
-  }
-
-  .filter-sub {
-    font-size: 10px;
-    opacity: 0.85;
-  }
-
-  .sub-controls {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 8px;
-    margin-bottom: 10px;
-  }
-
-  .toggle-label {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    min-height: 44px;
-    font-size: 12px;
-    color: var(--muted);
-    cursor: pointer;
-  }
-
-  .toggle-label input {
-    width: 18px;
-    height: 18px;
-  }
-
-  /* 問題一覧 */
-  .puzzle-list {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 8px;
-  }
-
-  .puzzle-item {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    width: 100%;
-    min-height: 54px;
-    padding: 10px 12px;
-    border-radius: 10px;
-    border: 1px solid var(--border);
-    background: var(--panel);
-    color: var(--text);
-    text-align: left;
-    cursor: pointer;
-    touch-action: manipulation;
-  }
-
-  .puzzle-item.is-cleared {
-    border-color: rgba(16, 185, 129, 0.55);
-  }
-
-  .item-num {
-    min-width: 40px;
-    font-size: 12px;
-    font-weight: 800;
-    color: var(--accent);
-    font-variant-numeric: tabular-nums;
-  }
-
-  .item-body {
-    flex: 1;
-    min-width: 0;
-  }
-
-  .item-title {
-    display: block;
-    font-size: 14px;
-    font-weight: 700;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-  }
-
-  .item-meta {
-    display: block;
-    font-size: 11px;
-    color: var(--muted);
-    margin-top: 2px;
-  }
-
-  .item-status {
-    font-size: 12px;
-    font-weight: 800;
-    padding: 3px 8px;
-    border-radius: 999px;
-    background: var(--panel-2);
-    color: var(--muted);
-  }
-
-  .puzzle-item.is-cleared .item-status {
-    background: rgba(16, 185, 129, 0.2);
-    color: var(--ok);
-  }
-
-  /* 問題プレイビュー */
-  .play-view {
-    display: none;
-  }
-
-  .play-view.is-active,
-  .list-view.is-active {
-    display: block;
-  }
-
-  .list-view {
-    display: none;
-  }
-
-  .play-nav {
-    display: flex;
-    justify-content: space-between;
-    gap: 6px;
-    margin-bottom: 10px;
-  }
-
-  .question-card {
-    background: var(--panel);
-    border: 1px solid var(--border);
-    border-radius: 12px;
-    padding: 14px;
-    margin-bottom: 10px;
-  }
-
-  .q-badges {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 6px;
-    margin-bottom: 8px;
-  }
-
-  .badge {
-    font-size: 11px;
-    font-weight: 700;
-    padding: 3px 8px;
-    border-radius: 999px;
-    background: var(--panel-2);
-    color: var(--accent);
-    border: 1px solid var(--border);
-  }
-
-  .q-title {
-    margin: 0 0 8px;
-    font-size: 17px;
-    line-height: 1.35;
-  }
-
-  .q-text {
-    margin: 0;
-    font-size: 14px;
-    line-height: 1.7;
-    white-space: pre-wrap;
-    color: #e2e8f0;
-  }
-
-  /* 盤面グリッド描画 */
-  .board-container {
-    margin-top: 12px;
-    padding: 10px;
-    border-radius: 10px;
-    background: var(--panel-2);
-    border: 1px solid var(--border);
-    overflow-x: auto;
-    display: none;
-  }
-
-  .board-container.is-visible {
-    display: block;
-  }
-
-  .board-grid {
-    display: grid;
-    gap: 4px;
-    margin: 0 auto;
-    width: fit-content;
-    max-width: 100%;
-  }
-
-  .board-cell {
-    min-width: 32px;
-    min-height: 32px;
-    padding: 4px 6px;
-    border-radius: 6px;
-    background: var(--panel);
-    border: 1px solid #475569;
-    display: grid;
-    place-items: center;
-    font-size: 14px;
-    font-weight: 700;
-    color: var(--text);
-    text-align: center;
-  }
-
-  .board-cell--blank {
-    background: rgba(56, 189, 248, 0.16);
-    border-color: var(--accent);
-    color: var(--accent);
-  }
-
-  .board-cell--empty {
-    background: transparent;
-    border-color: transparent;
-  }
-
-  /* 解答フォーム */
-  .answer-form {
-    display: flex;
-    gap: 6px;
-    margin-bottom: 8px;
-  }
-
-  .answer-input {
-    flex: 1;
-    min-width: 0;
-    min-height: 46px;
-    padding: 0 12px;
-    border-radius: 10px;
-    border: 1px solid #475569;
-    background: var(--panel-2);
-    color: var(--text);
-    font-size: 16px;
-  }
-
-  .answer-input:focus {
-    outline: 2px solid var(--accent);
-    border-color: var(--accent);
-  }
-
-  .btn-submit {
-    min-width: 84px;
-    min-height: 46px;
-    padding: 0 14px;
-    border-radius: 10px;
-    border: none;
-    background: var(--accent);
-    color: #0f172a;
-    font-size: 14px;
-    font-weight: 800;
-    cursor: pointer;
-    touch-action: manipulation;
-  }
-
-  .feedback {
-    min-height: 24px;
-    margin: 0 0 10px;
-    font-size: 14px;
-    font-weight: 700;
-  }
-
-  .feedback.is-ok { color: var(--ok); }
-  .feedback.is-ng { color: var(--ng); }
-
-  /* ヒント・答えエリア */
-  .assist-actions {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 8px;
-    margin-bottom: 10px;
-  }
-
-  .btn-assist {
-    min-height: 44px;
-    border-radius: 10px;
-    border: 1px solid var(--border);
-    background: var(--panel);
-    color: var(--text);
-    font-size: 13px;
-    font-weight: 700;
-    cursor: pointer;
-    touch-action: manipulation;
-  }
-
-  .assist-box {
-    display: none;
-    background: var(--panel);
-    border: 1px solid var(--border);
-    border-radius: 10px;
-    padding: 12px;
-    margin-bottom: 10px;
-    font-size: 13px;
-    line-height: 1.65;
-  }
-
-  .assist-box.is-open {
-    display: block;
-  }
-
-  .assist-box h3 {
-    margin: 0 0 6px;
-    font-size: 13px;
-    color: var(--warn);
-  }
-
-  .assist-box p {
-    margin: 0;
-    white-space: pre-wrap;
-  }
-
-  .empty-state {
-    text-align: center;
-    padding: 28px 12px;
-    color: var(--muted);
-    font-size: 13px;
-  }
+:root{--bg:#0f172a;--panel:#1e293b;--panel2:#0b1220;--border:#334155;--text:#f8fafc;--muted:#94a3b8;--accent:#38bdf8;--ok:#10b981;--ng:#f43f5e;--warn:#f59e0b;--gold:#c9a227}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Hiragino Kaku Gothic ProN","Yu Gothic",sans-serif;-webkit-tap-highlight-color:transparent}
+.app{max-width:560px;margin:0 auto;padding:8px 8px 88px}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
+.btn-nav{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;padding:0 12px;border-radius:10px;border:1px solid var(--border);background:var(--panel);color:var(--text);text-decoration:none;font-size:13px;font-weight:700;cursor:pointer;touch-action:manipulation}
+.app-title{margin:0;font-size:16px;font-weight:800;text-align:center;flex:1}
+.progress-card{background:var(--panel);border:1px solid var(--border);border-radius:10px;padding:8px 12px;margin-bottom:10px}
+.progress-head{display:flex;justify-content:space-between;font-size:12px;font-weight:700;margin-bottom:6px}
+.progress-track{height:8px;border-radius:999px;background:var(--panel2);overflow:hidden}
+.progress-fill{height:100%;width:0%;background:var(--ok);transition:width .25s}
+.lead{font-size:13px;color:var(--muted);line-height:1.6;margin:0 2px 10px}
+.type-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.type-card{text-align:left;background:linear-gradient(135deg,#1e293b,#131c30);border:1px solid var(--border);border-radius:12px;color:var(--text);padding:12px;cursor:pointer;min-height:92px;touch-action:manipulation}
+.type-card:active{border-color:var(--accent)}
+.type-icon{font-size:22px;line-height:1}
+.type-name{font-weight:800;font-size:15px;margin:6px 0 2px}
+.type-desc{font-size:11px;color:var(--muted);line-height:1.45}
+.type-clear{font-size:11px;font-weight:700;color:var(--ok);margin-top:6px}
+.view{display:none}.view.is-active{display:block}
+.list-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+.q-card{background:var(--panel);border:1px solid var(--border);border-radius:12px;color:var(--text);padding:12px;text-align:left;cursor:pointer;min-height:72px;touch-action:manipulation}
+.q-card .no{font-size:11px;color:var(--muted);font-weight:700}
+.q-card .t{font-weight:800;font-size:14px;margin:3px 0}
+.q-card .lv{font-size:11px;color:var(--warn);letter-spacing:1px}
+.q-card .done{color:var(--ok);font-weight:800;font-size:12px}
+.play-head{display:flex;align-items:center;gap:8px;margin-bottom:6px}
+.play-title{flex:1;min-width:0}
+.play-title h2{margin:0;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.play-title .sub{font-size:11px;color:var(--muted)}
+.toolbar{display:flex;gap:6px;margin-bottom:6px}
+.tool-btn{flex:1;min-height:44px;border-radius:10px;border:1px solid var(--border);background:var(--panel);color:var(--text);font-weight:700;font-size:13px;cursor:pointer;touch-action:manipulation}
+.tool-btn:disabled{opacity:.4}
+.mode-bar{display:flex;gap:6px;margin:6px 0;min-height:44px}
+.mode-btn{flex:1;min-height:44px;border-radius:10px;border:1px solid var(--border);background:var(--panel2);color:var(--muted);font-weight:800;font-size:14px;cursor:pointer;touch-action:manipulation}
+.mode-btn.is-active{background:var(--accent);border-color:var(--accent);color:#0f172a}
+.board-wrap{position:relative;width:min(94vw,430px,calc(100dvh - 348px));min-width:250px;margin:0 auto}
+@media(max-height:700px){.board-wrap{width:min(94vw,430px,calc(100dvh - 330px))}}
+.board{display:grid;width:100%;background:#0b1220;border:2px solid #475569;border-radius:8px;overflow:hidden;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+.cell{position:relative;display:flex;align-items:center;justify-content:center;border-right:1px solid #263449;border-bottom:1px solid #263449;background:#f8fafc;color:#0f172a;font-weight:800;padding:0;cursor:pointer;min-width:0;min-height:0;font-family:inherit}
+.cell:last-child{border-right:none}
+.cell.given{background:#e2e8f0;color:#0f172a}
+.cell.sel{outline:3px solid var(--accent);outline-offset:-3px;z-index:2}
+.cell.conflict{background:#fecdd3!important;color:#881337}
+.cell .mark{color:#94a3b8;font-weight:700}
+.status{min-height:22px;text-align:center;font-size:13px;font-weight:700;color:var(--muted);margin:4px 0 0}
+.status.ng{color:var(--ng)}.status.ok{color:var(--ok)}
+.rule{font-size:12px;color:var(--muted);line-height:1.55;margin:6px 2px 0;text-align:center}
+.clear-overlay{position:absolute;inset:0;background:rgba(15,23,42,.9);display:none;flex-direction:column;align-items:center;justify-content:center;gap:12px;border-radius:8px;z-index:10;text-align:center;padding:16px}
+.clear-overlay.is-open{display:flex}
+.clear-overlay .big{font-size:28px;font-weight:900;color:#facc15}
+.clear-actions{display:flex;gap:8px}
+.btn-primary,.btn-secondary{min-width:104px;min-height:48px;border-radius:10px;font-size:14px;font-weight:800;cursor:pointer;touch-action:manipulation}
+.btn-primary{border:none;background:var(--accent);color:#0f172a}
+.btn-secondary{border:1px solid var(--border);background:var(--panel);color:var(--text)}
+.guide{background:var(--panel);border:1px solid var(--border);border-radius:10px;padding:12px;font-size:13px;line-height:1.7;color:#cbd5e1;margin-top:14px}
+.guide h2{font-size:15px;margin:0 0 6px;color:var(--text)}
+.guide p{margin:0 0 8px}.guide p:last-child{margin-bottom:0}
+svg.board-svg{width:100%;height:auto;display:block;background:#f8fafc;border:2px solid #475569;border-radius:8px;touch-action:manipulation;user-select:none}
+.clue-cell{display:flex;align-items:center;justify-content:center;background:#1e293b;color:#e2e8f0;font-weight:700;border-right:1px solid #263449;border-bottom:1px solid #263449;overflow:hidden;white-space:pre-line;text-align:center;line-height:1.05}
 </style>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8757344984407172" crossorigin="anonymous"></script>
 </head>
@@ -459,415 +84,825 @@ gtag('config', 'G-D11VPDPCDN');
     <h1 class="app-title">デジログ・パズル100</h1>
     <button type="button" class="btn-nav" id="btn-reset-progress">記録消去</button>
   </header>
-
   <section class="progress-card" aria-label="全体の進捗">
-    <div class="progress-head">
-      <span>クリア進捗</span>
-      <span id="progress-text">0 / 0 問</span>
-    </div>
-    <div class="progress-track">
-      <div class="progress-fill" id="progress-fill"></div>
-    </div>
+    <div class="progress-head"><span>クリア進捗</span><span id="progress-text">0 / 100 問</span></div>
+    <div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div>
   </section>
 
-  <!-- 一覧ビュー -->
-  <section id="list-view" class="list-view is-active">
-    <nav class="filter-bar" id="filter-bar" aria-label="難易度フィルタ"></nav>
-    <div class="sub-controls">
-      <label class="toggle-label">
-        <input type="checkbox" id="chk-unsolved"> 未クリアのみ表示
-      </label>
-      <span id="list-count" style="font-size:12px; color:var(--muted);"></span>
-    </div>
-    <div class="puzzle-list" id="puzzle-list"></div>
+  <section id="home-view" class="view is-active">
+    <p class="lead">盤面をタップして遊ぶ定番パズル10種類、各10問。種類を選んでください。クリア記録はこの端末に保存されます。</p>
+    <div class="type-grid" id="type-grid"></div>
   </section>
 
-  <!-- 問題プレイビュー -->
-  <section id="play-view" class="play-view" aria-live="polite">
-    <div class="play-nav">
+  <section id="list-view" class="view">
+    <div class="play-head">
+      <button type="button" class="btn-nav" id="btn-back-home">← 種類一覧</button>
+      <div class="play-title"><h2 id="list-title"></h2><div class="sub" id="list-sub"></div></div>
+    </div>
+    <p class="lead" id="list-rule"></p>
+    <div class="list-grid" id="list-grid"></div>
+  </section>
+
+  <section id="play-view" class="view">
+    <div class="play-head">
       <button type="button" class="btn-nav" id="btn-back-list">← 問題一覧</button>
-      <div style="display:flex; gap:6px;">
-        <button type="button" class="btn-nav" id="btn-prev">前へ</button>
-        <button type="button" class="btn-nav" id="btn-next">次へ</button>
+      <div class="play-title"><h2 id="play-title"></h2><div class="sub" id="play-sub"></div></div>
+      <button type="button" class="btn-nav" id="btn-next-q">次へ →</button>
+    </div>
+    <div class="toolbar">
+      <button type="button" class="tool-btn" id="btn-undo">↩ もどす</button>
+      <button type="button" class="tool-btn" id="btn-reset">リセット</button>
+      <button type="button" class="tool-btn" id="btn-hint">💡 ヒント</button>
+    </div>
+    <div class="board-wrap" id="board-wrap">
+      <div id="board-holder"></div>
+      <div class="clear-overlay" id="clear-overlay">
+        <div class="big">🎉 クリア！</div>
+        <div id="clear-detail" style="font-size:13px"></div>
+        <div class="clear-actions">
+          <button type="button" class="btn-secondary" id="btn-clear-list">問題一覧</button>
+          <button type="button" class="btn-primary" id="btn-clear-next">次の問題へ</button>
+        </div>
       </div>
     </div>
-
-    <article class="question-card">
-      <div class="q-badges">
-        <span class="badge" id="q-id">No.001</span>
-        <span class="badge" id="q-diff">初級</span>
-        <span class="badge" id="q-type">種類</span>
-      </div>
-      <h2 class="q-title" id="q-title">タイトル</h2>
-      <p class="q-text" id="q-text"></p>
-      <div class="board-container" id="board-container">
-        <div class="board-grid" id="board-grid"></div>
-      </div>
-    </article>
-
-    <form class="answer-form" id="answer-form" autocomplete="off">
-      <input type="text" class="answer-input" id="answer-input" placeholder="答えを入力..." aria-label="答えを入力">
-      <button type="submit" class="btn-submit">判定</button>
-    </form>
-    <p class="feedback" id="feedback"></p>
-
-    <div class="assist-actions">
-      <button type="button" class="btn-assist" id="btn-hint">ヒントを見る</button>
-      <button type="button" class="btn-assist" id="btn-reveal">答え・解説を見る</button>
-    </div>
-
-    <div class="assist-box" id="hint-box">
-      <h3>ヒント</h3>
-      <p id="hint-text"></p>
-    </div>
-
-    <div class="assist-box" id="answer-box">
-      <h3>正解・解説</h3>
-      <p id="answer-text"></p>
-    </div>
+    <div class="mode-bar" id="mode-bar"></div>
+    <p class="status" id="status"></p>
+    <p class="rule" id="play-rule"></p>
   </section>
-<section style="background:#1e293b;border:1px solid #334155;border-radius:10px;padding:12px;font-size:13px;line-height:1.7;color:#cbd5e1;margin-top:12px"><h2 style="font-size:15px;margin:0 0 6px;color:#f8fafc">パズルゲームの遊び方</h2><p style="margin:0">初級・中級・上級・超級の各25問、全100問・21種類の頭脳パズルです。迷路・数独・数列・論理・言葉・暗号・魔方陣・ノノグラムなどを収録し、全問「解けること」を検証済みです。答えを入力して判定ボタンを押すと正誤が分かり、表記ゆれ（全角・半角、カタカナ・ひらがな、単位の有無など）は吸収します。詰まったらヒント、それでも分からなければ答え・解説を見られます。クリア進捗はこの端末のブラウザ内にだけ保存されます。</p></section>
+
+  <section class="guide">
+    <h2>パズルゲームの遊び方</h2>
+    <p>デジログのパズルゲームは、盤面をタップして解く定番パズル10種類×各10問、全100問です。ナンバープレイスは数字を入れて各行・列・ブロックに同じ数字が重ならないようにし、ロジックアートは数字のヒントからマスを塗って絵を浮かび上がらせます。ライトアップは電球を置いて全マスを照らし、ラインアートは同じ数字同士を線でつないで盤面を埋めます。</p>
+    <p>ほかにも、四角形に切り分けるタイルアート、島に橋をかけるリンクブリッジ、パイプを回してつなぐパイプライン、押すと周囲が反転するライツアウト、輪を描くフェンスブロック、地雷を避けて開くマインアートがあります。各種類とも第1問は入門サイズから始まり、進むほど盤面が大きく難しくなります。</p>
+    <p>操作はタップだけです。間違えても「もどす」でいつでも戻せますし、詰まったら「ヒント」で正解の1手を進められます。クリア判定はルールを満たした瞬間に自動で行われ、進捗はこの端末のブラウザ内にだけ保存されます。登録不要・無料で、スマホでもPCでも遊べます。</p>
+  </section>
 </main>
-
-<!-- ▼ 100問のJSON配列をここにそのまま埋め込み（サンプル4問入り） ▼ -->
-<script id="puzzle-data" type="application/json">
-[{"id": 1, "difficulty": "初級", "type": "迷路", "title": "9×9迷路", "question": "SからGまで、壁（黒）を通らずに進んでください。最短で何歩ですか？（上下左右に1マス＝1歩）", "board": ["#########", "#S#.....#", "#.#.###.#", "#...#.#.#", "#####.#.#", "#.....#.#", "#.#.###.#", "#.#....G#", "#########"], "answer": "最短16歩", "explanation": "BFS（幅優先探索）で全経路を検証済み。最短距離は16歩です。"}, {"id": 2, "difficulty": "初級", "type": "数独", "title": "4×4数独", "question": "各行・各列・各ブロックに1〜4が1回ずつ入るように、空欄（.）を埋めてください。", "board": ["34..", "1..3", ".3.4", "4132"], "answer": "3421 / 1243 / 2314 / 4132", "explanation": "解が1通りだけであることをソルバーで検証済みです。"}, {"id": 3, "difficulty": "初級", "type": "数列", "title": "次の数", "question": "数列 2, 5, 8, 11, 14, 17, □ の□に入る数を答えてください。等差数列です。", "board": null, "answer": "20", "explanation": "等差数列で、毎回3ずつ増えます。"}, {"id": 4, "difficulty": "初級", "type": "計算パズル", "title": "目標数を作る", "question": "数 4, 6, 9 をすべて1回ずつ使い、四則演算と括弧で 60 を作ってください。", "board": null, "answer": "((9+6)×4) = 60", "explanation": "式を実際に計算して目標数になることを検証済みです。"}, {"id": 5, "difficulty": "初級", "type": "論理パズル", "title": "並び順", "question": "一列に並んでいます。ベンはアオイより前にいます。 ダイはベンより前にいます。 アオイはチカより前にいます。 先頭から順に答えてください。", "board": null, "answer": "ダイ → ベン → アオイ → チカ", "explanation": "手がかりを連鎖させると順序が1通りに決まります。"}, {"id": 6, "difficulty": "初級", "type": "言葉パズル", "title": "アナグラム", "question": "文字 A C T を並べ替えて英単語を作ってください。ヒント：ねこ", "board": null, "answer": "CAT", "explanation": "文字の集合が答えの単語と一致することを検証済みです。"}, {"id": 7, "difficulty": "初級", "type": "図形を数える", "title": "マス目の図形", "question": "2×2のマス目の中にある正方形は全部で何個ですか？（大きさの違うものも数えます）", "board": ["+---+---+", "|   |   |", "+---+---+", "|   |   |", "+---+---+"], "answer": "5", "explanation": "大きさ1×1から2×2までの正方形を数え、1+4 です。"}, {"id": 8, "difficulty": "初級", "type": "暗号", "title": "シーザー暗号", "question": "暗号文「KHOOR」は、アルファベットを一定数ずらしたシーザー暗号です。元の英文を答えてください。（ずらす数は伏せます）", "board": null, "answer": "HELLO（3文字ずらし）", "explanation": "各文字を3文字戻すと元の文になります。"}, {"id": 9, "difficulty": "初級", "type": "天秤・重さ", "title": "重いコイン", "question": "見た目が同じコイン3枚の中に、1枚だけ重いものがあります。天秤を最少何回使えば、必ず見つけられますか？", "board": null, "answer": "1回", "explanation": "天秤1回で3グループに分けられるので、1回で3^1=3枚まで判別できます。"}, {"id": 10, "difficulty": "初級", "type": "魔方陣", "title": "魔方陣を完成させる", "question": "数 1, 2, 3, 4, 5, 6, 7, 8, 9 を1回ずつ使い、縦・横・斜めの和がすべて同じになるよう空欄を埋めてください。", "board": [".  9  4", "7  5  3", "6  1  8"], "answer": "2 9 4 / 7 5 3 / 6 1 8", "explanation": "すべての列の和は15です。解が1通りであることを全探索で検証済みです。"}, {"id": 11, "difficulty": "初級", "type": "数の性質", "title": "条件に合う数", "question": "3でも5でも割り切れる、最も小さい正の整数は何ですか？", "board": null, "answer": "15", "explanation": "条件を満たし、それより小さい候補がないことを探索で検証済みです。"}, {"id": 12, "difficulty": "初級", "type": "ライトパズル", "title": "全部消灯", "question": "3×3のランプです。1マス押すと、そのマスと上下左右が反転します。全部○（消灯）にする押し方を答えてください。", "board": ["●●●", "●●●", "○○●"], "answer": "(1行1列)、(2行3列)", "explanation": "答えの押し方を実際に適用すると全部消灯することを検証済みです。"}, {"id": 13, "difficulty": "初級", "type": "ノノグラム", "title": "絵かきロジック", "question": "4×4マスを塗ってください。ヒントの数字は、連続して塗るマスの長さを表します。", "board": ["行のヒント（上から）: 1 / 4 / 1 / 2-1", "列のヒント（左から）: 3 / 1-1 / 2 / 1-1"], "answer": "□□■□ / ■■■■ / ■□□□ / ■■□■", "explanation": "解が1通りだけであることを全探索で検証済みです。"}, {"id": 14, "difficulty": "初級", "type": "計算パズル", "title": "行と列の和", "question": "?に入る数を、行と列の和から求めてください。", "board": ["?  4  | 行の和 11", "1  ?  | 行の和 10", "列の和: 8 13"], "answer": "(1行1列)=7、(2行2列)=9", "explanation": "行・列の和がすべて合うことを検証済みです。"}, {"id": 15, "difficulty": "初級", "type": "時計", "title": "針の角度", "question": "10時30分に、時計の長針と短針が作る小さい方の角度は何度ですか？", "board": null, "answer": "135度", "explanation": "短針は1分に0.5度、長針は1分に6度進みます。計算結果は135度です。"}, {"id": 16, "difficulty": "初級", "type": "割合・比", "title": "割合の計算", "question": "14個のあめを、3：4の比で分けます。多い方ではなく、3の割合の人は何個もらいますか？", "board": null, "answer": "6", "explanation": "14×3/(3+4)=6個です。"}, {"id": 17, "difficulty": "初級", "type": "文章題", "title": "年齢算", "question": "親は子より33歳年上で、子の年齢は8歳です。親は何歳ですか？", "board": null, "answer": "41", "explanation": "8+33=41歳です。"}, {"id": 18, "difficulty": "初級", "type": "図形・規則", "title": "記号の並び", "question": "記号が ▲ ■ ● ▲ ■ ● ▲ □ と並んでいます。□に入る記号は何ですか？（同じ順序の繰り返しです）", "board": null, "answer": "■", "explanation": "繰り返しの周期から次の記号が決まります。"}, {"id": 19, "difficulty": "初級", "type": "数の性質", "title": "余りなく分ける", "question": "3個ずつ分けても5個ずつ分けても余らない、最も小さい正の個数は何個ですか？", "board": null, "answer": "15", "explanation": "3と5の最小公倍数です。"}, {"id": 20, "difficulty": "初級", "type": "言葉パズル", "title": "虫食い単語", "question": "英単語 ORAN□E の□を埋めてください。ヒント：みかん", "board": null, "answer": "ORANGE", "explanation": "ヒントと残りの文字から単語が決まります。"}, {"id": 21, "difficulty": "初級", "type": "図形", "title": "L字型の面積", "question": "次のL字型の面積は何cm²ですか？", "board": ["全体: 横5cm × 縦7cm の長方形", "右上から 横1cm × 縦1cm の長方形を切り取った形"], "answer": "34cm²", "explanation": "全体35cm²から切り取り部分1cm²を引いて34cm²です。"}, {"id": 22, "difficulty": "初級", "type": "確率", "title": "確率を求める", "question": "袋に赤玉3個、青玉4個が入っています。1個取り出して赤玉である確率を分数で答えてください。", "board": null, "answer": "3/7", "explanation": "3/(3+4)を約分して3/7です。"}, {"id": 23, "difficulty": "初級", "type": "暗号・符号", "title": "進数変換", "question": "10進数の9を2進数で表してください。", "board": null, "answer": "1001", "explanation": "2で割った余りを逆順に並べます。"}, {"id": 24, "difficulty": "初級", "type": "論理パズル", "title": "強さの順位", "question": "AはDより強い。DはCより強い。BはAより強い。 最も強いのは誰ですか？また、強い順に並べてください。", "board": null, "answer": "B > A > D > C", "explanation": "不等号を連鎖させると順位が1通りに決まります。"}, {"id": 25, "difficulty": "初級", "type": "方程式", "title": "未知数を求める", "question": "3x＋19＝28 のとき、xはいくつですか？", "board": null, "answer": "3", "explanation": "両辺から19を引き、3で割ります。"}, {"id": 26, "difficulty": "中級", "type": "迷路", "title": "13×13迷路", "question": "SからGまで、壁（黒）を通らずに進んでください。最短で何歩ですか？（上下左右に1マス＝1歩）", "board": ["#############", "#S..#.....#.#", "###.#.#.#.#.#", "#.#.#.#.#...#", "#.#.#.#.#####", "#.#.#.#.....#", "#.#.#.#####.#", "#...#.....#.#", "#.#####.###.#", "#.#...#.#...#", "#.#.#.###.#.#", "#...#.....#G#", "#############"], "answer": "最短32歩", "explanation": "BFS（幅優先探索）で全経路を検証済み。最短距離は32歩です。"}, {"id": 27, "difficulty": "中級", "type": "数独", "title": "6×6数独", "question": "各行・各列・各ブロックに1〜6が1回ずつ入るように、空欄（.）を埋めてください。", "board": ["4..635", "5361.4", "..4513", ".15...", "14.2.6", "65...1"], "answer": "421635 / 536124 / 264513 / 315462 / 143256 / 652341", "explanation": "解が1通りだけであることをソルバーで検証済みです。"}, {"id": 28, "difficulty": "中級", "type": "数列", "title": "次の数", "question": "数列 3, 6, 11, 18, 27, 38, □ の□に入る数を答えてください。平方数が関係します。", "board": null, "answer": "51", "explanation": "1,4,9,16,…という平方数を足した数列です。"}, {"id": 29, "difficulty": "中級", "type": "計算パズル", "title": "目標数を作る", "question": "数 9, 4, 6, 7 をすべて1回ずつ使い、四則演算と括弧で 26 を作ってください。", "board": null, "answer": "((6+4)+(9+7)) = 26", "explanation": "式を実際に計算して目標数になることを検証済みです。"}, {"id": 30, "difficulty": "中級", "type": "論理パズル", "title": "並び順", "question": "一列に並んでいます。ベンはチカより前にいます。 チカはエマより前にいます。 エマはアオイより前にいます。 アオイはダイより前にいます。 先頭から順に答えてください。", "board": null, "answer": "ベン → チカ → エマ → アオイ → ダイ", "explanation": "手がかりを連鎖させると順序が1通りに決まります。"}, {"id": 31, "difficulty": "中級", "type": "言葉パズル", "title": "アナグラム", "question": "文字 E P P L A を並べ替えて英単語を作ってください。ヒント：りんご", "board": null, "answer": "APPLE", "explanation": "文字の集合が答えの単語と一致することを検証済みです。"}, {"id": 32, "difficulty": "中級", "type": "図形を数える", "title": "マス目の図形", "question": "3×3のマス目の中にある正方形は全部で何個ですか？（大きさの違うものも数えます）", "board": ["+---+---+---+", "|   |   |   |", "+---+---+---+", "|   |   |   |", "+---+---+---+", "|   |   |   |", "+---+---+---+"], "answer": "14", "explanation": "大きさ1×1から3×3までの正方形を数え、1+4+9 です。"}, {"id": 33, "difficulty": "中級", "type": "暗号", "title": "シーザー暗号", "question": "暗号文「TUJS ITTW」は、アルファベットを一定数ずらしたシーザー暗号です。元の英文を答えてください。（ずらす数は伏せます）", "board": null, "answer": "OPEN DOOR（5文字ずらし）", "explanation": "各文字を5文字戻すと元の文になります。"}, {"id": 34, "difficulty": "中級", "type": "天秤・重さ", "title": "重いコイン", "question": "見た目が同じコイン9枚の中に、1枚だけ重いものがあります。天秤を最少何回使えば、必ず見つけられますか？", "board": null, "answer": "2回", "explanation": "天秤1回で3グループに分けられるので、2回で3^2=9枚まで判別できます。"}, {"id": 35, "difficulty": "中級", "type": "魔方陣", "title": "魔方陣を完成させる", "question": "数 3, 5, 7, 9, 11, 13, 15, 17, 19 を1回ずつ使い、縦・横・斜めの和がすべて同じになるよう空欄を埋めてください。", "board": ["5 19  9", "15  .  .", "13  3  ."], "answer": "5 19 9 / 15 11 7 / 13 3 17", "explanation": "すべての列の和は33です。解が1通りであることを全探索で検証済みです。"}, {"id": 36, "difficulty": "中級", "type": "数の性質", "title": "条件に合う数", "question": "10より大きく、4で割っても6で割っても1余る最も小さい整数は何ですか？", "board": null, "answer": "13", "explanation": "条件を満たし、それより小さい候補がないことを探索で検証済みです。"}, {"id": 37, "difficulty": "中級", "type": "ライトパズル", "title": "全部消灯", "question": "3×3のランプです。1マス押すと、そのマスと上下左右が反転します。全部○（消灯）にする押し方を答えてください。", "board": ["●○●", "○●○", "●●○"], "answer": "(1行2列)、(1行3列)、(2行3列)、(3行2列)", "explanation": "答えの押し方を実際に適用すると全部消灯することを検証済みです。"}, {"id": 38, "difficulty": "中級", "type": "ノノグラム", "title": "絵かきロジック", "question": "5×5マスを塗ってください。ヒントの数字は、連続して塗るマスの長さを表します。", "board": ["行のヒント（上から）: 3 / 1-1-1 / 1-3 / 1 / 1-3", "列のヒント（左から）: 3-1 / 1 / 3-1 / 3 / 2-1"], "answer": "■■■□□ / ■□■□■ / ■□■■■ / □□□■□ / ■□■■■", "explanation": "解が1通りだけであることを全探索で検証済みです。"}, {"id": 39, "difficulty": "中級", "type": "計算パズル", "title": "行と列の和", "question": "?に入る数を、行と列の和から求めてください。", "board": ["?  1  9  | 行の和 13", "8  ? 12  | 行の和 29", "5  8  ?  | 行の和 16", "列の和: 16 18 24"], "answer": "(1行1列)=3、(2行2列)=9、(3行3列)=3", "explanation": "行・列の和がすべて合うことを検証済みです。"}, {"id": 40, "difficulty": "中級", "type": "時計", "title": "針の角度", "question": "1時15分に、時計の長針と短針が作る小さい方の角度は何度ですか？", "board": null, "answer": "52.5度", "explanation": "短針は1分に0.5度、長針は1分に6度進みます。計算結果は52.5度です。"}, {"id": 41, "difficulty": "中級", "type": "割合・比", "title": "割合の計算", "question": "1200円の品物が30%引きです。支払額は何円ですか？", "board": null, "answer": "840", "explanation": "1200×70/100=840円です。"}, {"id": 42, "difficulty": "中級", "type": "文章題", "title": "年齢算", "question": "親の年齢は子の4倍で、2人の年齢の和は45歳です。子は何歳ですか？", "board": null, "answer": "9", "explanation": "和を5で割ると9歳です。"}, {"id": 43, "difficulty": "中級", "type": "図形・規則", "title": "記号の並び", "question": "記号が ▲ ● ■ ★ ▲ ● ■ ★ ▲ □ と並んでいます。□に入る記号は何ですか？（同じ順序の繰り返しです）", "board": null, "answer": "●", "explanation": "繰り返しの周期から次の記号が決まります。"}, {"id": 44, "difficulty": "中級", "type": "数の性質", "title": "余りなく分ける", "question": "4個ずつ分けても7個ずつ分けても余らない、最も小さい正の個数は何個ですか？", "board": null, "answer": "28", "explanation": "4と7の最小公倍数です。"}, {"id": 45, "difficulty": "中級", "type": "言葉パズル", "title": "虫食い単語", "question": "英単語 D□LP□IN の□を埋めてください。ヒント：イルカ", "board": null, "answer": "DOLPHIN", "explanation": "ヒントと残りの文字から単語が決まります。"}, {"id": 46, "difficulty": "中級", "type": "図形", "title": "L字型の面積", "question": "次のL字型の面積は何cm²ですか？", "board": ["全体: 横7cm × 縦7cm の長方形", "右上から 横2cm × 縦3cm の長方形を切り取った形"], "answer": "43cm²", "explanation": "全体49cm²から切り取り部分6cm²を引いて43cm²です。"}, {"id": 47, "difficulty": "中級", "type": "確率", "title": "確率を求める", "question": "サイコロを2個振って、目の和が8になる確率を分数で答えてください。", "board": null, "answer": "5/36", "explanation": "全36通り中5通りなので5/36です。"}, {"id": 48, "difficulty": "中級", "type": "暗号・符号", "title": "進数変換", "question": "10進数の27を2進数で表してください。", "board": null, "answer": "11011", "explanation": "位の重み32,16,8,4,2,1に分解します。"}, {"id": 49, "difficulty": "中級", "type": "論理パズル", "title": "強さの順位", "question": "EはDより強い。DはAより強い。CはEより強い。BはCより強い。 最も強いのは誰ですか？また、強い順に並べてください。", "board": null, "answer": "B > C > E > D > A", "explanation": "不等号を連鎖させると順位が1通りに決まります。"}, {"id": 50, "difficulty": "中級", "type": "方程式", "title": "未知数を求める", "question": "x＋y＝21、x－y＝3 のとき、xとyを求めてください。", "board": null, "answer": "x=12, y=9", "explanation": "2式を足すと2xが求まります。"}, {"id": 51, "difficulty": "上級", "type": "迷路", "title": "17×17迷路", "question": "SからGまで、壁（黒）を通らずに進んでください。最短で何歩ですか？（上下左右に1マス＝1歩）", "board": ["#################", "#S....#.........#", "#####.#.#######.#", "#.....#...#...#.#", "#.#####.#.#.#.#.#", "#.#...#.#...#.#.#", "#.#.#.#####.#.#.#", "#.#.#.....#.#.#.#", "#.#.#####.###.###", "#.#.#...#...#...#", "#.#.#.#.###.###.#", "#...#.#...#.#...#", "#####.###.#.#.#.#", "#...#...#.#...#.#", "#.###.#.#######.#", "#.....#........G#", "#################"], "answer": "最短52歩", "explanation": "BFS（幅優先探索）で全経路を検証済み。最短距離は52歩です。"}, {"id": 52, "difficulty": "上級", "type": "数独", "title": "9×9数独", "question": "各行・各列・各ブロックに1〜9が1回ずつ入るように、空欄（.）を埋めてください。", "board": ["21..9.5..", "..935.4.2", "....41.67", "..64...29", "921.6..3.", ".3..1..7.", "8..13429.", "..3.2.7.8", "69..75.41"], "answer": "214796583 / 769358412 / 385241967 / 576483129 / 921567834 / 438912675 / 857134296 / 143629758 / 692875341", "explanation": "解が1通りだけであることをソルバーで検証済みです。"}, {"id": 53, "difficulty": "上級", "type": "数列", "title": "次の数", "question": "数列 3, 6, 9, 15, 24, 39, □ の□に入る数を答えてください。前の項同士の関係を見てください。", "board": null, "answer": "63", "explanation": "前の2項の和が次の項になります。"}, {"id": 54, "difficulty": "上級", "type": "計算パズル", "title": "目標数を作る", "question": "数 9, 7, 8, 4 をすべて1回ずつ使い、四則演算と括弧で 45 を作ってください。", "board": null, "answer": "(9×(7-(8÷4))) = 45", "explanation": "式を実際に計算して目標数になることを検証済みです。"}, {"id": 55, "difficulty": "上級", "type": "論理パズル", "title": "並び順", "question": "一列に並んでいます。アオイはダイより前にいます。 エマはベンより前にいます。 チカはフミより前にいます。 フミはアオイより前にいます。 ベンはチカより前にいます。 先頭から順に答えてください。", "board": null, "answer": "エマ → ベン → チカ → フミ → アオイ → ダイ", "explanation": "手がかりを連鎖させると順序が1通りに決まります。"}, {"id": 56, "difficulty": "上級", "type": "言葉パズル", "title": "アナグラム", "question": "文字 E G R B I D を並べ替えて英単語を作ってください。ヒント：橋", "board": null, "answer": "BRIDGE", "explanation": "文字の集合が答えの単語と一致することを検証済みです。"}, {"id": 57, "difficulty": "上級", "type": "図形を数える", "title": "マス目の図形", "question": "4×4のマス目の中にある正方形は全部で何個ですか？（大きさの違うものも数えます）", "board": ["+---+---+---+---+", "|   |   |   |   |", "+---+---+---+---+", "|   |   |   |   |", "+---+---+---+---+", "|   |   |   |   |", "+---+---+---+---+", "|   |   |   |   |", "+---+---+---+---+"], "answer": "30", "explanation": "大きさ1×1から4×4までの正方形を数え、1+4+9+16 です。"}, {"id": 58, "difficulty": "上級", "type": "暗号", "title": "シーザー暗号", "question": "暗号文「TPKUPNOA AYHPU」は、アルファベットを一定数ずらしたシーザー暗号です。元の英文を答えてください。（ずらす数は伏せます）", "board": null, "answer": "MIDNIGHT TRAIN（7文字ずらし）", "explanation": "各文字を7文字戻すと元の文になります。"}, {"id": 59, "difficulty": "上級", "type": "天秤・重さ", "title": "重いコイン", "question": "見た目が同じコイン27枚の中に、1枚だけ重いものがあります。天秤を最少何回使えば、必ず見つけられますか？", "board": null, "answer": "3回", "explanation": "天秤1回で3グループに分けられるので、3回で3^3=27枚まで判別できます。"}, {"id": 60, "difficulty": "上級", "type": "魔方陣", "title": "魔方陣を完成させる", "question": "数 5, 8, 11, 14, 17, 20, 23, 26, 29 を1回ずつ使い、縦・横・斜めの和がすべて同じになるよう空欄を埋めてください。", "board": ["20  .  .", ". 17 11", "8  .  ."], "answer": "20 5 26 / 23 17 11 / 8 29 14", "explanation": "すべての列の和は51です。解が1通りであることを全探索で検証済みです。"}, {"id": 61, "difficulty": "上級", "type": "数の性質", "title": "条件に合う数", "question": "5で割ると2余り、7で割ると3余り、9で割ると4余る最も小さい正の整数は何ですか？", "board": null, "answer": "157", "explanation": "条件を満たし、それより小さい候補がないことを探索で検証済みです。"}, {"id": 62, "difficulty": "上級", "type": "ライトパズル", "title": "全部消灯", "question": "4×4のランプです。1マス押すと、そのマスと上下左右が反転します。全部○（消灯）にする押し方を答えてください。", "board": ["○●●●", "●○○●", "●●○●", "○●●○"], "answer": "(1行1列)、(1行3列)、(2行1列)、(2行2列)、(3行4列)、(4行3列)", "explanation": "答えの押し方を実際に適用すると全部消灯することを検証済みです。"}, {"id": 63, "difficulty": "上級", "type": "ノノグラム", "title": "絵かきロジック", "question": "5×5マスを塗ってください。ヒントの数字は、連続して塗るマスの長さを表します。", "board": ["行のヒント（上から）: 2-2 / 2-1 / 2 / 4 / 2", "列のヒント（左から）: 2 / 2-2 / 3 / 4 / 1-1"], "answer": "■■□■■ / ■■□■□ / □□■■□ / □■■■■ / □■■□□", "explanation": "解が1通りだけであることを全探索で検証済みです。"}, {"id": 64, "difficulty": "上級", "type": "計算パズル", "title": "行と列の和", "question": "?に入る数を、行と列の和から求めてください。", "board": ["?  7  ?  | 行の和 30", "15  ? 14  | 行の和 41", "9 13  ?  | 行の和 28", "列の和: 34 32 33"], "answer": "(1行1列)=10、(2行2列)=12、(3行3列)=6、(1行3列)=13", "explanation": "行・列の和がすべて合うことを検証済みです。"}, {"id": 65, "difficulty": "上級", "type": "時計", "title": "針の角度", "question": "9時50分に、時計の長針と短針が作る小さい方の角度は何度ですか？", "board": null, "answer": "5度", "explanation": "短針は1分に0.5度、長針は1分に6度進みます。計算結果は5度です。"}, {"id": 66, "difficulty": "上級", "type": "割合・比", "title": "割合の計算", "question": "水80gに食塩20gを溶かしました。濃度は何%ですか？", "board": null, "answer": "20", "explanation": "20/(80+20)×100=20%です。"}, {"id": 67, "difficulty": "上級", "type": "文章題", "title": "年齢算", "question": "親の年齢は子の3倍より5歳少なく、2人の和は47歳です。親は何歳ですか？", "board": null, "answer": "34", "explanation": "子をxとするとx+(3x-5)=47、x=13、親は34歳です。"}, {"id": 68, "difficulty": "上級", "type": "図形・規則", "title": "記号の並び", "question": "記号が ◆ ■ ▲ ★ ● ◆ ■ ▲ ★ ● ◆ □ と並んでいます。□に入る記号は何ですか？（同じ順序の繰り返しです）", "board": null, "answer": "■", "explanation": "繰り返しの周期から次の記号が決まります。"}, {"id": 69, "difficulty": "上級", "type": "数の性質", "title": "余りなく分ける", "question": "6個ずつ分けても8個ずつ分けても余らない、最も小さい正の個数は何個ですか？", "board": null, "answer": "24", "explanation": "6と8の最小公倍数です。"}, {"id": 70, "difficulty": "上級", "type": "言葉パズル", "title": "虫食い単語", "question": "英単語 C□OC□L□TE の□を埋めてください。ヒント：チョコレート", "board": null, "answer": "CHOCOLATE", "explanation": "ヒントと残りの文字から単語が決まります。"}, {"id": 71, "difficulty": "上級", "type": "図形", "title": "L字型の面積", "question": "次のL字型の面積は何cm²ですか？", "board": ["全体: 横9cm × 縦6cm の長方形", "右上から 横6cm × 縦4cm の長方形を切り取った形"], "answer": "30cm²", "explanation": "全体54cm²から切り取り部分24cm²を引いて30cm²です。"}, {"id": 72, "difficulty": "上級", "type": "確率", "title": "確率を求める", "question": "袋に赤玉3個、青玉6個が入っています。戻さずに2個取り出して、2個とも赤玉である確率を分数で答えてください。", "board": null, "answer": "1/12", "explanation": "3/9×2/8=1/12です。"}, {"id": 73, "difficulty": "上級", "type": "暗号・符号", "title": "進数変換", "question": "2進数の10111＋10111を2進数で答えてください。", "board": null, "answer": "101110", "explanation": "10進数では23+23=46です。"}, {"id": 74, "difficulty": "上級", "type": "論理パズル", "title": "強さの順位", "question": "AはDより強い。EはFより強い。CはEより強い。DはBより強い。BはCより強い。 最も強いのは誰ですか？また、強い順に並べてください。", "board": null, "answer": "A > D > B > C > E > F", "explanation": "不等号を連鎖させると順位が1通りに決まります。"}, {"id": 75, "difficulty": "上級", "type": "方程式", "title": "未知数を求める", "question": "x＋y＝25、2x＋3y＝60 のとき、xとyを求めてください。", "board": null, "answer": "x=15, y=10", "explanation": "連立方程式を解きます。代入して検証済みです。"}, {"id": 76, "difficulty": "超級", "type": "迷路", "title": "21×21迷路", "question": "SからGまで、壁（黒）を通らずに進んでください。最短で何歩ですか？（上下左右に1マス＝1歩）", "board": ["#####################", "#S....#.............#", "#####.#.#########.###", "#.#...#.#.......#...#", "#.#.###.###.###.###.#", "#...#.....#.#...#...#", "#.#######.###.###.#.#", "#.#...#.#.#...#...#.#", "#.#.#.#.#.#.###.#####", "#.#.#.#.#.#.#...#...#", "#.#.#.#.#.#.#.###.#.#", "#...#.#.....#.#...#.#", "#####.#####.#.#.###.#", "#...#.....#.#...#.#.#", "#.#.#####.#####.#.#.#", "#.#.....#.....#...#.#", "#.###########.#####.#", "#.#.....#...#...#...#", "#.#.###.#.#.###.#.#.#", "#.....#...#.......#G#", "#####################"], "answer": "最短56歩", "explanation": "BFS（幅優先探索）で全経路を検証済み。最短距離は56歩です。"}, {"id": 77, "difficulty": "超級", "type": "数独", "title": "9×9数独", "question": "各行・各列・各ブロックに1〜9が1回ずつ入るように、空欄（.）を埋めてください。", "board": ["..49...86", ".1...24..", "6.2.34...", "..9..6..8", "...349.5.", ".56......", "..827...4", ".7.4.1.6.", "...568..."], "answer": "734915286 / 915682437 / 682734519 / 349156728 / 827349651 / 156827943 / 568273194 / 273491865 / 491568372", "explanation": "解が1通りだけであることをソルバーで検証済みです。"}, {"id": 78, "difficulty": "超級", "type": "数列", "title": "次の数", "question": "数列 2, 10, 30, 68, 130, 222, □ の□に入る数を答えてください。立方数が関係します。", "board": null, "answer": "350", "explanation": "第n項は 1×n³＋n です。"}, {"id": 79, "difficulty": "超級", "type": "計算パズル", "title": "目標数を作る", "question": "数 2, 3, 4, 9, 4 をすべて1回ずつ使い、四則演算と括弧で 54 を作ってください。", "board": null, "answer": "((9×(4+2))÷(4-3)) = 54", "explanation": "式を実際に計算して目標数になることを検証済みです。"}, {"id": 80, "difficulty": "超級", "type": "論理パズル", "title": "並び順", "question": "一列に並んでいます。エマはフミより前にいます。 アオイはダイより前にいます。 フミはゴウより前にいます。 ベンはチカより前にいます。 ダイはベンより前にいます。 ゴウはアオイより前にいます。 先頭から順に答えてください。", "board": null, "answer": "エマ → フミ → ゴウ → アオイ → ダイ → ベン → チカ", "explanation": "手がかりを連鎖させると順序が1通りに決まります。"}, {"id": 81, "difficulty": "超級", "type": "言葉パズル", "title": "アナグラム", "question": "文字 L A T N H P E E を並べ替えて英単語を作ってください。ヒント：象", "board": null, "answer": "ELEPHANT", "explanation": "文字の集合が答えの単語と一致することを検証済みです。"}, {"id": 82, "difficulty": "超級", "type": "図形を数える", "title": "マス目の図形", "question": "6×6のマス目の中にある長方形（正方形を含む）は全部で何個ですか？", "board": ["+---+---+---+---+---+---+", "|   |   |   |   |   |   |", "+---+---+---+---+---+---+", "|   |   |   |   |   |   |", "+---+---+---+---+---+---+", "|   |   |   |   |   |   |", "+---+---+---+---+---+---+", "|   |   |   |   |   |   |", "+---+---+---+---+---+---+", "|   |   |   |   |   |   |", "+---+---+---+---+---+---+", "|   |   |   |   |   |   |", "+---+---+---+---+---+---+"], "answer": "441", "explanation": "縦の辺の選び方21通り×横の辺の選び方21通りです。"}, {"id": 83, "difficulty": "超級", "type": "暗号", "title": "シーザー暗号", "question": "暗号文「DTWPYNP TD RZWOPY」は、アルファベットを一定数ずらしたシーザー暗号です。元の英文を答えてください。（ずらす数は伏せます）", "board": null, "answer": "SILENCE IS GOLDEN（11文字ずらし）", "explanation": "各文字を11文字戻すと元の文になります。"}, {"id": 84, "difficulty": "超級", "type": "天秤・重さ", "title": "重いコイン", "question": "見た目が同じコイン81枚の中に、1枚だけ重いものがあります。天秤を最少何回使えば、必ず見つけられますか？", "board": null, "answer": "4回", "explanation": "天秤1回で3グループに分けられるので、4回で3^4=81枚まで判別できます。"}, {"id": 85, "difficulty": "超級", "type": "魔方陣", "title": "魔方陣を完成させる", "question": "数 8, 13, 18, 23, 28, 33, 38, 43, 48 を1回ずつ使い、縦・横・斜めの和がすべて同じになるよう空欄を埋めてください。", "board": ["33  .  .", ".  . 18", "13  .  ."], "answer": "33 8 43 / 38 28 18 / 13 48 23", "explanation": "すべての列の和は84です。解が1通りであることを全探索で検証済みです。"}, {"id": 86, "difficulty": "超級", "type": "数の性質", "title": "条件に合う数", "question": "7で割ると3余り、11で割ると5余り、13で割ると7余る最も小さい正の整数は何ですか？", "board": null, "answer": "423", "explanation": "条件を満たし、それより小さい候補がないことを探索で検証済みです。"}, {"id": 87, "difficulty": "超級", "type": "ライトパズル", "title": "全部消灯", "question": "5×5のランプです。1マス押すと、そのマスと上下左右が反転します。全部○（消灯）にする押し方を答えてください。", "board": ["○○●○○", "○●●○○", "○○○●●", "○○●●●", "●●●○○"], "answer": "(1行1列)、(1行2列)、(3行1列)、(3行3列)、(4行1列)、(4行3列)、(4行5列)、(5行3列)、(5行4列)", "explanation": "答えの押し方を実際に適用すると全部消灯することを検証済みです。"}, {"id": 88, "difficulty": "超級", "type": "ノノグラム", "title": "絵かきロジック", "question": "6×6マスを塗ってください。ヒントの数字は、連続して塗るマスの長さを表します。", "board": ["行のヒント（上から）: 1-1 / 6 / 2 / 2 / 1-2 / 1-3", "列のヒント（左から）: 1-1 / 1-2 / 1-1 / 3-2 / 2-2 / 2-1"], "answer": "□□□■□■ / ■■■■■■ / □□□■■□ / □■■□□□ / □■□■■□ / ■□□■■■", "explanation": "解が1通りだけであることを全探索で検証済みです。"}, {"id": 89, "difficulty": "超級", "type": "計算パズル", "title": "行と列の和", "question": "?に入る数を、行と列の和から求めてください。", "board": ["?  1 11  ?  | 行の和 41", "8  ?  1 17  | 行の和 38", "10  1  ? 15  | 行の和 37", "16 14 11  ?  | 行の和 53", "列の和: 51 28 34 56"], "answer": "(1行1列)=17、(2行2列)=12、(3行3列)=11、(4行4列)=12、(1行4列)=12", "explanation": "行・列の和がすべて合うことを検証済みです。"}, {"id": 90, "difficulty": "超級", "type": "時計", "title": "針の角度", "question": "10時12分に、時計の長針と短針が作る小さい方の角度は何度ですか？", "board": null, "answer": "126度", "explanation": "短針は1分に0.5度、長針は1分に6度進みます。計算結果は126度です。"}, {"id": 91, "difficulty": "超級", "type": "割合・比", "title": "割合の計算", "question": "ある数が20%増えた後、50%減りました。元の数を1000とすると、最後はいくつですか？", "board": null, "answer": "600", "explanation": "1000×120/100×50/100=600です。"}, {"id": 92, "difficulty": "超級", "type": "文章題", "title": "年齢算", "question": "現在、親は38歳、子は12歳です。親の年齢が子のちょうど2倍になるのは何年後ですか？", "board": null, "answer": "14", "explanation": "14年後、親は52歳、子は26歳でちょうど2倍です。"}, {"id": 93, "difficulty": "超級", "type": "図形・規則", "title": "記号の並び", "question": "記号が ◆ ▲ ★ ■ ● ♥ ◆ ▲ ★ ■ ● ♥ ◆ □ と並んでいます。□に入る記号は何ですか？（同じ順序の繰り返しです）", "board": null, "answer": "▲", "explanation": "繰り返しの周期から次の記号が決まります。"}, {"id": 94, "difficulty": "超級", "type": "数の性質", "title": "余りなく分ける", "question": "9個ずつ分けても12個ずつ分けても余らない、最も小さい正の個数は何個ですか？", "board": null, "answer": "36", "explanation": "9と12の最小公倍数です。"}, {"id": 95, "difficulty": "超級", "type": "言葉パズル", "title": "虫食い単語", "question": "英単語 REFRIG□R□□□R の□を埋めてください。ヒント：冷蔵庫", "board": null, "answer": "REFRIGERATOR", "explanation": "ヒントと残りの文字から単語が決まります。"}, {"id": 96, "difficulty": "超級", "type": "図形", "title": "L字型の面積", "question": "次のL字型の面積は何cm²ですか？", "board": ["全体: 横13cm × 縦6cm の長方形", "右上から 横9cm × 縦5cm の長方形を切り取った形"], "answer": "33cm²", "explanation": "全体78cm²から切り取り部分45cm²を引いて33cm²です。"}, {"id": 97, "difficulty": "超級", "type": "確率", "title": "確率を求める", "question": "コインを4回投げて、少なくとも1回表が出る確率を分数で答えてください。", "board": null, "answer": "15/16", "explanation": "全部裏の確率1/16を1から引いて15/16です。"}, {"id": 98, "difficulty": "超級", "type": "暗号・符号", "title": "進数変換", "question": "10進数の193を16進数で表してください。", "board": null, "answer": "C1", "explanation": "193÷16=12余り1です。"}, {"id": 99, "difficulty": "超級", "type": "論理パズル", "title": "強さの順位", "question": "GはBより強い。AはCより強い。FはDより強い。DはEより強い。BはAより強い。CはFより強い。 最も強いのは誰ですか？また、強い順に並べてください。", "board": null, "answer": "G > B > A > C > F > D > E", "explanation": "不等号を連鎖させると順位が1通りに決まります。"}, {"id": 100, "difficulty": "超級", "type": "方程式", "title": "未知数を求める", "question": "x＋y＋z＝21、x＋y＝13、y＋z＝13 のとき、x、y、zを求めてください。", "board": null, "answer": "x=8, y=5, z=8", "explanation": "全体の和から各ペアの和を引くと残り1つが求まります。"}]
-</script>
-
 <script>
-(function () {
-  "use strict";
+"use strict";
+var PUZZLES=[{"id":"sudoku-1","type":"sudoku","no":1,"title":"ナンバープレイス 入門","level":1,"rows":4,"cols":4,"data":{"box":[2,2],"givens":[".13.","231.","12..","..21"]},"solution":{"grid":["4132","2314","1243","3421"]}},{"id":"sudoku-2","type":"sudoku","no":2,"title":"ナンバープレイス 初級","level":2,"rows":4,"cols":4,"data":{"box":[2,2],"givens":[".4..",".124","1.4.",".3.2"]},"solution":{"grid":["2431","3124","1243","4312"]}},{"id":"sudoku-3","type":"sudoku","no":3,"title":"ナンバープレイス 初級+","level":3,"rows":4,"cols":4,"data":{"box":[2,2],"givens":["24..","3.24",".3..","1..."]},"solution":{"grid":["2431","3124","4312","1243"]}},{"id":"sudoku-4","type":"sudoku","no":4,"title":"ナンバープレイス 中級","level":4,"rows":6,"cols":6,"data":{"box":[2,3],"givens":[".51.3.","..6..2",".1.2..","3624.5","14352.","6.5.4."]},"solution":{"grid":["251634","436152","514263","362415","143526","625341"]}},{"id":"sudoku-5","type":"sudoku","no":5,"title":"ナンバープレイス 中級+","level":5,"rows":6,"cols":6,"data":{"box":[2,3],"givens":["..1...","25.61.",".2.351",".35...","6.....","51243."]},"solution":{"grid":["361542","254613","426351","135264","643125","512436"]}},{"id":"sudoku-6","type":"sudoku","no":6,"title":"ナンバープレイス 上級","level":6,"rows":6,"cols":6,"data":{"box":[2,3],"givens":["61....","2.5...","14.6..","..6241",".6...4",".2.1.."]},"solution":{"grid":["614532","235416","142653","356241","561324","423165"]}},{"id":"sudoku-7","type":"sudoku","no":7,"title":"ナンバープレイス 上級+","level":7,"rows":9,"cols":9,"data":{"box":[3,3],"givens":["..18.9.65",".674..29.",".92576.34","9....751.",".159....6","678.5.4..","..62..9..","7.916..42",".....8..."]},"solution":{"grid":["431829765","567413298","892576134","924687513","315942876","678351429","156234987","789165342","243798651"]}},{"id":"sudoku-8","type":"sudoku","no":8,"title":"ナンバープレイス 難問","level":8,"rows":9,"cols":9,"data":{"box":[3,3],"givens":["9.6...4.8","...54.6..","5....2...","1..4...63","...175.49","....2.71.",".4....321","8.92.15.4","..3...9.6"]},"solution":{"grid":["926317458","371548692","584962137","157489263","632175849","498623715","745896321","869231574","213754986"]}},{"id":"sudoku-9","type":"sudoku","no":9,"title":"ナンバープレイス 難問+","level":9,"rows":9,"cols":9,"data":{"box":[3,3],"givens":["....6..42","..19.....","4..3...56",".52..36..",".........","1.....7.4","21.4.7...","6..51...9","7.4836.2."]},"solution":{"grid":["873165942","561924387","429378156","952743618","347681295","186259734","215497863","638512479","794836521"]}},{"id":"sudoku-10","type":"sudoku","no":10,"title":"ナンバープレイス 達人","level":10,"rows":9,"cols":9,"data":{"box":[3,3],"givens":[".9.3..5..","84..917..",".........","...65..41","...4.2...","..2.7.8..","52.13....","..65....3","..97.6..."]},"solution":{"grid":["291367584","845291736","367845129","973658241","658412397","412973865","524139678","786524913","139786452"]}},{"id":"nonogram-1","type":"nonogram","no":1,"title":"ロジックアート「ハート」 入門","level":1,"rows":5,"cols":5,"data":{"rowClues":[[1,1],[5],[5],[3],[1]],"colClues":[[2],[4],[4],[4],[2]]},"solution":{"grid":["01010","11111","11111","01110","00100"]}},{"id":"nonogram-2","type":"nonogram","no":2,"title":"ロジックアート「家」 初級","level":2,"rows":5,"cols":5,"data":{"rowClues":[[1],[3],[5],[1,1],[3]],"colClues":[[1],[4],[3,1],[4],[1]]},"solution":{"grid":["00100","01110","11111","01010","01110"]}},{"id":"nonogram-3","type":"nonogram","no":3,"title":"ロジックアート「星」 初級+","level":3,"rows":6,"cols":6,"data":{"rowClues":[[1],[2],[6],[4],[1,1],[1,1]],"colClues":[[1,1],[3],[3],[4],[3],[1,1]]},"solution":{"grid":["000100","001100","111111","011110","010010","100001"]}},{"id":"nonogram-4","type":"nonogram","no":4,"title":"ロジックアート「魚」 中級","level":4,"rows":6,"cols":6,"data":{"rowClues":[[2],[4],[5],[5],[4],[2]],"colClues":[[2],[2],[4],[4],[6],[2,2]]},"solution":{"grid":["000011","001111","111110","111110","001111","000011"]}},{"id":"nonogram-5","type":"nonogram","no":5,"title":"ロジックアート「木」 中級+","level":5,"rows":7,"cols":7,"data":{"rowClues":[[1],[3],[5],[7],[5],[1],[3]],"colClues":[[1],[3],[4,1],[7],[4,1],[3],[1]]},"solution":{"grid":["0001000","0011100","0111110","1111111","0111110","0001000","0011100"]}},{"id":"nonogram-6","type":"nonogram","no":6,"title":"ロジックアート「船」 上級","level":6,"rows":7,"cols":7,"data":{"rowClues":[[1],[2],[3],[1],[5],[3],[1,1,1]],"colClues":[[0],[1,1],[2],[7],[2,2],[1,1,1],[0]]},"solution":{"grid":["0001000","0001100","0001110","0001000","0111110","0011100","0101010"]}},{"id":"nonogram-7","type":"nonogram","no":7,"title":"ロジックアート「猫」 上級+","level":7,"rows":8,"cols":8,"data":{"rowClues":[[1,1],[2,2],[8],[1,4,1],[8],[6],[1,1],[2,2]],"colClues":[[5],[2,2,1],[6],[4],[4],[6],[2,2,1],[5]]},"solution":{"grid":["10000001","11000011","11111111","10111101","11111111","01111110","00100100","01100110"]}},{"id":"nonogram-8","type":"nonogram","no":8,"title":"ロジックアート「ロケット」 難問","level":8,"rows":8,"cols":8,"data":{"rowClues":[[2],[4],[1,1],[4],[6],[2,2,2],[1,2,1],[2]],"colClues":[[2],[2],[4],[2,5],[2,5],[4],[2],[2]]},"solution":{"grid":["00011000","00111100","00100100","00111100","01111110","11011011","10011001","00011000"]}},{"id":"nonogram-9","type":"nonogram","no":9,"title":"ロジックアート「城」 難問+","level":9,"rows":9,"cols":9,"data":{"rowClues":[[1,1,1,1],[3,3],[9],[2,3,2],[9],[3,3],[3,1,3],[3,3],[9]],"colClues":[[9],[8],[3,5],[3,1],[3,1,1],[3,1],[3,5],[8],[9]]},"solution":{"grid":["101000101","111000111","111111111","110111011","111111111","111000111","111010111","111000111","111111111"]}},{"id":"nonogram-10","type":"nonogram","no":10,"title":"ロジックアート「灯台」 達人","level":10,"rows":10,"cols":10,"data":{"rowClues":[[2],[4],[6],[2],[4],[6],[1,1],[8],[10],[2,2,2]],"colClues":[[2],[3],[1,4],[2,2,2],[6,3],[6,3],[2,2,2],[1,4],[3],[2]]},"solution":{"grid":["0000110000","0001111000","0011111100","0000110000","0001111000","0011111100","0010000100","0111111110","1111111111","1100110011"]}},{"id":"akari-1","type":"akari","no":1,"title":"ライトアップ 入門","level":1,"rows":5,"cols":5,"data":{"walls":{"0,0":1,"1,1":1,"2,1":null,"2,3":1,"3,0":1}},"solution":{"bulbs":[[0,2],[1,0],[1,4],[3,3],[4,0]]}},{"id":"akari-2","type":"akari","no":2,"title":"ライトアップ 初級","level":2,"rows":5,"cols":5,"data":{"walls":{"0,3":1,"1,0":3,"2,3":0,"2,4":0,"3,4":0}},"solution":{"bulbs":[[0,0],[0,4],[1,1],[2,0],[3,2],[4,3]]}},{"id":"akari-3","type":"akari","no":3,"title":"ライトアップ 初級+","level":3,"rows":6,"cols":6,"data":{"walls":{"0,1":2,"0,4":1,"0,5":0,"1,0":null,"1,3":null,"1,5":null,"3,2":1,"4,4":1}},"solution":{"bulbs":[[0,0],[0,3],[1,1],[2,2],[3,4],[4,0],[5,5]]}},{"id":"akari-4","type":"akari","no":4,"title":"ライトアップ 中級","level":4,"rows":6,"cols":6,"data":{"walls":{"0,4":null,"2,0":0,"2,3":null,"3,0":1,"4,1":2}},"solution":{"bulbs":[[0,2],[1,1],[3,4],[4,0],[4,5],[5,1]]}},{"id":"akari-5","type":"akari","no":5,"title":"ライトアップ 中級+","level":5,"rows":6,"cols":6,"data":{"walls":{"1,3":null,"2,0":0,"2,4":0,"3,4":null,"4,0":null,"4,2":2,"4,5":1,"5,3":1}},"solution":{"bulbs":[[0,0],[1,1],[1,5],[3,2],[4,3],[5,0],[5,5]]}},{"id":"akari-6","type":"akari","no":6,"title":"ライトアップ 上級","level":6,"rows":7,"cols":7,"data":{"walls":{"1,1":null,"3,3":null,"3,6":0,"4,3":1,"6,0":0,"6,2":0,"6,5":1}},"solution":{"bulbs":[[0,2],[1,0],[1,5],[2,3],[3,1],[3,4],[5,3],[6,6]]}},{"id":"akari-7","type":"akari","no":7,"title":"ライトアップ 上級+","level":7,"rows":7,"cols":7,"data":{"walls":{"0,0":null,"0,2":0,"1,0":1,"1,4":1,"3,1":1,"6,3":1}},"solution":{"bulbs":[[0,5],[1,1],[2,4],[3,0],[3,6],[4,3],[5,1],[6,2]]}},{"id":"akari-8","type":"akari","no":8,"title":"ライトアップ 難問","level":8,"rows":7,"cols":7,"data":{"walls":{"0,3":null,"0,6":0,"3,0":1,"3,1":null,"3,2":1,"4,1":null,"5,1":1}},"solution":{"bulbs":[[0,1],[1,5],[2,0],[3,4],[4,2],[5,0],[5,6],[6,3]]}},{"id":"akari-9","type":"akari","no":9,"title":"ライトアップ 難問+","level":9,"rows":8,"cols":8,"data":{"walls":{"0,7":1,"1,5":null,"2,4":1,"2,6":1,"3,1":null,"3,5":null,"4,0":0,"5,6":1,"6,0":0,"6,5":null,"6,6":null,"7,7":0}},"solution":{"bulbs":[[0,0],[1,3],[1,7],[2,2],[2,5],[4,6],[5,1],[7,4]]}},{"id":"akari-10","type":"akari","no":10,"title":"ライトアップ 達人","level":10,"rows":8,"cols":8,"data":{"walls":{"0,1":0,"1,3":null,"1,5":1,"2,0":null,"4,3":null,"5,5":1,"6,1":null,"6,2":0,"6,6":null,"7,4":1}},"solution":{"bulbs":[[0,5],[1,0],[2,2],[3,6],[4,1],[4,4],[6,0],[6,5],[7,3],[7,7]]}},{"id":"numberlink-1","type":"numberlink","no":1,"title":"ラインアート 入門","level":1,"rows":5,"cols":5,"data":{"pairs":[[[2,0],[1,1]],[[1,0],[1,4]],[[2,4],[2,2]]]},"solution":{"paths":[[[2,0],[3,0],[4,0],[4,1],[3,1],[2,1],[1,1]],[[1,0],[0,0],[0,1],[0,2],[1,2],[1,3],[0,3],[0,4],[1,4]],[[2,4],[3,4],[4,4],[4,3],[4,2],[3,2],[3,3],[2,3],[2,2]]]}},{"id":"numberlink-2","type":"numberlink","no":2,"title":"ラインアート 初級","level":2,"rows":5,"cols":5,"data":{"pairs":[[[0,4],[1,3]],[[3,4],[2,1]],[[2,0],[4,4]],[[1,1],[0,3]]]},"solution":{"paths":[[[0,4],[1,4],[2,4],[2,3],[2,2],[1,2],[1,3]],[[3,4],[3,3],[3,2],[3,1],[2,1]],[[2,0],[3,0],[4,0],[4,1],[4,2],[4,3],[4,4]],[[1,1],[1,0],[0,0],[0,1],[0,2],[0,3]]]}},{"id":"numberlink-3","type":"numberlink","no":3,"title":"ラインアート 初級+","level":3,"rows":6,"cols":6,"data":{"pairs":[[[2,4],[0,3]],[[3,5],[1,4]],[[0,2],[4,1]],[[2,0],[4,5]]]},"solution":{"paths":[[[2,4],[3,4],[4,4],[4,3],[4,2],[3,2],[3,3],[2,3],[1,3],[0,3]],[[3,5],[2,5],[1,5],[0,5],[0,4],[1,4]],[[0,2],[0,1],[0,0],[1,0],[1,1],[1,2],[2,2],[2,1],[3,1],[4,1]],[[2,0],[3,0],[4,0],[5,0],[5,1],[5,2],[5,3],[5,4],[5,5],[4,5]]]}},{"id":"numberlink-4","type":"numberlink","no":4,"title":"ラインアート 中級","level":4,"rows":6,"cols":6,"data":{"pairs":[[[5,2],[1,0]],[[1,2],[2,5]],[[3,5],[5,3]],[[0,0],[0,3]],[[4,2],[1,1]]]},"solution":{"paths":[[[5,2],[5,1],[5,0],[4,0],[3,0],[2,0],[1,0]],[[1,2],[1,3],[2,3],[2,4],[1,4],[0,4],[0,5],[1,5],[2,5]],[[3,5],[4,5],[5,5],[5,4],[4,4],[3,4],[3,3],[4,3],[5,3]],[[0,0],[0,1],[0,2],[0,3]],[[4,2],[4,1],[3,1],[3,2],[2,2],[2,1],[1,1]]]}},{"id":"numberlink-5","type":"numberlink","no":5,"title":"ラインアート 中級+","level":5,"rows":6,"cols":6,"data":{"pairs":[[[3,3],[2,5]],[[1,1],[2,3]],[[1,5],[2,1]],[[5,0],[4,3]],[[2,2],[4,0]]]},"solution":{"paths":[[[3,3],[3,4],[4,4],[5,4],[5,5],[4,5],[3,5],[2,5]],[[1,1],[1,2],[1,3],[1,4],[2,4],[2,3]],[[1,5],[0,5],[0,4],[0,3],[0,2],[0,1],[0,0],[1,0],[2,0],[2,1]],[[5,0],[5,1],[5,2],[5,3],[4,3]],[[2,2],[3,2],[4,2],[4,1],[3,1],[3,0],[4,0]]]}},{"id":"numberlink-6","type":"numberlink","no":6,"title":"ラインアート 上級","level":6,"rows":7,"cols":7,"data":{"pairs":[[[4,6],[6,4]],[[2,4],[1,1]],[[1,0],[3,6]],[[5,1],[3,4]],[[3,3],[5,2]]]},"solution":{"paths":[[[4,6],[5,6],[6,6],[6,5],[5,5],[5,4],[6,4]],[[2,4],[2,5],[1,5],[1,4],[1,3],[1,2],[1,1]],[[1,0],[0,0],[0,1],[0,2],[0,3],[0,4],[0,5],[0,6],[1,6],[2,6],[3,6]],[[5,1],[4,1],[3,1],[3,2],[4,2],[4,3],[4,4],[4,5],[3,5],[3,4]],[[3,3],[2,3],[2,2],[2,1],[2,0],[3,0],[4,0],[5,0],[6,0],[6,1],[6,2],[6,3],[5,3],[5,2]]]}},{"id":"numberlink-7","type":"numberlink","no":7,"title":"ラインアート 上級+","level":7,"rows":7,"cols":7,"data":{"pairs":[[[3,5],[4,0]],[[0,5],[2,4]],[[2,3],[2,0]],[[6,4],[5,5]],[[5,0],[6,3]],[[6,5],[0,6]]]},"solution":{"paths":[[[3,5],[3,4],[3,3],[3,2],[3,1],[3,0],[4,0]],[[0,5],[0,4],[0,3],[1,3],[1,4],[1,5],[2,5],[2,4]],[[2,3],[2,2],[2,1],[1,1],[1,2],[0,2],[0,1],[0,0],[1,0],[2,0]],[[6,4],[5,4],[4,4],[4,5],[5,5]],[[5,0],[6,0],[6,1],[6,2],[5,2],[5,1],[4,1],[4,2],[4,3],[5,3],[6,3]],[[6,5],[6,6],[5,6],[4,6],[3,6],[2,6],[1,6],[0,6]]]}},{"id":"numberlink-8","type":"numberlink","no":8,"title":"ラインアート 難問","level":8,"rows":7,"cols":7,"data":{"pairs":[[[0,2],[4,2]],[[3,5],[0,3]],[[5,4],[6,1]],[[4,3],[5,5]],[[6,0],[5,3]],[[3,1],[2,5]]]},"solution":{"paths":[[[0,2],[0,1],[0,0],[1,0],[1,1],[2,1],[2,0],[3,0],[4,0],[4,1],[4,2]],[[3,5],[3,6],[2,6],[1,6],[0,6],[0,5],[1,5],[1,4],[0,4],[0,3]],[[5,4],[6,4],[6,3],[6,2],[6,1]],[[4,3],[3,3],[3,4],[4,4],[4,5],[4,6],[5,6],[6,6],[6,5],[5,5]],[[6,0],[5,0],[5,1],[5,2],[5,3]],[[3,1],[3,2],[2,2],[1,2],[1,3],[2,3],[2,4],[2,5]]]}},{"id":"numberlink-9","type":"numberlink","no":9,"title":"ラインアート 難問+","level":9,"rows":8,"cols":8,"data":{"pairs":[[[2,4],[4,3]],[[6,5],[7,1]],[[5,6],[0,5]],[[0,0],[2,5]],[[6,6],[7,5]],[[3,3],[4,6]],[[7,0],[1,0]]]},"solution":{"paths":[[[2,4],[2,3],[1,3],[1,2],[1,1],[2,1],[2,2],[3,2],[3,1],[4,1],[4,2],[4,3]],[[6,5],[6,4],[7,4],[7,3],[7,2],[6,2],[6,3],[5,3],[5,2],[5,1],[6,1],[7,1]],[[5,6],[5,7],[4,7],[3,7],[2,7],[1,7],[0,7],[0,6],[0,5]],[[0,0],[0,1],[0,2],[0,3],[0,4],[1,4],[1,5],[1,6],[2,6],[2,5]],[[6,6],[6,7],[7,7],[7,6],[7,5]],[[3,3],[3,4],[4,4],[5,4],[5,5],[4,5],[3,5],[3,6],[4,6]],[[7,0],[6,0],[5,0],[4,0],[3,0],[2,0],[1,0]]]}},{"id":"numberlink-10","type":"numberlink","no":10,"title":"ラインアート 達人","level":10,"rows":8,"cols":8,"data":{"pairs":[[[7,1],[4,0]],[[6,3],[4,4]],[[0,1],[2,7]],[[6,5],[3,6]],[[4,3],[2,3]],[[3,7],[6,4]],[[4,1],[0,0]],[[2,2],[5,5]]]},"solution":{"paths":[[[7,1],[7,0],[6,0],[6,1],[5,1],[5,0],[4,0]],[[6,3],[7,3],[7,2],[6,2],[5,2],[5,3],[5,4],[4,4]],[[0,1],[0,2],[0,3],[0,4],[0,5],[0,6],[0,7],[1,7],[1,6],[2,6],[2,7]],[[6,5],[6,6],[5,6],[4,6],[3,6]],[[4,3],[4,2],[3,2],[3,3],[2,3]],[[3,7],[4,7],[5,7],[6,7],[7,7],[7,6],[7,5],[7,4],[6,4]],[[4,1],[3,1],[3,0],[2,0],[2,1],[1,1],[1,0],[0,0]],[[2,2],[1,2],[1,3],[1,4],[1,5],[2,5],[2,4],[3,4],[3,5],[4,5],[5,5]]]}},{"id":"shikaku-1","type":"shikaku","no":1,"title":"タイルアート 入門","level":1,"rows":5,"cols":5,"data":{"clues":[[2,4,3],[4,0,3],[1,1,8],[4,2,9],[0,4,2]]},"solution":{"rects":[[2,4,4,4,0],[2,0,4,0,1],[0,0,1,3,2],[2,1,4,3,3],[0,4,1,4,4]]}},{"id":"shikaku-2","type":"shikaku","no":2,"title":"タイルアート 初級","level":2,"rows":5,"cols":5,"data":{"clues":[[4,0,2],[4,2,3],[3,4,3],[3,3,6],[0,3,3],[0,1,8]]},"solution":{"rects":[[4,0,4,1,0],[4,2,4,4,1],[1,4,3,4,2],[1,2,3,3,3],[0,2,0,4,4],[0,0,3,1,5]]}},{"id":"shikaku-3","type":"shikaku","no":3,"title":"タイルアート 初級+","level":3,"rows":6,"cols":6,"data":{"clues":[[4,0,4],[2,2,3],[1,2,8],[4,5,8],[1,4,4],[5,2,9]]},"solution":{"rects":[[2,0,5,0,0],[2,1,2,3,1],[0,0,1,3,2],[2,4,5,5,3],[0,4,1,5,4],[3,1,5,3,5]]}},{"id":"shikaku-4","type":"shikaku","no":4,"title":"タイルアート 中級","level":4,"rows":6,"cols":6,"data":{"clues":[[0,5,8],[3,2,3],[4,5,3],[2,3,6],[4,0,8],[5,5,4],[1,0,4]]},"solution":{"rects":[[0,2,1,5,0],[2,2,4,2,1],[2,5,4,5,2],[2,3,4,4,3],[2,0,5,1,4],[5,2,5,5,5],[0,0,1,1,6]]}},{"id":"shikaku-5","type":"shikaku","no":5,"title":"タイルアート 中級+","level":5,"rows":6,"cols":6,"data":{"clues":[[5,1,4],[0,0,3],[4,3,6],[4,5,3],[5,5,3],[3,2,9],[4,2,2],[0,3,6]]},"solution":{"rects":[[4,0,5,1,0],[0,0,0,2,1],[2,3,4,4,2],[2,5,4,5,3],[5,3,5,5,4],[1,0,3,2,5],[4,2,5,2,6],[0,3,1,5,7]]}},{"id":"shikaku-6","type":"shikaku","no":6,"title":"タイルアート 上級","level":6,"rows":7,"cols":7,"data":{"clues":[[1,2,9],[3,6,4],[6,2,4],[0,6,6],[5,5,6],[3,1,8],[5,3,6],[5,0,6]]},"solution":{"rects":[[0,2,2,4,0],[3,6,6,6,1],[6,2,6,5,2],[0,5,2,6,3],[3,4,5,5,4],[0,0,3,1,5],[3,2,5,3,6],[4,0,6,1,7]]}},{"id":"shikaku-7","type":"shikaku","no":7,"title":"タイルアート 上級+","level":7,"rows":7,"cols":7,"data":{"clues":[[1,2,3],[6,4,3],[1,4,9],[3,3,8],[0,6,3],[5,5,6],[3,5,3],[5,1,12],[6,0,2]]},"solution":{"rects":[[0,2,2,2,0],[4,4,6,4,1],[0,3,2,5,2],[3,2,6,3,3],[0,6,2,6,4],[4,5,6,6,5],[3,4,3,6,6],[0,0,5,1,7],[6,0,6,1,8]]}},{"id":"shikaku-8","type":"shikaku","no":8,"title":"タイルアート 難問","level":8,"rows":8,"cols":8,"data":{"clues":[[1,3,8],[4,4,4],[0,6,3],[1,1,12],[6,5,6],[5,5,3],[7,3,8],[5,1,8],[4,5,3],[3,6,9]]},"solution":{"rects":[[0,3,3,4,0],[4,4,7,4,1],[0,5,0,7,2],[0,0,3,2,3],[6,5,7,7,4],[5,5,5,7,5],[6,0,7,3,6],[4,0,5,3,7],[4,5,4,7,8],[1,5,3,7,9]]}},{"id":"shikaku-9","type":"shikaku","no":9,"title":"タイルアート 難問+","level":9,"rows":8,"cols":8,"data":{"clues":[[1,1,3],[3,2,3],[7,0,2],[0,3,6],[7,7,2],[3,6,6],[7,5,12],[1,6,6],[5,1,12],[0,5,8],[3,0,4]]},"solution":{"rects":[[0,1,2,1,0],[3,1,3,3,1],[6,0,7,0,2],[0,2,2,3,3],[6,7,7,7,4],[3,6,5,7,5],[6,1,7,6,6],[0,6,2,7,7],[4,0,5,5,8],[0,4,3,5,9],[0,0,3,0,10]]}},{"id":"shikaku-10","type":"shikaku","no":10,"title":"タイルアート 達人","level":10,"rows":9,"cols":9,"data":{"clues":[[6,2,8],[4,2,4],[2,1,8],[7,0,4],[7,8,4],[2,4,10],[5,6,8],[4,8,3],[1,3,8],[2,6,6],[8,3,4],[7,4,8],[1,8,6]]},"solution":{"rects":[[5,0,6,3,0],[4,0,4,3,1],[0,0,3,1,2],[7,0,8,1,3],[5,8,8,8,4],[0,4,4,5,5],[5,4,6,7,6],[4,6,4,8,7],[0,2,3,3,8],[2,6,3,8,9],[7,2,8,3,10],[7,4,8,7,11],[0,6,1,8,12]]}},{"id":"hashi-1","type":"hashi","no":1,"title":"リンクブリッジ Lv.1","level":1,"rows":6,"cols":6,"data":{"islands":[[4,2,6],[4,4,2],[4,0,3],[2,0,2],[1,2,2],[0,0,1]]},"solution":{"bridges":[[0,1,2],[0,2,2],[0,4,2],[2,3,1],[3,5,1]]}},{"id":"hashi-2","type":"hashi","no":2,"title":"リンクブリッジ Lv.2","level":2,"rows":6,"cols":6,"data":{"islands":[[2,0,3],[5,0,4],[2,3,4],[5,3,5],[0,3,2],[0,1,1],[5,5,1]]},"solution":{"bridges":[[0,1,2],[0,2,1],[1,3,2],[2,3,2],[2,4,1],[3,6,1],[4,5,1]]}},{"id":"hashi-3","type":"hashi","no":3,"title":"リンクブリッジ Lv.3","level":3,"rows":7,"cols":7,"data":{"islands":[[1,6,3],[1,2,2],[3,6,4],[1,0,3],[5,6,2],[3,2,2],[5,3,1],[3,0,3]]},"solution":{"bridges":[[0,1,1],[0,2,2],[1,3,1],[2,4,1],[2,5,1],[3,7,2],[4,6,1],[5,7,1]]}},{"id":"hashi-4","type":"hashi","no":4,"title":"リンクブリッジ Lv.4","level":4,"rows":7,"cols":7,"data":{"islands":[[3,2,4],[1,2,5],[1,4,4],[4,4,3],[3,0,5],[5,0,3],[5,2,1],[4,1,1],[1,0,2]]},"solution":{"bridges":[[0,1,2],[0,4,2],[1,2,2],[1,8,1],[2,3,2],[3,7,1],[4,5,2],[4,8,1],[5,6,1]]}},{"id":"hashi-5","type":"hashi","no":5,"title":"リンクブリッジ Lv.5","level":5,"rows":8,"cols":8,"data":{"islands":[[2,2,3],[2,6,3],[2,0,3],[0,0,3],[0,4,4],[4,0,2],[6,2,2],[6,0,2],[4,6,1],[0,6,3]]},"solution":{"bridges":[[0,1,1],[0,2,1],[0,6,1],[1,8,1],[1,9,1],[2,3,1],[2,5,1],[3,4,2],[4,9,2],[5,7,1],[6,7,1]]}},{"id":"hashi-6","type":"hashi","no":6,"title":"リンクブリッジ Lv.6","level":6,"rows":8,"cols":8,"data":{"islands":[[5,0,4],[3,0,3],[5,3,4],[7,0,4],[1,0,3],[1,4,2],[2,3,2],[3,4,1],[2,1,1],[5,5,4],[7,5,4]]},"solution":{"bridges":[[0,1,1],[0,2,1],[0,3,2],[1,4,2],[2,6,1],[2,9,2],[3,10,2],[4,5,1],[5,7,1],[6,8,1],[9,10,2]]}},{"id":"hashi-7","type":"hashi","no":7,"title":"リンクブリッジ Lv.7","level":7,"rows":8,"cols":8,"data":{"islands":[[1,6,3],[1,3,3],[4,6,2],[3,3,7],[3,5,3],[7,5,4],[6,6,1],[7,7,3],[3,1,2],[5,7,2],[7,3,6],[7,0,2]]},"solution":{"bridges":[[0,1,2],[0,2,1],[1,3,1],[2,6,1],[3,4,2],[3,8,2],[3,10,2],[4,5,1],[5,7,1],[5,10,2],[7,9,2],[10,11,2]]}},{"id":"hashi-8","type":"hashi","no":8,"title":"リンクブリッジ Lv.8","level":8,"rows":9,"cols":9,"data":{"islands":[[5,4,3],[3,4,3],[3,0,4],[3,7,4],[5,0,2],[0,0,3],[5,2,3],[1,7,2],[7,7,3],[0,2,1],[7,3,2],[1,3,1],[7,1,1]]},"solution":{"bridges":[[0,1,1],[0,6,2],[1,2,1],[1,3,1],[2,4,1],[2,5,2],[3,7,1],[3,8,2],[4,6,1],[5,9,1],[7,11,1],[8,10,1],[10,12,1]]}},{"id":"hashi-9","type":"hashi","no":9,"title":"リンクブリッジ Lv.9","level":9,"rows":9,"cols":9,"data":{"islands":[[7,2,3],[7,0,4],[4,0,4],[1,0,3],[4,4,3],[4,7,4],[7,4,3],[7,6,3],[1,3,3],[1,6,1],[6,7,3],[8,7,2],[5,6,2],[2,7,2]]},"solution":{"bridges":[[0,1,2],[0,6,1],[1,2,2],[2,3,1],[2,4,1],[3,8,2],[4,5,1],[4,6,1],[5,10,1],[5,13,2],[6,7,1],[7,12,2],[8,9,1],[10,11,2]]}},{"id":"hashi-10","type":"hashi","no":10,"title":"リンクブリッジ Lv.10","level":10,"rows":9,"cols":9,"data":{"islands":[[0,4,5],[0,1,4],[2,4,6],[2,1,4],[0,7,4],[3,7,3],[3,5,2],[2,6,1],[4,4,6],[7,4,4],[4,2,4],[7,2,3],[7,6,3],[6,5,1],[7,8,2]]},"solution":{"bridges":[[0,1,2],[0,2,1],[0,4,2],[1,3,2],[2,3,2],[2,7,1],[2,8,2],[4,5,2],[5,6,1],[6,13,1],[8,9,2],[8,10,2],[9,11,1],[9,12,1],[10,11,2],[12,14,2]]}},{"id":"pipe-1","type":"pipe","no":1,"title":"パイプライン Lv.1","level":1,"rows":4,"cols":4,"data":{"baseMask":[[2,10,6,4],[1,11,15,7],[3,9,10,2],[1,8,14,1]],"startRot":[[2,3,3,1],[2,0,0,3],[0,2,2,2],[3,3,3,0]]},"solution":{"rot":[[0,2,1,0],[1,2,0,2],[1,0,3,3],[0,2,2,3]]}},{"id":"pipe-2","type":"pipe","no":2,"title":"パイプライン Lv.2","level":2,"rows":4,"cols":4,"data":{"baseMask":[[9,3,1,8],[10,1,10,10],[5,3,6,5],[3,7,5,3]],"startRot":[[3,3,0,1],[0,1,0,2],[3,2,0,3],[2,2,0,2]]},"solution":{"rot":[[2,2,2,3],[3,0,1,1],[2,1,2,2],[0,3,1,3]]}},{"id":"pipe-3","type":"pipe","no":3,"title":"パイプライン Lv.3","level":3,"rows":5,"cols":5,"data":{"baseMask":[[2,10,10,14,4],[6,3,8,11,8],[2,3,11,15,3],[12,14,2,5,2],[1,3,10,14,2]],"startRot":[[3,3,3,1,3],[2,3,1,0,2],[0,1,2,3,1],[1,3,0,3,1],[2,1,3,0,1]]},"solution":{"rot":[[0,0,2,0,1],[0,2,3,1,0],[3,0,0,3,2],[3,0,2,2,3],[0,0,2,2,2]]}},{"id":"pipe-4","type":"pipe","no":4,"title":"パイプライン Lv.4","level":4,"rows":5,"cols":5,"data":{"baseMask":[[9,8,3,2,1],[5,8,7,8,13],[9,13,15,10,12],[6,7,13,6,4],[1,2,2,12,6]],"startRot":[[1,3,2,3,3],[1,0,0,0,2],[3,2,0,1,3],[1,1,3,3,1],[2,1,1,1,3]]},"solution":{"rot":[[2,0,1,2,2],[2,2,2,2,0],[1,3,2,2,1],[0,2,2,1,0],[0,3,3,2,2]]}},{"id":"pipe-5","type":"pipe","no":5,"title":"パイプライン Lv.5","level":5,"rows":5,"cols":5,"data":{"baseMask":[[9,10,12,6,12],[10,4,12,6,10],[7,9,3,10,14],[8,12,15,4,1],[8,12,6,5,2]],"startRot":[[1,1,1,2,1],[2,3,3,3,2],[1,3,2,3,2],[0,2,3,2,2],[0,2,2,2,1]]},"solution":{"rot":[[2,0,0,0,0],[3,0,2,2,3],[0,0,1,2,1],[1,3,3,1,0],[2,1,3,1,2]]}},{"id":"pipe-6","type":"pipe","no":6,"title":"パイプライン Lv.6","level":6,"rows":6,"cols":6,"data":{"baseMask":[[8,6,8,8,9,12],[10,7,3,11,6,10],[7,9,14,12,2,10],[10,2,3,3,14,11],[12,8,9,6,8,14],[4,10,14,10,4,4]],"startRot":[[0,1,1,1,0,3],[2,2,0,2,3,0],[3,1,0,2,2,2],[2,3,1,0,0,0],[0,2,3,0,3,2],[2,3,1,3,3,1]]},"solution":{"rot":[[3,0,0,3,2,0],[1,0,2,1,2,1],[0,0,3,1,1,1],[1,0,3,1,2,3],[2,0,2,2,2,1],[3,0,2,0,1,2]]}},{"id":"pipe-7","type":"pipe","no":7,"title":"パイプライン Lv.7","level":7,"rows":6,"cols":6,"data":{"baseMask":[[12,5,14,5,10,3],[7,4,5,6,12,10],[10,3,12,10,4,4],[2,6,6,10,3,3],[6,10,3,12,9,10],[3,5,5,5,10,3]],"startRot":[[1,0,3,2,3,0],[3,0,3,3,1,2],[0,0,2,0,3,1],[0,2,3,2,2,0],[1,1,2,1,1,0],[1,2,2,2,1,2]]},"solution":{"rot":[[3,3,0,1,0,2],[0,1,2,0,0,3],[3,1,1,1,2,2],[3,3,1,1,1,2],[0,2,3,2,0,1],[0,1,1,1,0,3]]}},{"id":"pipe-8","type":"pipe","no":8,"title":"パイプライン Lv.8","level":8,"rows":6,"cols":6,"data":{"baseMask":[[4,4,4,4,11,6],[7,7,14,12,10,4],[10,3,7,13,7,12],[10,5,3,10,3,5],[5,14,5,4,10,10],[8,3,5,4,4,1]],"startRot":[[3,3,2,1,0,3],[3,2,3,1,0,3],[0,0,2,3,2,2],[2,3,1,1,1,1],[3,1,2,3,2,2],[0,1,2,3,3,3]]},"solution":{"rot":[[0,0,0,3,2,1],[0,3,2,0,3,2],[1,1,1,1,3,0],[3,0,0,0,2,0],[2,3,3,1,1,1],[1,0,3,1,2,0]]}},{"id":"pipe-9","type":"pipe","no":9,"title":"パイプライン Lv.9","level":9,"rows":7,"cols":7,"data":{"baseMask":[[1,5,13,12,8,2,4],[8,12,11,7,13,15,11],[9,6,10,6,2,4,10],[4,12,3,1,5,3,5],[13,13,9,1,14,15,11],[9,2,5,4,5,4,1],[2,10,12,3,13,5,1]],"startRot":[[2,2,2,1,0,2,3],[1,2,0,2,2,1,1],[2,3,2,2,0,1,2],[2,1,0,3,2,3,1],[3,2,1,0,2,2,1],[3,0,1,3,1,0,2],[3,1,2,1,2,0,2]]},"solution":{"rot":[[1,3,3,0,3,1,0],[3,3,3,0,1,3,3],[1,2,3,3,2,2,3],[0,3,3,1,3,2,2],[2,1,3,1,0,3,3],[1,2,2,0,0,2,0],[0,2,1,0,1,3,3]]}},{"id":"pipe-10","type":"pipe","no":10,"title":"パイプライン Lv.10","level":10,"rows":7,"cols":7,"data":{"baseMask":[[8,11,10,5,13,5,2],[9,3,3,2,10,8,12],[5,6,3,6,11,1,10],[10,6,5,3,3,10,6],[13,10,5,10,12,3,3],[10,2,7,10,9,4,5],[12,5,12,1,14,10,12]],"startRot":[[0,3,1,2,0,0,1],[1,2,0,0,0,3,3],[1,3,2,3,2,2,0],[0,2,0,2,0,1,1],[3,1,2,1,2,2,0],[2,1,3,1,2,1,3],[3,0,2,0,3,1,0]]},"solution":{"rot":[[2,2,2,1,3,1,2],[2,3,1,2,1,2,0],[0,0,3,0,0,3,1],[3,3,1,3,1,2,2],[2,2,3,0,1,1,2],[1,0,1,0,3,2,2],[2,1,1,1,2,0,1]]}},{"id":"lightsout-1","type":"lightsout","no":1,"title":"ライツアウト Lv.1","level":1,"rows":3,"cols":3,"data":{"on":[[0,0],[1,0],[1,1],[1,2],[2,0],[2,1],[2,2]]},"solution":{"presses":[[1,0],[2,2]]}},{"id":"lightsout-2","type":"lightsout","no":2,"title":"ライツアウト Lv.2","level":2,"rows":3,"cols":3,"data":{"on":[[0,1],[2,0],[2,1]]},"solution":{"presses":[[0,2],[1,2],[2,1]]}},{"id":"lightsout-3","type":"lightsout","no":3,"title":"ライツアウト Lv.3","level":3,"rows":3,"cols":3,"data":{"on":[[0,1],[0,2],[2,0],[2,1]]},"solution":{"presses":[[0,0],[1,0],[1,2],[2,2]]}},{"id":"lightsout-4","type":"lightsout","no":4,"title":"ライツアウト Lv.4","level":4,"rows":4,"cols":4,"data":{"on":[[0,0],[0,1],[0,3],[1,0],[1,1],[2,0],[2,2],[3,1]]},"solution":{"presses":[[0,1],[0,2],[1,1],[2,1]]}},{"id":"lightsout-5","type":"lightsout","no":5,"title":"ライツアウト Lv.5","level":5,"rows":4,"cols":4,"data":{"on":[[0,0],[1,0],[2,0],[3,3]]},"solution":{"presses":[[1,0],[2,1],[3,0],[3,1],[3,2]]}},{"id":"lightsout-6","type":"lightsout","no":6,"title":"ライツアウト Lv.6","level":6,"rows":4,"cols":4,"data":{"on":[[0,1],[0,3],[1,0],[1,2],[1,3],[2,0],[2,1],[3,1],[3,2]]},"solution":{"presses":[[0,0],[0,1],[0,3],[1,1],[2,0],[3,1]]}},{"id":"lightsout-7","type":"lightsout","no":7,"title":"ライツアウト Lv.7","level":7,"rows":4,"cols":4,"data":{"on":[[0,0],[0,1],[0,2],[0,3],[1,2],[2,1],[3,0],[3,3]]},"solution":{"presses":[[0,2],[0,3],[1,0],[1,2],[1,3],[2,0],[2,3]]}},{"id":"lightsout-8","type":"lightsout","no":8,"title":"ライツアウト Lv.8","level":8,"rows":5,"cols":5,"data":{"on":[[0,0],[0,2],[1,2],[1,3],[2,0],[3,1],[3,3],[4,2]]},"solution":{"presses":[[1,0],[1,2],[2,0],[3,0],[3,1],[3,2],[4,0]]}},{"id":"lightsout-9","type":"lightsout","no":9,"title":"ライツアウト Lv.9","level":9,"rows":5,"cols":5,"data":{"on":[[0,1],[0,4],[1,1],[1,3],[1,4],[2,0],[2,2],[2,3],[3,0],[3,1],[3,2],[3,3],[3,4],[4,0],[4,2],[4,4]]},"solution":{"presses":[[0,2],[0,3],[0,4],[1,3],[1,4],[2,1],[3,1],[3,4],[4,1]]}},{"id":"lightsout-10","type":"lightsout","no":10,"title":"ライツアウト Lv.10","level":10,"rows":5,"cols":5,"data":{"on":[[0,0],[0,2],[1,1],[1,2],[1,4],[2,1],[2,4],[3,0],[3,2],[3,4],[4,0]]},"solution":{"presses":[[0,0],[0,1],[0,4],[1,0],[1,3],[1,4],[2,1],[3,2],[3,3],[4,0],[4,2]]}},{"id":"slither-1","type":"slither","no":1,"title":"フェンスブロック Lv.1","level":1,"rows":5,"cols":5,"data":{"clues":["0..11",".223.","31..1","22223","13101"]},"solution":{"edges":[["h",0,2],["h",1,4],["h",2,0],["h",2,1],["h",2,3],["h",3,0],["h",3,2],["h",3,3],["h",4,4],["h",5,1],["v",0,2],["v",0,3],["v",1,2],["v",1,3],["v",1,4],["v",1,5],["v",2,0],["v",2,5],["v",3,1],["v",3,2],["v",3,4],["v",3,5],["v",4,1],["v",4,2]]}},{"id":"slither-2","type":"slither","no":2,"title":"フェンスブロック Lv.2","level":2,"rows":5,"cols":5,"data":{"clues":["0011.","0..1.",".1.13","11.12","322.."]},"solution":{"edges":[["h",1,2],["h",1,3],["h",1,4],["h",2,4],["h",3,2],["h",3,4],["h",4,0],["h",4,1],["h",4,2],["h",5,0],["h",5,1],["h",5,2],["h",5,3],["h",5,4],["v",1,2],["v",1,5],["v",2,2],["v",2,4],["v",3,3],["v",3,5],["v",4,0],["v",4,5]]}},{"id":"slither-3","type":"slither","no":3,"title":"フェンスブロック Lv.3","level":3,"rows":6,"cols":6,"data":{"clues":["213..0",".2...0","232321","....2.","22.3..","131100"]},"solution":{"edges":[["h",0,0],["h",0,1],["h",0,2],["h",1,2],["h",2,1],["h",2,3],["h",3,1],["h",3,2],["h",3,4],["h",3,5],["h",4,0],["h",4,2],["h",4,4],["h",4,5],["h",5,3],["h",6,1],["v",0,0],["v",0,3],["v",1,0],["v",1,2],["v",2,0],["v",2,1],["v",2,3],["v",2,4],["v",3,0],["v",3,6],["v",4,1],["v",4,2],["v",4,3],["v",4,4],["v",5,1],["v",5,2]]}},{"id":"slither-4","type":"slither","no":4,"title":"フェンスブロック Lv.4","level":4,"rows":6,"cols":6,"data":{"clues":["2312.3","3132.2","3..130",".1...1","32.2..","31.3.0"]},"solution":{"edges":[["h",0,1],["h",0,4],["h",0,5],["h",1,0],["h",1,3],["h",1,5],["h",2,0],["h",2,2],["h",2,4],["h",3,0],["h",3,2],["h",3,4],["h",4,0],["h",4,3],["h",4,4],["h",5,0],["h",5,2],["h",5,3],["h",6,0],["h",6,1],["h",6,2],["h",6,3],["v",0,1],["v",0,2],["v",0,4],["v",0,6],["v",1,0],["v",1,2],["v",1,3],["v",1,5],["v",2,1],["v",2,4],["v",3,0],["v",3,2],["v",3,3],["v",3,5],["v",4,1],["v",4,2],["v",5,0],["v",5,4]]}},{"id":"slither-5","type":"slither","no":5,"title":"フェンスブロック Lv.5","level":5,"rows":6,"cols":6,"data":{"clues":["3..3.0","2...1.","22..23","231221","2..2..","31..0."]},"solution":{"edges":[["h",0,0],["h",0,1],["h",0,2],["h",0,3],["h",1,0],["h",1,1],["h",1,3],["h",2,0],["h",2,1],["h",2,3],["h",2,4],["h",2,5],["h",3,1],["h",3,4],["h",3,5],["h",4,3],["h",5,2],["h",6,0],["v",0,0],["v",0,4],["v",1,2],["v",1,3],["v",2,0],["v",2,6],["v",3,0],["v",3,1],["v",3,2],["v",3,4],["v",4,0],["v",4,1],["v",4,2],["v",4,3],["v",5,0],["v",5,1]]}},{"id":"slither-6","type":"slither","no":6,"title":"フェンスブロック Lv.6","level":6,"rows":7,"cols":7,"data":{"clues":[".....3.","23..3..","22...10","33.1.3.","1.21.10","0....0.","...3100"]},"solution":{"edges":[["h",0,0],["h",0,1],["h",0,2],["h",0,3],["h",0,4],["h",0,5],["h",1,0],["h",1,1],["h",1,3],["h",1,5],["h",2,0],["h",2,1],["h",2,4],["h",3,1],["h",3,3],["h",3,4],["h",3,5],["h",4,0],["h",4,4],["h",4,5],["h",5,2],["h",7,3],["v",0,0],["v",0,6],["v",1,2],["v",1,3],["v",1,4],["v",1,5],["v",2,0],["v",2,3],["v",3,0],["v",3,1],["v",3,2],["v",3,6],["v",4,2],["v",4,4],["v",5,3],["v",5,4],["v",6,3],["v",6,4]]}},{"id":"slither-7","type":"slither","no":7,"title":"フェンスブロック Lv.7","level":7,"rows":7,"cols":7,"data":{"clues":["0.....2","1.2..12","1.3.211",".2212.1",".22.2..",".1222.2","1.221.1"]},"solution":{"edges":[["h",0,3],["h",0,4],["h",0,5],["h",1,1],["h",1,2],["h",1,4],["h",1,6],["h",2,1],["h",2,2],["h",3,0],["h",3,1],["h",3,2],["h",4,1],["h",4,2],["h",5,0],["h",6,1],["h",6,2],["h",6,5],["h",6,6],["h",7,1],["h",7,2],["h",7,3],["v",0,3],["v",0,6],["v",1,1],["v",1,4],["v",1,5],["v",1,7],["v",2,3],["v",2,4],["v",2,5],["v",2,7],["v",3,0],["v",3,4],["v",3,5],["v",3,7],["v",4,0],["v",4,1],["v",4,3],["v",4,4],["v",4,5],["v",4,7],["v",5,3],["v",5,4],["v",5,5],["v",5,7],["v",6,1],["v",6,4]]}},{"id":"slither-8","type":"slither","no":8,"title":"フェンスブロック Lv.8","level":8,"rows":7,"cols":7,"data":{"clues":[".1..231","3....1.","12.1..0","22.22.2",".2.2...","2.2.2.1","221.2.1"]},"solution":{"edges":[["h",0,2],["h",0,3],["h",0,4],["h",0,5],["h",1,0],["h",1,3],["h",1,4],["h",1,5],["h",2,1],["h",3,1],["h",3,2],["h",3,4],["h",3,5],["h",4,2],["h",4,3],["h",4,6],["h",5,3],["h",5,4],["h",5,5],["h",5,6],["h",6,1],["h",6,3],["h",6,4],["h",6,5],["h",7,0],["h",7,1],["h",7,2],["h",7,3],["h",7,4],["h",7,5],["v",0,2],["v",0,6],["v",1,0],["v",1,1],["v",1,2],["v",1,3],["v",2,0],["v",2,3],["v",3,0],["v",3,1],["v",3,4],["v",3,6],["v",4,0],["v",4,1],["v",4,2],["v",4,7],["v",5,0],["v",5,1],["v",5,2],["v",5,3],["v",6,0],["v",6,6]]}},{"id":"slither-9","type":"slither","no":9,"title":"フェンスブロック Lv.9","level":9,"rows":8,"cols":8,"data":{"clues":[".1...12.",".3.2..02","..02..11",".00.1..1","00.0.1.2","0.0...2.",".00..312","00.0.2.."]},"solution":{"edges":[["h",0,0],["h",0,1],["h",0,2],["h",0,3],["h",0,4],["h",0,5],["h",0,6],["h",1,0],["h",1,2],["h",1,7],["h",2,1],["h",2,3],["h",2,5],["h",3,4],["h",5,7],["h",6,5],["h",7,5],["h",7,7],["h",8,6],["h",8,7],["v",0,0],["v",0,7],["v",1,1],["v",1,2],["v",1,3],["v",1,8],["v",2,4],["v",2,5],["v",2,6],["v",2,8],["v",3,6],["v",3,8],["v",4,6],["v",4,8],["v",5,6],["v",5,7],["v",6,5],["v",6,7],["v",7,6],["v",7,8]]}},{"id":"slither-10","type":"slither","no":10,"title":"フェンスブロック Lv.10","level":10,"rows":8,"cols":8,"data":{"clues":[".22..112","1.21..02","0.3.....",".3.113..",".11..1.3","....0.1.",".0..3..1","0.00.0.."]},"solution":{"edges":[["h",0,0],["h",0,1],["h",0,2],["h",0,4],["h",0,5],["h",0,6],["h",0,7],["h",1,0],["h",1,1],["h",1,3],["h",2,2],["h",2,7],["h",3,1],["h",3,2],["h",3,5],["h",3,6],["h",4,1],["h",4,2],["h",4,3],["h",4,5],["h",4,6],["h",4,7],["h",5,3],["h",5,7],["h",6,3],["h",6,5],["h",7,4],["h",7,6],["v",0,0],["v",0,3],["v",0,4],["v",0,8],["v",1,2],["v",1,8],["v",2,3],["v",2,7],["v",3,1],["v",3,5],["v",4,4],["v",4,8],["v",5,3],["v",5,7],["v",6,4],["v",6,5],["v",6,6],["v",6,7]]}},{"id":"mines-1","type":"mines","no":1,"title":"マインアート Lv.1","level":1,"rows":6,"cols":6,"data":{"mineCount":5,"start":[3,1]},"solution":{"mines":[[0,2],[2,5],[3,3],[4,5],[5,2]]}},{"id":"mines-2","type":"mines","no":2,"title":"マインアート Lv.2","level":2,"rows":6,"cols":6,"data":{"mineCount":6,"start":[3,1]},"solution":{"mines":[[0,1],[0,4],[1,5],[2,5],[3,3],[3,5]]}},{"id":"mines-3","type":"mines","no":3,"title":"マインアート Lv.3","level":3,"rows":7,"cols":7,"data":{"mineCount":8,"start":[2,1]},"solution":{"mines":[[0,4],[1,3],[2,3],[2,4],[4,5],[5,5],[5,6],[6,5]]}},{"id":"mines-4","type":"mines","no":4,"title":"マインアート Lv.4","level":4,"rows":7,"cols":7,"data":{"mineCount":10,"start":[5,4]},"solution":{"mines":[[1,0],[1,1],[2,0],[2,1],[2,3],[2,4],[2,5],[3,4],[4,6],[5,6]]}},{"id":"mines-5","type":"mines","no":5,"title":"マインアート Lv.5","level":5,"rows":8,"cols":8,"data":{"mineCount":12,"start":[1,5]},"solution":{"mines":[[0,7],[1,1],[4,1],[4,2],[4,6],[4,7],[5,2],[5,7],[7,2],[7,4],[7,5],[7,7]]}},{"id":"mines-6","type":"mines","no":6,"title":"マインアート Lv.6","level":6,"rows":8,"cols":8,"data":{"mineCount":14,"start":[1,1]},"solution":{"mines":[[0,3],[0,4],[0,6],[0,7],[2,4],[4,0],[4,3],[4,4],[5,3],[6,0],[6,4],[6,5],[6,7],[7,0]]}},{"id":"mines-7","type":"mines","no":7,"title":"マインアート Lv.7","level":7,"rows":9,"cols":9,"data":{"mineCount":17,"start":[3,2]},"solution":{"mines":[[1,2],[1,4],[1,6],[2,5],[3,0],[4,0],[4,4],[5,0],[5,2],[5,3],[5,5],[5,6],[6,4],[7,1],[7,3],[7,6],[8,1]]}},{"id":"mines-8","type":"mines","no":8,"title":"マインアート Lv.8","level":8,"rows":9,"cols":9,"data":{"mineCount":20,"start":[6,5]},"solution":{"mines":[[0,6],[1,0],[1,5],[2,5],[2,6],[2,7],[3,2],[3,5],[4,1],[4,2],[4,4],[4,8],[5,2],[6,0],[6,8],[7,2],[7,7],[8,0],[8,5],[8,6]]}},{"id":"mines-9","type":"mines","no":9,"title":"マインアート Lv.9","level":9,"rows":10,"cols":10,"data":{"mineCount":23,"start":[2,6]},"solution":{"mines":[[0,4],[0,6],[0,8],[1,2],[1,3],[2,1],[2,8],[2,9],[3,4],[4,1],[4,8],[6,0],[6,1],[6,4],[7,1],[7,2],[7,3],[7,4],[8,1],[9,0],[9,1],[9,3],[9,5]]}},{"id":"mines-10","type":"mines","no":10,"title":"マインアート Lv.10","level":10,"rows":10,"cols":10,"data":{"mineCount":27,"start":[2,2]},"solution":{"mines":[[0,0],[0,1],[0,2],[0,3],[0,8],[1,4],[1,6],[1,7],[2,0],[3,4],[3,7],[3,8],[4,1],[5,8],[6,3],[6,5],[6,6],[6,9],[7,6],[7,8],[7,9],[8,4],[8,7],[9,3],[9,5],[9,7],[9,8]]}}];
+window.PUZZLES=PUZZLES;
+var TYPES={
+ sudoku:{name:"ナンバープレイス",icon:"🔢",desc:"数字を入れて重なりなしに",rule:"空きマスをタップして数字を選ぼう。各行・各列・各ブロックに同じ数字は1回だけ。"},
+ nonogram:{name:"ロジックアート",icon:"🎨",desc:"ヒントから塗って絵を出す",rule:"数字は連続して塗るマスの数。モードを切り替えて塗る／×を置こう。"},
+ akari:{name:"ライトアップ",icon:"💡",desc:"電球で全マスを照らす",rule:"マスをタップして電球を置こう。全マスを照らし、電球同士は照らし合わない。数字の壁は隣の電球の数。"},
+ numberlink:{name:"ラインアート",icon:"🧵",desc:"同じ数字を線でつなぐ",rule:"数字からなぞる／隣のマスをタップして線を伸ばそう。同じ数字同士をつなぎ、全マスを埋める。"},
+ shikaku:{name:"タイルアート",icon:"🧩",desc:"数字の面積で四角に切る",rule:"数字マスをタップし、長方形の角のマスを2つタップして作ろう。数字＝面積、手がかりは1つだけ。"},
+ hashi:{name:"リンクブリッジ",icon:"🌉",desc:"島に橋をかけてつなぐ",rule:"島をタップし、縦横に並ぶ島をタップすると橋が1本→2本→0本と変わる。数字＝橋の合計、全島連結。"},
+ pipe:{name:"パイプライン",icon:"🔧",desc:"パイプを回してつなぐ",rule:"パイプをタップすると回転。全部のパイプがつながり、開いた端がなくなればクリア。"},
+ lightsout:{name:"ライツアウト",icon:"🔦",desc:"押して全部消す",rule:"マスを押すとそのマスと上下左右が反転。全マス消灯でクリア。"},
+ slither:{name:"フェンスブロック",icon:"⭕",desc:"数字の周りに輪を描く",rule:"辺をタップして線を引こう。数字は周りの線の数。全体で1つの輪になればクリア。"},
+ mines:{name:"マインアート",icon:"💣",desc:"地雷を避けて開く",rule:"数字は周りの地雷の数。安全なマスを全部開こう。旗モードで地雷に印。★が安全な開始マス。"}
+};
+var TYPE_ORDER=["sudoku","nonogram","akari","numberlink","shikaku","hashi","pipe","lightsout","slither","mines"];
+var COLORS=["#e11d48","#2563eb","#059669","#d97706","#7c3aed","#0891b2","#db2777","#65a30d","#9333ea","#0d9488"];
+var $=function(id){return document.getElementById(id)};
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function clone(o){return JSON.parse(JSON.stringify(o))}
+var progress={cleared:[]};
+try{var raw=localStorage.getItem("digilog_puzzle_progress_v1");if(raw){var p=JSON.parse(raw);progress.cleared=(p.cleared||[]).filter(function(id){return typeof id==="string"&&PUZZLES.some(function(q){return q.id===id})})}}catch(e){}
+function saveProgress(){try{localStorage.setItem("digilog_puzzle_progress_v1",JSON.stringify({cleared:progress.cleared,revealed:[]}))}catch(e){}}
+function isCleared(id){return progress.cleared.indexOf(id)>=0}
+function updateProgress(){$("progress-text").textContent=progress.cleared.length+" / 100 問";$("progress-fill").style.width=progress.cleared.length+"%"}
+function show(view){["home-view","list-view","play-view"].forEach(function(v){$(v).classList.toggle("is-active",v===view)});window.scrollTo(0,0)}
+function stars(lv){var n=lv<=3?1:lv<=6?2:lv<=8?3:4;return "★".repeat(n)+"☆".repeat(4-n)}
+function renderHome(){
+ updateProgress();
+ $("type-grid").innerHTML=TYPE_ORDER.map(function(t){
+  var qs=PUZZLES.filter(function(q){return q.type===t});
+  var done=qs.filter(function(q){return isCleared(q.id)}).length;
+  return '<button type="button" class="type-card" data-type="'+t+'"><div class="type-icon">'+TYPES[t].icon+'</div><div class="type-name">'+TYPES[t].name+'</div><div class="type-desc">'+TYPES[t].desc+'</div><div class="type-clear">'+(done===10?"🏆 全問クリア":done+" / 10 クリア")+'</div></button>';
+ }).join("");
+ Array.prototype.forEach.call(document.querySelectorAll(".type-card"),function(b){b.addEventListener("click",function(){renderList(b.dataset.type)})});
+}
+var currentType=null,current=null,state=null,undoStack=[],mode=null,hintCount=0,clearedNow=false;
+function renderList(type){
+ currentType=type;
+ var qs=PUZZLES.filter(function(q){return q.type===type});
+ $("list-title").textContent=TYPES[type].icon+" "+TYPES[type].name;
+ $("list-sub").textContent=qs.filter(function(q){return isCleared(q.id)}).length+" / 10 クリア";
+ $("list-rule").textContent=TYPES[type].rule;
+ $("list-grid").innerHTML=qs.map(function(q){
+  return '<button type="button" class="q-card" data-id="'+q.id+'"><div class="no">第'+q.no+'問 ・ '+q.rows+"×"+q.cols+'</div><div class="t">'+esc(q.title)+'</div><div class="lv">'+stars(q.level)+'</div>'+(isCleared(q.id)?'<div class="done">✓ クリア済み</div>':"")+"</button>";
+ }).join("");
+ Array.prototype.forEach.call(document.querySelectorAll(".q-card"),function(b){b.addEventListener("click",function(){openPuzzle(b.dataset.id)})});
+ show("list-view");
+}
+// ===== 共通プレイ基盤 =====
+function openPuzzle(id){
+ current=PUZZLES.filter(function(q){return q.id===id})[0];
+ if(!current)return;
+ currentType=current.type;
+ undoStack=[];hintCount=0;clearedNow=false;
+ state=initState(current);
+ mode=defaultMode(current.type);
+ $("play-title").textContent=TYPES[current.type].icon+" "+current.title;
+ $("play-sub").textContent=TYPES[current.type].name+" 第"+current.no+"問 ・ "+current.rows+"×"+current.cols+" ・ "+stars(current.level);
+ $("play-rule").textContent=TYPES[current.type].rule;
+ $("clear-overlay").classList.remove("is-open");
+ setStatus("");
+ renderModes();renderBoard();updateUndo();
+ show("play-view");
+}
+function defaultMode(type){
+ return {sudoku:"num",nonogram:"fill",akari:"bulb",numberlink:"draw",shikaku:"rect",hashi:"bridge",pipe:"rotate",lightsout:"press",slither:"line",mines:"reveal"}[type];
+}
+function modesFor(type){
+ switch(type){
+  case "nonogram":return [["fill","■ 塗る"],["x","× 印"],["erase","消す"]];
+  case "akari":return [["bulb","💡 電球"],["x","× 印"]];
+  case "slither":return [["line","― 線"],["x","× 印"],["erase","消す"]];
+  case "mines":return [["reveal","⛏ 開く"],["flag","🚩 旗"]];
+  default:return [];
+ }
+}
+function renderModes(){
+ var ms=modesFor(current.type),bar=$("mode-bar");
+ if(current.type==="sudoku"){renderNumberPad();return}
+ bar.innerHTML=ms.map(function(m){return '<button type="button" class="mode-btn'+(mode===m[0]?" is-active":"")+'" data-mode="'+m[0]+'">'+m[1]+"</button>"}).join("");
+ Array.prototype.forEach.call(bar.querySelectorAll(".mode-btn"),function(b){b.addEventListener("click",function(){mode=b.dataset.mode;renderModes()})});
+ bar.style.display=ms.length?"flex":"none";
+}
+function renderNumberPad(){
+ var n=current.rows,bar=$("mode-bar");bar.style.display="flex";
+ var html="";
+ for(var i=1;i<=n;i++)html+='<button type="button" class="mode-btn" data-num="'+i+'">'+i+"</button>";
+ html+='<button type="button" class="mode-btn" data-num="0">消</button>';
+ bar.innerHTML=html;
+ Array.prototype.forEach.call(bar.querySelectorAll(".mode-btn"),function(b){b.addEventListener("click",function(){sudokuSet(parseInt(b.dataset.num,10))})});
+}
+function setStatus(msg,kind){var s=$("status");s.textContent=msg||"";s.className="status"+(kind?" "+kind:"")}
+function pushHistory(){undoStack.push(clone(state));if(undoStack.length>300)undoStack.shift();updateUndo()}
+function updateUndo(){$("btn-undo").disabled=!undoStack.length}
+function afterAction(){
+ renderBoard();
+ var res=checkClear(current,state);
+ if(res.clear&&!clearedNow){
+  clearedNow=true;
+  if(!isCleared(current.id)){progress.cleared.push(current.id);saveProgress();updateProgress()}
+  $("clear-detail").textContent=TYPES[current.type].name+" 第"+current.no+"問"+(hintCount?"（ヒント"+hintCount+"回）":" ノーヒント！");
+  $("clear-overlay").classList.add("is-open");
+  setStatus("クリア！","ok");
+ }else if(res.msg){setStatus(res.msg,res.kind||"")}
+ else setStatus("");
+}
+function cellBtn(r,c,html,cls,style){
+ return '<button type="button" class="cell '+(cls||"")+'" data-r="'+r+'" data-c="'+c+'" style="'+(style||"")+'" aria-label="'+(r+1)+"行"+(c+1)+'列">'+html+"</button>";
+}
+function bindCells(fn){
+ Array.prototype.forEach.call($("board-holder").querySelectorAll(".cell"),function(el){
+  el.addEventListener("click",function(){fn(parseInt(el.dataset.r,10),parseInt(el.dataset.c,10),el)});
+ });
+}
+function gridBoard(cols,rows,inner,extraStyle){
+ return '<div class="board" style="grid-template-columns:repeat('+cols+',1fr);aspect-ratio:'+cols+"/"+rows+";"+(extraStyle||"")+'">'+inner+"</div>";
+}
+function fontFor(n){return n<=5?"font-size:22px":n<=7?"font-size:18px":n<=9?"font-size:15px":"font-size:12px"}
 
-  var STORAGE_KEY = "digilog_puzzle_progress_v1";
-  var DIFFS = ["すべて", "初級", "中級", "上級", "超級"];
-
-  // JSONデータ読み込み
-  var puzzles = [];
-  try {
-    var rawJson = document.getElementById("puzzle-data").textContent;
-    var parsed = JSON.parse(rawJson);
-    if (Array.isArray(parsed)) puzzles = parsed;
-  } catch (e) {
-    puzzles = [];
+// ===== 状態初期化 =====
+function initState(q){
+ var R=q.rows,C=q.cols,r,c;
+ function grid(v){var g=[];for(r=0;r<R;r++){g.push([]);for(c=0;c<C;c++)g[r].push(typeof v==="function"?v(r,c):v)}return g}
+ switch(q.type){
+  case "sudoku":return{grid:grid(function(r,c){var ch=q.data.givens[r][c];return ch==="."?0:parseInt(ch,10)}),sel:null};
+  case "nonogram":return{grid:grid(0)};
+  case "akari":return{bulbs:{},marks:{}};
+  case "numberlink":return{paths:q.data.pairs.map(function(p){return[p[0].slice()]}),sel:-1};
+  case "shikaku":return{rects:[],sel:-1,corner:null};
+  case "hashi":return{bridges:{},sel:-1};
+  case "pipe":return{rot:clone(q.data.startRot)};
+  case "lightsout":{var g=grid(0);q.data.on.forEach(function(p){g[p[0]][p[1]]=1});return{grid:g,parity:{}}}
+  case "slither":return{edges:{}};
+  case "mines":return{revealed:{},flags:{},exploded:null};
+ }
+ return{};
+}
+function renderBoard(){
+ var fn={sudoku:renderSudoku,nonogram:renderNonogram,akari:renderAkari,numberlink:renderNumberlink,shikaku:renderShikaku,hashi:renderHashi,pipe:renderPipe,lightsout:renderLights,slither:renderSlither,mines:renderMines}[current.type];
+ fn();
+}
+// ===== 数独 =====
+function sudokuConflicts(q,g){
+ var bad={},n=q.rows,br=q.data.box[0],bc=q.data.box[1];
+ function scan(cells){var seen={};cells.forEach(function(p){var v=g[p[0]][p[1]];if(!v)return;if(seen[v]){bad[p]="1";bad[seen[v]]="1"}else seen[v]=p})}
+ var r,c,i,j;
+ for(r=0;r<n;r++){var row=[];for(c=0;c<n;c++)row.push([r,c]);scan(row)}
+ for(c=0;c<n;c++){var col=[];for(r=0;r<n;r++)col.push([r,c]);scan(col)}
+ for(i=0;i<n;i+=br)for(j=0;j<n;j+=bc){var box=[];for(r=i;r<i+br;r++)for(c=j;c<j+bc;c++)box.push([r,c]);scan(box)}
+ return bad;
+}
+function renderSudoku(){
+ var q=current,n=q.rows,bad=sudokuConflicts(q,state.grid),html="";
+ for(var r=0;r<n;r++)for(var c=0;c<n;c++){
+  var given=q.data.givens[r][c]!==".";
+  var cls=(given?"given":"")+(state.sel&&state.sel[0]===r&&state.sel[1]===c?" sel":"")+(bad[r+","+c]?" conflict":"");
+  var st=fontFor(n)+";"+(c%q.data.box[1]===q.data.box[1]-1&&c<n-1?"border-right:2px solid #475569;":"")+(r%q.data.box[0]===q.data.box[0]-1&&r<n-1?"border-bottom:2px solid #475569;":"")+(given?"":"color:#1d4ed8;");
+  html+=cellBtn(r,c,state.grid[r][c]||"",cls,st);
+ }
+ $("board-holder").innerHTML=gridBoard(n,n,html);
+ bindCells(function(r,c){state.sel=[r,c];renderBoard()});
+}
+function sudokuSet(v){
+ if(!state.sel){setStatus("先にマスをタップしてね","ng");return}
+ var r=state.sel[0],c=state.sel[1];
+ if(current.data.givens[r][c]!=="."){setStatus("最初から入っている数字は変えられないよ","ng");return}
+ if(state.grid[r][c]===v)return;
+ pushHistory();state.grid[r][c]=v;afterAction();
+}
+// ===== ノノグラム =====
+function runsOf(line){var runs=[],n=0;line.forEach(function(v){if(v===1)n++;else if(n){runs.push(n);n=0}});if(n)runs.push(n);return runs.length?runs:[0]}
+function renderNonogram(){
+ var q=current,R=q.rows,C=q.cols;
+ var maxRow=Math.max.apply(null,q.data.rowClues.map(function(a){return a.length}));
+ var maxCol=Math.max.apply(null,q.data.colClues.map(function(a){return a.length}));
+ var clueW=Math.max(34,maxRow*13),clueH=Math.max(34,maxCol*13);
+ var html='<div class="board" style="grid-template-columns:'+clueW+"px repeat("+C+',1fr);grid-template-rows:'+clueH+"px repeat("+R+',1fr);aspect-ratio:auto">';
+ html+='<div class="clue-cell"></div>';
+ for(var c=0;c<C;c++)html+='<div class="clue-cell" style="font-size:11px;align-items:flex-end;padding-bottom:2px">'+q.data.colClues[c].join("<br>")+"</div>";
+ for(var r=0;r<R;r++){
+  html+='<div class="clue-cell" style="font-size:11px;justify-content:flex-end;padding-right:4px">'+q.data.rowClues[r].join(" ")+"</div>";
+  for(c=0;c<C;c++){
+   var v=state.grid[r][c];
+   var st="aspect-ratio:1;"+(v===1?"background:#0f172a;color:#fff;":"")+(c%5===4&&c<C-1?"border-right:2px solid #94a3b8;":"")+(r%5===4&&r<R-1?"border-bottom:2px solid #94a3b8;":"");
+   html+=cellBtn(r,c,v===2?'<span class="mark">×</span>':"", "",st);
   }
-
-  // DOM
-  var elProgressText = document.getElementById("progress-text");
-  var elProgressFill = document.getElementById("progress-fill");
-  var elListView = document.getElementById("list-view");
-  var elPlayView = document.getElementById("play-view");
-  var elFilterBar = document.getElementById("filter-bar");
-  var elChkUnsolved = document.getElementById("chk-unsolved");
-  var elListCount = document.getElementById("list-count");
-  var elPuzzleList = document.getElementById("puzzle-list");
-
-  var elQId = document.getElementById("q-id");
-  var elQDiff = document.getElementById("q-diff");
-  var elQType = document.getElementById("q-type");
-  var elQTitle = document.getElementById("q-title");
-  var elQText = document.getElementById("q-text");
-  var elBoardWrap = document.getElementById("board-container");
-  var elBoardGrid = document.getElementById("board-grid");
-
-  var elForm = document.getElementById("answer-form");
-  var elInput = document.getElementById("answer-input");
-  var elFeedback = document.getElementById("feedback");
-  var elHintBox = document.getElementById("hint-box");
-  var elHintText = document.getElementById("hint-text");
-  var elAnswerBox = document.getElementById("answer-box");
-  var elAnswerText = document.getElementById("answer-text");
-  var elBtnPrev = document.getElementById("btn-prev");
-  var elBtnNext = document.getElementById("btn-next");
-
-  // 状態
-  var activeDiff = "すべて";
-  var filteredList = [];
-  var currentFilteredIdx = 0;
-  var progress = loadProgress();
-
-  function loadProgress() {
-    try {
-      var raw = localStorage.getItem(STORAGE_KEY);
-      var data = raw ? JSON.parse(raw) : {};
-      return {
-        cleared: Array.isArray(data && data.cleared) ? data.cleared : [],
-        revealed: Array.isArray(data && data.revealed) ? data.revealed : []
-      };
-    } catch (e) {
-      return { cleared: [], revealed: [] };
-    }
-  }
-
-  function saveProgress() {
-    try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(progress));
-    } catch (e) { /* storage disabled */ }
-  }
-
-  function isCleared(id) {
-    return progress.cleared.indexOf(id) !== -1;
-  }
-
-  function markCleared(id) {
-    if (!isCleared(id)) {
-      progress.cleared.push(id);
-      saveProgress();
-    }
-  }
-
-  function markRevealed(id) {
-    if (progress.revealed.indexOf(id) === -1) {
-      progress.revealed.push(id);
-      saveProgress();
-    }
-  }
-
-  // 表記ゆれ吸収（全角半角・大小・カナひら・空白・記号）
-  function normalizeText(str, stripSymbols) {
-    var s = String(str == null ? "" : str);
-    if (typeof s.normalize === "function") {
-      s = s.normalize("NFKC");
-    }
-    s = s.trim().toLowerCase();
-    // 空白類を除去
-    s = s.replace(/[\s\u3000]+/g, "");
-    // カタカナ→ひらがな
-    s = s.replace(/[\u30a1-\u30f6]/g, function (ch) {
-      return String.fromCharCode(ch.charCodeAt(0) - 0x60);
-    });
-    if (stripSymbols) {
-      s = s.replace(/[、。・,.\-ー−―!！?？「」『』()（）\[\]【】]/g, "");
-    }
-    return s;
-  }
-
-  function answerForms(str) {
-    var raw = String(str == null ? "" : str);
-    var forms = [];
-    function add(s){ var n = normalizeText(s, true); if (n && forms.indexOf(n) === -1) forms.push(n); }
-    add(raw);
-    add(raw.replace(/[（(].*?[）)]/g, ""));
-    add(raw.split("=")[0]);
-    var nums = raw.match(/\d+(?:\.\d+)?/g);
-    if (nums) { add(nums.join(",")); if (nums.length === 1) add(nums[0]); }
-    var words = raw.match(/[A-Za-z]+/g);
-    if (words) add(words.join(" "));
-    return forms;
-  }
-  function checkAnswer(userInput, correctAnswer) {
-    var answers = Array.isArray(correctAnswer) ? correctAnswer : [correctAnswer];
-    var userForms = answerForms(userInput);
-    if (!userForms.length) return false;
-    for (var i = 0; i < answers.length; i++) {
-      var ansForms = answerForms(answers[i]);
-      for (var j = 0; j < userForms.length; j++) {
-        if (ansForms.indexOf(userForms[j]) !== -1) return true;
-      }
-    }
-    return false;
-  }
-
-  function renderBoard(board) {
-    elBoardGrid.innerHTML = "";
-    elBoardGrid.style.display = "";
-    if (!board || (Array.isArray(board) && !board.length)) {
-      elBoardWrap.classList.remove("is-visible");
-      return;
-    }
-    var rows = Array.isArray(board) ? board.map(String) : String(board).split(/\r?\n/);
-    var isGrid = rows.length > 1 && rows.every(function(r){ return r.length === rows[0].length && /^[#\.SG●○0-9?？■□]+$/.test(r); });
-    if (!isGrid) {
-      elBoardGrid.style.display = "block";
-      var pre = document.createElement("pre");
-      pre.style.cssText = "margin:0;white-space:pre-wrap;word-break:break-all;font-family:'Courier New',monospace;font-size:15px;line-height:1.6;color:#e2e8f0;text-align:left";
-      pre.textContent = rows.join("\n");
-      elBoardGrid.appendChild(pre);
-      elBoardWrap.classList.add("is-visible");
-      return;
-    }
-    var cols = rows[0].length;
-    var cell = Math.max(13, Math.min(34, Math.floor(300 / cols)));
-    elBoardGrid.style.gridTemplateColumns = "repeat(" + cols + ", " + cell + "px)";
-    elBoardGrid.style.gap = cols > 12 ? "1px" : "3px";
-    rows.forEach(function (row) {
-      row.split("").forEach(function (val) {
-        var c = document.createElement("div");
-        c.className = "board-cell";
-        c.style.minWidth = cell + "px"; c.style.minHeight = cell + "px";
-        c.style.padding = "0"; c.style.fontSize = Math.max(10, cell - 8) + "px";
-        if (val === "#") { c.style.background = "#475569"; c.style.borderColor = "#475569"; c.textContent = ""; }
-        else if (val === ".") { c.classList.add("board-cell--blank"); c.textContent = "・"; }
-        else if (val === "S") { c.style.background = "#0284c7"; c.textContent = "S"; }
-        else if (val === "G") { c.style.background = "#10b981"; c.style.color = "#052e16"; c.textContent = "G"; }
-        else if (val === "■") { c.style.background = "#38bdf8"; c.textContent = ""; }
-        else if (val === "□") { c.textContent = ""; }
-        else c.textContent = val;
-        elBoardGrid.appendChild(c);
-      });
-    });
-    elBoardWrap.classList.add("is-visible");
-  }
-
-  function updateOverallProgress() {
-    var total = puzzles.length;
-    var clearedCount = puzzles.filter(function (p) { return isCleared(p.id); }).length;
-    elProgressText.textContent = clearedCount + " / " + total + " 問";
-    elProgressFill.style.width = total ? Math.round((clearedCount / total) * 100) + "%" : "0%";
-  }
-
-  function renderFilterBar() {
-    elFilterBar.innerHTML = "";
-    DIFFS.forEach(function (diff) {
-      var subset = diff === "すべて" ? puzzles : puzzles.filter(function (p) { return p.difficulty === diff; });
-      var done = subset.filter(function (p) { return isCleared(p.id); }).length;
-      var btn = document.createElement("button");
-      btn.type = "button";
-      btn.className = "filter-btn" + (activeDiff === diff ? " is-active" : "");
-      btn.innerHTML =
-        "<span>" + diff + "</span>" +
-        '<span class="filter-sub">' + done + "/" + subset.length + "</span>";
-      btn.addEventListener("click", function () {
-        activeDiff = diff;
-        renderFilterBar();
-        renderList();
-      });
-      elFilterBar.appendChild(btn);
-    });
-  }
-
-  function renderList() {
-    var onlyUnsolved = elChkUnsolved.checked;
-    filteredList = puzzles.filter(function (p) {
-      var diffOk = activeDiff === "すべて" || p.difficulty === activeDiff;
-      var solvedOk = !onlyUnsolved || !isCleared(p.id);
-      return diffOk && solvedOk;
-    });
-
-    elListCount.textContent = filteredList.length + "問表示中";
-    elPuzzleList.innerHTML = "";
-
-    if (!filteredList.length) {
-      elPuzzleList.innerHTML = '<div class="empty-state">該当する問題がありません。</div>';
-      return;
-    }
-
-    filteredList.forEach(function (item, idx) {
-      var cleared = isCleared(item.id);
-      var btn = document.createElement("button");
-      btn.type = "button";
-      btn.className = "puzzle-item" + (cleared ? " is-cleared" : "");
-
-      var numStr = "No." + String(item.id).padStart(3, "0");
-      btn.innerHTML =
-        '<span class="item-num">' + numStr + "</span>" +
-        '<span class="item-body">' +
-          '<span class="item-title"></span>' +
-          '<span class="item-meta"></span>' +
-        "</span>" +
-        '<span class="item-status">' + (cleared ? "済" : "未") + "</span>";
-
-      btn.querySelector(".item-title").textContent = item.title;
-      btn.querySelector(".item-meta").textContent = item.difficulty + " ・ " + item.type;
-
-      btn.addEventListener("click", function () {
-        openPuzzle(idx);
-      });
-      elPuzzleList.appendChild(btn);
-    });
-  }
-
-  function openPuzzle(filteredIdx) {
-    if (filteredIdx < 0 || filteredIdx >= filteredList.length) return;
-    currentFilteredIdx = filteredIdx;
-    var item = filteredList[filteredIdx];
-
-    elListView.classList.remove("is-active");
-    elPlayView.classList.add("is-active");
-
-    elQId.textContent = "No." + String(item.id).padStart(3, "0");
-    elQDiff.textContent = item.difficulty;
-    elQType.textContent = item.type;
-    elQTitle.textContent = item.title;
-    elQText.textContent = item.question;
-    renderBoard(item.board);
-
-    elInput.value = "";
-    elFeedback.textContent = isCleared(item.id) ? "★ この問題はクリア済みです" : "";
-    elFeedback.className = "feedback" + (isCleared(item.id) ? " is-ok" : "");
-    elHintBox.classList.remove("is-open");
-    elAnswerBox.classList.remove("is-open");
-
-    // ヒント生成（item.hint があれば優先、なければ文字数と頭文字ヒント）
-    var primaryAns = Array.isArray(item.answer) ? String(item.answer[0]) : String(item.answer);
-    if (item.hint) {
-      elHintText.textContent = item.hint;
-    } else {
-      elHintText.textContent =
-        "ジャンル: " + item.type + "\n" +
-        "答えの長さ: 約" + primaryAns.length + "文字。盤面や条件をもう一度見直してみてください。";
-    }
-
-    var ansDisplay = Array.isArray(item.answer) ? item.answer.join(" / ") : String(item.answer);
-    elAnswerText.textContent = "答え: " + ansDisplay + "\n\n" + (item.explanation || "");
-
-    elBtnPrev.disabled = filteredIdx === 0;
-    elBtnNext.disabled = filteredIdx >= filteredList.length - 1;
-    window.scrollTo(0, 0);
-  }
-
-  function showList() {
-    elPlayView.classList.remove("is-active");
-    elListView.classList.add("is-active");
-    updateOverallProgress();
-    renderFilterBar();
-    renderList();
-  }
-
-  // イベント登録
-  elForm.addEventListener("submit", function (e) {
-    e.preventDefault();
-    var item = filteredList[currentFilteredIdx];
-    if (!item) return;
-
-    if (checkAnswer(elInput.value, item.answer)) {
-      markCleared(item.id);
-      updateOverallProgress();
-      elFeedback.textContent = "正解！クリアを記録しました。";
-      elFeedback.className = "feedback is-ok";
-      elAnswerBox.classList.add("is-open");
-    } else {
-      elFeedback.textContent = "ちがうようです。表記や考え方を変えて試してみてください。";
-      elFeedback.className = "feedback is-ng";
-    }
+ }
+ html+="</div>";
+ $("board-holder").innerHTML=html;
+ bindCells(function(r,c){
+  pushHistory();
+  state.grid[r][c]=mode==="fill"?(state.grid[r][c]===1?0:1):mode==="x"?(state.grid[r][c]===2?0:2):0;
+  afterAction();
+ });
+}
+// ===== あかり =====
+function akariLit(q,bulbs){
+ var lit={},conflict={};
+ Object.keys(bulbs).forEach(function(k){
+  var p=k.split(",").map(Number),r=p[0],c=p[1];lit[k]=1;
+  [[-1,0],[1,0],[0,-1],[0,1]].forEach(function(d){
+   var nr=r+d[0],nc=c+d[1];
+   while(nr>=0&&nr<q.rows&&nc>=0&&nc<q.cols&&!(nr+","+nc in q.data.walls)){
+    lit[nr+","+nc]=1;
+    if(bulbs[nr+","+nc]){conflict[k]=1;conflict[nr+","+nc]=1}
+    nr+=d[0];nc+=d[1];
+   }
   });
-
-  document.getElementById("btn-hint").addEventListener("click", function () {
-    elHintBox.classList.toggle("is-open");
+ });
+ return{lit:lit,conflict:conflict};
+}
+function renderAkari(){
+ var q=current,res=akariLit(q,state.bulbs),html="";
+ for(var r=0;r<q.rows;r++)for(var c=0;c<q.cols;c++){
+  var k=r+","+c;
+  if(k in q.data.walls){
+   var num=q.data.walls[k],cls="",st="background:#1e293b;color:#fff;"+fontFor(Math.max(q.rows,q.cols));
+   if(num!==null&&num!==undefined){
+    var cnt=[[r-1,c],[r+1,c],[r,c-1],[r,c+1]].filter(function(p){return state.bulbs[p[0]+","+p[1]]}).length;
+    if(cnt>num)st+="background:#881337;";
+    else if(cnt===num)st+="background:#065f46;";
+   }
+   html+=cellBtn(r,c,num===null||num===undefined?"":num,"",st);
+  }else{
+   var st2=fontFor(Math.max(q.rows,q.cols))+";"+(res.lit[k]?"background:#fef3c7;":"background:#f8fafc;")+(res.conflict[k]?"background:#fecdd3;":"");
+   html+=cellBtn(r,c,state.bulbs[k]?"💡":state.marks[k]?'<span class="mark">×</span>':"","",st2);
+  }
+ }
+ $("board-holder").innerHTML=gridBoard(q.cols,q.rows,html);
+ bindCells(function(r,c){
+  if((r+","+c) in current.data.walls)return;
+  pushHistory();var k=r+","+c;
+  if(mode==="bulb"){if(state.bulbs[k])delete state.bulbs[k];else{state.bulbs[k]=1;delete state.marks[k]}}
+  else{if(state.marks[k])delete state.marks[k];else{state.marks[k]=1;delete state.bulbs[k]}}
+  afterAction();
+ });
+}
+// ===== ナンバーリンク =====
+function nlOwner(q,paths){
+ var owner={};
+ paths.forEach(function(path,i){path.forEach(function(p){owner[p[0]+","+p[1]]=i})});
+ q.data.pairs.forEach(function(pair,i){owner[pair[0][0]+","+pair[0][1]]=i;owner[pair[1][0]+","+pair[1][1]]=i});
+ return owner;
+}
+function nlComplete(q,paths,i){
+ var path=paths[i],end=q.data.pairs[i][1];
+ return path.length>1&&path[path.length-1][0]===end[0]&&path[path.length-1][1]===end[1];
+}
+function renderNumberlink(){
+ var q=current,owner=nlOwner(q,state.paths),html="";
+ var endpoint={};
+ q.data.pairs.forEach(function(pair,i){endpoint[pair[0]]=i;endpoint[pair[1]]=i});
+ for(var r=0;r<q.rows;r++)for(var c=0;c<q.cols;c++){
+  var k=r+","+c,own=owner[k],isEnd=k in endpoint;
+  var st=fontFor(Math.max(q.rows,q.cols))+";";
+  if(own!==undefined)st+="background:"+COLORS[own%COLORS.length]+(isEnd?"":"33")+";color:"+(isEnd?"#fff":"#0f172a")+";";
+  if(state.sel>=0&&own===state.sel)st+="outline:2px solid #0f172a;outline-offset:-2px;";
+  html+=cellBtn(r,c,isEnd?String(endpoint[k]+1):own!==undefined?"●":"", "",st);
+ }
+ $("board-holder").innerHTML=gridBoard(q.cols,q.rows,html);
+ bindCells(function(r,c){nlTap(r,c)});
+ // なぞり操作
+ var holder=$("board-holder"),dragging=false;
+ holder.onpointerdown=function(){dragging=true};
+ holder.onpointerup=holder.onpointerleave=function(){dragging=false};
+ holder.onpointermove=function(e){
+  if(!dragging)return;
+  var el=document.elementFromPoint(e.clientX,e.clientY);
+  if(el&&el.classList&&el.classList.contains("cell"))nlTap(parseInt(el.dataset.r,10),parseInt(el.dataset.c,10),true);
+ };
+}
+function nlTap(r,c,isDrag){
+ var q=current,owner=nlOwner(q,state.paths),k=r+","+c;
+ var endpointIdx=-1;
+ q.data.pairs.forEach(function(pair,i){if((pair[0][0]===r&&pair[0][1]===c)||(pair[1][0]===r&&pair[1][1]===c))endpointIdx=i});
+ if(state.sel<0||endpointIdx>=0&&endpointIdx!==state.sel||owner[k]!==undefined&&owner[k]!==state.sel){
+  if(owner[k]!==undefined){
+   var i=owner[k];
+   // パス上のマスならそこまで戻す（端点は開始扱い）
+   var path=state.paths[i],idx=-1;
+   path.forEach(function(p,j){if(p[0]===r&&p[1]===c)idx=j});
+   if(idx>=0&&idx<path.length-1&&!isDrag){pushHistory();state.paths[i]=path.slice(0,idx+1);state.sel=i;afterAction();return}
+   if(endpointIdx===i&&path.length===1&&!(q.data.pairs[i][0][0]===r&&q.data.pairs[i][0][1]===c)){
+    // もう一方の端点から引き直す
+    if(!isDrag){pushHistory();state.paths[i]=[[r,c]];state.sel=i;afterAction();return}
+   }
+   state.sel=i;renderBoard();return;
+  }
+  return;
+ }
+ var i2=state.sel,path2=state.paths[i2],last=path2[path2.length-1];
+ if(Math.abs(last[0]-r)+Math.abs(last[1]-c)!==1)return;
+ if(nlComplete(q,state.paths,i2))return;
+ var own=owner[k];
+ if(own!==undefined&&own!==i2)return;
+ if(own===i2){
+  // もう一方の端点に到達したら完成
+  var end=q.data.pairs[i2][1],start=q.data.pairs[i2][0];
+  var isOtherEnd=(r===end[0]&&c===end[1]&&!(path2[0][0]===end[0]&&path2[0][1]===end[1]))||(r===start[0]&&c===start[1]&&!(path2[0][0]===start[0]&&path2[0][1]===start[1]));
+  if(isOtherEnd){pushHistory();path2.push([r,c]);afterAction();return}
+  // 自分のパスに戻る＝短縮
+  var idx2=-1;path2.forEach(function(p,j){if(p[0]===r&&p[1]===c)idx2=j});
+  if(idx2>=0&&idx2<path2.length-1){pushHistory();state.paths[i2]=path2.slice(0,idx2+1);afterAction()}
+  return;
+ }
+ pushHistory();path2.push([r,c]);afterAction();
+}
+// ===== 四角分割 =====
+function renderShikaku(){
+ var q=current,html="",cellRect={};
+ state.rects.forEach(function(rect,i){for(var r=rect[0];r<=rect[2];r++)for(var c=rect[1];c<=rect[3];c++)cellRect[r+","+c]=i});
+ var clueAt={};q.data.clues.forEach(function(cl,i){clueAt[cl[0]+","+cl[1]]=i});
+ for(var r=0;r<q.rows;r++)for(var c=0;c<q.cols;c++){
+  var k=r+","+c,ri=cellRect[k],ci=clueAt[k];
+  var st=fontFor(Math.max(q.rows,q.cols))+";";
+  if(ri!==undefined){
+   var rect=state.rects[ri];
+   st+="background:"+COLORS[rect[4]%COLORS.length]+"44;";
+   if(r===rect[0])st+="border-top:3px solid "+COLORS[rect[4]%COLORS.length]+";";
+   if(r===rect[2])st+="border-bottom:3px solid "+COLORS[rect[4]%COLORS.length]+";";
+   if(c===rect[1])st+="border-left:3px solid "+COLORS[rect[4]%COLORS.length]+";";
+   if(c===rect[3])st+="border-right:3px solid "+COLORS[rect[4]%COLORS.length]+";";
+  }
+  if(ci!==undefined&&ci===state.sel)st+="outline:3px solid #0f172a;outline-offset:-3px;";
+  if(state.corner&&state.corner[0]===r&&state.corner[1]===c)st+="outline:3px solid #e11d48;outline-offset:-3px;";
+  html+=cellBtn(r,c,ci!==undefined?String(q.data.clues[ci][2]):"","",st);
+ }
+ $("board-holder").innerHTML=gridBoard(q.cols,q.rows,html);
+ bindCells(function(r,c){
+  var k=r+","+c,ci=clueAt[k];
+  if(ci!==undefined&&state.sel!==ci){
+   state.sel=ci;state.corner=null;renderBoard();setStatus("長方形の角のマスを2つタップしてね");return;
+  }
+  if(state.sel<0){setStatus("先に数字マスをタップしてね","ng");return}
+  if(!state.corner){state.corner=[r,c];renderBoard();setStatus("反対の角のマスをタップしてね");return}
+  var cl=q.data.clues[state.sel];
+  var r1=Math.min(state.corner[0],r),r2=Math.max(state.corner[0],r),c1=Math.min(state.corner[1],c),c2=Math.max(state.corner[1],c);
+  if(cl[0]<r1||cl[0]>r2||cl[1]<c1||cl[1]>c2){state.corner=null;renderBoard();setStatus("数字マスを含む長方形にしてね","ng");return}
+  var area=(r2-r1+1)*(c2-c1+1);
+  if(area!==cl[2]){setStatus("面積が"+area+"（数字は"+cl[2]+"）合わないよ","ng");return}
+  // 他の手がかりを含まないか
+  var bad=false;
+  q.data.clues.forEach(function(o,i){if(i!==state.sel&&o[0]>=r1&&o[0]<=r2&&o[1]>=c1&&o[1]<=c2)bad=true});
+  if(bad){setStatus("他の数字が入ってしまうよ","ng");return}
+  pushHistory();
+  state.rects=state.rects.filter(function(rect){
+   if(rect[4]===state.sel)return false;
+   return rect[2]<r1||rect[0]>r2||rect[3]<c1||rect[1]>c2;
   });
-
-  document.getElementById("btn-reveal").addEventListener("click", function () {
-    var item = filteredList[currentFilteredIdx];
-    if (item) markRevealed(item.id);
-    elAnswerBox.classList.toggle("is-open");
+  state.rects.push([r1,c1,r2,c2,state.sel]);
+  state.sel=-1;state.corner=null;afterAction();
+ });
+}
+// ===== 橋かけ =====
+function hashiKey(i,j){return i<j?i+"-"+j:j+"-"+i}
+function hashiBetween(q,i,j){
+ var a=q.data.islands[i],b=q.data.islands[j];
+ if(a[0]!==b[0]&&a[1]!==b[1])return null;
+ var cells=[],r,c;
+ if(a[0]===b[0]){for(c=Math.min(a[1],b[1])+1;c<Math.max(a[1],b[1]);c++)cells.push([a[0],c])}
+ else{for(r=Math.min(a[0],b[0])+1;r<Math.max(a[0],b[0]);r++)cells.push([r,a[1]])}
+ var blocked=cells.some(function(p){return q.data.islands.some(function(isl){return isl[0]===p[0]&&isl[1]===p[1]})});
+ return blocked?null:cells;
+}
+function hashiCross(q,bridges,i,j){
+ var a=q.data.islands[i],b=q.data.islands[j],cells=hashiBetween(q,i,j)||[];
+ return Object.keys(bridges).some(function(k){
+  if(!bridges[k])return false;
+  var p=k.split("-").map(Number);
+  if(p[0]===i||p[0]===j||p[1]===i||p[1]===j)return false;
+  var oc=hashiBetween(q,p[0],p[1])||[];
+  return oc.some(function(x){return cells.some(function(y){return x[0]===y[0]&&x[1]===y[1]})});
+ });
+}
+function renderHashi(){
+ var q=current,R=q.rows,C=q.cols;
+ var deg=q.data.islands.map(function(){return 0});
+ Object.keys(state.bridges).forEach(function(k){var p=k.split("-").map(Number);deg[p[0]]+=state.bridges[k];deg[p[1]]+=state.bridges[k]});
+ var svg='<svg class="board-svg" viewBox="0 0 '+C+" "+R+'" role="img" aria-label="橋かけ盤面">';
+ var r,c;
+ for(r=0;r<R;r++)for(c=0;c<C;c++)svg+='<rect x="'+c+'" y="'+r+'" width="1" height="1" fill="#f8fafc" stroke="#e2e8f0" stroke-width="0.02"/>';
+ Object.keys(state.bridges).forEach(function(k){
+  var n=state.bridges[k];if(!n)return;
+  var p=k.split("-").map(Number),a=q.data.islands[p[0]],b=q.data.islands[p[1]];
+  var offs=n===1?[0]:[-0.09,0.09];
+  offs.forEach(function(o){
+   if(a[0]===b[0])svg+='<line x1="'+(a[1]+0.5)+'" y1="'+(a[0]+0.5+o)+'" x2="'+(b[1]+0.5)+'" y2="'+(b[0]+0.5+o)+'" stroke="#0f172a" stroke-width="0.07"/>';
+   else svg+='<line x1="'+(a[1]+0.5+o)+'" y1="'+(a[0]+0.5)+'" x2="'+(b[1]+0.5+o)+'" y2="'+(b[0]+0.5)+'" stroke="#0f172a" stroke-width="0.07"/>';
   });
-
-  document.getElementById("btn-back-list").addEventListener("click", showList);
-  elBtnPrev.addEventListener("click", function () { openPuzzle(currentFilteredIdx - 1); });
-  elBtnNext.addEventListener("click", function () { openPuzzle(currentFilteredIdx + 1); });
-  elChkUnsolved.addEventListener("change", renderList);
-
-  document.getElementById("btn-reset-progress").addEventListener("click", function () {
-    if (!window.confirm("パズルのクリア記録をすべて消去しますか？")) return;
-    progress = { cleared: [], revealed: [] };
-    saveProgress();
-    showList();
+ });
+ q.data.islands.forEach(function(isl,i){
+  var fill=deg[i]===isl[2]?"#10b981":deg[i]>isl[2]?"#f43f5e":"#fff";
+  svg+='<g class="island" data-i="'+i+'" style="cursor:pointer"><circle cx="'+(isl[1]+0.5)+'" cy="'+(isl[0]+0.5)+'" r="0.42" fill="'+fill+'" stroke="'+(state.sel===i?"#38bdf8":"#0f172a")+'" stroke-width="'+(state.sel===i?0.09:0.05)+'"/><text x="'+(isl[1]+0.5)+'" y="'+(isl[0]+0.66)+'" text-anchor="middle" font-size="0.45" font-weight="800" fill="#0f172a">'+isl[2]+"</text></g>";
+ });
+ svg+="</svg>";
+ $("board-holder").innerHTML=svg;
+ Array.prototype.forEach.call($("board-holder").querySelectorAll(".island"),function(el){
+  el.addEventListener("click",function(){
+   var i=parseInt(el.dataset.i,10);
+   if(state.sel<0||state.sel===i){state.sel=state.sel===i?-1:i;renderBoard();return}
+   var j=state.sel;
+   if(!hashiBetween(current,i,j)){state.sel=i;renderBoard();setStatus("縦横に並ぶ島同士だけ橋がかけられるよ","ng");return}
+   var key=hashiKey(i,j),cur=state.bridges[key]||0,next=(cur+1)%3;
+   if(next>0&&hashiCross(current,state.bridges,i,j)){setStatus("橋が交差してしまうよ","ng");return}
+   pushHistory();
+   if(next===0)delete state.bridges[key];else state.bridges[key]=next;
+   afterAction();
   });
+ });
+}
+// ===== パイプ =====
+function rotateMask(mask,rot){
+ var m=mask;
+ for(var i=0;i<((rot%4)+4)%4;i++)m=((m<<1)&15)|(m>>3);
+ return m;
+}
+function pipeMask(q,rot,r,c){return rotateMask(q.data.baseMask[r][c],rot[r][c])}
+function renderPipe(){
+ var q=current,html="";
+ var dirs=[[1,-1,0],[2,0,1],[4,1,0],[8,0,-1]];
+ for(var r=0;r<q.rows;r++)for(var c=0;c<q.cols;c++){
+  var mask=pipeMask(q,state.rot,r,c);
+  var svg='<svg viewBox="0 0 100 100" style="width:100%;height:100%;display:block">';
+  dirs.forEach(function(d){if(mask&d[0])svg+='<line x1="50" y1="50" x2="'+(50+d[2]*50)+'" y2="'+(50+d[1]*50)+'" stroke="#0369a1" stroke-width="22" stroke-linecap="round"/>'});
+  svg+='<circle cx="50" cy="50" r="15" fill="#0369a1"/></svg>';
+  html+=cellBtn(r,c,svg,"","background:#e0f2fe;padding:0");
+ }
+ $("board-holder").innerHTML=gridBoard(q.cols,q.rows,html);
+ bindCells(function(r,c){pushHistory();state.rot[r][c]=(state.rot[r][c]+1)%4;afterAction()});
+}
+// ===== ライツアウト =====
+function renderLights(){
+ var q=current,html="";
+ for(var r=0;r<q.rows;r++)for(var c=0;c<q.cols;c++){
+  var on=state.grid[r][c];
+  html+=cellBtn(r,c,on?"💡":"", "",fontFor(Math.max(q.rows,q.cols))+";"+(on?"background:#fde68a;":"background:#334155;color:#fff;"));
+ }
+ $("board-holder").innerHTML=gridBoard(q.cols,q.rows,html);
+ bindCells(function(r,c){pushHistory();pressLight(r,c);afterAction()});
+}
+function pressLight(r,c){
+ [[0,0],[-1,0],[1,0],[0,-1],[0,1]].forEach(function(d){
+  var nr=r+d[0],nc=c+d[1];
+  if(nr>=0&&nr<current.rows&&nc>=0&&nc<current.cols)state.grid[nr][nc]^=1;
+ });
+ var k=r+","+c;
+ if(state.parity[k])delete state.parity[k];else state.parity[k]=1;
+}
+// ===== スリザーリンク =====
+function renderSlither(){
+ var q=current,R=q.rows,C=q.cols;
+ var svg='<svg class="board-svg" viewBox="-0.3 -0.3 '+(C+0.6)+" "+(R+0.6)+'" role="img" aria-label="フェンス盤面">';
+ var r,c;
+ for(r=0;r<R;r++)for(c=0;c<C;c++){
+  var ch=q.data.clues[r][c];
+  if(ch!==".")svg+='<text x="'+(c+0.5)+'" y="'+(r+0.68)+'" text-anchor="middle" font-size="0.5" font-weight="800" fill="#0f172a">'+ch+"</text>";
+ }
+ function edge(kind,r,c){
+  var v=state.edges[kind+r+","+c]||0;
+  var x1,y1,x2,y2;
+  if(kind==="h"){x1=c;y1=r;x2=c+1;y2=r}else{x1=c;y1=r;x2=c;y2=r+1}
+  var s="";
+  if(v===1)s+='<line x1="'+x1+'" y1="'+y1+'" x2="'+x2+'" y2="'+y2+'" stroke="#0f172a" stroke-width="0.09" stroke-linecap="round"/>';
+  if(v===2)s+='<text x="'+((x1+x2)/2)+'" y="'+((y1+y2)/2+0.14)+'" text-anchor="middle" font-size="0.34" fill="#94a3b8">×</text>';
+  s+='<line class="edge" data-kind="'+kind+'" data-r="'+r+'" data-c="'+c+'" x1="'+x1+'" y1="'+y1+'" x2="'+x2+'" y2="'+y2+'" stroke="transparent" stroke-width="0.42" style="cursor:pointer"/>';
+  return s;
+ }
+ for(r=0;r<=R;r++)for(c=0;c<C;c++)svg+=edge("h",r,c);
+ for(r=0;r<R;r++)for(c=0;c<=C;c++)svg+=edge("v",r,c);
+ for(r=0;r<=R;r++)for(c=0;c<=C;c++)svg+='<circle cx="'+c+'" cy="'+r+'" r="0.055" fill="#475569"/>';
+ svg+="</svg>";
+ $("board-holder").innerHTML=svg;
+ Array.prototype.forEach.call($("board-holder").querySelectorAll(".edge"),function(el){
+  el.addEventListener("click",function(){
+   var key=el.dataset.kind+el.dataset.r+","+el.dataset.c;
+   pushHistory();
+   var cur=state.edges[key]||0;
+   var next=mode==="line"?(cur===1?0:1):mode==="x"?(cur===2?0:2):0;
+   if(next)state.edges[key]=next;else delete state.edges[key];
+   afterAction();
+  });
+ });
+}
+// ===== マイン =====
+function mineSet(q){var s={};q.solution.mines.forEach(function(p){s[p[0]+","+p[1]]=1});return s}
+function mineNum(q,mines,r,c){
+ var n=0;
+ for(var dr=-1;dr<=1;dr++)for(var dc=-1;dc<=1;dc++)if(mines[(r+dr)+","+(c+dc)])n++;
+ return n;
+}
+function renderMines(){
+ var q=current,mines=mineSet(q),html="";
+ var numColors=["","#2563eb","#059669","#dc2626","#7c3aed","#b45309","#0891b2","#0f172a","#64748b"];
+ for(var r=0;r<q.rows;r++)for(var c=0;c<q.cols;c++){
+  var k=r+","+c,st=fontFor(Math.max(q.rows,q.cols))+";",txt="";
+  if(state.revealed[k]){
+   st+="background:#e2e8f0;";
+   if(mines[k]){txt="💣";st+="background:#fecdd3;"}
+   else{var n=mineNum(q,mines,r,c);txt=n?String(n):"";st+="color:"+numColors[n]+";"}
+  }else if(state.flags[k]){txt="🚩";st+="background:#cbd5e1;"}
+  else{st+="background:#94a3b8;";if(q.data.start&&q.data.start[0]===r&&q.data.start[1]===c)txt="★"}
+  html+=cellBtn(r,c,txt,"",st);
+ }
+ $("board-holder").innerHTML=gridBoard(q.cols,q.rows,html);
+ bindCells(function(r,c){
+  var k=r+","+c;
+  if(state.revealed[k])return;
+  pushHistory();
+  if(mode==="flag"){if(state.flags[k])delete state.flags[k];else state.flags[k]=1;afterAction();return}
+  if(state.flags[k]){undoStack.pop();updateUndo();setStatus("旗が立っているマスは開けないよ","ng");return}
+  revealMine(r,c);
+  afterAction();
+ });
+}
+function revealMine(r,c){
+ var q=current,mines=mineSet(q),stack=[[r,c]];
+ while(stack.length){
+  var p=stack.pop(),k=p[0]+","+p[1];
+  if(state.revealed[k]||state.flags[k])continue;
+  state.revealed[k]=1;
+  if(mines[k]){state.exploded=k;continue}
+  if(mineNum(q,mines,p[0],p[1])===0){
+   for(var dr=-1;dr<=1;dr++)for(var dc=-1;dc<=1;dc++){
+    var nr=p[0]+dr,nc=p[1]+dc;
+    if(nr>=0&&nr<q.rows&&nc>=0&&nc<q.cols&&!state.revealed[nr+","+nc])stack.push([nr,nc]);
+   }
+  }
+ }
+}
+// ===== クリア判定（ルール充足） =====
+function checkClear(q,st){
+ var r,c;
+ switch(q.type){
+  case "sudoku":{
+   var full=st.grid.every(function(row){return row.every(function(v){return v>0})});
+   var bad=Object.keys(sudokuConflicts(q,st.grid)).length;
+   if(full&&!bad)return{clear:true};
+   return{clear:false,msg:bad?"同じ数字が重なっているよ":"",kind:bad?"ng":""};
+  }
+  case "nonogram":{
+   for(r=0;r<q.rows;r++)if(runsOf(st.grid[r]).join(",")!==q.data.rowClues[r].join(","))return{clear:false};
+   for(c=0;c<q.cols;c++){var col=[];for(r=0;r<q.rows;r++)col.push(st.grid[r][c]);if(runsOf(col).join(",")!==q.data.colClues[c].join(","))return{clear:false}}
+   return{clear:true};
+  }
+  case "akari":{
+   var res=akariLit(q,st.bulbs);
+   if(Object.keys(res.conflict).length)return{clear:false,msg:"電球同士が照らし合っているよ",kind:"ng"};
+   for(r=0;r<q.rows;r++)for(c=0;c<q.cols;c++){
+    var k=r+","+c;
+    if(k in q.data.walls){
+     var num=q.data.walls[k];
+     if(num!==null&&num!==undefined){
+      var cnt=[[r-1,c],[r+1,c],[r,c-1],[r,c+1]].filter(function(p){return st.bulbs[p[0]+","+p[1]]}).length;
+      if(cnt!==num)return{clear:false};
+     }
+    }else if(!res.lit[k])return{clear:false};
+   }
+   return{clear:true};
+  }
+  case "numberlink":{
+   var owner=nlOwner(q,st.paths);
+   if(Object.keys(owner).length<q.rows*q.cols)return{clear:false};
+   for(var i=0;i<q.data.pairs.length;i++)if(!nlComplete(q,st.paths,i))return{clear:false};
+   return{clear:true};
+  }
+  case "shikaku":{
+   var covered={},ok=true;
+   st.rects.forEach(function(rect){
+    if((rect[2]-rect[0]+1)*(rect[3]-rect[1]+1)!==q.data.clues[rect[4]][2])ok=false;
+    for(var r2=rect[0];r2<=rect[2];r2++)for(var c2=rect[1];c2<=rect[3];c2++){
+     if(covered[r2+","+c2])ok=false;covered[r2+","+c2]=1;
+    }
+   });
+   return{clear:ok&&Object.keys(covered).length===q.rows*q.cols&&st.rects.length===q.data.clues.length};
+  }
+  case "hashi":{
+   var deg=q.data.islands.map(function(){return 0}),adj=q.data.islands.map(function(){return[]});
+   var keys=Object.keys(st.bridges);
+   for(var ki=0;ki<keys.length;ki++){
+    var p=keys[ki].split("-").map(Number),n=st.bridges[keys[ki]];
+    if(!n)continue;
+    if(!hashiBetween(q,p[0],p[1]))return{clear:false};
+    deg[p[0]]+=n;deg[p[1]]+=n;adj[p[0]].push(p[1]);adj[p[1]].push(p[0]);
+   }
+   for(var i2=0;i2<q.data.islands.length;i2++)if(deg[i2]!==q.data.islands[i2][2])return{clear:false,msg:deg[i2]>q.data.islands[i2][2]?"橋が多すぎる島があるよ":"",kind:deg[i2]>q.data.islands[i2][2]?"ng":""};
+   var seen={0:1},stack=[0];
+   while(stack.length){var cur=stack.pop();adj[cur].forEach(function(nx){if(!seen[nx]){seen[nx]=1;stack.push(nx)}})}
+   return{clear:Object.keys(seen).length===q.data.islands.length,msg:Object.keys(seen).length===q.data.islands.length?"":"数字は合ったけど全部つながっていないよ",kind:"ng"};
+  }
+  case "pipe":{
+   var dirs=[[1,-1,0,4],[2,0,1,8],[4,1,0,1],[8,0,-1,2]],adj2={};
+   for(r=0;r<q.rows;r++)for(c=0;c<q.cols;c++){
+    var mask=pipeMask(q,st.rot,r,c),list=[];
+    for(var di=0;di<4;di++){
+     if(!(mask&dirs[di][0]))continue;
+     var nr=r+dirs[di][1],nc=c+dirs[di][2];
+     if(nr<0||nr>=q.rows||nc<0||nc>=q.cols)return{clear:false};
+     if(!(pipeMask(q,st.rot,nr,nc)&dirs[di][3]))return{clear:false};
+     list.push(nr+","+nc);
+    }
+    adj2[r+","+c]=list;
+   }
+   var seen2={"0,0":1},st2=["0,0"];
+   while(st2.length){var cur2=st2.pop();(adj2[cur2]||[]).forEach(function(nx){if(!seen2[nx]){seen2[nx]=1;st2.push(nx)}})}
+   return{clear:Object.keys(seen2).length===q.rows*q.cols};
+  }
+  case "lightsout":
+   return{clear:st.grid.every(function(row){return row.every(function(v){return v===0})})};
+  case "slither":{
+   var lines=Object.keys(st.edges).filter(function(k){return st.edges[k]===1});
+   if(!lines.length)return{clear:false};
+   function has(kind,r,c){return st.edges[kind+r+","+c]===1}
+   for(r=0;r<q.rows;r++)for(c=0;c<q.cols;c++){
+    var ch=q.data.clues[r][c];
+    if(ch!=="."){
+     var cnt=(has("h",r,c)?1:0)+(has("h",r+1,c)?1:0)+(has("v",r,c)?1:0)+(has("v",r,c+1)?1:0);
+     if(cnt!==parseInt(ch,10))return{clear:false};
+    }
+   }
+   var vdeg={},vadj={};
+   lines.forEach(function(k){
+    var kind=k[0],p=k.slice(1).split(",").map(Number);
+    var a=p[0]+","+p[1],b=kind==="h"?p[0]+","+(p[1]+1):(p[0]+1)+","+p[1];
+    vdeg[a]=(vdeg[a]||0)+1;vdeg[b]=(vdeg[b]||0)+1;
+    (vadj[a]=vadj[a]||[]).push(b);(vadj[b]=vadj[b]||[]).push(a);
+   });
+   var verts=Object.keys(vdeg);
+   for(var vi=0;vi<verts.length;vi++)if(vdeg[verts[vi]]!==2)return{clear:false};
+   var seen3={},stack3=[verts[0]];seen3[verts[0]]=1;
+   while(stack3.length){var cur3=stack3.pop();vadj[cur3].forEach(function(nx){if(!seen3[nx]){seen3[nx]=1;stack3.push(nx)}})}
+   return{clear:Object.keys(seen3).length===verts.length,msg:Object.keys(seen3).length===verts.length?"":"輪が複数に分かれているよ",kind:"ng"};
+  }
+  case "mines":{
+   var mines=mineSet(q);
+   if(st.exploded)return{clear:false,msg:"💣 地雷を踏んだ！「もどす」で戻れるよ",kind:"ng"};
+   var safe=0;
+   for(r=0;r<q.rows;r++)for(c=0;c<q.cols;c++)if(!mines[r+","+c]&&st.revealed[r+","+c])safe++;
+   return{clear:safe===q.rows*q.cols-q.solution.mines.length};
+  }
+ }
+ return{clear:false};
+}
+// ===== ヒント（正解の1手） =====
+function applyHint(){
+ var q=current,st=state,r,c;
+ if(checkClear(q,st).clear)return;
+ pushHistory();hintCount++;
+ switch(q.type){
+  case "sudoku":
+   outer:for(r=0;r<q.rows;r++)for(c=0;c<q.cols;c++)if(st.grid[r][c]!==parseInt(q.solution.grid[r][c],10)){st.grid[r][c]=parseInt(q.solution.grid[r][c],10);st.sel=[r,c];break outer}
+   break;
+  case "nonogram":
+   outer2:for(r=0;r<q.rows;r++)for(c=0;c<q.cols;c++){
+    var want=q.solution.grid[r][c]==="1"?1:2;
+    if(st.grid[r][c]!==want&&(q.solution.grid[r][c]==="1"||st.grid[r][c]===1)){st.grid[r][c]=want;break outer2}
+   }
+   break;
+  case "akari":{
+   var sol={};q.solution.bulbs.forEach(function(p){sol[p[0]+","+p[1]]=1});
+   var wrong=Object.keys(st.bulbs).filter(function(k){return!sol[k]});
+   if(wrong.length)delete st.bulbs[wrong[0]];
+   else{var missing=q.solution.bulbs.filter(function(p){return!st.bulbs[p[0]+","+p[1]]});if(missing.length){st.bulbs[missing[0][0]+","+missing[0][1]]=1;delete st.marks[missing[0][0]+","+missing[0][1]]}}
+   break;
+  }
+  case "numberlink":{
+   for(var i=0;i<q.data.pairs.length;i++){
+    if(nlComplete(q,st.paths,i))continue;
+    var solPath=q.solution.paths[i];
+    // 現在パスが解の接頭辞（順/逆）か調べる
+    function prefixLen(path,sp){var n=0;while(n<path.length&&n<sp.length&&path[n][0]===sp[n][0]&&path[n][1]===sp[n][1])n++;return n}
+    var rev=solPath.slice().reverse();
+    var f=prefixLen(st.paths[i],solPath),b=prefixLen(st.paths[i],rev);
+    var use=b>f?rev:solPath,keep=Math.max(f,b);
+    // 他パスのマスと衝突する場合はそのパスを短縮
+    var next=use[Math.min(keep,use.length-1)];
+    st.paths.forEach(function(path,j){
+     if(j===i)return;
+     var idx=-1;path.forEach(function(p,jj){if(p[0]===next[0]&&p[1]===next[1])idx=jj});
+     if(idx>0)st.paths[j]=path.slice(0,idx);
+    });
+    st.paths[i]=use.slice(0,Math.min(keep+1,use.length));
+    st.sel=i;break;
+   }
+   break;
+  }
+  case "shikaku":{
+   var have={};st.rects.forEach(function(rect){have[rect[4]]=rect});
+   for(var si=0;si<q.solution.rects.length;si++){
+    var sr=q.solution.rects[si],cur=have[sr[4]];
+    if(cur&&cur.join(",")===sr.join(","))continue;
+    st.rects=st.rects.filter(function(rect){return rect[2]<sr[0]||rect[0]>sr[2]||rect[3]<sr[1]||rect[1]>sr[3]});
+    st.rects.push(sr.slice());break;
+   }
+   break;
+  }
+  case "hashi":{
+   var solMap={};q.solution.bridges.forEach(function(br){solMap[hashiKey(br[0],br[1])]=br[2]});
+   var done=false;
+   Object.keys(st.bridges).forEach(function(k){if(!done&&st.bridges[k]!==solMap[k]){if(solMap[k])st.bridges[k]=solMap[k];else delete st.bridges[k];done=true}});
+   if(!done)Object.keys(solMap).forEach(function(k){if(!done&&st.bridges[k]!==solMap[k]){st.bridges[k]=solMap[k];done=true}});
+   break;
+  }
+  case "pipe":
+   outer3:for(r=0;r<q.rows;r++)for(c=0;c<q.cols;c++){
+    if(pipeMask(q,st.rot,r,c)!==pipeMask(q,q.solution.rot,r,c)){st.rot[r][c]=q.solution.rot[r][c];break outer3}
+   }
+   break;
+  case "lightsout":{
+   var need={};q.solution.presses.forEach(function(p){need[p[0]+","+p[1]]=1});
+   Object.keys(st.parity).forEach(function(k){if(need[k])delete need[k];else need[k]=1});
+   var first=Object.keys(need)[0];
+   if(first){var p=first.split(",").map(Number);pressLight(p[0],p[1])}
+   break;
+  }
+  case "slither":{
+   var solEdges={};q.solution.edges.forEach(function(e){solEdges[e[0]+e[1]+","+e[2]]=1});
+   var wrongE=Object.keys(st.edges).filter(function(k){return st.edges[k]===1&&!solEdges[k]});
+   if(wrongE.length)delete st.edges[wrongE[0]];
+   else{var miss=Object.keys(solEdges).filter(function(k){return st.edges[k]!==1});if(miss.length)st.edges[miss[0]]=1}
+   break;
+  }
+  case "mines":{
+   var mines=mineSet(q);
+   if(st.exploded){delete st.revealed[st.exploded];st.exploded=null;break}
+   var target=null;
+   for(r=0;r<q.rows&&!target;r++)for(c=0;c<q.cols;c++)
+    if(!mines[r+","+c]&&!st.revealed[r+","+c]&&mineNum(q,mines,r,c)===0){target=[r,c];break}
+   if(!target)for(r=0;r<q.rows&&!target;r++)for(c=0;c<q.cols;c++)
+    if(!mines[r+","+c]&&!st.revealed[r+","+c]){target=[r,c];break}
+   if(target){delete st.flags[target[0]+","+target[1]];revealMine(target[0],target[1])}
+   break;
+  }
+ }
+ afterAction();
+ if(!clearedNow)setStatus("ヒント：1手進めたよ（"+hintCount+"回）");
+}
+// ===== ツールバー・遷移 =====
+$("btn-undo").addEventListener("click",function(){
+ if(!undoStack.length)return;
+ state=undoStack.pop();clearedNow=false;$("clear-overlay").classList.remove("is-open");
+ updateUndo();renderBoard();setStatus("");
+});
+$("btn-reset").addEventListener("click",function(){
+ pushHistory();state=initState(current);clearedNow=false;$("clear-overlay").classList.remove("is-open");
+ renderBoard();setStatus("最初に戻したよ（もどすで復帰できる）");
+});
+$("btn-hint").addEventListener("click",applyHint);
+$("btn-back-home").addEventListener("click",function(){renderHome();show("home-view")});
+$("btn-back-list").addEventListener("click",function(){if(currentType)renderList(currentType);else{renderHome();show("home-view")}});
+$("btn-clear-list").addEventListener("click",function(){if(currentType)renderList(currentType);else{renderHome();show("home-view")}});
+function nextPuzzle(){
+ var qs=PUZZLES.filter(function(q){return q.type===currentType});
+ var idx=qs.findIndex(function(q){return q.id===current.id});
+ if(idx<qs.length-1)openPuzzle(qs[idx+1].id);else renderList(currentType);
+}
+$("btn-next-q").addEventListener("click",nextPuzzle);
+$("btn-clear-next").addEventListener("click",nextPuzzle);
+$("btn-reset-progress").addEventListener("click",function(){
+ if(!window.confirm("パズルのクリア記録をすべて消去しますか？"))return;
+ progress={cleared:[]};saveProgress();renderHome();show("home-view");
+});
+window.__openPuzzle=openPuzzle;
+renderHome();
 
-  // 初期化
-  updateOverallProgress();
-  renderFilterBar();
-  renderList();
-})();
 </script>
 <script>
 /* プレイ数カウンター（個人情報なし・同一セッション1回） */
@@ -942,3 +977,4 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape')close()});
 </script>
 </body>
 </html>
+
