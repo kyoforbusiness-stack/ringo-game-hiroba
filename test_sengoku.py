@@ -42,7 +42,7 @@ def check_index(browser):
     page.close()
 
 
-def run(browser, w, h):
+def run(browser, w, h, images):
     page = browser.new_page(viewport=dict(width=w, height=h), has_touch=w < 500)
     errors = []
     page.on("pageerror", lambda e: errors.append(str(e)))
@@ -53,10 +53,14 @@ def run(browser, w, h):
     window.tick=n=>{window.clock??=performance.now();for(let j=0;j<n*6;j++)nextFrame(clock+=1000/60)}"""
     )
     writes = []
-
     def mock_external(route):
         req = route.request
-        if "firestore.googleapis.com" in req.url:
+        if "/games/assets-sengoku/" in req.url:
+            if images:
+                route.fulfill(path=Path(__file__).parent / "games/assets-sengoku" / req.url.split("/")[-1])
+            else:
+                route.fulfill(body=b"", content_type="image/png")
+        elif "firestore.googleapis.com" in req.url:
             assert "/plays/sengoku?" in req.url
             if req.method == "PATCH":
                 writes.append(req.post_data_json["fields"]["count"]["integerValue"])
@@ -107,6 +111,41 @@ def run(browser, w, h):
     page.locator("input").fill("灯太")
     press("はじめから")
     press("出陣　幽城へ")
+    assert page.evaluate("sprites.size") == (21 if images else 0)
+    if images:
+        assert page.evaluate("""()=>{
+          const calls = [], original = ctx.drawImage
+          ctx.drawImage = function(image, ...args) {
+            if (image.src.includes("samurai-"))
+              calls.push([image.src.split("/").pop(), Math.sign(ctx.getTransform().a), args[2], ctx.filter])
+            original.call(this, image, ...args)
+          }
+          paint()
+          dx = -1
+          tick(1)
+          dx = 0
+          for (let i=0; i<5; i++) {
+            b.hit = .43 * (1 - (i + .5)/5)
+            paint()
+          }
+          b.hit = 0
+          paint()
+          const hero = calls.splice(0)
+          const boss = {type:2, x:200, y:250, wind:0, stun:0}
+          b.enemies.push(boss)
+          for (const stun of [0, .13, .05, 0]) {
+            boss.stun = stun
+            paint()
+          }
+          b.enemies.pop()
+          ctx.drawImage = original
+          return calls.length === 8 && calls[0][3].includes('hue-rotate') &&
+            calls.every((call,i)=>i%2 || call[3] === calls[0][3]) &&
+            hero.every(call=>call[2] === 96 && call[3].includes('brightness')) &&
+            hero[0][0] === 'samurai-front-idle-f01.png' &&
+            hero.slice(-6).every(([name, sign], i) =>
+              name === 'samurai-angle-' + poses[(i+1)%6] + '.png' && sign === 1)
+        }""")
     check_buttons()
     page.evaluate("tick(1)")
     if w < 500:
@@ -269,5 +308,6 @@ if __name__ == "__main__":
         )
         check_index(browser)
         for size in [(360, 640), (360, 740), (390, 844), (430, 932), (1366, 768)]:
-            run(browser, *size)
+            for images in (False, True):
+                run(browser, *size, images)
         browser.close()
