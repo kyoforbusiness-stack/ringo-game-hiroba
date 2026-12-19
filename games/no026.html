@@ -52,6 +52,7 @@ button{font:inherit;font-weight:900;cursor:pointer}
 .dist{font-size:clamp(30px,8.5vw,44px)}
 }
 </style><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8757344984407172" crossorigin="anonymous"></script>
+<link rel="stylesheet" href="feel.css">
 </head><body><div id="wrap">
 <h1>🔥 No.026 一発着火・マッチ擦り</h1>
 <div id="hud"><div>残り<span id="time">30.0</span></div><div>着火<span id="lit">0本</span></div><div>スコア<span id="score">0</span></div><div>自己ベスト<span id="best">0</span></div></div>
@@ -65,6 +66,7 @@ button{font:inherit;font-weight:900;cursor:pointer}
 <section class="game-guide" style="max-width:480px;margin:14px auto 4px;padding:12px 14px;background:rgba(255,248,236,.96);color:#432;border:3px ridge #d98a3d;text-align:left;line-height:1.75;font-size:14px"><h2 style="font-size:17px;margin:0 0 6px">遊び方とコツ</h2><p style="margin:0">マッチ箱のやすり面に沿って、左から右へ1回シュッとスワイプ（ドラッグ）してください。遅すぎると火が点かず、速すぎるとマッチがポキッと折れ、ブレると着火しません。30秒間に何本着火できるかと、速度・直線の美しさでスコアが決まります。失敗なしで10本以上着火できればPERFECT。コツは手首のスナップで短く鋭く、まっすぐ引くこと。力任せに速くしすぎると折れてしまうので、「シュッ」という音をイメージするくらいの勢いがちょうどいいです。</p></section>
 <div class="foot"><a href="https://digilog-jp.com/">🏠 デジログ トップ</a><a id="shareX" target="_blank" rel="noopener">𝕏でシェア</a><a id="shareLine" target="_blank" rel="noopener">LINE</a><button id="shareCopy" type="button">リンクをコピー</button></div>
 </div>
+<script src="feel.js"></script>
 <script>
 'use strict';
 const $=id=>document.getElementById(id);
@@ -73,14 +75,14 @@ const lsSet=(k,v)=>{try{localStorage.setItem(k,String(v))}catch(e){}};
 // 判定: 速度v=移動距離/ステージ幅/秒。v<1.4 遅い、v>4.6 折れる、直線度偏差>0.09 ブレ。
 // 美しさ=100+速度の近さ最大60+直線度最大40。PERFECT=失敗なしで10本以上着火。
 const GAME_TIME=30,V_SLOW=1.4,V_BREAK=4.6,V_IDEAL=2.6,DEV_MAX=.09,MIN_DIST=.30;
-let state='TITLE',phase='idle',timeLeft=GAME_TIME,lit=0,fails=0,combo=0,maxCombo=0,score=0,muted=false,audio=null;
+let state='TITLE',phase='idle',timeLeft=GAME_TIME,lit=0,fails=0,combo=0,maxCombo=0,score=0;
 let raf=null,lastT=0,timers=[],drag=null,flame=0,broken=0,sparks=[],lastResult='';
 const best=()=>parseInt(lsGet('no026_best','0'),10)||0;
 const perfectTotal=()=>parseInt(lsGet('no026_perfects','0'),10)||0;
-function ensureAudio(){try{audio=audio||new(window.AudioContext||window.webkitAudioContext)();if(audio.state==='suspended')audio.resume()}catch(e){}}
-function beep(f,d=.1,delay=0,type='square',v=.05){if(muted)return;ensureAudio();if(!audio)return;try{const o=audio.createOscillator(),g=audio.createGain(),t=audio.currentTime+delay;o.type=type;o.frequency.value=f;g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g).connect(audio.destination);o.start(t);o.stop(t+d)}catch(e){}}
+function ensureAudio(){feel.unlock()}
+function beep(f,d=.1,delay=0,type='square',v=.05){feel.tone(f,d,delay,type,v)}
 function noise(d=.18,v=.08,freq=3000){if(muted)return;ensureAudio();if(!audio)return;try{const n=Math.floor(audio.sampleRate*d),buf=audio.createBuffer(1,n,audio.sampleRate),ch=buf.getChannelData(0);for(let i=0;i<n;i++)ch[i]=(Math.random()*2-1)*(1-i/n);const src=audio.createBufferSource();src.buffer=buf;const f=audio.createBiquadFilter();f.type='bandpass';f.frequency.value=freq;const g=audio.createGain();g.gain.value=v;src.connect(f).connect(g).connect(audio.destination);src.start()}catch(e){}}
-$('mute').onclick=e=>{e.stopPropagation();muted=!muted;$('mute').textContent=muted?'🔇':'🔊'};
+const feel=gameFeel();
 function later(fn,ms){timers.push(setTimeout(fn,ms))}
 function clearTimers(){timers.forEach(clearTimeout);timers=[]}
 function drawHud(){
@@ -263,7 +265,9 @@ function rankOf(){
  return'マッチ箱と仲良くなろう';
 }
 function finish(){
- state='RESULT';phase='idle';clearTimers();drag=null;
+ state='RESULT';
+ feel.result(lit>0,'火花も今日は照れ屋だねえ！');
+ phase='idle';clearTimers();drag=null;
  if(raf)cancelAnimationFrame(raf);raf=null;
  const perfect=fails===0&&lit>=10;
  let isBest=false;
@@ -289,8 +293,7 @@ function showResult(headline,rank,isBest,detail){
  const rk=document.createElement('span');rk.className='rank';rk.textContent=rank;line.appendChild(rk);
  if(isBest){const nb=document.createElement('span');nb.className='rank newbest';nb.textContent='NEW BEST!';line.appendChild(nb)}
  const p=document.createElement('p');p.textContent=detail;
- const btn=document.createElement('button');btn.className='start';btn.type='button';btn.textContent='もう1回 ▶';
- btn.onclick=start;
+ const btn=feel.retry(p,start);
  o.append(d,line,p,btn);
  updateShare();
 }

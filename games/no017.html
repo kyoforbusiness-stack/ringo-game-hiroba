@@ -51,6 +51,7 @@ button{font:inherit;font-weight:900;cursor:pointer}
 #mute{position:absolute;top:6px;right:6px;z-index:21;background:#fff;border:2px outset #ccc;border-radius:8px;padding:4px 10px}
 .foot{margin:12px 0;font-size:14px}.foot a{color:#b7ccff;margin:0 8px}
 </style><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8757344984407172" crossorigin="anonymous"></script>
+<link rel="stylesheet" href="feel.css">
 </head><body><div id="wrap">
 <h1>🥤 No.017 紙コップ・玉隠し</h1>
 <div id="hud"><div>ラウンド<span id="q">0/10</span></div><div>正解<span id="score">0</span></div><div>自己ベスト<span id="best">0/10</span></div></div>
@@ -66,6 +67,7 @@ button{font:inherit;font-weight:900;cursor:pointer}
 <section class="game-guide" style="max-width:480px;margin:14px auto 4px;padding:12px 14px;background:rgba(255,251,232,.95);color:#333;border:3px ridge #c9a227;text-align:left;line-height:1.75;font-size:14px"><h2 style="font-size:17px;margin:0 0 6px">遊び方とコツ</h2><p style="margin:0">玉が入った紙コップが入れ替わるので、目で追って最後に玉のコップをタップします。全10ラウンドで、後半は入れ替えが速くなります。最終速度のラウンドをすべて当てるとPERFECTです。玉のコップだけを追い、他のコップの動きに引っ張られないようにしましょう。</p></section>
 <div class="foot"><a href="../index.html">🏠 デジログ トップ</a><a id="shareX" target="_blank" rel="noopener">𝕏でシェア</a><a id="shareLine" target="_blank" rel="noopener">LINE</a><button id="shareCopy" type="button">リンクをコピー</button></div>
 </div>
+<script src="feel.js"></script>
 <script>
 'use strict';
 const $=id=>document.getElementById(id);
@@ -78,12 +80,12 @@ const SWAPS=[3,4,5,6,7,8,8,9,9,10];
 const DUR=[400,380,340,320,300,260,260,260,260,260]; // 1回の入れ替え時間ms
 const POS=['左','真ん中','右'];
 let state='TITLE',phase='',q=0,correct=0,finalCorrect=0,cups=[],ballCup=null,locked=false;
-let timers=[],muted=false,audio=null;
+let timers=[];
 const best=()=>parseInt(lsGet('no017_best','0'),10)||0; // 既存キー引き継ぎ（正解数）
 const perfects=()=>parseInt(lsGet('no017_perfects','0'),10)||0;
-function beep(f,d=.1,delay=0,type='square'){if(muted)return;try{audio=audio||new(window.AudioContext||window.webkitAudioContext)();if(audio.state==='suspended')audio.resume();const o=audio.createOscillator(),g=audio.createGain(),t=audio.currentTime+delay;o.type=type;o.frequency.value=f;g.gain.setValueAtTime(.12,t);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g).connect(audio.destination);o.start(t);o.stop(t+d)}catch(e){}}
+function beep(f,d=.1,delay=0,type='square'){feel.tone(f,d,delay,type,.12)}
 $('mute').addEventListener('pointerdown',e=>e.stopPropagation());
-$('mute').onclick=e=>{e.stopPropagation();muted=!muted;$('mute').textContent=muted?'🔇':'🔊'};
+const feel=gameFeel();
 function later(fn,ms){timers.push(setTimeout(fn,ms))}
 function clearTimers(){timers.forEach(clearTimeout);timers=[]}
 function draw(){
@@ -217,7 +219,9 @@ function rankOf(){
  return'店主に完敗';
 }
 function finish(){
- state='RESULT';phase='';
+ state='RESULT';
+ feel.result(correct>=5,'玉は隠れ上手だねえ！');
+ phase='';
  clearTimers();
  locked=true;
  const perfect=finalCorrect>=5;
@@ -243,8 +247,7 @@ function showResult(isBest){
  if(isBest){const nb=document.createElement('span');nb.className='rank newbest';nb.textContent='NEW BEST!';line.appendChild(nb)}
  const p=document.createElement('p');
  p.textContent='最終速度：'+finalCorrect+'/5回／自己ベスト：'+best()+'/10回'+(perfects()?'／PERFECT '+perfects()+'回':'');
- const btn=document.createElement('button');btn.className='start';btn.type='button';btn.textContent='もう1回 ▶';
- btn.onclick=start;
+ const btn=feel.retry(p,start);
  o.append(d,line,p,btn);
  updateShare();
 }

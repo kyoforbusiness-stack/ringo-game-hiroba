@@ -52,6 +52,7 @@ button{font:inherit;font-weight:900;cursor:pointer}
 .dist{font-size:clamp(30px,8.5vw,44px)}
 }
 </style><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8757344984407172" crossorigin="anonymous"></script>
+<link rel="stylesheet" href="feel.css">
 </head><body><div id="wrap">
 <h1>🌙 No.027 夜中のふすま・そーっと開閉</h1>
 <div id="hud"><div>残り<span id="time">40.0</span></div><div>開き具合<span id="open">0%</span></div><div>騒音<span id="noise">0</span></div><div>自己ベスト<span id="best">0</span></div></div>
@@ -65,6 +66,7 @@ button{font:inherit;font-weight:900;cursor:pointer}
 <section class="game-guide" style="max-width:480px;margin:14px auto 4px;padding:12px 14px;background:rgba(244,241,230,.96);color:#33304d;border:3px ridge #8a7f5c;text-align:left;line-height:1.75;font-size:14px"><h2 style="font-size:17px;margin:0 0 6px">遊び方とコツ</h2><p style="margin:0">ふすまの取っ手を横にドラッグして、40秒以内に端まで開け切ってください。速く動かすほど騒音ゲージが上がり、MAXになると隣で寝ている親が起きて失敗です。レールの波線マークは「軋みポイント」で、そこでは超低速で通らないと一気にうるさくなります。騒音はゆっくり動かすか止まると少しずつ下がります。騒音ピーク5以下で開け切ればPERFECT。コツは、通常区間はほどほどに進み、軋みポイントの手前で一度止まってから、指を滑らせるようにそーっと通ることです。キーボードの←→キーでも動かせます（Shift同時押しで速くなります）。</p></section>
 <div class="foot"><a href="https://digilog-jp.com/">🏠 デジログ トップ</a><a id="shareX" target="_blank" rel="noopener">𝕏でシェア</a><a id="shareLine" target="_blank" rel="noopener">LINE</a><button id="shareCopy" type="button">リンクをコピー</button></div>
 </div>
+<script src="feel.js"></script>
 <script>
 'use strict';
 const $=id=>document.getElementById(id);
@@ -75,15 +77,15 @@ const lsSet=(k,v)=>{try{localStorage.setItem(k,String(v))}catch(e){}};
 // スコア=600+残り秒×10+(100-騒音ピーク)×4。PERFECT=騒音ピーク5以下で開け切る。
 const GAME_TIME=40,SAFE=0.45,SAFE_CREAK=0.16,NOISE_K=340,DECAY=2.5,PERFECT_PEAK=5;
 const CREAKS=[[0.24,0.36],[0.54,0.66],[0.81,0.90]];
-let state='TITLE',timeLeft=GAME_TIME,progress=0,desired=0,noise=0,peak=0,vel=0,muted=false,audio=null;
+let state='TITLE',timeLeft=GAME_TIME,progress=0,desired=0,noise=0,peak=0,vel=0;
 let raf=null,lastT=0,velSmooth=0,timers=[],drag=null,keys={},lastCause='',creakSoundAt=0,awake=false,score=0,clearTime=0;
 const best=()=>parseInt(lsGet('no027_best','0'),10)||0;
 const perfectTotal=()=>parseInt(lsGet('no027_perfects','0'),10)||0;
 const inCreak=p=>CREAKS.some(c=>p>=c[0]&&p<=c[1]);
-function ensureAudio(){try{audio=audio||new(window.AudioContext||window.webkitAudioContext)();if(audio.state==='suspended')audio.resume()}catch(e){}}
-function beep(f,d=.1,delay=0,type='square',v=.05){if(muted)return;ensureAudio();if(!audio)return;try{const o=audio.createOscillator(),g=audio.createGain(),t=audio.currentTime+delay;o.type=type;o.frequency.value=f;g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g).connect(audio.destination);o.start(t);o.stop(t+d)}catch(e){}}
+function ensureAudio(){feel.unlock()}
+function beep(f,d=.1,delay=0,type='square',v=.05){feel.tone(f,d,delay,type,v)}
 function creak(v=.06){if(muted)return;ensureAudio();if(!audio)return;try{const t=audio.currentTime,o=audio.createOscillator(),g=audio.createGain();o.type='sawtooth';o.frequency.setValueAtTime(90+Math.random()*60,t);o.frequency.linearRampToValueAtTime(60,t+.16);g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.0001,t+.18);o.connect(g).connect(audio.destination);o.start(t);o.stop(t+.2)}catch(e){}}
-$('mute').onclick=e=>{e.stopPropagation();muted=!muted;$('mute').textContent=muted?'🔇':'🔊'};
+const feel=gameFeel();
 function later(fn,ms){timers.push(setTimeout(fn,ms))}
 function clearTimers(){timers.forEach(clearTimeout);timers=[]}
 function drawHud(){
@@ -269,7 +271,9 @@ function rankOf(cleared){
  return'もう少しで開いたのに';
 }
 function finish(cleared,headline,detail){
- state='RESULT';clearTimers();drag=null;
+ state='RESULT';
+ feel.result(cleared,'ふすま、手ごわいねえ！');
+ clearTimers();drag=null;
  if(raf)cancelAnimationFrame(raf);raf=null;
  const perfect=cleared&&peak<=PERFECT_PEAK;
  let isBest=false;
@@ -317,8 +321,7 @@ function showResult(headline,rank,isBest,detail){
  const rk=document.createElement('span');rk.className='rank';rk.textContent=rank;line.appendChild(rk);
  if(isBest){const nb=document.createElement('span');nb.className='rank newbest';nb.textContent='NEW BEST!';line.appendChild(nb)}
  const p=document.createElement('p');p.textContent=detail;
- const btn=document.createElement('button');btn.className='start';btn.type='button';btn.textContent='もう1回 ▶';
- btn.onclick=start;
+ const btn=feel.retry(p,start);
  o.append(d,line,p,btn);
  updateShare();
 }

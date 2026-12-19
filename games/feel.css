@@ -1,0 +1,17 @@
+#stage { touch-action: none; margin-block: 16px; }
+button, .foot a, [role="button"] { touch-action: manipulation; min-width: 24px; min-height: 24px; }
+#stage #mute, #overlay button, .foot button, .foot a { min-height: 44px; min-width: 44px; }
+#overlay { overflow-y: auto; justify-content: safe center; }
+#overlay > * { flex-shrink: 0; }
+#overlay .miss-line { display: block; font-weight: 900; }
+#overlay .retry {
+  width: min(90%, 300px);
+  min-height: 54px;
+  padding-inline: 10px;
+  position: sticky;
+  bottom: 0;
+  z-index: 1;
+}
+.adsbygoogle { margin-block: 32px; }
+#stage.hit-stop * { animation-play-state: paused !important; }
+.foot a { display: inline-flex; align-items: center; }

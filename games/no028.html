@@ -45,6 +45,7 @@ button{font:inherit;font-weight:900;cursor:pointer}
 @media(max-width:380px){#overlay{padding:10px}#overlay h2{font-size:20px}#overlay p{font-size:14px;line-height:1.45;margin:4px 0}.start{font-size:20px;padding:10px 28px}.dist{font-size:34px}}
 .foot{margin:12px 0;font-size:14px}.foot a{color:#e0d4ff;margin:0 8px}
 </style><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8757344984407172" crossorigin="anonymous"></script>
+<link rel="stylesheet" href="feel.css">
 </head><body><div id="wrap">
 <h1>✏️ No.028 カセットテープ・鉛筆巻き戻し</h1>
 <div id="hud"><div>残り<span id="time">45.0</span></div><div>巻き戻し<span id="prog">0%</span></div><div>テンション<span id="tension">0</span></div><div>自己ベスト<span id="best">0</span></div></div>
@@ -58,6 +59,7 @@ button{font:inherit;font-weight:900;cursor:pointer}
 <section class="game-guide" style="max-width:480px;margin:14px auto 4px;padding:12px 14px;background:rgba(244,241,230,.96);color:#33304d;border:3px ridge #8a7f5c;text-align:left;line-height:1.75;font-size:14px"><h2 style="font-size:17px;margin:0 0 6px">遊び方とコツ</h2><p style="margin:0">カセット左のリール（鉛筆が差さった穴）を中心に、指やマウスで円を描くように時計回りにグルグル回して、45秒以内にテープを全部巻き戻してください。回転が速すぎるとテンションゲージが赤くなり、MAXでテープが切れて失敗です。ゆっくり回すか止まるとテンションは下がります。反時計回りは巻き戻しになりません。テンションのピーク25以下で巻き切ればPERFECT。コツは、大きな円で一定のリズムを保つこと。速くしたい時は少しずつ上げ、ゲージが黄色くなったら一度緩めるのが安全です。キーボードではスペース長押しでも回せます（やや遅め）。</p></section>
 <div class="foot"><a href="https://digilog-jp.com/">🏠 デジログ トップ</a><a id="shareX" target="_blank" rel="noopener">𝕏でシェア</a><a id="shareLine" target="_blank" rel="noopener">LINE</a><button id="shareCopy" type="button">リンクをコピー</button></div>
 </div>
+<script src="feel.js"></script>
 <script>
 'use strict';
 const $=id=>document.getElementById(id);
@@ -67,15 +69,15 @@ const lsSet=(k,v)=>{try{localStorage.setItem(k,String(v))}catch(e){}};
 // テンション上昇、安全速度以下では6/秒で減衰。テンション100でテープ断裂。制限45秒。
 // スコア=600+残り秒×12+(100-テンションピーク)×4。PERFECT=ピーク25以下で巻き切り。
 const GAME_TIME=45,TOTAL_REV=12,SAFE_RPS=1.55,TENSION_K=95,DECAY=6,PERFECT_PEAK=25;
-let state='TITLE',timeLeft=GAME_TIME,revs=0,tension=0,peak=0,muted=false,audio=null;
+let state='TITLE',timeLeft=GAME_TIME,revs=0,tension=0,peak=0;
 let raf=null,lastT=0,timers=[],drag=null,keys={},score=0,clearTime=0,broken=false,angle=0,rpsSmooth=0,clickAt=0,warnUntil=0;
 const best=()=>parseInt(lsGet('no028_best','0'),10)||0;
 const perfectTotal=()=>parseInt(lsGet('no028_perfects','0'),10)||0;
 const progress=()=>Math.min(1,revs/TOTAL_REV);
-function ensureAudio(){try{audio=audio||new(window.AudioContext||window.webkitAudioContext)();if(audio.state==='suspended')audio.resume()}catch(e){}}
-function beep(f,d=.1,delay=0,type='square',v=.05){if(muted)return;ensureAudio();if(!audio)return;try{const o=audio.createOscillator(),g=audio.createGain(),t=audio.currentTime+delay;o.type=type;o.frequency.value=f;g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g).connect(audio.destination);o.start(t);o.stop(t+d)}catch(e){}}
+function ensureAudio(){feel.unlock()}
+function beep(f,d=.1,delay=0,type='square',v=.05){feel.tone(f,d,delay,type,v)}
 function snap(){if(muted)return;ensureAudio();if(!audio)return;try{const t=audio.currentTime,o=audio.createOscillator(),g=audio.createGain();o.type='sawtooth';o.frequency.setValueAtTime(700,t);o.frequency.exponentialRampToValueAtTime(90,t+.25);g.gain.setValueAtTime(.09,t);g.gain.exponentialRampToValueAtTime(.0001,t+.3);o.connect(g).connect(audio.destination);o.start(t);o.stop(t+.32)}catch(e){}}
-$('mute').onclick=e=>{e.stopPropagation();muted=!muted;$('mute').textContent=muted?'🔇':'🔊'};
+const feel=gameFeel();
 function later(fn,ms){timers.push(setTimeout(fn,ms))}
 function clearTimers(){timers.forEach(clearTimeout);timers=[]}
 function center(){
@@ -283,7 +285,9 @@ function rankOf(cleared){
  return'もう少しで巻けたのに';
 }
 function finish(cleared,headline,detail){
- state='RESULT';clearTimers();drag=null;
+ state='RESULT';
+ feel.result(cleared,'テープもひと休みだ！');
+ clearTimers();drag=null;
  if(raf)cancelAnimationFrame(raf);raf=null;
  const perfect=cleared&&peak<=PERFECT_PEAK;
  let isBest=false;
@@ -331,8 +335,7 @@ function showResult(headline,rank,isBest,detail){
  const rk=document.createElement('span');rk.className='rank';rk.textContent=rank;line.appendChild(rk);
  if(isBest){const nb=document.createElement('span');nb.className='rank newbest';nb.textContent='NEW BEST!';line.appendChild(nb)}
  const p=document.createElement('p');p.textContent=detail;
- const btn=document.createElement('button');btn.className='start';btn.type='button';btn.textContent='もう1回 ▶';
- btn.onclick=start;
+ const btn=feel.retry(p,start);
  o.append(d,line,p,btn);
  updateShare();
 }

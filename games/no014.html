@@ -59,6 +59,7 @@ button{font:inherit;font-weight:900;cursor:pointer}
 #mute{position:absolute;top:6px;right:6px;z-index:21;background:#fff;border:2px outset #ccc;border-radius:8px;padding:4px 10px}
 .foot{margin:12px 0;font-size:14px}.foot a{color:#ffd9a0;margin:0 8px}
 </style><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8757344984407172" crossorigin="anonymous"></script>
+<link rel="stylesheet" href="feel.css">
 </head><body><div id="wrap">
 <h1>🚩 No.014 赤上げろ白上げろ</h1>
 <div id="hud"><div>問題<span id="q">0/20</span></div><div>クリア<span id="cleared">0</span></div><div>自己ベスト<span id="best">0</span></div></div>
@@ -78,6 +79,7 @@ button{font:inherit;font-weight:900;cursor:pointer}
 <section class="game-guide" style="max-width:480px;margin:14px auto 4px;padding:12px 14px;background:rgba(255,251,232,.95);color:#333;border:3px ridge #c9a227;text-align:left;line-height:1.75;font-size:14px"><h2 style="font-size:17px;margin:0 0 6px">遊び方とコツ</h2><p style="margin:0">「赤上げろ」「白下げろ」などの指示に従い、対応する旗をタップします（PCは←→キー）。全20問を間違えずに答えるとPERFECTで、制限時間は問題が進むほど短くなります。色と上げ下げを分けて聞き取り、旗の現在の状態を確認してから押しましょう。</p></section>
 <div class="foot"><a href="../index.html">🏠 デジログ トップ</a><a id="shareX" target="_blank" rel="noopener">𝕏でシェア</a><a id="shareLine" target="_blank" rel="noopener">LINE</a><button id="shareCopy" type="button">リンクをコピー</button></div>
 </div>
+<script src="feel.js"></script>
 <script>
 'use strict';
 const $=id=>document.getElementById(id);
@@ -86,12 +88,12 @@ const lsSet=(k,v)=>{try{localStorage.setItem(k,String(v))}catch(e){}};
 // 全20問サドンデス。指示は必ず対象の旗のトグルが必要。制限時間 max(700,2000-q*65)ms
 const TOTAL=20;
 let state='TITLE',q=0,cleared=0,redUp=false,whiteUp=false,target=null,orderText='',locked=false;
-let timers=[],raf=null,deadline=0,limitMs=0,muted=false,audio=null;
+let timers=[],raf=null,deadline=0,limitMs=0;
 const best=()=>parseInt(lsGet('no014_best','0'),10)||0; // 既存キー引き継ぎ
 const perfects=()=>parseInt(lsGet('no014_perfects','0'),10)||0;
-function beep(f,d=.1,delay=0,type='square'){if(muted)return;try{audio=audio||new(window.AudioContext||window.webkitAudioContext)();if(audio.state==='suspended')audio.resume();const o=audio.createOscillator(),g=audio.createGain(),t=audio.currentTime+delay;o.type=type;o.frequency.value=f;g.gain.setValueAtTime(.12,t);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g).connect(audio.destination);o.start(t);o.stop(t+d)}catch(e){}}
+function beep(f,d=.1,delay=0,type='square'){feel.tone(f,d,delay,type,.12)}
 $('mute').addEventListener('pointerdown',e=>e.stopPropagation());
-$('mute').onclick=e=>{e.stopPropagation();muted=!muted;$('mute').textContent=muted?'🔇':'🔊'};
+const feel=gameFeel();
 function later(fn,ms){timers.push(setTimeout(fn,ms))}
 function clearTimers(){timers.forEach(clearTimeout);timers=[];if(raf)cancelAnimationFrame(raf);raf=null}
 function draw(){
@@ -184,6 +186,8 @@ function press(color){
 }
 function fail(reason){
  state='RESULT';
+ feel.result(false,'旗がこんがらがったねえ！');
+
  clearTimers();
  locked=true;
  beep(180,.4,0,'sawtooth');
@@ -201,6 +205,8 @@ function rankOf(){
 }
 function finish(perfect){
  state='RESULT';
+ feel.result(true);
+
  clearTimers();
  locked=true;
  cleared=TOTAL;
@@ -226,8 +232,7 @@ function showResult(reason,perfect){
  if(isBest){const nb=document.createElement('span');nb.className='rank newbest';nb.textContent='NEW BEST!';line.appendChild(nb)}
  const p=document.createElement('p');
  p.textContent=[reason,'自己ベスト：'+best()+'問'+(perfects()?'／PERFECT '+perfects()+'回':'')].join('　');
- const btn=document.createElement('button');btn.className='start';btn.type='button';btn.textContent='もう1回 ▶';
- btn.onclick=start;
+ const btn=feel.retry(p,start);
  o.append(d,line,p,btn);
  updateShare();
 }

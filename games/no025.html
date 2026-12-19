@@ -79,6 +79,7 @@ h1{font-size:18px;margin:4px 0;white-space:nowrap}
 #pressBtn{font-size:21px}
 }
 </style><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8757344984407172" crossorigin="anonymous"></script>
+<link rel="stylesheet" href="feel.css">
 </head><body><div id="wrap">
 <h1>🩺 No.025 保健室の聴力テスト</h1>
 <div id="hud"><div>問題<span id="quest">1/5</span></div><div>スコア<span id="score">0</span></div><div>自己ベスト<span id="best">0</span></div></div>
@@ -97,6 +98,7 @@ h1{font-size:18px;margin:4px 0;white-space:nowrap}
 <section class="game-guide" style="max-width:480px;margin:14px auto 4px;padding:12px 14px;background:rgba(244,255,249,.96);color:#234;border:3px ridge #57b08c;text-align:left;line-height:1.75;font-size:14px"><h2 style="font-size:17px;margin:0 0 6px">遊び方とコツ</h2><p style="margin:0">いつ鳴るか分からない「ピー」音が聞こえた瞬間に、赤い「聞こえた！」ボタンを押してください。全5問で、回を追うごとに音は小さくなります。鳴る前に押す早押しと、聞き逃しはその問の失敗です。速く押すほど得点が高く、全5問成功でPERFECT。音が出せない場所では「オシロスコープ」モードに切り替えると、砂嵐波形の中に微かなサイン波が浮かぶので、それが見えた瞬間に押してください。イヤホンの音量は控えめから始めるのがおすすめです。</p></section>
 <div class="foot"><a href="https://digilog-jp.com/">🏠 デジログ トップ</a><a id="shareX" target="_blank" rel="noopener">𝕏でシェア</a><a id="shareLine" target="_blank" rel="noopener">LINE</a><button id="shareCopy" type="button">リンクをコピー</button></div>
 </div>
+<script src="feel.js"></script>
 <script>
 'use strict';
 const $=id=>document.getElementById(id);
@@ -112,11 +114,11 @@ const LEVELS=[
  {gain:.013,freq:1000,base:600,amp:9, label:'レベル5（極小）'}
 ];
 const PRESS_WINDOW=1600; // 鳴り始めてから押せる時間ms
-let state='TITLE',phase='idle',round=0,score=0,successes=0,results=[],timers=[],muted=false,audio=null,oscNodes=null,signalAt=0,mode='audio',raf=null,scopeT=0;
+let state='TITLE',phase='idle',round=0,score=0,successes=0,results=[],timers=[],oscNodes=null,signalAt=0,mode='audio',raf=null,scopeT=0;
 const best=()=>parseInt(lsGet('no025_best','0'),10)||0;
 const perfectTotal=()=>parseInt(lsGet('no025_perfects','0'),10)||0;
-function ensureAudio(){try{audio=audio||new(window.AudioContext||window.webkitAudioContext)();if(audio.state==='suspended')audio.resume()}catch(e){}}
-function beep(f,d=.1,delay=0,type='square',v=.06){if(muted)return;ensureAudio();if(!audio)return;try{const o=audio.createOscillator(),g=audio.createGain(),t=audio.currentTime+delay;o.type=type;o.frequency.value=f;g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g).connect(audio.destination);o.start(t);o.stop(t+d)}catch(e){}}
+function ensureAudio(){feel.unlock()}
+function beep(f,d=.1,delay=0,type='square',v=.06){feel.tone(f,d,delay,type,v)}
 function stopSignalTone(){if(oscNodes){try{oscNodes.g.gain.cancelScheduledValues(audio.currentTime);oscNodes.g.gain.setValueAtTime(.0001,audio.currentTime);oscNodes.o.stop(audio.currentTime+.03)}catch(e){}oscNodes=null}}
 function playSignalTone(lv){
  if(muted||mode!=='audio')return;
@@ -134,7 +136,7 @@ function playSignalTone(lv){
   oscNodes={o,g};
  }catch(e){}
 }
-$('mute').onclick=e=>{e.stopPropagation();muted=!muted;$('mute').textContent=muted?'🔇':'🔊';if(muted)stopSignalTone()};
+const feel=gameFeel(()=>{if(muted)setMode('scope')});
 function later(fn,ms){timers.push(setTimeout(fn,ms))}
 function clearTimers(){timers.forEach(clearTimeout);timers=[]}
 function drawHud(){
@@ -271,7 +273,9 @@ function rankOf(){
  return'今日は耳がお休み中';
 }
 function finish(){
- state='RESULT';phase='idle';clearTimers();stopSignalTone();
+ state='RESULT';
+ feel.result(successes>=3,'合図がこっそり通ったよ！');
+ phase='idle';clearTimers();stopSignalTone();
  $('pressBtn').disabled=true;
  const perfect=successes===5;
  let isBest=false;
@@ -297,8 +301,7 @@ function showResult(headline,rank,isBest,detail){
  const rk=document.createElement('span');rk.className='rank';rk.textContent=rank;line.appendChild(rk);
  if(isBest){const nb=document.createElement('span');nb.className='rank newbest';nb.textContent='NEW BEST!';line.appendChild(nb)}
  const p=document.createElement('p');p.textContent=detail;
- const btn=document.createElement('button');btn.className='start';btn.type='button';btn.textContent='もう1回 ▶';
- btn.onclick=start;
+ const btn=feel.retry(p,start);
  o.append(d,line,p,btn);
  updateShare();
 }
@@ -319,7 +322,7 @@ function updateShare(){
 }
 updateShare();
 $('shareCopy').onclick=async()=>{try{await navigator.clipboard.writeText(shareText()+' '+SITE_URL);$('shareCopy').textContent='コピーしました！'}catch(e){prompt('コピーしてね',SITE_URL)}setTimeout(()=>$('shareCopy').textContent='リンクをコピー',2000)};
-setMode('audio');
+setMode(muted?'scope':'audio');
 drawScope();
 showTitle();
 // テスト用状態確認（表示のみ、スコア操作はできない）
