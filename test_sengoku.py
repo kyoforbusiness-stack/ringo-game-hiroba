@@ -111,13 +111,13 @@ def run(browser, w, h, images):
     page.locator("input").fill("灯太")
     press("はじめから")
     press("出陣　幽城へ")
-    assert page.evaluate("sprites.size") == (22 if images else 0)
+    assert page.evaluate("sprites.size") == (21 if images else 0)
     if images:
         assert page.evaluate("""()=>{
           const calls = [], original = ctx.drawImage
           ctx.drawImage = function(image, ...args) {
             if (image.src.includes("samurai-"))
-              calls.push([image.src.split("/").pop(), Math.sign(ctx.getTransform().a)])
+              calls.push([image.src.split("/").pop(), Math.sign(ctx.getTransform().a), args[2], ctx.filter])
             original.call(this, image, ...args)
           }
           paint()
@@ -130,9 +130,20 @@ def run(browser, w, h, images):
           }
           b.hit = 0
           paint()
+          const hero = calls.splice(0)
+          const boss = {type:2, x:200, y:250, wind:0, stun:0}
+          b.enemies.push(boss)
+          for (const stun of [0, .13, .05, 0]) {
+            boss.stun = stun
+            paint()
+          }
+          b.enemies.pop()
           ctx.drawImage = original
-          return calls[0][0] === 'samurai-front-idle-f01.png' &&
-            calls.slice(-6).every(([name, sign], i) =>
+          return calls.length === 8 && calls[0][3].includes('hue-rotate') &&
+            calls.every((call,i)=>i%2 || call[3] === calls[0][3]) &&
+            hero.every(call=>call[2] === 96 && call[3].includes('brightness')) &&
+            hero[0][0] === 'samurai-front-idle-f01.png' &&
+            hero.slice(-6).every(([name, sign], i) =>
               name === 'samurai-angle-' + poses[(i+1)%6] + '.png' && sign === 1)
         }""")
     check_buttons()
