@@ -141,6 +141,8 @@ def run(browser, w, h):
     page.keyboard.up("j")
     page.evaluate("tick(1200)")
     assert page.evaluate("!playing && p.money>=50 && p.owned===1 && p.xp>0")
+    assert "討伐" in page.locator("footer").inner_text()
+    assert page.evaluate("p.run[0]>0 && p.potions===3")
     press("装備変更")
     press("業物　攻撃 15")
     press("鍛冶　金 40")
@@ -159,8 +161,17 @@ def run(browser, w, h):
     page.evaluate(
         "window.paint=draw;let frames=0;draw=()=>{if(frames++%60===0)paint()};0"
     )
-    press("続きから")
+    resume = page.locator("footer button").first.inner_text()
+    assert all(t in resume for t in ["続きから", "Lv.", "金", "大手門"])
+    press(resume)
     assert saved == page.evaluate("JSON.stringify(p)")
+    press("揺 入")
+    press("音 入")
+    assert page.evaluate("!p.shake && p.muted && audio !== undefined")
+    press("音 切")
+    page.evaluate("p.hp-=20")
+    press("薬 3")
+    assert page.evaluate("p.potions===2 && p.hp===maxHP()")
     if w < 500:
         points = []
         for selector in ["#hit", "#art"]:
@@ -173,19 +184,27 @@ def run(browser, w, h):
         page.keyboard.down("j")
         page.keyboard.down("l")
     result = page.evaluate("""()=>{
-    let seen=new Set(),n=0
-    for(;playing&&n<3500;n++){
+    let seen=new Set(),n=0,types=new Set(),phases=new Set()
+    for(;playing&&n<6000;n++){
       seen.add(b.area)
+      for(const e of b.enemies){
+        types.add(e.type)
+        if(e.phase)phases.add(e.phase)
+      }
       if(b.enemies.some(e=>e.type===2)&&!seen.has('boss')){
         seen.add('boss')
         paint()
         const pixel=y=>ctx.getImageData(240,y*2,1,1).data[0]
         if(pixel(82)!==240 || pixel(72)!==17)throw Error('Boss HUD')
       }
+      const target=b.enemies.find(e=>e.type===3)||b.enemies[0];
+      dx=dy=0;
+      if(target&&distance(target,b)>46){dx=target.x-b.x;dy=target.y-b.y}
       let dodge=b.enemies.some(e=>e.wind>0&&e.wind<.27)
       window.dispatchEvent(new KeyboardEvent(dodge?'keydown':'keyup',{code:'KeyK'}))
       tick(1)
     }
+    if(!types.has(3)||!types.has(4)||phases.size!==2)throw Error("AI coverage")
     return [[...seen],n/10,ui.innerText,p.hp,p.lv]
     }""")
     print(w, h, walk, dash, result, errors, flush=True)
@@ -193,6 +212,53 @@ def run(browser, w, h):
     assert 180 <= result[1] <= 300
     assert result[0] == [0, 1, 2, "boss"] and "落城" in result[2] and not errors
     assert page.evaluate("document.documentElement.scrollWidth<=innerWidth")
+    press("灯ノ里へ")
+    press("依頼板・行商人")
+    message = page.locator("footer p")
+    assert message.inner_text() == "依頼は出陣ごとに積み上がる。"
+    press("売る")
+    press("戻る")
+    assert message.inner_text() == "依頼は出陣ごとに積み上がる。"
+    assert not errors, errors
+    if w == 360 and h == 640:
+        press("幽将 1/1　受取 金100")
+        press("買う　武器　金 35")
+        press("戻る")
+        press("装備変更")
+        press("武器・防具・お守り")
+        page.locator("button.detail").first.tap()
+        press("鍛冶　付与を振り直す　金 20")
+        assert page.evaluate("p.bag.some(g=>g.on && g.slot===0)")
+        page.reload()
+        press("記録の書き出し・読み込み")
+        press("書き出し")
+        code = page.locator("textarea").input_value()
+        original = page.evaluate("localStorage[key]")
+        for invalid in ["%", "e30=", page.evaluate("btoa(JSON.stringify({...p,name:'x',message:'',bag:[{}]}))")]:
+            page.locator("textarea").fill(invalid)
+            press("読み込み")
+            assert "読めない" in page.locator("#status").inner_text()
+            assert original == page.evaluate("localStorage[key]")
+        page.locator("textarea").fill(code)
+        page.once("dialog", lambda dialog: dialog.accept())
+        press("読み込み")
+        assert original == page.evaluate("localStorage[key]")
+
+        legacy = dict(name="還り人", lv=4, hp=85, money=73, xp=20,
+                      weapon=1, owned=2, forge=2)
+        for battle in [None, dict(area=1, wave=1, x=200, y=390, delay=2,
+                 hit=-1, roll=-2, art=3, safe=0, flash=0, chest=True,
+                 time=4, msg="", notice=-1,
+                 enemies=[dict(type=1, hp=41, max=71, x=210, y=350, wait=0, wind=.5)])]:
+            page.evaluate("v=>localStorage[key]=JSON.stringify(v)", dict(legacy,battle=battle))
+            page.reload()
+            page.get_by_role("button", name="続きから").tap()
+            assert page.evaluate("power()===22 && p.hp===85 && p.money===73 && p.potions===3")
+            assert page.evaluate("playing") == bool(battle)
+            if battle:
+                assert page.evaluate("b.area===1 && b.enemies[0].hp===41")
+                page.evaluate("tick(10)")
+        assert not errors, errors
     page.close()
 
 
