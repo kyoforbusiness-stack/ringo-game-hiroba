@@ -359,6 +359,15 @@
       "status": "published",
       "title": "迷路ゲーム 全5面",
       "updated": "2026-12-19"
+    },
+    {
+      "description": "死んでも還る侍となり、装備を鍛えて地下の幽城を攻める",
+      "genre": "rpg",
+      "id": "sengoku",
+      "path": "sengoku.html",
+      "status": "published",
+      "title": "落ち武者ノ灯｜戦国アクションRPG",
+      "updated": "2026-12-19"
     }
   ],
   "site": "デジログ"

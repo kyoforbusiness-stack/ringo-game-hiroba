@@ -105,6 +105,8 @@ gtag('config', 'G-D11VPDPCDN');
   .portal{display:block;text-decoration:none;color:#222;border:3px outset #c0c0c0;padding:14px 10px;text-align:center;min-height:44px}
   .portal .icon{font-size:38px}.portal b{display:block;font-size:17px;margin:4px 0 2px;color:#000080}
   .portal span{font-size:12px;color:#555}.portal .prog{display:block;margin-top:6px;font-weight:900;color:#b8860b}
+  .portal-sengoku{grid-column:1/-1;background:linear-gradient(115deg,#261c26,#862817);border-color:#e8b568}
+  .portal-sengoku b{color:#fff0cb}.portal-sengoku span{color:#ffce8e}
   .portal-puzzle{background:#f3e8ff}.portal-maze{background:#e2f7e9}
   .game{content-visibility:auto;contain-intrinsic-size:150px}
   #loadMore{width:100%;min-height:48px;font-size:16px;font-weight:900;font-family:inherit;background:#c0c0c0;border:3px outset #fff;cursor:pointer;margin-top:10px}
@@ -130,13 +132,14 @@ gtag('config', 'G-D11VPDPCDN');
 
   <div class="genrebar">
   <nav class="genre-tabs" role="tablist" aria-label="ゲームジャンル">
-    <button type="button" class="genre-tab is-active" role="tab" aria-selected="true" data-genre="all">すべて<small>3ジャンル</small></button>
+    <button type="button" class="genre-tab is-active" role="tab" aria-selected="true" data-genre="all">すべて<small>4ジャンル</small></button>
     <button type="button" class="genre-tab" role="tab" aria-selected="false" data-genre="intuition">直感<small>32本</small></button>
     <button type="button" class="genre-tab" role="tab" aria-selected="false" data-genre="puzzle">パズル<small>100問</small></button>
     <button type="button" class="genre-tab" role="tab" aria-selected="false" data-genre="maze">迷路<small>5面</small></button>
   </nav>
   </div>
   <div class="portal-grid" id="portalGrid">
+    <a class="portal portal-sengoku" data-genre="rpg" href="sengoku.html"><b>落ち武者ノ灯｜戦国アクションRPG</b><span>刀と奥義で幽城に挑む。敗れても、強さは残る。</span></a>
     <a class="portal portal-puzzle" data-genre="puzzle" href="puzzle.html"><div class="icon">🧩</div><b>パズルゲーム100問</b><span>盤面タップ式・全10種類の定番パズル</span><span class="prog" id="progPuzzle">0 / 100 クリア</span></a>
     <a class="portal portal-maze" data-genre="maze" href="maze.html"><div class="icon">🧭</div><b>迷路ゲーム 全5面</b><span>15×15・最短歩数チャレンジ</span><span class="prog" id="progMaze">0 / 5 クリア</span></a>
   </div>

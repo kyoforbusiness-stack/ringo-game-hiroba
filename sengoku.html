@@ -5,6 +5,15 @@
     content="width=device-width,initial-scale=1,viewport-fit=cover"
   />
   <title>落ち武者ノ灯｜戦国RPG</title>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-D11VPDPCDN"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-D11VPDPCDN');
+</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8757344984407172" crossorigin="anonymous"></script>
   <style>
     * {
       box-sizing: border-box;
@@ -44,13 +53,13 @@
       text-align: center;
       font-size: 4cqw;
     }
-    a,
+    main a,
     small {
       font-size: 3.3cqw;
       color: #dabf99;
       text-decoration: none;
     }
-    a {
+    main a {
       position: absolute;
       top: 4cqw;
       left: 5cqw;
@@ -84,7 +93,13 @@
       justify-items: center;
       gap: 2.3cqw;
     }
-    button,
+    footer p {
+      width: 100%;
+      background: #110f14de;
+      padding: 1cqw 0;
+    }
+    button { min-height: 44px; }
+    main button,
     input {
       font: inherit;
       color: inherit;
@@ -341,7 +356,7 @@
     const key = "sengoku.v1",
       grades = ["並", "業物", "大業物"],
       areas = ["大手門", "二の丸", "本丸"],
-      waves = [5, 6, 5];
+      waves = [7, 8, 8];
     let p,
       b,
       playing = false,
@@ -569,7 +584,7 @@
       let boss = b.area === 2 && b.wave === waves[2];
       for (let j = 0; j < (boss ? 1 : 3 + b.area); j++) {
         let type = boss ? 2 : (j + b.wave) % 2,
-          hp = boss ? 2050 : 220 + 45 * b.area + type * 35;
+          hp = boss ? 2050 : 55 + 5 * b.area + type * 11;
         b.enemies.push({
           type,
           hp,
@@ -598,10 +613,11 @@
         notice("段位上昇　Lv." + p.lv);
       }
     }
+    const rollCooldown = 1.25, dashDuration = 0.25;
     function act() {
       if (!playing) return;
       if (down("KeyK") && b.roll <= 0) {
-        b.roll = 1.25;
+        b.roll = rollCooldown;
         b.safe = 0.85;
       }
       let art = down("KeyL") && b.art <= 0;
@@ -651,7 +667,7 @@
           (down("KeyS") || down("ArrowDown")) -
           (down("KeyW") || down("ArrowUp"));
       let speed =
-        ((b.roll > 1.28 ? 320 : 148) * dt) / Math.max(1, Math.hypot(x, y));
+        ((b.roll > rollCooldown - dashDuration ? 320 : 148) * dt) / Math.max(1, Math.hypot(x, y));
       b.x = Math.max(20, Math.min(380, b.x + x * speed));
       b.y = Math.max(151, Math.min(545, b.y + y * speed));
       if (b.chest && distance(b, chest) < 38) {
@@ -726,22 +742,10 @@
       }
       rect(105, 97, 190, 12, ink);
       for (let x of [130, 257]) rect(x, 100, 13, 52, ink);
-      label("侍　Lv." + p.lv + "　体力 " + p.hp + "/" + maxHP(), 90, 24);
-      rect(16, 33, 150, 7, "#503238");
-      rect(16, 33, (150 * p.hp) / maxHP(), 7, "#eb6548");
-      label(
-        areas[b.area] + "　" + b.wave + " / " + waves[b.area],
-        302,
-        26,
-        19,
-        gold,
-      );
-      label("金 " + p.money + "　経験 " + p.xp + "/100", 91, 62, 13, gold);
-      label(
-        b.enemies.length ? "残敵　" + b.enemies.length : "敵影、接近",
-        303,
-        60,
-      );
+      ctx.save();
+      ctx.beginPath();
+      ctx.rect(0, 96, 400, 472);
+      ctx.clip();
       if (b.chest) {
         rect(56, 278, 32, 23, gold);
         rect(58, 280, 28, 19, "#872f19");
@@ -774,12 +778,7 @@
             e.x + 19,
             e.y - 50,
           );
-        if (boss) {
-          rect(37, 75, 326, 31, ink);
-          label("幽将　朽火", 200, 91);
-          rect(42, 97, 316, 6, "#543332");
-          rect(42, 97, (316 * e.hp) / e.max, 6, red);
-        } else rect(e.x - 15, e.y - 43, (30 * e.hp) / e.max, 3, red);
+        if (!boss) rect(e.x - 15, e.y - 43, (30 * e.hp) / e.max, 3, red);
       }
       if (b.safe > 0) disc(b.x, b.y - 16, 30, "#79ffff55");
       warrior(b.x, b.y, 1, "#296880", true);
@@ -789,6 +788,30 @@
         ring(b.x, b.y, 168, gold, 6);
       }
       if (b.time - b.hurt < 0.2) rect(0, 0, 400, 570, "#ff302246");
+      ctx.restore();
+      rect(0, 0, 400, 96, ink);
+      label("侍　Lv." + p.lv + "　体力 " + p.hp + "/" + maxHP(), 90, 24);
+      rect(16, 33, 150, 7, "#503238");
+      rect(16, 33, (150 * p.hp) / maxHP(), 7, "#eb6548");
+      label(
+        areas[b.area] + "　" + b.wave + " / " + waves[b.area],
+        302,
+        26,
+        19,
+        gold,
+      );
+      label("金 " + p.money + "　経験 " + p.xp + "/100", 91, 62, 13, gold);
+      label(
+        b.enemies.length ? "残敵　" + b.enemies.length : "敵影、接近",
+        303,
+        60,
+      );
+      const general = b.enemies.find(e => e.type === 2);
+      if (general) {
+        label("幽将　朽火", 56, 87, 14, gold);
+        rect(106, 78, 278, 8, "#543332");
+        rect(106, 78, 278 * general.hp / general.max, 8, red);
+      }
       rect(0, 568, 400, 232, ink);
       rect(0, 568, 400, 1, "#926643");
       label(
@@ -827,4 +850,76 @@
     title();
     requestAnimationFrame(frame);
   </script>
+<script>
+/* プレイ数カウンター（個人情報なし・同一セッション1回） */
+(function(){try{
+var id='sengoku',k='digilog_played_'+id;
+try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');}catch(e){}
+var base='https://firestore.googleapis.com/v1/projects/digilog-jp/databases/(default)/documents/plays/'+id;
+var key='?key=AIzaSyBJC0hcGAc72oaBRDO_kOjqx1sSdoNql9o';
+fetch(base+key).then(function(r){return r.ok?r.json():null;}).then(function(d){
+var c=1;
+if(d&&d.fields&&d.fields.count&&d.fields.count.integerValue)c=parseInt(d.fields.count.integerValue,10)+1;
+return fetch(base+key+'&updateMask.fieldPaths=count',{method:'PATCH',headers:{'Content-Type':'application/json'},body:JSON.stringify({fields:{count:{integerValue:String(c)}}})});
+}).catch(function(){});
+}catch(e){}})();
+</script>
+<!-- digilog-nav -->
+<style>
+#dnav{position:fixed;z-index:9999;display:flex;gap:6px;font-family:sans-serif}
+#dnav a,#dnav button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;background:rgba(18,18,38,.85);color:#fff;border:2px solid #c9a227;border-radius:12px;text-decoration:none;font-weight:900;cursor:pointer;backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);box-sizing:border-box}
+#dnav a:active,#dnav button:active{background:rgba(80,60,10,.9)}
+#dnav .ic{font-size:17px;line-height:1}
+#dnav .lb{font-size:10px;line-height:1.1;white-space:nowrap}
+#dnavMenu{position:absolute;display:none;flex-direction:column;gap:6px;background:rgba(18,18,38,.95);border:2px solid #c9a227;border-radius:12px;padding:8px;min-width:176px}
+#dnavMenu.open{display:flex}
+#dnavMenu a,#dnavMenu button{flex-direction:row;font-size:13px;padding:9px 12px;border-radius:8px;white-space:nowrap}
+@media(min-width:769px){
+ #dnav{right:10px;top:50%;transform:translateY(-50%);flex-direction:column}
+ #dnav a,#dnav button{width:66px;padding:9px 2px}
+ #dnavMenu{right:calc(100% + 8px);top:50%;transform:translateY(-50%)}
+ #dnavMenu a,#dnavMenu button{width:auto}
+}
+@media(max-width:768px){
+ body{--nav-space:calc(60px + env(safe-area-inset-bottom));padding-bottom:var(--nav-space)}
+ main{width:min(100vw,calc((100dvh - var(--nav-space))/2))}
+ #dnav{left:50%;transform:translateX(-50%);bottom:calc(8px + env(safe-area-inset-bottom));flex-direction:row}
+ #dnav a,#dnav button{flex-direction:row;gap:5px;padding:9px 14px;border-radius:999px;min-height:44px}
+ #dnav .lb{font-size:12px}
+ #dnavMenu{bottom:calc(100% + 8px);left:50%;transform:translateX(-50%)}
+}
+</style>
+<nav id="dnav" aria-label="サイトナビ">
+<a href="index.html" aria-label="Home トップへ"><span class="ic">⌂</span><span class="lb">Home</span></a>
+<button id="dnavShare" type="button" aria-label="Share シェア" aria-haspopup="true" aria-expanded="false"><span class="ic">↗</span><span class="lb">Share</span></button>
+<a href="contact.html" aria-label="お問い合わせ"><span class="ic">✉</span><span class="lb">お問い合わせ</span></a>
+<div id="dnavMenu" role="menu">
+<a id="dnavX" target="_blank" rel="noopener">Xでシェア</a>
+<a id="dnavThreads" target="_blank" rel="noopener">Threadsでシェア</a>
+<a id="dnavLine" target="_blank" rel="noopener">LINEでシェア</a>
+<button id="dnavCopy" type="button">URLをコピー</button>
+</div>
+</nav>
+<script>
+(function(){
+var btn=document.getElementById('dnavShare'),menu=document.getElementById('dnavMenu');
+var url=location.href,title=document.title;
+document.getElementById('dnavX').href='https://twitter.com/intent/tweet?text='+encodeURIComponent(title)+'&url='+encodeURIComponent(url);
+document.getElementById('dnavThreads').href='https://www.threads.net/intent/post?text='+encodeURIComponent(title+' '+url);
+document.getElementById('dnavLine').href='https://line.me/R/share?text='+encodeURIComponent(title+'\n'+url);
+function close(){menu.classList.remove('open');btn.setAttribute('aria-expanded','false')}
+btn.addEventListener('click',function(){
+ if(navigator.share){navigator.share({title:title,url:url}).catch(function(){});return}
+ var open=menu.classList.toggle('open');btn.setAttribute('aria-expanded',open?'true':'false');
+});
+document.getElementById('dnavCopy').addEventListener('click',function(){
+ var b=this;
+ function done(){b.textContent='コピーしました！';setTimeout(function(){b.textContent='URLをコピー';close()},1200)}
+ if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(url).then(done).catch(function(){prompt('コピーしてね',url)})}
+ else prompt('コピーしてね',url);
+});
+document.addEventListener('click',function(e){if(!e.target.closest('#dnav'))close()});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')close()});
+})();
+</script>
 </html>
