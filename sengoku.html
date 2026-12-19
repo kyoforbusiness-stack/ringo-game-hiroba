@@ -425,6 +425,7 @@ gtag('config', 'G-D11VPDPCDN');
       for (let j = 0; j < 35000; j++)
         rect(rand() * 400, rand() * 800, 1, 1, "#ffd88713");
     }
+    const xpGoal = (lv) => [100, 130, 170, 220][lv - 1] ?? 280;
     const key = "sengoku.v1",
       grades = ["並", "業物", "大業物"],
       areas = ["大手門", "二の丸", "本丸"],
@@ -446,8 +447,11 @@ gtag('config', 'G-D11VPDPCDN');
         storageOK = false;
       }
     }
-    const maxHP = () => 100 + p.lv * 5 + bonus(1),
-      power = () => 10 + p.lv + 4 * p.weapon + 2 * p.forge + bonus(0);
+    const heal = fraction => {
+      p.hp = Math.min(maxHP(), p.hp + Math.round(maxHP() * fraction));
+    };
+    const maxHP = () => 100 + p.lv * 5 + p.growth[1] * 20 + bonus(1),
+      power = () => 10 + p.lv + 4 * p.weapon + 2 * p.forge + p.growth[0] * 3 + bonus(0);
     function menu(top, title, body, buttons) {
       playing = false;
       pad.hidden = true;
@@ -504,6 +508,7 @@ gtag('config', 'G-D11VPDPCDN');
                 weapon: 0,
                 owned: 0,
                 forge: 0,
+                potions: 2,
               });
               town("焼け跡の下に、幽城が眠る。");
             },
@@ -514,7 +519,6 @@ gtag('config', 'G-D11VPDPCDN');
       $("footer button").classList.add("detail");
     }
     function town(message = "灯のそばは、暖かい。") {
-      p.potions = 3;
       p.message = message;
       save();
       let cost = 40 * (1 + p.forge);
@@ -535,11 +539,12 @@ gtag('config', 'G-D11VPDPCDN');
         [
           [p.defeated ? "再出陣" : "出陣　幽城へ", () => start(0)],
           [
-            "回復　" + p.hp + " / " + maxHP(),
-            () => {
+            "回復 金20　" + p.hp + " / " + maxHP(),
+            p.money >= 20 && p.hp < maxHP() && (() => {
+              p.money -= 20;
               p.hp = maxHP();
               town("傷が塞がった。");
-            },
+            }),
           ],
           ["装備変更", equip],
           [
@@ -556,7 +561,7 @@ gtag('config', 'G-D11VPDPCDN');
         ],
       );
       $("h2+p").textContent =
-        p.name + "　侍 Lv." + p.lv + "　経験 " + p.xp + "/100";
+        p.name + "　侍 Lv." + p.lv + "　経験 " + p.xp + "/" + xpGoal(p.lv);
     }
     function equip() {
       menu("刀を選ぶ", "<h2>装備変更</h2>", "<p>鍛冶の強化は全刀共通</p>", [
@@ -607,10 +612,14 @@ gtag('config', 'G-D11VPDPCDN');
       check(
         q.lv > 0 &&
           q.hp > 0 &&
-          integer(q.xp, 99) &&
+          integer(q.xp, xpGoal(q.lv) - 1) &&
           integer(q.owned, 2) &&
           integer(q.weapon, q.owned),
       );
+      q.growth ??= [0, 0, 0];
+      tuple(q.growth, 3, q.lv);
+      q.runs ??= 0;
+      check(integer(q.runs));
       const a = q.battle;
       if (a != null) {
         numbers(a, "x y wave delay hit roll art safe flash time notice");
@@ -620,8 +629,16 @@ gtag('config', 'G-D11VPDPCDN');
             integer(a.area, 2) &&
             integer(a.wave, waves[a.area]) &&
             Array.isArray(a.enemies) &&
-            a.enemies.length <= 10,
+            a.enemies.length <= 20,
         );
+        a.room ??= Math.min(2, Math.floor(Math.max(0, a.wave - 1) / 2));
+        a.box ??= 0;
+        a.pending ??= 0;
+        check(integer(a.room, 2) && integer(a.box, 2) && integer(a.pending, q.lv));
+        for (const k of ["side", "visited", "shrine", "pot", "spin"])
+          if (k in a) check(typeof a[k] === "boolean");
+        for (const k of ["combo", "dashTime"])
+          if (k in a) numbers(a, k);
         check(a.x >= 20 && a.x <= 380 && a.y >= 151 && a.y <= 545);
         for (const k of ["banner", "end", "hurt"]) if (k in a) numbers(a, k);
         if (a.glow !== undefined) {
@@ -631,6 +648,9 @@ gtag('config', 'G-D11VPDPCDN');
         if (a.end !== undefined)
           check(a.area === 2 && a.wave === 8 && a.end > 0 && a.end <= 2);
         for (const e of a.enemies) {
+          if ("elite" in e) check(typeof e.elite === "boolean");
+          if ("level" in e) check(integer(e.level));
+          if ("aoe" in e) numbers(e, "aoe");
           numbers(e, "hp max x y wait wind");
           check(
             integer(e.type, 4) &&
@@ -670,7 +690,7 @@ gtag('config', 'G-D11VPDPCDN');
       tuple(q.run, 3);
       check(
         integer(q.best, 2) &&
-          integer(q.potions, 3) &&
+          integer(q.potions) &&
           typeof q.shake === "boolean" &&
           typeof q.muted === "boolean",
       );
@@ -688,6 +708,9 @@ gtag('config', 'G-D11VPDPCDN');
           tuple(m, 2, 3);
           check(m[0] < 3 && m[1] > 0);
         }
+        g.magic ??= [];
+        check(Array.isArray(g.magic) && g.magic.length <= 2 &&
+          g.magic.every(i => integer(i, 2)));
         if (g.on) {
           check(!worn.has(g.slot));
           worn.add(g.slot);
@@ -695,7 +718,7 @@ gtag('config', 'G-D11VPDPCDN');
       }
       check(
         q.hp <=
-          100 + 5 * q.lv + q.bag.reduce((n, g) => n + (g.on ? value(g, 1) : 0), 0),
+          100 + 5 * q.lv + q.growth[1] * 20 + q.bag.reduce((n, g) => n + (g.on ? value(g, 1) : 0), 0),
       );
       return q;
     }
@@ -750,8 +773,17 @@ gtag('config', 'G-D11VPDPCDN');
     function modifiers(n) {
       return Array.from({ length: n }, () => [rollInt(3), 1 + rollInt(3)]);
     }
+    const charms = ["会心+5%", "討伐回復+2", "速度+5%"];
+    function enchant() {
+      const first = rollInt(3);
+      return Math.random() < 0.5 ? [first] : [first, (first + 1 + rollInt(2)) % 3];
+    }
+    function stacks(index) {
+      return p.bag.reduce((n, g) => n + (g.on && g.magic.includes(index) ? 1 : 0), 0);
+    }
     function itemName(g) {
       return (
+        (g.magic.length ? "魔法・" : "") +
         ["煤けた", "欠けた", "血染めの"][g.state] +
         ["太刀", "胴丸", "勾玉"][g.slot] +
         "・" +
@@ -771,6 +803,7 @@ gtag('config', 'G-D11VPDPCDN');
       const g = {
         slot,
         mods: modifiers(n),
+        magic: Math.random() < 0.03 ? enchant() : [],
         origin: rollInt(3),
         state: rollInt(3),
         on: false,
@@ -785,7 +818,7 @@ gtag('config', 'G-D11VPDPCDN');
         notice("袋が満ちた。金十に換えた。");
         return;
       }
-      const g = acquire(rollInt(3), e.type === 2 ? 3 : 1 + rollInt(3));
+      const g = acquire(rollInt(3), e.type === 2 || b.side ? 3 : 1 + rollInt(3));
       b.drop = itemName(g) + " 入手";
       b.glow = 2.2;
       notice(b.drop);
@@ -800,7 +833,8 @@ gtag('config', 'G-D11VPDPCDN');
       const describe = (g) =>
         grades[g.mods.length - 1] +
         "　" +
-        stats.map((s, i) => s + value(g, i)).join("　");
+        stats.map((s, i) => s + value(g, i)).join("　") +
+        g.magic.map(i => " " + charms[i]).join("");
       menu(
         "金 " + p.money + "　袋 " + p.bag.length + "/60",
         "<h2>" + slots[slot] + "</h2>",
@@ -840,10 +874,11 @@ gtag('config', 'G-D11VPDPCDN');
           ...(!sell && current
             ? [
                 [
-                  "鍛冶　付与を振り直す　金 20",
-                  p.money >= 20 &&
+                  "鍛冶　付与を振り直す　金 60",
+                  p.money >= 60 &&
                     (() => {
-                      p.money -= 20;
+                      p.money -= 60;
+                      if (current.magic.length) current.magic = enchant();
                       current.mods = modifiers(current.mods.length);
                       p.hp = Math.min(p.hp, maxHP());
                       save();
@@ -890,17 +925,25 @@ gtag('config', 'G-D11VPDPCDN');
               }),
           ];
         }),
-        ...slots.map((s, i) => [
-          "買う　" + s + "　金 35",
-          p.money >= 35 &&
-            p.bag.length < 60 &&
-            (() => {
-              p.money -= 35;
-              const g = acquire(i, 1 + rollInt(3));
+        ["薬 " + p.potions + "個　買う 金40", p.money >= 40 && (() => {
+          p.money -= 40;
+          p.potions++;
+          save();
+          market("薬を買った。");
+        })],
+        ...slots.map((s, i) => {
+          const rank = (i + p.runs) % 3;
+          const price = [25, 40, 60][rank];
+          return [
+            "買う　" + s + "・" + grades[rank] + "　金 " + price,
+            p.money >= price && p.bag.length < 60 && (() => {
+              p.money -= price;
+              const g = acquire(i, rank + 1);
               save();
               market(itemName(g) + " 入手");
             }),
-        ]),
+          ];
+        }),
         ["売る", () => inventory(true)],
         ["戻る", () => town()],
       ]);
@@ -967,7 +1010,7 @@ gtag('config', 'G-D11VPDPCDN');
     };
     $("#heal").onclick = () => {
       if (!playing || b.end || !p.potions || p.hp >= maxHP()) return;
-      p.hp = Math.min(maxHP(), p.hp + 50);
+      heal(0.35);
       p.potions--;
       toolsHUD();
       notice("傷が塞がった。");
@@ -1105,6 +1148,16 @@ gtag('config', 'G-D11VPDPCDN');
         d = distance(e, b),
         r = radius[t],
         boss = t === 2;
+      const extraLevels = (e.level ?? b.area + 1) - (b.area + 1);
+      const strike = n => hurt(Math.round(n * (e.elite ? 1.5 : 1) * (1 + extraLevels * 0.1)));
+      if (boss) {
+        e.aoe = (e.aoe ?? 8) - dt;
+        if (e.aoe <= 0) {
+          if (d <= 145) strike(28);
+          effects.push({ x: e.x, y: e.y, ring: true, life: 0.48 });
+          e.aoe += 8;
+        }
+      }
       e.wait -= dt;
       if (e.stun > 0) {
         e.stun -= dt;
@@ -1118,11 +1171,15 @@ gtag('config', 'G-D11VPDPCDN');
           const x = e.x + v * e.ux,
             y = e.y + v * e.uy;
           move(e, v * e.ux, v * e.uy);
-          if (distance(e, b) < 25) hurt(9);
-          if (e.x !== x || e.y !== y) {
+          if (distance(e, b) < 25) e.dash = 0;
+          if (e.dash <= 0 || e.x !== x || e.y !== y) {
             e.dash = 0;
             break;
           }
+        }
+        if (e.dash <= 0) {
+          if (distance(e, b) <= 60) strike(28);
+          effects.push({ x: e.x, y: e.y, ring: true, life: 0.48 });
         }
         return;
       }
@@ -1133,7 +1190,7 @@ gtag('config', 'G-D11VPDPCDN');
           const x = b.x - e.x,
             y = b.y - e.y;
           if (x * e.ux + y * e.uy >= 0 && Math.abs(x * e.uy - y * e.ux) < 19)
-            hurt(7);
+            strike(13);
           effects.push({
             x: e.x,
             y: e.y,
@@ -1143,16 +1200,16 @@ gtag('config', 'G-D11VPDPCDN');
             life: 0.18,
           });
         } else if (t === 4) e.dash = 0.3;
-        else if (d <= r) hurt([5, 7, 16][t]);
+        else if (d <= r) strike([13, 24, 16][t]);
         if (e.chain > 0) {
           e.chain--;
           e.wind = e.duration = 0.65;
-        } else e.wait = boss ? 1.35 - (e.phase || 0) * 0.22 : 1.65;
+        } else e.wait = boss ? 1.35 - (e.phase || 0) * 0.22 : t === 3 ? 1 : 1.65;
         return;
       }
       const reach = t === 3 ? 300 : t === 4 ? 210 : Math.min(55, r - 10);
       if (e.wait <= 0 && d <= reach) {
-        e.wind = e.duration = t >= 3 ? 0.95 : boss ? 1 : 0.78;
+        e.wind = e.duration = t === 3 ? 0.6 : t === 4 ? 0.95 : boss ? 1 : 0.78;
         const angle = Math.atan2(b.y - e.y, b.x - e.x);
         e.ux = Math.cos(angle);
         e.uy = Math.sin(angle);
@@ -1237,7 +1294,10 @@ gtag('config', 'G-D11VPDPCDN');
       return keys.has(k) || [...holds.values()].includes(k);
     }
     function start(area) {
-      if (!area) p.run = [0, 0, 0];
+      if (!area) {
+        p.run = [0, 0, 0];
+        p.runs++;
+      }
       p.best = Math.max(p.best, area);
       p.defeated = false;
       b = p.battle = {
@@ -1246,15 +1306,17 @@ gtag('config', 'G-D11VPDPCDN');
         y: 390,
         wave: 0,
         enemies: [],
-        delay: 1,
+        delay: 0.5,
+        room: 0, pending: 0, pot: true, shrine: true,
         hit: 0,
         roll: 0,
         art: 0,
         safe: 0,
         flash: 0,
-        chest: true,
+        chest: area === 0 && p.runs % 2 === 0,
+        box: rollInt(3),
         time: 0,
-        msg: "近づいてつづらを開ける",
+        msg: "壺は斬る。祠に触れて一度だけ回復",
         notice: 4,
       };
       resume();
@@ -1263,6 +1325,19 @@ gtag('config', 'G-D11VPDPCDN');
       facing = 1;
       viewPose = "front";
       b = p.battle;
+      if (b.pending) {
+        save();
+        reset();
+        menu("段位上昇　Lv." + p.lv, "<h2>鍛錬</h2>",
+          "<p>Lv.3　斬撃４回ごとに回転斬り<br>Lv.5　回避時に突進斬り</p>",
+          ["攻撃 +3", "体力 +20", "回避間隔 −20%"].map((name, i) => [name, () => {
+            p.growth[i]++;
+            if (i === 1) p.hp += 20;
+            b.pending--;
+            resume();
+          }]));
+        return;
+      }
       effects = [];
       stopTime = shakeTime = 0;
       toolsHUD();
@@ -1273,26 +1348,27 @@ gtag('config', 'G-D11VPDPCDN');
       save();
       draw();
     }
+    function summon(type, j, elite = false) {
+      const level = b.area + 1 + (b.side ? 2 : 0);
+      const base = [60, 80, 750, 55, 70][type];
+      const hp = (base + 10 * (level - b.area - 1)) * (elite ? 3 : 1);
+      b.enemies.push({
+        type, level, elite, hp, max: hp,
+        x: type === 2 ? 200 : 40 + 80 * ((j + b.wave) % 5),
+        y: j % 2 ? 540 : 160,
+        wait: 0, wind: 0,
+      });
+    }
     function spawn() {
-      b.wave++;
-      let boss = b.area === 2 && b.wave === waves[2];
-      if (boss) b.banner = 1.7;
-      for (let j = 0; j < (boss ? 1 : 3 + b.area); j++) {
-        let type = boss
-            ? 2
-            : j === 0 && b.wave > 1
-              ? 3 + (b.wave % 2)
-              : (j + b.wave) % 2,
-          hp = boss ? 2050 : 55 + 5 * b.area + (type % 2) * 11;
-        b.enemies.push({
-          type,
-          hp,
-          max: hp,
-          x: boss ? 200 : 40 + 80 * ((j + b.wave) % 5),
-          y: j % 2 ? 540 : 160,
-          wait: 0,
-          wind: 0,
-        });
+      if (!b.side) b.wave++;
+      if (b.area === 2 && b.wave === waves[2]) {
+        b.banner = 1.7;
+        return summon(2, 0);
+      }
+      const count = 4 + rollInt(3);
+      for (let j = 0; j < count; j++) {
+        const mixed = b.wave >= 2 || b.side;
+        summon(mixed && j === 0 ? 3 : mixed && j === 2 ? 4 : (j + b.wave) % 2, j);
       }
     }
     function distance(a, c) {
@@ -1303,41 +1379,73 @@ gtag('config', 'G-D11VPDPCDN');
       b.notice = 2.2;
     }
     function reward(e) {
+      const gold = 6 + rollInt(7);
+      const xp = [8, 12, 16, 12, 16][e.type];
       p.run[0]++;
-      p.run[1] += 5;
-      p.run[2] += 10;
+      p.run[1] += gold;
+      p.run[2] += xp;
       p.tasks[0]++;
       if (e.type === 2) p.tasks[1]++;
-      if (e.type === 2 || Math.random() < 0.1) loot(e);
-      p.money += 5;
-      p.xp += 10;
-      if (p.xp >= 100) {
-        p.xp -= 100;
+      if (e.elite || e.type === 2 || Math.random() < (b.side ? 0.24 : 0.12)) loot(e);
+      if (p.run[0] % 7 === 0 && e.type !== 2) summon(rollInt(2), 3, true);
+      p.hp = Math.min(maxHP(), p.hp + stacks(1) * 2);
+      p.money += gold;
+      p.xp += xp;
+      if (p.xp >= xpGoal(p.lv)) {
+        p.xp -= xpGoal(p.lv);
         p.lv++;
+        b.pending++;
         soundFX("level");
-        p.hp = Math.min(maxHP(), p.hp + 32);
-        notice("段位上昇　Lv." + p.lv);
+        heal(0.3);
       }
     }
-    const rollCooldown = 1.25,
-      dashDuration = 0.25;
     function act() {
       if (!playing || stopTime > 0 || b.end) return;
-      if (down("KeyK") && b.roll <= 0) {
-        b.roll = rollCooldown;
-        b.safe = 0.85;
+      const dodge = down("KeyK") && b.roll <= 0;
+      if (dodge) {
+        b.roll = 1.25 * 0.8 ** p.growth[2];
+        b.dashTime = 0.25;
+        // Faster rolls must still leave a vulnerable interval.
+        b.safe = Math.max(b.safe, Math.min(0.85, b.roll * 0.7));
       }
-      let art = down("KeyL") && b.art <= 0;
-      if (!art && (!down("KeyJ") || b.hit > 0)) return;
+      const charge = dodge && p.lv >= 5;
+      const art = down("KeyL") && b.art <= 0;
+      if (!art && !charge && (!down("KeyJ") || b.hit > 0)) return;
+      b.spin = false;
       if (art) {
         b.art = 15;
         b.safe = 0.8;
         b.flash = 0.45;
-      } else b.hit = 0.43;
+      } else {
+        b.hit = 0.43;
+        if (charge) {
+          const target = b.enemies.slice().sort((a, c) => distance(a, b) - distance(c, b))[0];
+          if (target) {
+            const scale = Math.min(1, 85 / Math.max(1, distance(target, b)));
+            move(b, (target.x - b.x) * scale, (target.y - b.y) * scale);
+          }
+          notice("突進斬り");
+        } else if (p.lv >= 3) {
+          b.combo = ((b.combo ?? 0) + 1) % 4;
+          b.spin = !b.combo;
+          if (b.spin) notice("回転斬り");
+        }
+      }
       soundFX("slash");
-      for (let e of b.enemies) {
-        if (distance(e, b) >= (art ? 168 : 78)) continue;
-        const damage = power() * (art ? 5 : 1);
+      const range = art ? 168 : b.spin ? 125 : 78;
+      if (b.pot && distance(b, pot) < range) {
+        b.pot = false;
+        if (Math.random() < 0.3) {
+          p.potions++;
+          toolsHUD();
+          notice("壺から薬を拾った。");
+        } else notice("壺は空だった。");
+      }
+      // Reinforcements cannot be hit by the attack that summoned them.
+      for (let e of [...b.enemies]) {
+        if (distance(e, b) >= range) continue;
+        const critical = Math.random() < stacks(0) * 0.05;
+        const damage = power() * (art ? 5 : b.spin || charge ? 2 : 1) * (critical ? 2 : 1);
         e.hp -= damage;
         impact(e, damage, e.hp <= 0);
         if (e.hp <= 0) {
@@ -1349,33 +1457,28 @@ gtag('config', 'G-D11VPDPCDN');
           }
         } else if (e.type === 2) {
           const phase = e.hp <= e.max * 0.33 ? 2 : e.hp <= e.max * 0.66 ? 1 : 0;
-          if (phase > (e.phase || 0)) {
-            e.phase = phase;
+          while (phase > (e.phase || 0)) {
+            e.phase = (e.phase || 0) + 1;
             e.chain = phase + 1;
             e.wait = e.wind = 0;
             notice(phase === 1 ? "灰が舞う。" : "最後の火。");
-            for (let i = 0; i < phase; i++)
-              b.enemies.push({
-                type: i,
-                hp: 55,
-                max: 55,
-                x: i ? 350 : 50,
-                y: 180,
-                wind: 0,
-                wait: 1,
-              });
+            summon(0, 0);
+            summon(3, 1);
           }
         }
       }
       b.enemies = b.enemies.filter((e) => e.hp > 0);
+      if (b.pending) resume();
     }
     function finish(dead) {
       p.battle = null;
       if (dead) {
+        const lost = Math.floor(p.money / 5);
+        p.money -= lost;
         p.defeated = true;
         p.hp = maxHP();
         town(
-          "まだ、息がある。　" +
+          "敗走　金 −" + lost + "　" +
             areas[b.area] +
             "<br>討伐 " +
             p.run[0] +
@@ -1386,7 +1489,6 @@ gtag('config', 'G-D11VPDPCDN');
         );
         return;
       }
-      p.potions = 3;
       p.message = "幽城に、夜明けが来た。";
       p.money += 100;
       save();
@@ -1398,7 +1500,30 @@ gtag('config', 'G-D11VPDPCDN');
       );
     }
     const radius = [48, 66, 108],
-      chest = { x: 72, y: 300 };
+      boxes = [{ x: 72, y: 300 }, { x: 200, y: 230 }, { x: 322, y: 450 }],
+      pot = { x: 72, y: 470 },
+      shrine = { x: 325, y: 295 };
+    function cleared() {
+      return !b.enemies.length && (b.side || (b.room < 2 && b.wave >= (b.room + 1) * 2));
+    }
+    function travel() {
+      if (!b.side && !b.visited && p.lv >= 3 && b.x > 350 && Math.abs(b.y - 370) < 45) {
+        b.side = b.visited = true;
+        b.chest = false;
+        b.pot = true;
+        b.x = 200;
+        spawn();
+        notice("脇道　敵Lv." + (b.area + 3) + "　大業物の好機");
+      } else if (b.y < 190 && Math.abs(b.x - 200) < 65) {
+        if (b.side) b.side = false;
+        b.room++;
+        b.pot = true;
+        b.chest = false;
+        b.delay = 0.5;
+        b.y = 505;
+        notice("第" + (b.room + 1) + "区画");
+      }
+    }
     function step(dt) {
       updateEffects(dt);
       if (b.glow > 0) b.glow -= dt;
@@ -1413,6 +1538,7 @@ gtag('config', 'G-D11VPDPCDN');
       if (b.banner > 0) b.banner -= dt;
       b.time += dt;
       for (let k of ["hit", "art", "roll", "safe", "flash", "notice"]) b[k] -= dt;
+      b.dashTime = (b.dashTime ?? 0) - dt;
       let x =
           dx +
           (down("KeyD") || down("ArrowRight")) -
@@ -1422,35 +1548,46 @@ gtag('config', 'G-D11VPDPCDN');
           (down("KeyS") || down("ArrowDown")) -
           (down("KeyW") || down("ArrowUp"));
       let speed =
-        ((b.roll > rollCooldown - dashDuration ? 320 : 148) * dt) /
+        ((b.dashTime > 0 ? 320 : 148 * (1 + stacks(2) * 0.05)) * dt) /
         Math.max(1, Math.hypot(x, y));
       if (Math.abs(x) > 0.05) facing = Math.sign(x);
       if (b.hit <= 0 && b.flash <= 0 && (x || y))
         viewPose = Math.abs(x) > 0.05 ? "angle" : "front";
       b.x = Math.max(20, Math.min(380, b.x + x * speed));
       b.y = Math.max(151, Math.min(545, b.y + y * speed));
+      if (b.shrine && !b.side && p.hp < maxHP() && distance(b, shrine) < 32) {
+        b.shrine = false;
+        heal(1);
+        notice("祠の灯が傷を癒した。");
+      }
+      const chest = boxes[b.box];
       if (b.chest && distance(b, chest) < 38) {
         b.chest = false;
-        p.money += 50;
-        p.run[1] += 50;
-        loot(chest);
+        const coins = 20 + rollInt(41);
+        p.money += coins;
+        p.run[1] += coins;
+        if (rollInt(2)) loot(chest);
+        else {
+          p.potions++;
+          toolsHUD();
+          notice("金 " + coins + " と薬を入手");
+        }
         p.owned = Math.max(p.owned, Math.min(2, b.area + 1));
-        notice("金五十　" + b.msg);
-        if (b.glow > 0) b.drop = b.msg;
         save();
       }
       act();
-      if (stopTime > 0 || b.end) return;
+      if (!playing || stopTime > 0 || b.end) return;
+      if (cleared()) return travel();
       if (!b.enemies.length) {
         if (b.wave === waves[b.area]) {
           if (b.glow > 1.1) return;
           if (b.area === 2) return finish(false);
-          p.hp = Math.min(maxHP(), p.hp + 40);
+          p.owned = Math.max(p.owned, b.area + 1);
           return start(b.area + 1);
         }
         if ((b.delay -= dt) <= 0) {
           spawn();
-          b.delay = 2;
+          b.delay = 1;
         }
       }
       for (const e of b.enemies) {
@@ -1493,12 +1630,31 @@ gtag('config', 'G-D11VPDPCDN');
       ctx.clip();
       if (p.shake && shakeTime > 0)
         ctx.translate(Math.sin(shakeTime * 155) * 2, Math.cos(shakeTime * 130) * 2);
+      if (cleared()) {
+        label("↑ 次の区画へ", 200, 145, 16, gold);
+        if (!b.visited)
+          label("脇道 Lv.3 →", 330, 370, 14, p.lv >= 3 ? gold : "#aaaaaa");
+      }
+      if (b.shrine && !b.side) {
+        disc(shrine.x, shrine.y, 24, "#71ffb535");
+        rect(312, 284, 26, 18, "#4e746d");
+        poly(gold, 306, 284, 325, 269, 344, 284);
+        label("祠", 325, 299, 14, white);
+      }
+      if (b.pot) {
+        disc(pot.x, pot.y, 13, "#b26840");
+        rect(63, 455, 18, 5, gold);
+        label("壺", 72, 475, 12, white);
+      }
       if (b.chest) {
+        ctx.save();
+        ctx.translate(boxes[b.box].x - 72, boxes[b.box].y - 300);
         rect(56, 278, 32, 23, gold);
         rect(58, 280, 28, 19, "#872f19");
         rect(56, 287, 32, 2, gold);
         rect(69, 286, 6, 7, gold);
         label("つづら", 72, 269, 12, gold);
+        ctx.restore();
       }
       for (let e of b.enemies)
         if (e.wind > 0) {
@@ -1518,6 +1674,12 @@ gtag('config', 'G-D11VPDPCDN');
         }
       for (let e of b.enemies) {
         let boss = e.type === 2;
+        if (boss && e.aoe <= 1.2) {
+          disc(e.x, e.y, 145, "#ff332254");
+          ring(e.x, e.y, 145, red);
+          ring(e.x, e.y, 145 * (1 - e.aoe / 1.2), gold);
+        }
+        if (e.elite) label("精鋭", e.x, e.y - 54, 13, gold);
         const tilt = e.stun > 0 ? Math.sin(e.stun * 29) * 0.32 : 0;
         if (boss && sprite("samurai-front-" + (e.wind > 0 ? 2 : 0),
             e.x, e.y + 7, 94, 1, bossFilter, tilt))
@@ -1534,7 +1696,7 @@ gtag('config', 'G-D11VPDPCDN');
           false,
           tilt,
         );
-        if (e.type >= 3) label(e.type === 3 ? "弓" : "突", e.x, e.y - 48, 12, gold);
+        if (e.type >= 3) label(e.type === 3 ? "弓" : "爆", e.x, e.y - 48, 12, gold);
         if (e.type === 1)
           poly(white, e.x - 14, e.y + 1, e.x + 17, e.y - 50, e.x + 19, e.y - 50);
         if (!boss) rect(e.x - 15, e.y - 43, (30 * e.hp) / e.max, 3, red);
@@ -1544,6 +1706,7 @@ gtag('config', 'G-D11VPDPCDN');
       const pose = progress >= 1 ? 0 : 1 + Math.floor(5 * Math.max(0, progress));
       if (!sprite("samurai-" + viewPose + "-" + pose, b.x, b.y + 8, 96, -facing, "brightness(1.65)"))
         warrior(b.x, b.y, 1, "#296880", true);
+      if (b.spin && b.hit > 0) ring(b.x, b.y, 125, gold, 4);
       if (b.hit > 0.19) ring(b.x, b.y - 6, 74, white, 4, (0.44 - b.hit) * 26);
       if (b.flash > 0) {
         disc(b.x, b.y, 168, "#ffd34340");
@@ -1557,19 +1720,19 @@ gtag('config', 'G-D11VPDPCDN');
       rect(16, 33, 150, 7, "#503238");
       rect(16, 33, (150 * p.hp) / maxHP(), 7, "#eb6548");
       label(
-        areas[b.area] + "　" + b.wave + " / " + waves[b.area],
+        (b.side ? "脇道" : areas[b.area] + "・" + (b.room + 1)) + "　" + b.wave + " / " + waves[b.area],
         302,
         26,
         19,
         gold,
       );
-      label("金 " + p.money + "　経験 " + p.xp + "/100", 91, 62, 13, gold);
+      label("金 " + p.money + "　経験 " + p.xp + "/" + xpGoal(p.lv), 91, 62, 13, gold);
       label(
         b.end
           ? "静寂"
           : b.enemies.length
             ? "残敵　" + b.enemies.length
-            : "敵影、接近",
+            : cleared() ? "突破" : "敵影、接近",
         303,
         60,
       );
@@ -1588,7 +1751,7 @@ gtag('config', 'G-D11VPDPCDN');
             ? "灯が、ひとつ消えた。"
             : b.notice > 0
               ? b.msg
-              : "赤が満ちる前に回避",
+              : cleared() ? "上の鳥居へ進む" : "赤が満ちる前に回避",
         200,
         594,
         15,

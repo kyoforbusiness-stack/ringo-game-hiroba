@@ -49,7 +49,8 @@ def run(browser, w, h, images):
     page.on("console", lambda m: errors.append(m.text) if m.type == "error" else None)
     # Drive the real animation callback with a virtual clock.
     page.add_init_script(
-        """window.requestAnimationFrame=fn=>window.nextFrame=fn;
+        """let seed=321; Math.random=()=>((seed=Math.imul(seed,1664525)+1013904223>>>0)/4294967296);
+    window.requestAnimationFrame=fn=>window.nextFrame=fn;
     window.tick=n=>{window.clock??=performance.now();for(let j=0;j<n*6;j++)nextFrame(clock+=1000/60)}"""
     )
     writes = []
@@ -173,19 +174,21 @@ def run(browser, w, h, images):
         page.evaluate("tick(6)")
         page.keyboard.up("w")
     assert page.evaluate(
-        "b.enemies.map(e=>Math.ceil(e.hp/power())).every(n=>n>=5&&n<=7)"
+        "b.enemies.length>=4 && b.enemies.length<=6 && b.enemies.every(e=>e.hp>2*power())"
     )
     page.keyboard.down("j")
-    page.evaluate("tick(155)")
+    page.keyboard.down("l")
+    page.evaluate("tick(45)")
     page.keyboard.up("j")
+    page.keyboard.up("l")
+    money, xp = page.evaluate("[p.money,p.xp]")
     page.evaluate("tick(1200)")
-    assert page.evaluate("!playing && p.money>=50 && p.owned===1 && p.xp>0")
+    assert page.evaluate("!playing && p.defeated && p.potions===2")
+    assert xp > 0 and page.evaluate("[p.money,p.xp]") == [money-money//5,xp]
     assert "討伐" in page.locator("footer").inner_text()
-    assert page.evaluate("p.run[0]>0 && p.potions===3")
-    press("装備変更")
-    press("業物　攻撃 15")
-    press("鍛冶　金 40")
+    assert page.evaluate("!b.chest")
     press("再出陣")
+    assert page.evaluate("b.chest && boxes[b.box] !== undefined")
     page.keyboard.down("d")
     x = page.evaluate("b.x")
     walk = page.evaluate("tick(1);b.x") - x
@@ -209,8 +212,8 @@ def run(browser, w, h, images):
     assert page.evaluate("!p.shake && p.muted && audio !== undefined")
     press("音 切")
     page.evaluate("p.hp-=20")
-    press("薬 3")
-    assert page.evaluate("p.potions===2 && p.hp===maxHP()")
+    press("薬 2")
+    assert page.evaluate("p.potions===1 && p.hp===maxHP()")
     if w < 500:
         points = []
         for selector in ["#hit", "#art"]:
@@ -224,7 +227,17 @@ def run(browser, w, h, images):
         page.keyboard.down("l")
     result = page.evaluate("""()=>{
     let seen=new Set(),n=0,types=new Set(),phases=new Set()
-    for(;playing&&n<6000;n++){
+    let rooms=new Set(), elite=false, side=false
+    for(;n<10000;n++){
+      if(!playing){
+        if(!p.battle?.pending)break
+        $("footer button").click()
+      }
+      rooms.add(b.room)
+      elite ||= b.enemies.some(e=>e.elite)
+      side ||= !!b.side
+      keys.add('KeyJ')
+      keys.add('KeyL')
       seen.add(b.area)
       for(const e of b.enemies){
         types.add(e.type)
@@ -236,14 +249,17 @@ def run(browser, w, h, images):
         const pixel=y=>ctx.getImageData(240,y*2,1,1).data[0]
         if(pixel(82)!==240 || pixel(72)!==17)throw Error('Boss HUD')
       }
-      const target=b.enemies.find(e=>e.type===3)||b.enemies[0];
+      const target=cleared() ? (!side && p.lv>=3 ? {x:380,y:370} : {x:200,y:151})
+        : b.enemies.find(e=>e.type===3)||b.enemies[0];
       dx=dy=0;
-      if(target&&distance(target,b)>46){dx=target.x-b.x;dy=target.y-b.y}
-      let dodge=b.enemies.some(e=>e.wind>0&&e.wind<.27)
+      if(target&&distance(target,b)>(cleared()?5:46)){dx=target.x-b.x;dy=target.y-b.y}
+      if(p.hp<maxHP()*.45)$("#heal").click()
+      let dodge=b.enemies.some(e=>e.wind>0&&e.wind<.3||e.aoe<.3)
       window.dispatchEvent(new KeyboardEvent(dodge?'keydown':'keyup',{code:'KeyK'}))
       tick(1)
     }
-    if(!types.has(3)||!types.has(4)||phases.size!==2)throw Error("AI coverage")
+    if(!elite||!side||rooms.size!==3)throw Error("route "+[elite,side,rooms.size,ui.innerText])
+    if(!types.has(3)||!types.has(4)||phases.size!==2)throw Error("AI coverage "+[...types,...phases,ui.innerText])
     return [[...seen],n/10,ui.innerText,p.hp,p.lv]
     }""")
     print(w, h, walk, dash, result, errors, flush=True)
@@ -261,12 +277,12 @@ def run(browser, w, h, images):
     assert not errors, errors
     if w == 360 and h == 640:
         press("幽将 1/1　受取 金100")
-        press("買う　武器　金 35")
+        press("買う　武器・大業物　金 60")
         press("戻る")
         press("装備変更")
         press("武器・防具・お守り")
         page.locator("button.detail").first.tap()
-        press("鍛冶　付与を振り直す　金 20")
+        press("鍛冶　付与を振り直す　金 60")
         assert page.evaluate("p.bag.some(g=>g.on && g.slot===0)")
         page.reload()
         press("記録の書き出し・読み込み")
@@ -297,6 +313,32 @@ def run(browser, w, h, images):
             if battle:
                 assert page.evaluate("b.area===1 && b.enemies[0].hp===41")
                 page.evaluate("tick(10)")
+        # Isolate timers and economy from the combat bot's positioning.
+        assert page.evaluate("""()=>{
+          start(2)
+          b.wave=7
+          spawn()
+          const boss=b.enemies[0]
+          boss.x=b.x
+          boss.y=b.y
+          boss.wait=20
+          const hp=p.hp
+          for(let i=0;i<79;i++)think(boss,.1)
+          if(p.hp!==hp||boss.hp!==750)return false
+          think(boss,.11)
+          if(p.hp!==hp-28||boss.aoe<7.9)return false
+          $("#heal").click()
+          if(p.hp!==hp-28+Math.round(maxHP()*.35))return false
+          p.money=100
+          p.battle=null
+          town()
+          return true
+        }""")
+        page.get_by_role("button", name="回復 金20").tap()
+        assert page.evaluate("p.money===80 && p.hp===maxHP()")
+        press("依頼板・行商人")
+        press("薬 2個　買う 金40")
+        assert page.evaluate("p.money===40 && p.potions===3")
         assert not errors, errors
     page.close()
 
