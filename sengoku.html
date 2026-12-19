@@ -1,0 +1,925 @@
+<!doctype html>
+<html lang="ja">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1,viewport-fit=cover"
+  />
+  <title>落ち武者ノ灯｜戦国RPG</title>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-D11VPDPCDN"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-D11VPDPCDN');
+</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8757344984407172" crossorigin="anonymous"></script>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      background: radial-gradient(ellipse, #35211b, #09090c 70%);
+      background-color: #100e10;
+      color: #ffedca;
+      display: grid;
+      place-items: center;
+      height: 100dvh;
+      font:
+        bold 16px "Yu Mincho",
+        "Hiragino Mincho ProN",
+        "Noto Serif CJK JP",
+        serif;
+    }
+    main {
+      width: min(100vw, 50dvh);
+      aspect-ratio: 1/2;
+      position: relative;
+      container-type: inline-size;
+      overflow: hidden;
+      box-shadow: 0 0 80px #000;
+      touch-action: none;
+      user-select: none;
+    }
+    canvas,
+    section {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+    }
+    section {
+      text-align: center;
+      font-size: 4cqw;
+    }
+    main a,
+    small {
+      font-size: 3.3cqw;
+      color: #dabf99;
+      text-decoration: none;
+    }
+    main a {
+      position: absolute;
+      top: 4cqw;
+      left: 5cqw;
+    }
+    header {
+      margin-top: 17cqw;
+      letter-spacing: 0.35em;
+      font-size: 3.4cqw;
+      color: #efb875;
+    }
+    h1 {
+      margin: 1cqw 0 0;
+      font-size: 14cqw;
+      letter-spacing: -0.06em;
+      text-shadow: 0 1cqw 2cqw #100805;
+    }
+    em {
+      font-style: normal;
+      color: #ff7241;
+    }
+    h2 {
+      margin: 1cqw;
+      font-size: 9cqw;
+      letter-spacing: 0.2em;
+    }
+    footer {
+      position: absolute;
+      bottom: 6cqw;
+      width: 100%;
+      display: grid;
+      justify-items: center;
+      gap: 2.3cqw;
+    }
+    footer p {
+      width: 100%;
+      background: #110f14de;
+      padding: 1cqw 0;
+    }
+    button { min-height: 44px; }
+    main button,
+    input {
+      font: inherit;
+      color: inherit;
+      text-align: center;
+      background: #1e1918ec;
+      border: 1px solid #906e47;
+      width: 77%;
+      height: 12cqw;
+      letter-spacing: 0.14em;
+      border-radius: 2px;
+      cursor: pointer;
+    }
+    input {
+      background: #100f12aa;
+      border-width: 0 0 1px;
+      cursor: text;
+      user-select: text;
+      font-size: max(16px, 4cqw);
+    }
+    input::placeholder {
+      color: #cbbaa2;
+    }
+    button:disabled {
+      opacity: 0.48;
+      cursor: default;
+    }
+    .primary {
+      background: linear-gradient(110deg, #842518, #b83c21, #862011);
+      border: 1px solid #ffae65;
+      outline: 1px solid #efb27288;
+      outline-offset: -1.2cqw;
+      font-size: 5cqw;
+    }
+    button:active {
+      filter: brightness(1.6);
+    }
+    p {
+      margin: 0;
+      font-size: 3.6cqw;
+      line-height: 1.9;
+    }
+    #pad button,
+    #stick {
+      position: absolute;
+      border-radius: 50%;
+      width: 17cqw;
+      height: 17cqw;
+      right: 27%;
+      bottom: 5%;
+      touch-action: none;
+      letter-spacing: 0;
+      background: #2b2320;
+      border: 1px solid #c59762;
+      box-shadow: inset 0 0 0 1cqw #110f12;
+    }
+    #pad #hit {
+      right: 4%;
+      bottom: 7%;
+      width: 23cqw;
+      height: 23cqw;
+      background: #9e321e;
+      font-size: 5cqw;
+    }
+    #pad #art {
+      bottom: 15%;
+      color: #ffd780;
+    }
+    #stick {
+      left: 6%;
+      bottom: 7%;
+      width: 29cqw;
+      height: 29cqw;
+      background: #18171a;
+      display: grid;
+      place-items: center;
+    }
+    i {
+      width: 50%;
+      height: 50%;
+      background: radial-gradient(#906447, #43312b);
+      border-radius: 50%;
+      border: 1px solid #bb9060;
+    }
+    #pad small {
+      position: absolute;
+      bottom: 1.6%;
+      width: 100%;
+      left: 0;
+    }
+  </style>
+  <main>
+    <canvas width="800" height="1600"></canvas>
+    <section id="ui"></section>
+    <section id="pad" hidden>
+      <div id="stick"><i></i></div>
+      <button id="hit">斬る</button><button id="roll">回避</button
+      ><button id="art">奥義</button
+      ><small>移動 WASD / 矢印　斬る J 長押し　回避 K　奥義 L</small>
+    </section>
+  </main>
+  <script>
+    "use strict";
+    const $ = (s) => document.querySelector(s),
+      ui = $("#ui"),
+      pad = $("#pad"),
+      ctx = $("canvas").getContext("2d");
+    ctx.scale(2, 2);
+    const ink = "#110f14",
+      gold = "#ffda92",
+      red = "#f05336",
+      white = "#fff1d6";
+    function rect(x, y, w, h, c) {
+      ctx.fillStyle = c;
+      ctx.fillRect(x, y, w, h);
+    }
+    function disc(x, y, r, c) {
+      ctx.fillStyle = c;
+      ctx.beginPath();
+      ctx.arc(x, y, r, 0, 7);
+      ctx.fill();
+    }
+    function poly(c, ...points) {
+      ctx.beginPath();
+      for (let j = 0; j < points.length; j += 2)
+        ctx.lineTo(points[j], points[j + 1]);
+      ctx.closePath();
+      ctx.fillStyle = c;
+      ctx.fill();
+    }
+    function label(str, x, y, size = 14, c = white) {
+      ctx.textAlign = "center";
+      ctx.font = "bold " + size + "px serif";
+      ctx.fillStyle = c;
+      ctx.fillText(str, x, y);
+    }
+    function warrior(x, y, s, color, hero = false) {
+      ctx.save();
+      ctx.translate(x, y);
+      ctx.scale(s, s);
+      disc(0, 0, 11, "#0006");
+      poly(ink, -9, -16, 7, -16, 15, 1, 6, 0, 0, -8, -7, 1, -16, 1);
+      poly(color, -11, -30, 10, -30, 15, -9, -15, -9);
+      for (let j = 0; j < 3; j++) rect(-12, -19 + j * 4, 24, 1, "#ffc27660");
+      disc(0, -34, 9, ink);
+      if (hero) {
+        poly(
+          "#ab2418",
+          -4,
+          -28,
+          -31,
+          -33,
+          -47,
+          -28,
+          -34,
+          -29,
+          -25,
+          -25,
+          -8,
+          -24,
+        );
+        poly(ink, -18, -34, 0, -46, 18, -34);
+        poly("#aa794b", -18, -34, 0, -46, -9, -36, 18, -34);
+      } else poly(gold, -10, -46, 0, -39, 10, -46, 6, -37, -6, -37);
+      rect(-5, -33, 10, 1.6, hero ? gold : red);
+      rect(-12, -27, 24, 3, hero ? "#cc3924" : ink);
+      poly(white, 10, -17, hero ? 40 : 27, -43, 19, -20, 11, -14);
+      disc(11, -16, 2, gold);
+      ctx.restore();
+    }
+    function castle(x, y, s) {
+      ctx.save();
+      ctx.translate(x, y);
+      ctx.scale(s, s);
+      rect(-1, -116, 2, 35, ink);
+      for (let j = 0; j < 4; j++) {
+        let w = 55 - j * 9,
+          h = -j * 22;
+        rect(-w * 0.67, h - 18, w * 1.34, 22, ink);
+        for (let k = -1; k <= 1; k++) rect(k * 10 - 1, h - 11, 3, 6, "#ff953b");
+        poly(
+          ink,
+          -w,
+          h - 24,
+          -w * 0.75,
+          h - 21,
+          0,
+          h - 40,
+          w * 0.75,
+          h - 21,
+          w,
+          h - 24,
+          w * 0.8,
+          h - 15,
+          -w * 0.8,
+          h - 15,
+        );
+      }
+      ctx.restore();
+    }
+    function landscape() {
+      let seed = 4;
+      const rand = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+      let g = ctx.createLinearGradient(0, 0, 0, 560);
+      [ink, "#382128", "#a34330", "#ff9956", ink].forEach((c, j) =>
+        g.addColorStop(j / 4, c),
+      );
+      rect(0, 0, 400, 800, g);
+      disc(230, 288, 91, "#ffcc78");
+      for (let j = 0; j < 60; j++)
+        rect(
+          rand() * 440 - 90,
+          202 + rand() * 170,
+          rand() * 140,
+          rand() * 4,
+          "#a6382444",
+        );
+      for (let j = 0; j < 3; j++) {
+        let y = 290 + j * 52;
+        for (let x = 0; x < 400; x += 2)
+          rect(
+            x,
+            y + 32 * Math.sin(x / 56 + j) + rand() * 10,
+            2,
+            220,
+            ["#963f33", "#652b28", "#341e22"][j],
+          );
+      }
+      castle(323, 353, 1);
+      for (let x = 0; x < 420; x += 39) {
+        let y = 412 + rand() * 34;
+        rect(x - 25, y, 50, 60, ink);
+        poly(ink, x - 39, y, x, y - 21, x + 39, y);
+        for (let j = 0; j < 9; j++)
+          rect(x + rand() * 25, y + 5, 2, 10, "#e45223");
+      }
+      poly(ink, 0, 470, 130, 446, 226, 442, 400, 490, 400, 800, 0, 800);
+      for (let j = 0; j < 170; j++) {
+        let x = rand() * 400,
+          y = 490 + rand() * 50;
+        poly(ink, x, y, x + rand() * 49 - 24, y - rand() * 110, x + 5, y);
+      }
+      warrior(164, 451, 3.65, "#272029", true);
+      for (let j = 0; j < 120; j++)
+        rect(
+          rand() * 400,
+          260 + rand() * 290,
+          1 + rand() * 2,
+          rand() * 5,
+          "#ff923d",
+        );
+      for (let j = 0; j < 35000; j++)
+        rect(rand() * 400, rand() * 800, 1, 1, "#ffd88713");
+    }
+    const key = "sengoku.v1",
+      grades = ["並", "業物", "大業物"],
+      areas = ["大手門", "二の丸", "本丸"],
+      waves = [7, 8, 8];
+    let p,
+      b,
+      playing = false,
+      storageOK = true;
+    try {
+      p = JSON.parse(localStorage.getItem(key));
+    } catch {
+      storageOK = false;
+    }
+    function save() {
+      try {
+        localStorage.setItem(key, JSON.stringify(p));
+      } catch {
+        storageOK = false;
+      }
+    }
+    const maxHP = () => 100 + p.lv * 5,
+      power = () => 10 + p.lv + 4 * p.weapon + 2 * p.forge;
+    function menu(top, title, body, buttons) {
+      playing = false;
+      pad.hidden = true;
+      ui.hidden = false;
+      landscape();
+      ui.innerHTML =
+        '<a href="index.html">← 一覧</a><header>' +
+        top +
+        "</header>" +
+        title +
+        "<footer>" +
+        body +
+        "</footer>";
+      let foot = $("footer");
+      for (let [name, fn] of buttons) {
+        let el = document.createElement("button");
+        el.textContent = name;
+        el.disabled = !fn;
+        if (fn) {
+          el.onclick = fn;
+          if (!$(".primary")) el.className = "primary";
+        }
+        foot.append(el);
+      }
+      let note = document.createElement("small");
+      note.textContent = storageOK
+        ? "自動保存　◆　この端末に記録"
+        : "保存不可　この画面のみ有効";
+      foot.append(note);
+    }
+    function title() {
+      menu(
+        "—　戦国伝奇ＲＰＧ　—",
+        "<h1>落ち武者ノ<em>灯</em></h1><p>死してなお、灯は消えぬ。</p>",
+        '<input aria-label="名前" placeholder="名を刻む（任意）" maxlength="8">',
+        [
+          ["続きから", p && (() => (p.battle ? resume() : town(p.message)))],
+          [
+            "はじめから",
+            () => {
+              if (p && !confirm("今の記録を消して始めますか？")) return;
+              p = {
+                name: $("input").value.trim() || "還り人",
+                lv: 1,
+                xp: 0,
+                hp: 105,
+                money: 0,
+                weapon: 0,
+                owned: 0,
+                forge: 0,
+              };
+              town("焼け跡の下に、幽城が眠る。");
+            },
+          ],
+        ],
+      );
+    }
+    function town(message = "灯のそばは、暖かい。") {
+      p.message = message;
+      save();
+      let cost = 40 * (1 + p.forge);
+      menu(
+        "焼け落ちた城下",
+        "<h2>灯ノ里</h2><p></p>",
+        "<p>" +
+          message +
+          "<br>刀・" +
+          grades[p.weapon] +
+          " ＋" +
+          p.forge +
+          "　攻撃 " +
+          power() +
+          "　金 " +
+          p.money +
+          "</p>",
+        [
+          [p.defeated ? "再出陣" : "出陣　幽城へ", () => start(0)],
+          [
+            "回復　" + p.hp + " / " + maxHP(),
+            () => {
+              p.hp = maxHP();
+              town("傷が塞がった。");
+            },
+          ],
+          ["装備変更", equip],
+          [
+            "鍛冶　金 " + cost,
+            p.money >= cost &&
+              (() => {
+                p.money -= cost;
+                p.forge++;
+                town("刃が冴えた。");
+              }),
+          ],
+          ["表題へ", title],
+        ],
+      );
+      $("h2+p").textContent =
+        p.name + "　侍 Lv." + p.lv + "　経験 " + p.xp + "/100";
+    }
+    function equip() {
+      menu("刀を選ぶ", "<h2>装備変更</h2>", "<p>鍛冶の強化は全刀共通</p>", [
+        ...grades.map((g, j) => [
+          g +
+            (j > p.owned
+              ? "　未入手"
+              : j === p.weapon
+                ? "　装備中"
+                : "　攻撃 " + (power() + 4 * (j - p.weapon))),
+          j <= p.owned &&
+            (() => {
+              p.weapon = j;
+              town(g + "を佩いた。");
+            }),
+        ]),
+        ["戻る", () => town()],
+      ]);
+    }
+    const keys = new Set(),
+      holds = new Map(),
+      stick = $("#stick");
+    let dx = 0,
+      dy = 0,
+      finger;
+    function reset() {
+      keys.clear();
+      holds.clear();
+      finger = null;
+      dx = dy = 0;
+      $("i").style.transform = "";
+    }
+    window.addEventListener("blur", reset);
+    window.addEventListener("pagehide", () => {
+      if (playing) save();
+    });
+    onkeydown = (e) => {
+      if (playing) {
+        keys.add(e.code);
+        if (!e.repeat && ["KeyJ", "KeyK", "KeyL"].includes(e.code)) act();
+        e.preventDefault();
+      }
+    };
+    onkeyup = (e) => keys.delete(e.code);
+    for (let [j, el] of [...pad.querySelectorAll("button")].entries()) {
+      el.onpointerdown = (e) => {
+        el.setPointerCapture(e.pointerId);
+        holds.set(e.pointerId, ["KeyJ", "KeyK", "KeyL"][j]);
+        act();
+      };
+      el.onlostpointercapture = (e) => holds.delete(e.pointerId);
+    }
+    stick.onpointerdown = (e) => {
+      finger = e.pointerId;
+      stick.setPointerCapture(finger);
+      stick.onpointermove(e);
+    };
+    stick.onpointermove = (e) => {
+      if (finger !== e.pointerId) return;
+      let r = stick.getBoundingClientRect(),
+        x = e.clientX - r.left - r.width / 2,
+        y = e.clientY - r.top - r.height / 2,
+        d = Math.max(r.width / 4, Math.hypot(x, y));
+      dx = x / d;
+      dy = y / d;
+      $("i").style.transform = "translate(" + dx * 50 + "%," + dy * 50 + "%)";
+    };
+    stick.onlostpointercapture = () => {
+      finger = null;
+      dx = dy = 0;
+      $("i").style.transform = "";
+    };
+    function down(k) {
+      return keys.has(k) || [...holds.values()].includes(k);
+    }
+    function start(area) {
+      p.defeated = false;
+      b = p.battle = {
+        area,
+        x: 200,
+        y: 390,
+        wave: 0,
+        enemies: [],
+        delay: 1,
+        hit: 0,
+        roll: 0,
+        art: 0,
+        safe: 0,
+        flash: 0,
+        chest: true,
+        time: 0,
+        msg: "近づいてつづらを開ける",
+        notice: 4,
+      };
+      resume();
+    }
+    function resume() {
+      b = p.battle;
+      if (!playing) reset();
+      playing = true;
+      ui.hidden = true;
+      pad.hidden = false;
+      save();
+      draw();
+    }
+    function spawn() {
+      b.wave++;
+      let boss = b.area === 2 && b.wave === waves[2];
+      for (let j = 0; j < (boss ? 1 : 3 + b.area); j++) {
+        let type = boss ? 2 : (j + b.wave) % 2,
+          hp = boss ? 2050 : 55 + 5 * b.area + type * 11;
+        b.enemies.push({
+          type,
+          hp,
+          max: hp,
+          x: boss ? 200 : 40 + 80 * ((j + b.wave) % 5),
+          y: j % 2 ? 540 : 160,
+          wait: 0,
+          wind: 0,
+        });
+      }
+    }
+    function distance(a, c) {
+      return Math.hypot(a.x - c.x, a.y - c.y);
+    }
+    function notice(msg) {
+      b.msg = msg;
+      b.notice = 2.2;
+    }
+    function reward() {
+      p.money += 5;
+      p.xp += 10;
+      if (p.xp >= 100) {
+        p.xp -= 100;
+        p.lv++;
+        p.hp = Math.min(maxHP(), p.hp + 32);
+        notice("段位上昇　Lv." + p.lv);
+      }
+    }
+    const rollCooldown = 1.25, dashDuration = 0.25;
+    function act() {
+      if (!playing) return;
+      if (down("KeyK") && b.roll <= 0) {
+        b.roll = rollCooldown;
+        b.safe = 0.85;
+      }
+      let art = down("KeyL") && b.art <= 0;
+      if (!art && (!down("KeyJ") || b.hit > 0)) return;
+      if (art) {
+        b.art = 15;
+        b.safe = 0.8;
+        b.flash = 0.45;
+      } else b.hit = 0.43;
+      for (let e of b.enemies)
+        if (distance(e, b) < (art ? 168 : 78)) {
+          e.hp -= power() * (art ? 5 : 1);
+          if (e.hp <= 0) reward();
+        }
+      b.enemies = b.enemies.filter((e) => e.hp > 0);
+    }
+    function finish(dead) {
+      p.battle = null;
+      if (dead) {
+        p.defeated = true;
+        p.hp = maxHP();
+        town("…また灯の前だ。悪くない負けっぷりだった。");
+        return;
+      }
+      p.message = "幽城に、夜明けが来た。";
+      p.money += 100;
+      save();
+      menu(
+        "幽城踏破",
+        "<h2>落城</h2><p>今度は、生きて帰る。<br>褒賞　金百</p>",
+        "",
+        [["灯ノ里へ", () => town(p.message)]],
+      );
+    }
+    const radius = [48, 66, 108],
+      chest = { x: 72, y: 300 };
+    function step(dt) {
+      b.time += dt;
+      for (let k of ["hit", "art", "roll", "safe", "flash", "notice"])
+        b[k] -= dt;
+      let x =
+          dx +
+          (down("KeyD") || down("ArrowRight")) -
+          (down("KeyA") || down("ArrowLeft")),
+        y =
+          dy +
+          (down("KeyS") || down("ArrowDown")) -
+          (down("KeyW") || down("ArrowUp"));
+      let speed =
+        ((b.roll > rollCooldown - dashDuration ? 320 : 148) * dt) / Math.max(1, Math.hypot(x, y));
+      b.x = Math.max(20, Math.min(380, b.x + x * speed));
+      b.y = Math.max(151, Math.min(545, b.y + y * speed));
+      if (b.chest && distance(b, chest) < 38) {
+        b.chest = false;
+        p.money += 50;
+        p.owned = Math.max(p.owned, Math.min(2, b.area + 1));
+        notice("金五十・" + grades[Math.min(2, b.area + 1)] + " 入手");
+        save();
+      }
+      act();
+      if (!b.enemies.length) {
+        if (b.wave === waves[b.area]) {
+          if (b.area === 2) return finish(false);
+          p.hp = Math.min(maxHP(), p.hp + 40);
+          return start(b.area + 1);
+        }
+        if ((b.delay -= dt) <= 0) {
+          spawn();
+          b.delay = 2;
+        }
+      }
+      for (let e of b.enemies) {
+        let t = e.type,
+          d = distance(e, b),
+          r = radius[t];
+        e.wait -= dt;
+        if (e.wind > 0) {
+          e.wind -= dt;
+          if (e.wind <= 0) {
+            if (d <= r && b.safe <= 0) {
+              p.hp -= [5, 7, 16][t];
+              b.safe = 0.74;
+              b.hurt = b.time;
+              if (p.hp <= 0) return finish(true);
+            }
+            e.wait = t === 2 ? 1.35 : 1.65;
+          }
+        } else if (d > Math.min(55, r - 17)) {
+          let v = (dt * [54, 43, 61][t]) / d;
+          e.x += (b.x - e.x) * v;
+          e.y += (b.y - e.y) * v;
+        } else if (e.wait <= 0) e.wind = t === 2 ? 1 : 0.78;
+      }
+    }
+    function ring(x, y, r, c, w = 2, end = 7) {
+      ctx.beginPath();
+      ctx.arc(x, y, r, -2, end - 2);
+      ctx.strokeStyle = c;
+      ctx.lineWidth = w;
+      ctx.stroke();
+    }
+    function draw() {
+      rect(0, 0, 400, 800, ink);
+      rect(0, 89, 400, 490, ["#713426", "#384358", "#58202e"][b.area]);
+      for (let y = 125; y < 568; y += 36)
+        for (let x = -40; x < 400; x += 80) {
+          rect(
+            x + (y % 72),
+            y,
+            79,
+            35,
+            (x + y) % 3 ? "#160f18a0" : "#19151ba6",
+          );
+        }
+      for (let x of [19, 381]) {
+        rect(x - 7, 90, 14, 479, "#221619");
+        for (let y = 135; y < 560; y += 130) {
+          disc(x, y, 18, "#ff64252a");
+          disc(x, y, 8, red);
+          disc(x, y + 2, 5, gold);
+        }
+      }
+      rect(105, 97, 190, 12, ink);
+      for (let x of [130, 257]) rect(x, 100, 13, 52, ink);
+      ctx.save();
+      ctx.beginPath();
+      ctx.rect(0, 96, 400, 472);
+      ctx.clip();
+      if (b.chest) {
+        rect(56, 278, 32, 23, gold);
+        rect(58, 280, 28, 19, "#872f19");
+        rect(56, 287, 32, 2, gold);
+        rect(69, 286, 6, 7, gold);
+        label("つづら", 72, 269, 12, gold);
+      }
+      for (let e of b.enemies)
+        if (e.wind > 0) {
+          let r = radius[e.type];
+          disc(e.x, e.y, r, "#ff322442");
+          ring(e.x, e.y, r, red);
+          ring(e.x, e.y, r * (1 - e.wind), gold);
+        }
+      for (let e of b.enemies) {
+        let boss = e.type === 2;
+        warrior(
+          e.x,
+          e.y,
+          boss ? 1.45 : 0.8,
+          ["#be4830", "#77619e", "#b48636"][e.type],
+        );
+        if (e.type === 1)
+          poly(
+            white,
+            e.x - 14,
+            e.y + 1,
+            e.x + 17,
+            e.y - 50,
+            e.x + 19,
+            e.y - 50,
+          );
+        if (!boss) rect(e.x - 15, e.y - 43, (30 * e.hp) / e.max, 3, red);
+      }
+      if (b.safe > 0) disc(b.x, b.y - 16, 30, "#79ffff55");
+      warrior(b.x, b.y, 1, "#296880", true);
+      if (b.hit > 0.19) ring(b.x, b.y - 6, 74, white, 4, (0.44 - b.hit) * 26);
+      if (b.flash > 0) {
+        disc(b.x, b.y, 168, "#ffd34340");
+        ring(b.x, b.y, 168, gold, 6);
+      }
+      if (b.time - b.hurt < 0.2) rect(0, 0, 400, 570, "#ff302246");
+      ctx.restore();
+      rect(0, 0, 400, 96, ink);
+      label("侍　Lv." + p.lv + "　体力 " + p.hp + "/" + maxHP(), 90, 24);
+      rect(16, 33, 150, 7, "#503238");
+      rect(16, 33, (150 * p.hp) / maxHP(), 7, "#eb6548");
+      label(
+        areas[b.area] + "　" + b.wave + " / " + waves[b.area],
+        302,
+        26,
+        19,
+        gold,
+      );
+      label("金 " + p.money + "　経験 " + p.xp + "/100", 91, 62, 13, gold);
+      label(
+        b.enemies.length ? "残敵　" + b.enemies.length : "敵影、接近",
+        303,
+        60,
+      );
+      const general = b.enemies.find(e => e.type === 2);
+      if (general) {
+        label("幽将　朽火", 56, 87, 14, gold);
+        rect(106, 78, 278, 8, "#543332");
+        rect(106, 78, 278 * general.hp / general.max, 8, red);
+      }
+      rect(0, 568, 400, 232, ink);
+      rect(0, 568, 400, 1, "#926643");
+      label(
+        b.notice > 0 ? b.msg : "赤い輪が満ちる前に回避",
+        200,
+        594,
+        15,
+        gold,
+      );
+      for (let [id, k, str] of [
+        ["#art", "art", "奥義"],
+        ["#roll", "roll", "回避"],
+      ]) {
+        let val = b[k] > 0 ? Math.ceil(b[k]) + "秒" : str;
+        if ($(id).textContent !== val) $(id).textContent = val;
+      }
+    }
+    let last = performance.now(),
+      elapsed = 0;
+    function frame(now) {
+      let dt = Math.min(0.1, (now - last) / 1000);
+      last = now;
+      if (playing && !document.hidden) {
+        step(dt);
+        if (playing) {
+          draw();
+          elapsed += dt;
+          if (elapsed >= 1) {
+            save();
+            elapsed = 0;
+          }
+        }
+      }
+      requestAnimationFrame(frame);
+    }
+    title();
+    requestAnimationFrame(frame);
+  </script>
+<script>
+/* プレイ数カウンター（個人情報なし・同一セッション1回） */
+(function(){try{
+var id='sengoku',k='digilog_played_'+id;
+try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');}catch(e){}
+var base='https://firestore.googleapis.com/v1/projects/digilog-jp/databases/(default)/documents/plays/'+id;
+var key='?key=AIzaSyBJC0hcGAc72oaBRDO_kOjqx1sSdoNql9o';
+fetch(base+key).then(function(r){return r.ok?r.json():null;}).then(function(d){
+var c=1;
+if(d&&d.fields&&d.fields.count&&d.fields.count.integerValue)c=parseInt(d.fields.count.integerValue,10)+1;
+return fetch(base+key+'&updateMask.fieldPaths=count',{method:'PATCH',headers:{'Content-Type':'application/json'},body:JSON.stringify({fields:{count:{integerValue:String(c)}}})});
+}).catch(function(){});
+}catch(e){}})();
+</script>
+<!-- digilog-nav -->
+<style>
+#dnav{position:fixed;z-index:9999;display:flex;gap:6px;font-family:sans-serif}
+#dnav a,#dnav button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;background:rgba(18,18,38,.85);color:#fff;border:2px solid #c9a227;border-radius:12px;text-decoration:none;font-weight:900;cursor:pointer;backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);box-sizing:border-box}
+#dnav a:active,#dnav button:active{background:rgba(80,60,10,.9)}
+#dnav .ic{font-size:17px;line-height:1}
+#dnav .lb{font-size:10px;line-height:1.1;white-space:nowrap}
+#dnavMenu{position:absolute;display:none;flex-direction:column;gap:6px;background:rgba(18,18,38,.95);border:2px solid #c9a227;border-radius:12px;padding:8px;min-width:176px}
+#dnavMenu.open{display:flex}
+#dnavMenu a,#dnavMenu button{flex-direction:row;font-size:13px;padding:9px 12px;border-radius:8px;white-space:nowrap}
+@media(min-width:769px){
+ #dnav{right:10px;top:50%;transform:translateY(-50%);flex-direction:column}
+ #dnav a,#dnav button{width:66px;padding:9px 2px}
+ #dnavMenu{right:calc(100% + 8px);top:50%;transform:translateY(-50%)}
+ #dnavMenu a,#dnavMenu button{width:auto}
+}
+@media(max-width:768px){
+ body{--nav-space:calc(60px + env(safe-area-inset-bottom));padding-bottom:var(--nav-space)}
+ main{width:min(100vw,calc((100dvh - var(--nav-space))/2))}
+ #dnav{left:50%;transform:translateX(-50%);bottom:calc(8px + env(safe-area-inset-bottom));flex-direction:row}
+ #dnav a,#dnav button{flex-direction:row;gap:5px;padding:9px 14px;border-radius:999px;min-height:44px}
+ #dnav .lb{font-size:12px}
+ #dnavMenu{bottom:calc(100% + 8px);left:50%;transform:translateX(-50%)}
+}
+</style>
+<nav id="dnav" aria-label="サイトナビ">
+<a href="index.html" aria-label="Home トップへ"><span class="ic">⌂</span><span class="lb">Home</span></a>
+<button id="dnavShare" type="button" aria-label="Share シェア" aria-haspopup="true" aria-expanded="false"><span class="ic">↗</span><span class="lb">Share</span></button>
+<a href="contact.html" aria-label="お問い合わせ"><span class="ic">✉</span><span class="lb">お問い合わせ</span></a>
+<div id="dnavMenu" role="menu">
+<a id="dnavX" target="_blank" rel="noopener">Xでシェア</a>
+<a id="dnavThreads" target="_blank" rel="noopener">Threadsでシェア</a>
+<a id="dnavLine" target="_blank" rel="noopener">LINEでシェア</a>
+<button id="dnavCopy" type="button">URLをコピー</button>
+</div>
+</nav>
+<script>
+(function(){
+var btn=document.getElementById('dnavShare'),menu=document.getElementById('dnavMenu');
+var url=location.href,title=document.title;
+document.getElementById('dnavX').href='https://twitter.com/intent/tweet?text='+encodeURIComponent(title)+'&url='+encodeURIComponent(url);
+document.getElementById('dnavThreads').href='https://www.threads.net/intent/post?text='+encodeURIComponent(title+' '+url);
+document.getElementById('dnavLine').href='https://line.me/R/share?text='+encodeURIComponent(title+'\n'+url);
+function close(){menu.classList.remove('open');btn.setAttribute('aria-expanded','false')}
+btn.addEventListener('click',function(){
+ if(navigator.share){navigator.share({title:title,url:url}).catch(function(){});return}
+ var open=menu.classList.toggle('open');btn.setAttribute('aria-expanded',open?'true':'false');
+});
+document.getElementById('dnavCopy').addEventListener('click',function(){
+ var b=this;
+ function done(){b.textContent='コピーしました！';setTimeout(function(){b.textContent='URLをコピー';close()},1200)}
+ if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(url).then(done).catch(function(){prompt('コピーしてね',url)})}
+ else prompt('コピーしてね',url);
+});
+document.addEventListener('click',function(e){if(!e.target.closest('#dnav'))close()});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')close()});
+})();
+</script>
+</html>
