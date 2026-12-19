@@ -53,18 +53,13 @@ def run(browser, w, h, images):
     window.tick=n=>{window.clock??=performance.now();for(let j=0;j<n*6;j++)nextFrame(clock+=1000/60)}"""
     )
     writes = []
-    # A local PNG fixture exercises decoding without requiring the art pack.
-    png = bytes(page.evaluate("""()=>{
-        const canvas = document.createElement('canvas')
-        canvas.width = canvas.height = 512
-        canvas.getContext('2d').fillRect(20, 20, 200, 450)
-        return Array.from(atob(canvas.toDataURL().split(',')[1]), c=>c.charCodeAt(0))
-    }"""))
-
     def mock_external(route):
         req = route.request
         if "/games/assets-sengoku/" in req.url:
-            route.fulfill(body=png if images else b"", content_type="image/png")
+            if images:
+                route.fulfill(path=Path(__file__).parent / "games/assets-sengoku" / req.url.split("/")[-1])
+            else:
+                route.fulfill(body=b"", content_type="image/png")
         elif "firestore.googleapis.com" in req.url:
             assert "/plays/sengoku?" in req.url
             if req.method == "PATCH":
@@ -136,9 +131,9 @@ def run(browser, w, h, images):
           b.hit = 0
           paint()
           ctx.drawImage = original
-          return calls[0][0] === 'samurai-front-0.png' &&
+          return calls[0][0] === 'samurai-front-idle-f01.png' &&
             calls.slice(-6).every(([name, sign], i) =>
-              name === 'samurai-angle-' + ((i+1)%6) + '.png' && sign === -1)
+              name === 'samurai-angle-' + poses[(i+1)%6] + '.png' && sign === 1)
         }""")
     check_buttons()
     page.evaluate("tick(1)")
