@@ -21,12 +21,12 @@ gtag('config', 'G-D11VPDPCDN');
     --text: #f8fafc;
     --muted: #94a3b8;
     --accent: #38bdf8;
-    --wall: #334155;
+    --wall: #526581;
     --path: #0b1220;
     --start: #0284c7;
-    --goal: #10b981;
+    --goal: #34efae;
     --player: #facc15;
-    --trail: #172554;
+    --trail: #133454;
   }
 
   * { box-sizing: border-box; }
@@ -44,11 +44,11 @@ gtag('config', 'G-D11VPDPCDN');
   .app {
     max-width: 440px;
     margin: 0 auto;
-    padding: 8px 8px 12px;
+    padding: calc(4px + env(safe-area-inset-top)) 8px 12px;
     min-height: 100dvh;
     display: flex;
     flex-direction: column;
-    gap: 8px;
+    gap: 4px;
   }
 
   /* ヘッダー */
@@ -177,8 +177,10 @@ gtag('config', 'G-D11VPDPCDN');
   /* 迷路盤面 */
   .board-wrap {
     position: relative;
-    width: min(88vw, 36vh, 330px);
-    height: min(88vw, 36vh, 330px);
+    width: 100%;
+    width: min(100%, max(210px, 100dvh - var(--reserved, 390px) - env(safe-area-inset-bottom) - env(safe-area-inset-top)));
+    aspect-ratio: 1;
+    container-type: inline-size;
     margin: 0 auto;
     border-radius: 10px;
     overflow: hidden;
@@ -211,7 +213,7 @@ gtag('config', 'G-D11VPDPCDN');
   }
 
   .cell--visited {
-    background: var(--trail);
+    background: radial-gradient(circle, #7dd3fc 18%, var(--trail) 20%);
   }
 
   .cell--start {
@@ -242,12 +244,13 @@ gtag('config', 'G-D11VPDPCDN');
     font-size: 10px;
     font-weight: 800;
     color: #052e16;
+    font-size: 5cqw;
   }
 
   .cell--player::before {
     content: "";
     position: absolute;
-    inset: 16%;
+    inset: 9%;
     border-radius: 50%;
     background: var(--player);
     box-shadow: 0 0 0 2px #0f172a;
@@ -337,7 +340,8 @@ gtag('config', 'G-D11VPDPCDN');
     font-size: 18px;
     font-weight: 700;
     cursor: pointer;
-    touch-action: manipulation;
+    touch-action: none;
+    -webkit-touch-callout: none;
     user-select: none;
   }
 
@@ -355,8 +359,33 @@ gtag('config', 'G-D11VPDPCDN');
   .hint-line {
     margin: 0;
     text-align: center;
-    font-size: 11px;
-    color: var(--muted);
+    font-size: 12px;
+    line-height: 18px;
+  }
+  .hint-line b { color: var(--player); }
+  .hint-line strong { color: var(--goal); }
+  .cell--player.blocked::before {
+    background: #ff796b;
+    transform: scale(.75);
+  }
+  @media (max-height: 720px) {
+    .stat-box { padding: 2px; }
+    .stat-label, .stat-value { display: inline; font-size: 12px; }
+    .controls { gap: 2px; margin: 0; }
+    .board-wrap { --reserved: 360px; }
+  }
+  @media (max-height: 620px) {
+    .controls { grid-template-rows: repeat(2, 44px); }
+    .dpad-mid { display: none; }
+    .dpad-down { grid-row: 2; }
+    .board-wrap { --reserved: 314px; }
+  }
+  @media (max-width: 340px) {
+    body #dnav > :is(a, button) { padding-inline: 8px; }
+  }
+  @container (max-width: 280px) {
+    .clear-overlay { padding: 6px; gap: 6px; }
+    .clear-actions button { min-width: 0; padding: 0 8px; }
   }
 </style>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8757344984407172" crossorigin="anonymous"></script>
@@ -389,6 +418,7 @@ gtag('config', 'G-D11VPDPCDN');
     </div>
   </section>
 
+  <p class="hint-line"><b>● 自分</b> → <strong>G ゴール</strong> ｜ なぞる・長押し・矢印キー</p>
   <section class="board-wrap" id="board-wrap" aria-label="迷路盤面">
     <div class="maze-grid" id="maze-grid"></div>
     <div class="clear-overlay" id="clear-overlay" role="dialog" aria-modal="true" aria-label="クリア">
@@ -408,8 +438,8 @@ gtag('config', 'G-D11VPDPCDN');
     <button type="button" class="dpad-btn dpad-right" data-dir="right" aria-label="右へ">▶</button>
     <button type="button" class="dpad-btn dpad-down" data-dir="down" aria-label="下へ">▼</button>
   </section>
-  <p class="hint-line">盤面スワイプ・画面ボタン・矢印キーで移動</p>
-  <section style="background:#1e293b;border:1px solid #334155;border-radius:10px;padding:12px;font-size:13px;line-height:1.7;color:#cbd5e1"><h2 style="font-size:15px;margin:0 0 6px;color:#f8fafc">迷路ゲームの遊び方</h2><p style="margin:0">AI会議室の5人がそれぞれ作った15×15の迷路、全5面です。黄色い丸をスタート（S）からゴール（G）まで、壁を通らずに進めてください。歩数が少ないほど上級者で、最短歩数と自分のベスト記録が画面に表示されます。行き止まりに入ったら戻って別の分岐を試すのがコツです。記録はこの端末のブラウザ内にだけ保存されます。</p></section>
+
+  <section style="background:#1e293b;border:1px solid #334155;border-radius:10px;padding:12px;font-size:13px;line-height:1.7;color:#cbd5e1"><h2 style="font-size:15px;margin:0 0 6px;color:#f8fafc">迷路ゲームの遊び方</h2><p style="margin:0">AI会議室の5人がそれぞれ作った15×15の迷路、全5面です。黄色い丸をスタート（S）からゴール（G）まで、壁を通らずに進めてください。盤面のどこからでもなぞって連続移動できます。隣のマスをタップするか、十字ボタンを押しても進めます。水色の点は通った道、赤い点滅は壁の合図です。歩数が少ないほど上級者で、最短歩数と自分のベスト記録が画面に表示されます。行き止まりに入ったら戻って別の分岐を試すのがコツです。記録はこの端末のブラウザ内にだけ保存されます。</p></section>
 </main>
 
 <script>
@@ -554,7 +584,6 @@ gtag('config', 'G-D11VPDPCDN');
   var steps = 0;
   var optimalSteps = null;
   var cleared = false;
-  var visited = {};
   var cellEls = [];
 
   function loadBestMap() {
@@ -567,8 +596,10 @@ gtag('config', 'G-D11VPDPCDN');
     }
   }
 
+  var records = loadBestMap();
+
   function saveBest(stageId, stepCount) {
-    var map = loadBestMap();
+    var map = records;
     if (typeof map[stageId] !== "number" || stepCount < map[stageId]) {
       map[stageId] = stepCount;
       try {
@@ -610,7 +641,7 @@ gtag('config', 'G-D11VPDPCDN');
   }
 
   function renderSelector() {
-    var bestMap = loadBestMap();
+    var bestMap = records;
     elSelector.innerHTML = "";
     MAZES.forEach(function (maze, idx) {
       var btn = document.createElement("button");
@@ -628,6 +659,7 @@ gtag('config', 'G-D11VPDPCDN');
   }
 
   function loadStage(index) {
+    stopInput();
     currentIndex = index;
     var maze = MAZES[index];
     var grid = maze.grid;
@@ -638,7 +670,6 @@ gtag('config', 'G-D11VPDPCDN');
     elGrid.style.gridTemplateRows = "repeat(" + rows + ", 1fr)";
     elGrid.innerHTML = "";
     cellEls = [];
-    visited = {};
     steps = 0;
     cleared = false;
     elOverlay.classList.remove("is-open");
@@ -672,11 +703,10 @@ gtag('config', 'G-D11VPDPCDN');
 
     player = { r: startPos.r, c: startPos.c };
     goal = { r: goalPos.r, c: goalPos.c };
-    visited[player.r + "," + player.c] = true;
     cellEls[player.r][player.c].classList.add("cell--player");
 
     optimalSteps = calcShortestPath(grid, startPos, goalPos);
-    var bestMap = loadBestMap();
+    var bestMap = records;
     var bestVal = bestMap[maze.id];
 
     elTitle.textContent = maze.title;
@@ -693,11 +723,13 @@ gtag('config', 'G-D11VPDPCDN');
     var maze = MAZES[currentIndex];
     var nr = player.r + dr;
     var nc = player.c + dc;
-    if (nr < 0 || nr >= maze.grid.length) return;
-    if (nc < 0 || nc >= maze.grid[nr].length) return;
-    if (maze.grid[nr].charAt(nc) === "#") return;
-
-    cellEls[player.r][player.c].classList.remove("cell--player");
+    var here = cellEls[player.r][player.c];
+    if (!maze.grid[nr] || !maze.grid[nr][nc] || maze.grid[nr][nc] === "#") {
+      here.classList.add("blocked");
+      setTimeout(function () { here.classList.remove("blocked"); }, 150);
+      return false;
+    }
+    here.classList.remove("blocked", "cell--player");
     if (maze.grid[player.r].charAt(player.c) === ".") {
       cellEls[player.r][player.c].classList.add("cell--visited");
     }
@@ -705,22 +737,23 @@ gtag('config', 'G-D11VPDPCDN');
     player.r = nr;
     player.c = nc;
     steps += 1;
-    visited[nr + "," + nc] = true;
     cellEls[player.r][player.c].classList.add("cell--player");
     elSteps.textContent = String(steps);
 
     if (player.r === goal.r && player.c === goal.c) {
       onClear();
     }
+    return true;
   }
 
   function onClear() {
+    stopInput();
     cleared = true;
     var maze = MAZES[currentIndex];
     var isNewBest = saveBest(maze.id, steps);
     var isOptimal = optimalSteps !== null && steps === optimalSteps;
 
-    elBest.textContent = loadBestMap()[maze.id] + "歩";
+    elBest.textContent = records[maze.id] + "歩";
     renderSelector();
 
     elClearTitle.textContent = isOptimal ? "最短クリア！" : "CLEAR!";
@@ -728,24 +761,62 @@ gtag('config', 'G-D11VPDPCDN');
     if (isNewBest) lines.push("★ ベスト記録を更新しました！");
     elClearDetail.textContent = lines.join(" / ");
 
-    elBtnNext.style.display = currentIndex < MAZES.length - 1 ? "inline-block" : "none";
+    var remaining = MAZES.findIndex(function (m) { return typeof records[m.id] !== "number"; });
+    var last = currentIndex === MAZES.length - 1;
+    if (remaining < 0) elClearTitle.textContent = "全5面クリア！";
+    elBtnNext.textContent = !last ? "次の面へ" : remaining < 0 ? "第1面へ" : "第" + (remaining + 1) + "面へ";
+    elBtnNext.onclick = function () { loadStage(last ? Math.max(0, remaining) : currentIndex + 1); };
     elOverlay.classList.add("is-open");
+    elBtnNext.focus({ preventScroll: true });
   }
 
-  // ボタン操作
+  var activePointer = null;
+  var repeatTimer;
+  function stopInput() {
+    clearTimeout(repeatTimer);
+    activePointer = null;
+  }
+  window.addEventListener("blur", stopInput);
+  document.addEventListener("visibilitychange", stopInput);
+
+  function capture(e) {
+    if (cleared || activePointer !== null || e.button !== 0) return false;
+    e.currentTarget.setPointerCapture(e.pointerId);
+    activePointer = e.pointerId;
+    return true;
+  }
+  window.addEventListener("lostpointercapture", function (e) {
+    if (activePointer === e.pointerId) stopInput();
+  });
+
   var dirMap = { up: [-1, 0], down: [1, 0], left: [0, -1], right: [0, 1] };
   document.querySelectorAll(".dpad-btn[data-dir]").forEach(function (btn) {
-    btn.addEventListener("click", function () {
-      var d = dirMap[btn.dataset.dir];
-      if (d) move(d[0], d[1]);
+    var d = dirMap[btn.dataset.dir];
+    btn.addEventListener("pointerdown", function (e) {
+      if (!capture(e)) return;
+      function step(delay) {
+        if (move(d[0], d[1]) && !cleared) {
+          repeatTimer = setTimeout(function () { step(125); }, delay);
+        }
+      }
+      step(340);
+    });
+    btn.addEventListener("click", function (e) {
+      if (e.detail === 0) move(d[0], d[1]); // キーボード・支援技術
     });
   });
 
   document.getElementById("btn-reset-top").addEventListener("click", function () { loadStage(currentIndex); });
   document.getElementById("btn-reset-mid").addEventListener("click", function () { loadStage(currentIndex); });
   document.getElementById("btn-retry").addEventListener("click", function () { loadStage(currentIndex); });
-  elBtnNext.addEventListener("click", function () {
-    if (currentIndex < MAZES.length - 1) loadStage(currentIndex + 1);
+  // 長いドラッグ直後にブラウザが合成クリックを省略しても操作できるようにする。
+  elOverlay.querySelectorAll("button").forEach(function (btn) {
+    btn.addEventListener("touchend", function (e) {
+      if (e.touches.length || !e.cancelable) return;
+      var finger = e.changedTouches[0];
+      e.preventDefault();
+      if (document.elementFromPoint(finger.clientX, finger.clientY) === btn) btn.click();
+    }, { passive: false });
   });
 
   // キーボード操作（矢印キー・WASD）
@@ -761,28 +832,45 @@ gtag('config', 'G-D11VPDPCDN');
     }
   });
 
-  // スワイプ操作（盤面上）
-  var touchStartX = 0;
-  var touchStartY = 0;
-  var SWIPE_THRESHOLD = 24;
+  // 指の移動量をマス単位で消費。壁で余りを捨て、すぐに曲がれるようにする。
+  var x, y, unit, dragged;
+  elGrid.addEventListener("pointerdown", function (e) {
+    if (!capture(e)) return;
+    x = e.clientX;
+    y = e.clientY;
+    unit = elGrid.clientWidth / 15;
+    dragged = false;
+  });
 
-  elBoardWrap.addEventListener("touchstart", function (e) {
-    if (!e.touches || !e.touches.length) return;
-    touchStartX = e.touches[0].clientX;
-    touchStartY = e.touches[0].clientY;
-  }, { passive: true });
-
-  elBoardWrap.addEventListener("touchend", function (e) {
-    if (!e.changedTouches || !e.changedTouches.length) return;
-    var dx = e.changedTouches[0].clientX - touchStartX;
-    var dy = e.changedTouches[0].clientY - touchStartY;
-    if (Math.abs(dx) < SWIPE_THRESHOLD && Math.abs(dy) < SWIPE_THRESHOLD) return;
-    if (Math.abs(dx) > Math.abs(dy)) {
-      move(0, dx > 0 ? 1 : -1);
-    } else {
-      move(dy > 0 ? 1 : -1, 0);
+  function trace(e) {
+    if (e.pointerId !== activePointer) return;
+    var dx = e.clientX - x;
+    var dy = e.clientY - y;
+    var horizontal = Math.abs(dx) > Math.abs(dy);
+    var delta = horizontal ? dx : dy;
+    var count = Math.floor(Math.abs(delta) / unit + 0.4);
+    if (!count) return;
+    dragged = true;
+    var sign = Math.sign(delta);
+    x = e.clientX;
+    y = e.clientY;
+    for (var i = 0; i < count; i++) {
+      if (!move(horizontal ? 0 : sign, horizontal ? sign : 0) || cleared) return;
     }
-  }, { passive: true });
+    var remainder = delta - sign * count * unit;
+    if (horizontal) x -= remainder;
+    else y -= remainder;
+  }
+  elGrid.addEventListener("pointermove", trace);
+  elGrid.addEventListener("pointerup", function (e) {
+    if (e.pointerId !== activePointer) return;
+    trace(e);
+    if (dragged) return;
+    var rect = elGrid.getBoundingClientRect();
+    var dr = Math.floor((y - rect.top) * 15 / rect.height) - player.r;
+    var dc = Math.floor((x - rect.left) * 15 / rect.width) - player.c;
+    if (Math.abs(dr) + Math.abs(dc) === 1) move(dr, dc);
+  });
 
   loadStage(0);
 })();
