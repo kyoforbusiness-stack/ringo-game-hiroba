@@ -96,7 +96,11 @@ gtag('config', 'G-D11VPDPCDN');
 
   /* ジャンルタブ＋入口カード（Gemini案を既存デザインに合わせ調整） */
   .genrebar{position:sticky;top:0;z-index:50;background:#ffffe0;padding:8px 0 6px}
-  .genre-tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+  .genre-tabs{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}
+  @media(max-width:620px){.genre-tabs{grid-template-columns:repeat(3,minmax(0,1fr))}}
+  .portal-prototype{grid-column:1/-1;background:#fff4c8;border:3px dashed #b36a16;padding:12px 10px}
+  .portal-prototype b{color:#7b3f00}.portal-prototype span{display:block;line-height:1.5;color:#533710}
+  .portal-prototype .trial-label{font-weight:900;color:#7b3f00}
   .genre-tab{min-height:48px;border:3px outset #c0c0c0;background:#fff;font-family:inherit;font-weight:900;font-size:15px;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px}
   .genre-tab small{font-size:10px;color:#555}
   .genre-tab.is-active{background:#000080;color:#fff;border-style:inset}
@@ -126,25 +130,28 @@ gtag('config', 'G-D11VPDPCDN');
     <div style="font-size:12px;margin-top:4px">あなたは <span id="counterNum">1</span> 人目の訪問者です（この端末での回数）</div>
   </header>
   <nav class="nav">
-    <a href="#list">直感ゲーム</a><a href="puzzle.html">🧩 パズル100問</a><a href="maze.html">🧭 迷路5面</a><a href="#share">シェア</a>
+    <a href="#list">直感ゲーム</a><a href="puzzle.html">🧩 パズル100問</a><a href="maze.html">🧭 迷路5面</a><a href="#share">シェア</a><a href="prototypes/index.html">新作ゲーム制作中！</a>
   </nav>
   <hr class="rainbow">
 
   <div class="genrebar">
   <nav class="genre-tabs" role="tablist" aria-label="ゲームジャンル">
-    <button type="button" class="genre-tab is-active" role="tab" aria-selected="true" data-genre="all">すべて<small>4ジャンル</small></button>
+    <button type="button" class="genre-tab is-active" role="tab" aria-selected="true" data-genre="all">すべて<small>5カテゴリ</small></button>
     <button type="button" class="genre-tab" role="tab" aria-selected="false" data-genre="intuition">直感<small>32本</small></button>
     <button type="button" class="genre-tab" role="tab" aria-selected="false" data-genre="puzzle">パズル<small>100問</small></button>
     <button type="button" class="genre-tab" role="tab" aria-selected="false" data-genre="maze">迷路<small>5面</small></button>
+    <button type="button" class="genre-tab" role="tab" aria-selected="false" data-genre="rpg">戦国RPG<small>1本</small></button>
+    <button type="button" class="genre-tab" role="tab" aria-selected="false" data-genre="prototype">制作中<small>試作4本</small></button>
   </nav>
   </div>
   <div class="portal-grid" id="portalGrid">
+    <a class="portal portal-prototype" data-genre="prototype" href="prototypes/index.html"><span class="trial-label">試作品の部屋・4本</span><b>新作ゲーム制作中！</b><span>作りかけのゲームを遊んでみる ▶</span></a>
     <a class="portal portal-sengoku" data-genre="rpg" href="sengoku.html"><b>落ち武者ノ灯｜戦国アクションRPG</b><span>刀と奥義で幽城に挑む。敗れても、強さは残る。</span></a>
     <a class="portal portal-puzzle" data-genre="puzzle" href="puzzle.html"><div class="icon">🧩</div><b>パズルゲーム100問</b><span>盤面タップ式・全10種類の定番パズル</span><span class="prog" id="progPuzzle">0 / 100 クリア</span></a>
     <a class="portal portal-maze" data-genre="maze" href="maze.html"><div class="icon">🧭</div><b>迷路ゲーム 全5面</b><span>15×15・最短歩数チャレンジ</span><span class="prog" id="progMaze">0 / 5 クリア</span></a>
   </div>
 <h2 class="sec" id="list">直感ゲーム一覧（全32本）</h2>
-  <div style="display:flex;gap:6px;flex-wrap:wrap;margin:10px 0">
+  <div id="intuitionTools" style="display:flex;gap:6px;flex-wrap:wrap;margin:10px 0">
     <input id="gameSearch" type="search" placeholder="ゲーム名で探す" style="flex:1;min-width:170px;font-size:16px;padding:10px;border:3px inset #c0c0c0">
     <button type="button" id="randomGame" style="font-size:16px;font-weight:900;padding:10px 14px">🎲 ランダムであそぶ</button>
   </div>
@@ -347,11 +354,12 @@ document.getElementById('topic-copy').onclick=function(){if(navigator.clipboard)
   if(showInt)matched.slice(0,limit).forEach(function(c){c.style.display=''});
   portals.forEach(function(p){p.classList.toggle('is-genre-hidden',!(genre==='all'||genre===p.dataset.genre))});
   listHead.style.display=showInt?'':'none';
+  document.getElementById('intuitionTools').style.display=showInt?'flex':'none';
   document.querySelector('.games').style.display=showInt?'':'none';
   var remain=matched.length-limit;
   loadBtn.style.display=(showInt&&remain>0)?'':'none';
   if(remain>0)loadBtn.textContent='残りの直感ゲームを表示（あと'+remain+'本）';
-  count.textContent=!showInt?(genre==='puzzle'?'パズル100問はこちらから':'迷路5面はこちらから')
+  count.textContent=!showInt?({puzzle:'パズル100問はこちらから',maze:'迷路5面はこちらから',rpg:'正式公開の戦国RPGはこちらから',prototype:'試作品の部屋はこちらから'}[genre]||'')
     :q?matched.length+'本見つかりました':'直感ゲーム全'+cards.length+'本中 '+Math.min(limit,matched.length)+'本表示。カードをタップですぐ遊べます。';
  }
  tabs.forEach(function(t){t.addEventListener('click',function(){
@@ -367,7 +375,7 @@ document.getElementById('topic-copy').onclick=function(){if(navigator.clipboard)
  cards.forEach(function(c){c.addEventListener('click',function(e){
   if(e.target.tagName==='A')return;var a=c.querySelector('a');if(a)location.href=a.href})});
  var h=(location.hash||'').replace('#','');
- if(['intuition','puzzle','maze'].indexOf(h)>=0){
+ if(['intuition','puzzle','maze','rpg','prototype'].indexOf(h)>=0){
    genre=h;
    tabs.forEach(function(x){var on=x.dataset.genre===h;x.classList.toggle('is-active',on);x.setAttribute('aria-selected',on?'true':'false')});
  }
