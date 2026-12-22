@@ -1838,6 +1838,7 @@ return fetch(base+key+'&updateMask.fieldPaths=count',{method:'PATCH',headers:{'C
 <a id="dnavX" target="_blank" rel="noopener">Xでシェア</a>
 <a id="dnavThreads" target="_blank" rel="noopener">Threadsでシェア</a>
 <a id="dnavLine" target="_blank" rel="noopener">LINEでシェア</a>
+<button id="dnavInsta" type="button">Instagramでシェア</button>
 <button id="dnavCopy" type="button">URLをコピー</button>
 </div>
 </nav>
@@ -1848,6 +1849,13 @@ var url=location.href,title=document.title;
 document.getElementById('dnavX').href='https://twitter.com/intent/tweet?text='+encodeURIComponent(title)+'&url='+encodeURIComponent(url);
 document.getElementById('dnavThreads').href='https://www.threads.net/intent/post?text='+encodeURIComponent(title+' '+url);
 document.getElementById('dnavLine').href='https://line.me/R/share?text='+encodeURIComponent(title+'\n'+url);
+document.getElementById('dnavInsta').addEventListener('click',function(){
+ var b=this;
+ function done(){b.textContent='コピーしました！';setTimeout(function(){b.textContent='Instagramでシェア';close()},1200)}
+ if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(title+' '+url).then(done).catch(function(){prompt('コピーしてね',url)})}
+ else prompt('コピーしてね',url);
+ window.open('https://www.instagram.com/','_blank');
+});
 function close(){menu.classList.remove('open');btn.setAttribute('aria-expanded','false')}
 btn.addEventListener('click',function(){
  if(navigator.share){navigator.share({title:title,url:url}).catch(function(){});return}

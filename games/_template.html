@@ -36,7 +36,7 @@ button{font:inherit;font-weight:900;cursor:pointer}
 <div id="stage"><button id="mute" type="button">🔊</button>
 <div id="overlay"><h2>タイトル</h2><p>遊び方を1行で。</p><button class="start" id="startBtn" type="button">▶ スタート</button></div>
 </div>
-<div class="foot"><a href="../index.html">🏠 デジログ トップ</a><a id="shareX" target="_blank" rel="noopener">𝕏でシェア</a><button id="shareCopy" type="button">リンクをコピー</button></div>
+<div class="foot"><a href="../index.html">🏠 デジログ トップ</a><a id="shareX" target="_blank" rel="noopener">𝕏でシェア</a><button id="shareCopy" type="button">リンクをコピー</button><button id="shareInsta" type="button" style="background:linear-gradient(45deg,#f09433,#e6683c,#dc2743,#cc2366,#bc1888);color:#fff;border:none;border-radius:6px;padding:3px 10px;margin:0 8px;cursor:pointer;font:inherit">Instagram</button></div>
 </div>
 <script>
 'use strict';
@@ -58,6 +58,7 @@ const SITE_URL='https://digilog-jp.com/games/no000.html';
 function updateShare(){const t=encodeURIComponent('デジログで遊んだよ！');$('shareX').href='https://twitter.com/intent/tweet?text='+t+'&url='+encodeURIComponent(SITE_URL)}
 updateShare();
 $('shareCopy').onclick=async()=>{try{await navigator.clipboard.writeText(SITE_URL);$('shareCopy').textContent='コピーしました！'}catch(e){prompt('コピーしてね',SITE_URL)}setTimeout(()=>$('shareCopy').textContent='リンクをコピー',2000)};
+$('shareInsta').onclick=async()=>{const txt=document.title+' '+SITE_URL;if(navigator.share){try{await navigator.share({title:document.title,text:txt,url:SITE_URL})}catch(e){}return}try{await navigator.clipboard.writeText(txt)}catch(e){}window.open('https://www.instagram.com/','_blank')};
 $('startBtn').onclick=start;
 $('stage').addEventListener('pointerdown',e=>{if(state==='PLAYING'){/* 入力 */}});
 </script></body></html>

@@ -76,7 +76,7 @@ gtag('config', 'G-D11VPDPCDN');
   .share p{font-weight:bold;margin:0 0 8px}
   .share a,.share button{display:inline-block;border:3px outset #fff;padding:9px 16px;margin:3px;color:#fff;text-decoration:none;font-weight:bold;font-size:15px;cursor:pointer;font-family:inherit}
   .share a:active,.share button:active{border-style:inset}
-  .s-x{background:#000}.s-line{background:#06c755}.s-fb{background:#1877f2}.s-copy{background:#808080}
+  .s-x{background:#000}.s-line{background:#06c755}.s-fb{background:#1877f2}.s-copy{background:#808080}.s-insta{background:linear-gradient(45deg,#f09433,#e6683c,#dc2743,#cc2366,#bc1888)}
   ul.how{line-height:1.9;margin:6px 0;padding-left:22px}
   .textsec{background:#fff;border:3px ridge #c0c0c0;padding:12px 16px;line-height:1.85;font-size:15px}
   .textsec p{margin:8px 0}
@@ -233,6 +233,7 @@ fetch(url).then(function(r){return r.ok?r.json():null;}).then(function(d){
     <a class="s-x" id="shareX" target="_blank" rel="noopener">𝕏 でシェア</a>
     <a class="s-line" id="shareLine" target="_blank" rel="noopener">LINEで送る</a>
     <a class="s-fb" id="shareFb" target="_blank" rel="noopener">Facebook</a>
+    <button class="s-insta" id="shareInsta" type="button">Instagram</button>
     <button class="s-copy" id="shareCopy" type="button">リンクをコピー</button>
   </div>
 
@@ -313,6 +314,11 @@ document.getElementById('counterNum').textContent=visits;
  document.getElementById('shareX').href='https://twitter.com/intent/tweet?text='+t+'&url='+u;
  document.getElementById('shareLine').href='https://social-plugins.line.me/lineit/share?url='+u+'&text='+t;
  document.getElementById('shareFb').href='https://www.facebook.com/sharer/sharer.php?u='+u;
+ document.getElementById('shareInsta').onclick=function(){
+  var txt=decodeURIComponent(t)+' '+SITE_URL;
+  if(navigator.share){navigator.share({title:document.title,text:txt,url:SITE_URL}).catch(function(){});return}
+  if(navigator.clipboard)navigator.clipboard.writeText(txt);
+  window.open('https://www.instagram.com/','_blank')}
  document.getElementById('shareCopy').onclick=async function(){
   try{await navigator.clipboard.writeText(SITE_URL);this.textContent='コピーしました！'}
   catch(e){prompt('このリンクをコピーしてね',SITE_URL)}
@@ -326,6 +332,7 @@ document.getElementById('counterNum').textContent=visits;
 <a id="topic-x" target="_blank" rel="noopener" style="padding:10px 16px;background:#000;color:#fff;border-radius:999px;font-weight:900;text-decoration:none">Xでシェア</a>
 <a id="topic-threads" target="_blank" rel="noopener" style="padding:10px 16px;background:#222;color:#fff;border-radius:999px;font-weight:900;text-decoration:none">Threadsでシェア</a>
 <a id="topic-line" target="_blank" rel="noopener" style="padding:10px 16px;background:#06c755;color:#fff;border-radius:999px;font-weight:900;text-decoration:none">LINEでシェア</a>
+<a id="topic-insta" target="_blank" rel="noopener" style="padding:10px 16px;background:linear-gradient(45deg,#f09433,#e6683c,#dc2743,#cc2366,#bc1888);color:#fff;border-radius:999px;font-weight:900;text-decoration:none;cursor:pointer">Instagramでシェア</a>
 <button id="topic-copy" style="padding:10px 16px;background:#ffe36e;color:#4a3410;border:2px solid #8a5a1e;border-radius:999px;font-weight:900">話題をコピー</button>
 </div><div id="topic-msg" style="min-height:20px;font-weight:900;margin-top:6px"></div></section>
 <script>
@@ -333,6 +340,7 @@ document.getElementById('counterNum').textContent=visits;
 document.getElementById('topic-x').href='https://twitter.com/intent/tweet?text='+encodeURIComponent(text)+'&url='+encodeURIComponent(url);
 document.getElementById('topic-threads').href='https://www.threads.net/intent/post?text='+encodeURIComponent(text+' '+url);
 document.getElementById('topic-line').href='https://line.me/R/share?text='+encodeURIComponent(text+'\n'+url);
+document.getElementById('topic-insta').onclick=function(){var txt=text+' '+url;if(navigator.share){navigator.share({title:document.title,text:txt,url:url}).catch(function(){});return}if(navigator.clipboard)navigator.clipboard.writeText(txt);window.open('https://www.instagram.com/','_blank')}
 document.getElementById('topic-copy').onclick=function(){if(navigator.clipboard)navigator.clipboard.writeText(text+' '+url).then(function(){document.getElementById('topic-msg').textContent='コピーしました'})};})();
 </script>
 <script>
@@ -423,6 +431,7 @@ document.getElementById('topic-copy').onclick=function(){if(navigator.clipboard)
 <a id="dnavX" target="_blank" rel="noopener">Xでシェア</a>
 <a id="dnavThreads" target="_blank" rel="noopener">Threadsでシェア</a>
 <a id="dnavLine" target="_blank" rel="noopener">LINEでシェア</a>
+<button id="dnavInsta" type="button">Instagramでシェア</button>
 <button id="dnavCopy" type="button">URLをコピー</button>
 </div>
 </nav>
@@ -433,6 +442,13 @@ var url=location.href,title=document.title;
 document.getElementById('dnavX').href='https://twitter.com/intent/tweet?text='+encodeURIComponent(title)+'&url='+encodeURIComponent(url);
 document.getElementById('dnavThreads').href='https://www.threads.net/intent/post?text='+encodeURIComponent(title+' '+url);
 document.getElementById('dnavLine').href='https://line.me/R/share?text='+encodeURIComponent(title+'\n'+url);
+document.getElementById('dnavInsta').addEventListener('click',function(){
+ var b=this;
+ function done(){b.textContent='コピーしました！';setTimeout(function(){b.textContent='Instagramでシェア';close()},1200)}
+ if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(title+' '+url).then(done).catch(function(){prompt('コピーしてね',url)})}
+ else prompt('コピーしてね',url);
+ window.open('https://www.instagram.com/','_blank');
+});
 function close(){menu.classList.remove('open');btn.setAttribute('aria-expanded','false')}
 btn.addEventListener('click',function(){
  if(navigator.share){navigator.share({title:title,url:url}).catch(function(){});return}

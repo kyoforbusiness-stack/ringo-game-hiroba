@@ -77,7 +77,7 @@ button{font:inherit;font-weight:900;cursor:pointer}
 <button id="rightBtn" type="button">微調整 ▶</button>
 </div>
 <section class="game-guide" style="max-width:480px;margin:14px auto 4px;padding:12px 14px;background:rgba(255,251,232,.95);color:#333;border:3px ridge #c9a227;text-align:left;line-height:1.75;font-size:14px"><h2 style="font-size:17px;margin:0 0 6px">遊び方とコツ</h2><p style="margin:0">棒ようかんを目測だけで均等に切り分けます。カット線をドラッグで動かし（タップで一番近い線がそこへ移動、◀▶で微調整）、「切る！」を押してください。お題は2等分→3等分→4等分の3ステージ。各切れ端が理想からどれだけズレたかの合計が誤差で、3ステージ合計1.0%以内なら「職人」、0.2%以内でPERFECTです。指で隠れる時は線を少しずらしてから微調整ボタンで寄せるのがコツです。</p></section>
-<div class="foot"><a href="https://digilog-jp.com/">🏠 デジログ トップ</a><a id="shareX" target="_blank" rel="noopener">𝕏でシェア</a><a id="shareLine" target="_blank" rel="noopener">LINE</a><button id="shareCopy" type="button">リンクをコピー</button></div>
+<div class="foot"><a href="https://digilog-jp.com/">🏠 デジログ トップ</a><a id="shareX" target="_blank" rel="noopener">𝕏でシェア</a><a id="shareLine" target="_blank" rel="noopener">LINE</a><button id="shareCopy" type="button">リンクをコピー</button><button id="shareInsta" type="button" style="background:linear-gradient(45deg,#f09433,#e6683c,#dc2743,#cc2366,#bc1888);color:#fff;border:none;border-radius:6px;padding:3px 10px;margin:0 8px;cursor:pointer;font:inherit">Instagram</button></div>
 </div>
 <script src="feel.js"></script>
 <script>
@@ -295,6 +295,7 @@ function updateShare(){
 }
 updateShare();
 $('shareCopy').onclick=async()=>{try{await navigator.clipboard.writeText(shareText()+' '+SITE_URL);$('shareCopy').textContent='コピーしました！'}catch(e){prompt('コピーしてね',SITE_URL)}setTimeout(()=>$('shareCopy').textContent='リンクをコピー',2000)};
+$('shareInsta').onclick=async()=>{const txt=shareText()+' '+SITE_URL;if(navigator.share){try{await navigator.share({title:document.title,text:txt,url:SITE_URL})}catch(e){}return}try{await navigator.clipboard.writeText(txt)}catch(e){}window.open('https://www.instagram.com/','_blank')};
 showTitle();
 </script><script>
 /* プレイ数カウンター（個人情報なし・同一セッション1回） */
@@ -343,6 +344,7 @@ return fetch(base+key+'&updateMask.fieldPaths=count',{method:'PATCH',headers:{'C
 <a id="dnavX" target="_blank" rel="noopener">Xでシェア</a>
 <a id="dnavThreads" target="_blank" rel="noopener">Threadsでシェア</a>
 <a id="dnavLine" target="_blank" rel="noopener">LINEでシェア</a>
+<button id="dnavInsta" type="button">Instagramでシェア</button>
 <button id="dnavCopy" type="button">URLをコピー</button>
 </div>
 </nav>
@@ -353,6 +355,13 @@ var url=location.href,title=document.title;
 document.getElementById('dnavX').href='https://twitter.com/intent/tweet?text='+encodeURIComponent(title)+'&url='+encodeURIComponent(url);
 document.getElementById('dnavThreads').href='https://www.threads.net/intent/post?text='+encodeURIComponent(title+' '+url);
 document.getElementById('dnavLine').href='https://line.me/R/share?text='+encodeURIComponent(title+'\n'+url);
+document.getElementById('dnavInsta').addEventListener('click',function(){
+ var b=this;
+ function done(){b.textContent='コピーしました！';setTimeout(function(){b.textContent='Instagramでシェア';close()},1200)}
+ if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(title+' '+url).then(done).catch(function(){prompt('コピーしてね',url)})}
+ else prompt('コピーしてね',url);
+ window.open('https://www.instagram.com/','_blank');
+});
 function close(){menu.classList.remove('open');btn.setAttribute('aria-expanded','false')}
 btn.addEventListener('click',function(){
  if(navigator.share){navigator.share({title:title,url:url}).catch(function(){});return}
