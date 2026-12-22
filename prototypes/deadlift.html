@@ -49,6 +49,9 @@
   #btn-lift { margin-top:20px; width:min(430px,92vw); padding:19px 0; font-size:23px; font-weight:900; letter-spacing:.25em; background:#e8590c; color:#fff; border:none; border-radius:14px; cursor:pointer; box-shadow:0 5px 0 #a83e05; touch-action:manipulation; }
   #btn-lift:active { transform:translateY(4px); box-shadow:0 1px 0 #a83e05; }
   #btn-lift:disabled { background:#4a4f59; box-shadow:0 5px 0 #33363d; cursor:default; }
+  #btn-share { display:none; margin-top:12px; width:min(430px,92vw); padding:15px 0; font-size:17px; font-weight:900; letter-spacing:.08em; color:#fff; border:none; border-radius:14px; cursor:pointer; background:linear-gradient(45deg,#feda75,#fa7e1e,#d62976,#962fbf,#4f5bd5); box-shadow:0 4px 0 #6d1f4d; touch-action:manipulation; }
+  #btn-share.show { display:block; }
+  #btn-share:active { transform:translateY(3px); box-shadow:0 1px 0 #6d1f4d; }
 
   #best { margin-top:16px; font-size:14px; opacity:.8; }
   #best b { color:#ffd43b; font-size:17px; }
@@ -97,6 +100,7 @@
   </div>
 
   <button id="btn-lift">LIFT!</button>
+  <button id="btn-share">📸 スコアをストーリーにシェア</button>
   <div id="ladder">
     <div class="rank" id="rank-140">140kg<small>初級</small></div>
     <div class="rank" id="rank-200">200kg<small>中級</small></div>
@@ -126,7 +130,7 @@
 
   var el = function(id){ return document.getElementById(id); };
   var cursorEl = el('cursor'), zoneEl = el('zone'), perfectEl = el('zone-perfect');
-  var msgEl = el('message'), btn = el('btn-lift');
+  var msgEl = el('message'), btn = el('btn-lift'), shareBtn = el('btn-share');
   var barbellEl = el('barbell'), lifterEl = el('lifter'), stageEl = el('stage');
 
   function newZone(){
@@ -249,13 +253,71 @@
       btn.textContent = 'RETRY';
       btn.disabled = false;
       btn.onclick = reset;
+      shareBtn.classList.add('show');
     }
   }
+
+  // ---- ストーリー用スコア画像を作ってシェア ----
+  function makeStoryImage(){
+    var c = document.createElement('canvas');
+    c.width = 1080; c.height = 1920;
+    var x = c.getContext('2d');
+    var g = x.createLinearGradient(0, 0, 0, 1920);
+    g.addColorStop(0, '#14161c'); g.addColorStop(0.65, '#241016'); g.addColorStop(1, '#3a0f22');
+    x.fillStyle = g; x.fillRect(0, 0, 1080, 1920);
+    x.strokeStyle = 'rgba(255,255,255,.14)'; x.lineWidth = 6;
+    x.strokeRect(36, 36, 1008, 1848);
+    x.textAlign = 'center';
+    x.fillStyle = '#f2f3f5';
+    x.font = '900 92px sans-serif';
+    x.fillText('DeadLift', 540, 300);
+    x.font = '150px sans-serif';
+    x.fillText('🏋️', 540, 560);
+    x.fillStyle = '#ffd43b';
+    x.font = '900 300px sans-serif';
+    x.fillText(best + '', 540, 960);
+    x.font = '900 90px sans-serif';
+    x.fillStyle = '#f2f3f5';
+    x.fillText('kg 挙げた！', 540, 1090);
+    x.font = '900 110px sans-serif';
+    x.fillStyle = '#ff8a5c';
+    x.fillText(rankName(best), 540, 1300);
+    x.font = '700 52px sans-serif';
+    x.fillStyle = 'rgba(242,243,245,.85)';
+    x.fillText('ATTEMPT ' + attempt + ' で力尽きた', 540, 1420);
+    x.font = '700 46px sans-serif';
+    x.fillStyle = 'rgba(242,243,245,.65)';
+    x.fillText('デジログ｜digilog-jp.com', 540, 1720);
+    return c;
+  }
+
+  function shareStory(){
+    var text = 'DeadLiftで ' + best + 'kg 挙げた！（' + rankName(best) + '） #デジログ https://digilog-jp.com/prototypes/deadlift.html';
+    var canvas = makeStoryImage();
+    canvas.toBlob(function(blob){
+      if(!blob){ setMsg('画像が作れませんでした', 'fail'); return; }
+      var file = new File([blob], 'deadlift-score.png', { type:'image/png' });
+      if(navigator.canShare && navigator.canShare({ files:[file] })){
+        navigator.share({ files:[file], text:text }).catch(function(){});
+      } else {
+        // 共有シートが使えない環境：画像を保存＋文をコピーして手動投稿できる形に
+        var a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = 'deadlift-score.png';
+        a.click();
+        setTimeout(function(){ URL.revokeObjectURL(a.href); }, 4000);
+        if(navigator.clipboard) navigator.clipboard.writeText(text).catch(function(){});
+        setMsg('画像を保存しました。ストーリーに貼ってね', 'good');
+      }
+    }, 'image/png');
+  }
+  shareBtn.onclick = shareStory;
 
   function reset(){
     weight = START_WEIGHT;
     attempt = 1;
     pos = 0; dir = 1;
+    shareBtn.classList.remove('show');
     barbellEl.style.transform = '';
     btn.textContent = 'LIFT!';
     btn.onclick = lift;
