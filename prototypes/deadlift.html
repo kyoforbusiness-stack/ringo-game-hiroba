@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>DeadLift | デジログ試作品</title>
+<link rel="canonical" href="https://digilog-jp.com/prototypes/deadlift.html">
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html,body { width:100%; min-height:100%; background:#14161c; color:#f2f3f5; font-family:"Hiragino Kaku Gothic ProN","Noto Sans JP",sans-serif; -webkit-user-select:none; user-select:none; }
+  body { display:flex; flex-direction:column; align-items:center; padding:18px 14px 30px; }
+  h1 { font-size:34px; letter-spacing:.12em; font-weight:900; }
+  h1 .red { color:#e8594f; }
+  #sub { font-size:13px; opacity:.75; margin-top:2px; }
+  #weight-display { margin-top:16px; text-align:center; }
+  #weight-num { font-size:54px; font-weight:900; line-height:1; }
+  #weight-num small { font-size:22px; font-weight:700; opacity:.8; }
+  #round-label { font-size:13px; opacity:.7; margin-top:4px; letter-spacing:.1em; }
+
+  /* リフターとバーベル */
+  #stage { margin-top:8px; height:190px; display:flex; flex-direction:column; align-items:center; justify-content:flex-end; position:relative; width:100%; max-width:430px; }
+  #lifter { font-size:84px; line-height:1; transition:transform .18s; z-index:2; }
+  #barbell { display:flex; align-items:center; justify-content:center; margin-top:-16px; transition:transform .35s cubic-bezier(.2,.8,.3,1.2); z-index:1; }
+  .bar { height:10px; background:#c7ccd4; border-radius:5px; width:110px; }
+  .plates { display:flex; align-items:center; gap:2px; }
+  .plates.right { flex-direction:row-reverse; }
+  .plate { border-radius:4px; width:12px; }
+  .p25 { height:96px; background:#d43a2f; }
+  .p20 { height:84px; background:#2456c8; }
+  .p15 { height:72px; background:#e8c832; }
+  .p10 { height:60px; background:#2f9e4f; }
+  .p5  { height:48px; background:#e8e8e8; }
+  .p2h { height:38px; background:#9aa0a8; }
+  #floor { width:min(430px,92vw); height:6px; background:#3a3f4a; border-radius:3px; margin-top:2px; }
+
+  #message { height:34px; margin-top:14px; font-size:22px; font-weight:800; text-align:center; }
+  #message.perfect { color:#ffd43b; }
+  #message.good { color:#7ee787; }
+  #message.fail { color:#e8594f; }
+
+  /* タイミングバー */
+  #bar-wrap { width:min(430px,92vw); margin-top:6px; }
+  #bar { position:relative; height:38px; background:#23262e; border:2px solid #454b58; border-radius:10px; overflow:hidden; }
+  #zone { position:absolute; top:0; bottom:0; background:rgba(46,204,113,.55); border-left:2px solid #2ecc71; border-right:2px solid #2ecc71; }
+  #zone-perfect { position:absolute; top:0; bottom:0; background:rgba(255,212,59,.85); }
+  #cursor { position:absolute; top:-2px; bottom:-2px; width:6px; margin-left:-3px; background:#fff; border-radius:3px; box-shadow:0 0 10px #fff, 0 0 3px #fff; left:0%; }
+  #bar-labels { display:flex; justify-content:space-between; font-size:11px; opacity:.55; margin-top:5px; letter-spacing:.06em; }
+
+  #btn-lift { margin-top:20px; width:min(430px,92vw); padding:19px 0; font-size:23px; font-weight:900; letter-spacing:.25em; background:#e8590c; color:#fff; border:none; border-radius:14px; cursor:pointer; box-shadow:0 5px 0 #a83e05; touch-action:manipulation; }
+  #btn-lift:active { transform:translateY(4px); box-shadow:0 1px 0 #a83e05; }
+  #btn-lift:disabled { background:#4a4f59; box-shadow:0 5px 0 #33363d; cursor:default; }
+
+  #best { margin-top:16px; font-size:14px; opacity:.8; }
+  #best b { color:#ffd43b; font-size:17px; }
+  #ladder { margin-top:14px; display:flex; gap:8px; flex-wrap:wrap; justify-content:center; }
+  .rank { border:2px solid #454b58; border-radius:10px; padding:7px 13px; font-size:14px; font-weight:800; opacity:.55; background:#1d2027; }
+  .rank small { display:block; font-size:11px; font-weight:700; opacity:.8; letter-spacing:.08em; }
+  .rank.now { opacity:1; border-color:#e8590c; box-shadow:0 0 0 1px #e8590c; }
+  .rank.done { opacity:1; border-color:#2ecc71; color:#7ee787; }
+  .rank.super { border-color:#6a4fb3; }
+  .rank.super.now { border-color:#b197fc; box-shadow:0 0 0 1px #b197fc; color:#d0bfff; }
+  .rank.super.done { border-color:#b197fc; color:#d0bfff; }
+  .hint { margin-top:8px; font-size:12px; opacity:.5; text-align:center; line-height:1.7; }
+
+  .shake { animation:shake .4s; }
+  @keyframes shake { 0%,100%{transform:translateX(0)} 20%{transform:translateX(-9px)} 40%{transform:translateX(8px)} 60%{transform:translateX(-6px)} 80%{transform:translateX(5px)} }
+</style>
+</head>
+<body>
+  <h1>Dead<span class="red">Lift</span></h1>
+  <div id="sub">止めるのは一瞬。挙げるのは全身。</div>
+
+  <div id="weight-display">
+    <div id="weight-num">60<small> kg</small></div>
+    <div id="round-label">ATTEMPT 1</div>
+  </div>
+
+  <div id="stage">
+    <div id="lifter">🏋️</div>
+    <div id="barbell">
+      <div class="plates left"></div>
+      <div class="bar"></div>
+      <div class="plates right"></div>
+    </div>
+    <div id="floor"></div>
+  </div>
+
+  <div id="message">バーの中で止めろ</div>
+
+  <div id="bar-wrap">
+    <div id="bar">
+      <div id="zone"></div>
+      <div id="zone-perfect"></div>
+      <div id="cursor"></div>
+    </div>
+    <div id="bar-labels"><span>FAIL</span><span>SUCCESS</span><span>PERFECT</span><span>FAIL</span></div>
+  </div>
+
+  <button id="btn-lift">LIFT!</button>
+  <div id="ladder">
+    <div class="rank" id="rank-140">140kg<small>初級</small></div>
+    <div class="rank" id="rank-200">200kg<small>中級</small></div>
+    <div class="rank" id="rank-250">250kg<small>上級</small></div>
+    <div class="rank super" id="rank-300">300kg<small>超級</small></div>
+  </div>
+  <div id="best">自己ベスト： <b id="best-num">0</b> kg</div>
+  <p class="hint">タップ ／ クリック ／ スペースキーでカーソルを止める<br>黄色の芯に止めれば PERFECT。緑を外したら失敗。</p>
+
+<script>
+(function(){
+  "use strict";
+  var START_WEIGHT = 60;    // 開始重量(kg)
+  var WEIGHT_STEP  = 20;    // 成功ごとの増量(kg)
+  var BAR_WEIGHT   = 20;    // バーの重さ(kg)
+
+  var weight = START_WEIGHT;
+  var attempt = 1;
+  var best = 0;
+  var running = true;       // カーソルが動いているか
+  var pos = 0;              // カーソル位置 0..100 (%)
+  var dir = 1;
+  var speed = 55;           // %/秒
+  var zoneCenter = 50, zoneWidth = 26, perfectWidth = 7;
+  var lastTime = null;
+  var rafId = null;
+
+  var el = function(id){ return document.getElementById(id); };
+  var cursorEl = el('cursor'), zoneEl = el('zone'), perfectEl = el('zone-perfect');
+  var msgEl = el('message'), btn = el('btn-lift');
+  var barbellEl = el('barbell'), lifterEl = el('lifter'), stageEl = el('stage');
+
+  function newZone(){
+    // 難易度は重量で決まる。超級(300kg)はかなり難しくする
+    var over = weight - START_WEIGHT; // 60kgからの上乗せ
+    zoneWidth = Math.max(5.5, 27 - over * 0.088);       // 300kgで約6%
+    perfectWidth = Math.max(1.8, 7.5 - over * 0.023);   // 300kgで約2%
+    speed = Math.min(175, 55 + over * 0.46);            // 300kgで約165%/秒
+    var half = zoneWidth / 2;
+    zoneCenter = half + 3 + Math.random() * (100 - zoneWidth - 6);
+    zoneEl.style.left = (zoneCenter - half) + '%';
+    zoneEl.style.width = zoneWidth + '%';
+    perfectEl.style.left = (zoneCenter - perfectWidth / 2) + '%';
+    perfectEl.style.width = perfectWidth + '%';
+  }
+
+  var RANKS = [ [140,'初級'], [200,'中級'], [250,'上級'], [300,'超級'] ];
+  function rankName(w){
+    var name = '未級';
+    RANKS.forEach(function(r){ if(w >= r[0]) name = r[1]; });
+    return name;
+  }
+  function updateLadder(){
+    RANKS.forEach(function(r){
+      var e = el('rank-' + r[0]);
+      e.classList.toggle('done', best >= r[0]);
+      e.classList.toggle('now', weight === r[0]);
+    });
+  }
+
+  function drawPlates(){
+    // 片側 = (総重量 - バー) / 2 をプレートで表現
+    var side = (weight - BAR_WEIGHT) / 2;
+    var defs = [ [25,'p25'], [20,'p20'], [15,'p15'], [10,'p10'], [5,'p5'], [2.5,'p2h'] ];
+    var html = '';
+    defs.forEach(function(d){
+      while(side >= d[0]){ html += '<div class="plate ' + d[1] + '"></div>'; side -= d[0]; }
+    });
+    if(!html) html = '<div class="plate p2h"></div>';
+    document.querySelector('.plates.left').innerHTML = html;
+    document.querySelector('.plates.right').innerHTML = html;
+  }
+
+  function updateDisplay(){
+    el('weight-num').innerHTML = weight + '<small> kg</small>';
+    el('round-label').textContent = 'ATTEMPT ' + attempt;
+    el('best-num').textContent = best;
+    drawPlates();
+    updateLadder();
+  }
+
+  function loop(ts){
+    if(!running) return;
+    if(lastTime === null) lastTime = ts;
+    var dt = (ts - lastTime) / 1000;
+    lastTime = ts;
+    pos += dir * speed * dt;
+    if(pos >= 100){ pos = 100; dir = -1; }
+    if(pos <= 0){ pos = 0; dir = 1; }
+    cursorEl.style.left = pos + '%';
+    rafId = requestAnimationFrame(loop);
+  }
+
+  function startCursor(){
+    running = true;
+    lastTime = null;
+    cancelAnimationFrame(rafId);
+    rafId = requestAnimationFrame(loop);
+  }
+
+  function setMsg(text, cls){
+    msgEl.textContent = text;
+    msgEl.className = cls || '';
+  }
+
+  function lift(){
+    if(!running) return;
+    running = false;
+    cancelAnimationFrame(rafId);
+    var diff = Math.abs(pos - zoneCenter);
+    var isPerfect = diff <= perfectWidth / 2;
+    var isSuccess = diff <= zoneWidth / 2;
+
+    if(isPerfect || isSuccess){
+      // 成功：バーベルを持ち上げる
+      barbellEl.style.transform = 'translateY(-52px)';
+      lifterEl.style.transform = 'translateY(-6px) scale(1.06)';
+      if(weight > best){ best = weight; }
+      if(weight >= 300){
+        setMsg('超級達成！！ 300kg 挙がった！', 'perfect');
+      } else if(isPerfect){
+        setMsg('PERFECT!! ' + weight + 'kg 挙がった！', 'perfect');
+      } else {
+        setMsg('成功！ ' + weight + 'kg', 'good');
+      }
+      btn.disabled = true;
+      setTimeout(function(){
+        barbellEl.style.transform = 'translateY(0)';
+        lifterEl.style.transform = '';
+        weight += WEIGHT_STEP;
+        attempt += 1;
+        newZone();
+        updateDisplay();
+        if(weight >= 300){
+          setMsg('次は超級 300kg。ほぼ芯しかない', 'perfect');
+        } else {
+          setMsg('次は ' + weight + 'kg。バーの中で止めろ', '');
+        }
+        btn.disabled = false;
+        startCursor();
+      }, 950);
+    } else {
+      // 失敗：バーベルが落ちて震える
+      setMsg('失敗… ' + weight + 'kg は挙がらなかった（到達：' + rankName(best) + '）', 'fail');
+      updateLadder();
+      stageEl.classList.remove('shake');
+      void stageEl.offsetWidth;
+      stageEl.classList.add('shake');
+      barbellEl.style.transform = 'translateY(6px)';
+      btn.textContent = 'RETRY';
+      btn.disabled = false;
+      btn.onclick = reset;
+    }
+  }
+
+  function reset(){
+    weight = START_WEIGHT;
+    attempt = 1;
+    pos = 0; dir = 1;
+    barbellEl.style.transform = '';
+    btn.textContent = 'LIFT!';
+    btn.onclick = lift;
+    newZone();
+    updateDisplay();
+    setMsg('バーの中で止めろ', '');
+    startCursor();
+  }
+
+  btn.onclick = lift;
+  document.addEventListener('keydown', function(e){
+    if(e.code === 'Space'){ e.preventDefault(); btn.click(); }
+  });
+  document.addEventListener('touchstart', function(e){
+    // ボタン以外をタップしても止められる（ボタンはそのまま click に任せる）
+    if(e.target !== btn) { /* 誤タップ防止のためバー周辺のみ */ }
+  }, { passive:true });
+
+  newZone();
+  updateDisplay();
+  startCursor();
+})();
+</script>
+</body>
+</html>
