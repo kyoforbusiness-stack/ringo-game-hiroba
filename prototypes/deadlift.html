@@ -9,6 +9,9 @@
   * { margin:0; padding:0; box-sizing:border-box; }
   html,body { width:100%; min-height:100%; background:#14161c; color:#f2f3f5; font-family:"Hiragino Kaku Gothic ProN","Noto Sans JP",sans-serif; -webkit-user-select:none; user-select:none; }
   body { display:flex; flex-direction:column; align-items:center; padding:18px 14px 30px; }
+  #backbar { width:min(430px,92vw); display:flex; gap:8px; margin-bottom:6px; }
+  #backbar a { flex:1; text-align:center; padding:10px 6px; background:#23262e; border:2px solid #454b58; border-radius:10px; color:#f2f3f5; text-decoration:none; font-size:14px; font-weight:800; }
+  #backbar a:active { background:#33363d; }
   h1 { font-size:34px; letter-spacing:.12em; font-weight:900; }
   h1 .red { color:#e8594f; }
   #sub { font-size:13px; opacity:.75; margin-top:2px; }
@@ -70,6 +73,10 @@
 </style>
 </head>
 <body>
+  <nav id="backbar">
+    <a href="index.html">← 試作品の部屋</a>
+    <a href="../index.html">デジログ トップ</a>
+  </nav>
   <h1>Dead<span class="red">Lift</span></h1>
   <div id="sub">止めるのは一瞬。挙げるのは全身。</div>
 
