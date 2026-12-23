@@ -1,0 +1,2618 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#172B46">
+<title>寿司食うか！？投げるか！？</title>
+<link rel="canonical" href="https://digilog-jp.com/prototypes/sushi.html">
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+:root {
+  --ink: #172B46;
+  --red: #D94132;
+  --paper: #fff6df;
+  --gold: #ffcf57;
+  --brush: "Yu Mincho", "Hiragino Mincho ProN",
+    "Noto Serif CJK JP", serif;
+}
+
+html {
+  background: #12253c;
+  overscroll-behavior: none;
+}
+
+body {
+  margin: 0;
+  height: 100vh;
+  height: 100dvh;
+  padding: env(safe-area-inset-top) 0 env(safe-area-inset-bottom);
+  display: grid;
+  grid-template-rows: 100%;
+  place-items: center;
+  overflow: hidden;
+  background:
+    radial-gradient(
+      circle at 50% 100%,
+      transparent 33%,
+      #ffffff09 34% 39%,
+      transparent 40% 54%,
+      #ffffff09 55% 60%,
+      transparent 61%
+    ) 0 0 / 48px 24px #12253c;
+  font: 700 16px system-ui, "Hiragino Kaku Gothic ProN", sans-serif;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+button,
+a {
+  color: inherit;
+  font: inherit;
+  touch-action: manipulation;
+  cursor: pointer;
+}
+
+button {
+  border: 0;
+  background: none;
+  padding: 0;
+}
+
+button:focus-visible,
+a:focus-visible {
+  outline: 3px solid #18bdeb;
+  outline-offset: 2px;
+}
+
+/* 全体レイアウト */
+
+#app {
+  width: min(100vw, 480px, 72dvh);
+  height: min(100%, 940px);
+  background: var(--paper);
+  box-shadow: 0 0 60px #0006;
+  container-type: inline-size;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+nav {
+  height: clamp(34px, 5.8dvh, 52px);
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 4%;
+  font-size: clamp(11px, 3.25cqw, 15px);
+}
+
+nav a {
+  display: grid;
+  align-items: center;
+  height: 100%;
+  text-decoration: none;
+}
+
+nav a:hover {
+  text-decoration: underline;
+}
+
+#sound {
+  height: 100%;
+  min-width: 44px;
+  font-size: 1.35em;
+}
+
+main {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  text-align: center;
+  isolation: isolate;
+}
+
+/* 寿司屋の背景 */
+
+#shop {
+  height: 71%;
+  position: relative;
+  overflow: hidden;
+  background:
+    repeating-conic-gradient(
+      from -6deg at 50% 67%,
+      #fff4cf 0deg 12deg,
+      #ffeab7 12deg 24deg
+    );
+}
+
+#shop::before {
+  content: "";
+  position: absolute;
+  inset: 30% 0 23%;
+  background:
+    radial-gradient(
+      ellipse closest-side,
+      #f48559 97%,
+      transparent 98%
+    );
+  width: min(70%, 32dvh);
+  margin: auto;
+}
+
+.cloud {
+  position: absolute;
+  top: 47%;
+  left: -6%;
+  width: 30%;
+  height: 2%;
+  border-radius: 2em;
+  background: #fffcdf;
+  box-shadow:
+    5cqw -2.5cqw #fffcdf,
+    -4cqw 2.5cqw #fffcdf;
+}
+
+.cloud.r {
+  left: 77%;
+  top: 54%;
+  transform: scaleX(-1);
+}
+
+#decor {
+  position: absolute;
+  inset: 0;
+}
+
+/* 暖簾 */
+
+#curtain {
+  display: flex;
+  height: 13%;
+  gap: 3px;
+  position: relative;
+  border-top: 5px solid #73412a;
+  filter: drop-shadow(0 4px 0 #52200828);
+}
+
+#curtain i {
+  flex: 1;
+  background:
+    linear-gradient(
+      100deg,
+      #10243f,
+      #234567 62%,
+      #142c48
+    );
+  border-radius: 0 0 6px 6px;
+  border-bottom: 5px double #ffffff40;
+}
+
+#curtain svg {
+  height: 78%;
+  position: absolute;
+  top: 7%;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+/* 提灯 */
+
+.lamp {
+  position: absolute;
+  top: 14%;
+  width: 11%;
+  height: 22%;
+  left: 2%;
+  display: grid;
+  place-items: center;
+  border-radius: 48%;
+  background:
+    repeating-linear-gradient(
+      #651b171f 0 2px,
+      transparent 2px 7px
+    ),
+    linear-gradient(
+      90deg,
+      #ae1f1d,
+      #ff6542,
+      #cd2b24
+    );
+  color: #fff7de;
+  font: 900 min(5.5cqw, 3vh) var(--brush);
+  text-shadow: 1px 1px #701910;
+  box-shadow: inset 0 0 0 2px #82231e;
+}
+
+.lamp::before,
+.lamp::after {
+  content: "";
+  position: absolute;
+  top: -5%;
+  width: 58%;
+  height: 10%;
+  background: #39282a;
+  border-radius: 2px;
+}
+
+.lamp::after {
+  top: 95%;
+}
+
+.lamp.r {
+  left: auto;
+  right: 2%;
+}
+
+/* タイトル */
+
+h1 {
+  position: absolute;
+  margin: 0;
+  inset: 15% 0 auto;
+  transform: rotate(-5deg);
+  font: 1000 min(11cqw, 5.7dvh, 53px)/1.13 var(--brush);
+  letter-spacing: -.075em;
+  -webkit-text-stroke: .15em #fffaf0;
+  paint-order: stroke fill;
+  filter: drop-shadow(1px 4px #45201938);
+}
+
+h1 b {
+  display: block;
+  color: #c62c20;
+  font-size: 1.13em;
+}
+
+/* 寿司職人 */
+
+#chef {
+  position: absolute;
+  bottom: 22%;
+  height: 38%;
+  left: 50%;
+  transform: translateX(-50%);
+  max-width: 80%;
+}
+
+/* 木製カウンター */
+
+#wood {
+  position: absolute;
+  inset: 75% 0 0;
+  border-top: 5px solid #914224;
+  border-bottom: 7px solid #9b5027;
+  background:
+    repeating-linear-gradient(
+      178deg,
+      transparent 0 8px,
+      #99461a16 9px,
+      transparent 11px 19px
+    ),
+    linear-gradient(
+      #e39a4b,
+      #ffcf81 69%,
+      #efa450
+    );
+  box-shadow: inset 0 5px #fff4;
+}
+
+/* 寿司皿 */
+
+#plate {
+  position: absolute;
+  width: 70%;
+  left: 15%;
+  height: 18%;
+  bottom: 4%;
+  border: 3px solid #233c56;
+  background:
+    radial-gradient(
+      ellipse closest-side,
+      #e0eff3 67%,
+      #fffcf1 69% 78%,
+      #2c5880 79% 82%,
+      white 83% 87%,
+      #204768 88% 91%,
+      white 92%
+    );
+  border-radius: 50%;
+  box-shadow:
+    0 5px #adccda,
+    0 8px #21374c,
+    0 13px 0 #69260540;
+}
+
+/* 出題アイテム */
+
+#item {
+  position: absolute;
+  bottom: 8%;
+  height: 29%;
+  width: 63%;
+  left: 18.5%;
+  display: grid;
+  place-items: center;
+  transform-origin: center 80%;
+  pointer-events: none;
+}
+
+#item svg {
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  filter: drop-shadow(0 4px 1px #301a1126);
+}
+
+/* 黄金の寿司 */
+
+#item.gold::before {
+  content: "";
+  width: 112%;
+  aspect-ratio: 1;
+  position: absolute;
+  background:
+    repeating-conic-gradient(
+      #ffd70088 0 9deg,
+      transparent 9deg 18deg
+    );
+  mask-image: radial-gradient(#000, transparent 71%);
+  -webkit-mask-image: radial-gradient(#000, transparent 71%);
+  animation: spin 5s linear infinite;
+}
+
+#item.gold::after {
+  content: "✦ 極 ✦";
+  position: absolute;
+  top: -5%;
+  color: #912809;
+  background: var(--gold);
+  padding: 0 .55em;
+  border-radius: 2em;
+  border: 2px solid white;
+  font: 900 5cqw var(--brush);
+  box-shadow: 0 0 20px gold;
+}
+
+#item.gold svg {
+  filter: drop-shadow(0 0 12px gold);
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* スタート画面 */
+
+#home,
+#hands {
+  height: 29%;
+  display: flex;
+  align-items: center;
+  justify-content: space-evenly;
+}
+
+#home {
+  flex-direction: column;
+}
+
+#home p {
+  margin: 0;
+  font-size: min(4cqw, 2.4dvh, 19px);
+  letter-spacing: .02em;
+}
+
+#home strong {
+  color: #b8251e;
+}
+
+.cta,
+#hands button {
+  color: white;
+  background: var(--red);
+  border: 2px solid #8f211c;
+  border-radius: 18px;
+  box-shadow:
+    inset 0 3px #fff5,
+    0 5px #8f211c,
+    0 8px 0 #46240f22;
+  text-shadow: 0 2px #40160955;
+}
+
+.cta {
+  width: 87%;
+  height: 34%;
+  font: 900 min(6.4cqw, 3.9dvh, 30px) var(--brush);
+}
+
+.cta small {
+  font: 900 .53em system-ui;
+  letter-spacing: .12em;
+  margin-left: 1em;
+}
+
+.cta:active,
+#hands button:active {
+  transform: translateY(4px);
+  box-shadow: inset 0 2px #0002;
+}
+
+#bestLine {
+  font-size: min(3.7cqw, 2.1dvh, 17px);
+  margin-top: 6px;
+}
+
+/* 食う・投げるボタン */
+
+#hands {
+  gap: 4%;
+  padding: 4% 4% 5%;
+  touch-action: none;
+}
+
+#hands button {
+  flex: 1;
+  height: 100%;
+  font: 900 min(8cqw, 5dvh, 38px) var(--brush);
+  touch-action: none;
+}
+
+#hands span {
+  display: block;
+  font: 1.25em/1.3 system-ui;
+}
+
+#eat {
+  background: #D94132;
+}
+
+#hands #toss {
+  background: #245795;
+  border-color: #133658;
+  box-shadow:
+    inset 0 3px #fff5,
+    0 5px #133658,
+    0 8px #46240f22;
+}
+
+#hands #toss:active {
+  transform: translateY(4px);
+  box-shadow: inset 0 2px #0002;
+}
+
+/* プレイ中のステータス */
+
+#hud {
+  position: absolute;
+  inset: 0 0 auto;
+  background: var(--ink);
+  color: white;
+  padding: 2% 5% 3%;
+  font-size: 3.4cqw;
+  box-shadow: 0 5px #ba773a;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+#cups {
+  font-size: 6.8cqw;
+  line-height: 1.4;
+}
+
+#cups span {
+  display: inline-block;
+}
+
+.empty {
+  filter: grayscale(1);
+  opacity: .28;
+}
+
+#cups.danger span:first-child {
+  animation: danger 0.7s ease-in-out infinite alternate;
+}
+
+@keyframes danger {
+  from {
+    filter: drop-shadow(0 0 0 transparent);
+  }
+  to {
+    filter: drop-shadow(0 0 7px #ff4030);
+  }
+}
+
+#score {
+  font: bold 7cqw/1.1 system-ui;
+  color: var(--gold);
+}
+
+#level {
+  color: #ffdf95;
+}
+
+/* タイマー */
+
+#track {
+  flex: 1;
+  background: #07192b;
+  height: 3cqw;
+  border-radius: 1em;
+  overflow: hidden;
+}
+
+#bar {
+  height: 100%;
+  transform-origin: left;
+  background: #65d78b;
+  will-change: transform;
+}
+
+#clock {
+  width: 19%;
+  text-align: right;
+  font: bold 4.5cqw system-ui;
+}
+
+/* コンボ・正誤メッセージ */
+
+#msg,
+#count {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  top: 29%;
+  font-size: 5cqw;
+  line-height: 1.25;
+  text-shadow: 0 1px 0 white;
+  pointer-events: none;
+}
+
+#msg b {
+  display: inline-block;
+  background: var(--ink);
+  color: #ffdf75;
+  padding: .18em .65em;
+  border-radius: 32px;
+  text-shadow: none;
+}
+
+#msg.bad b {
+  background: #a3231b;
+  color: white;
+  font-size: .82em;
+}
+
+#msg.combo5 b {
+  color: #fff27a;
+}
+
+#msg.combo10 b {
+  color: #ffbd62;
+}
+
+#msg.combo20 b {
+  background: #a52c22;
+  color: white;
+}
+
+#msg.combo30 b {
+  background: #b63a14;
+  color: #fff0a0;
+  box-shadow: 0 0 12px #ff792b99;
+}
+
+#msg.combo50 b {
+  background: linear-gradient(110deg, #ffd244, #fff1a3, #ffb726);
+  color: #65220e;
+  box-shadow: 0 0 16px gold;
+}
+
+/* カウントダウン */
+
+#count {
+  top: 46%;
+  color: #fff;
+  font: 900 9cqw var(--brush);
+  -webkit-text-stroke: .16em var(--ink);
+  paint-order: stroke fill;
+  filter: drop-shadow(0 4px #0003);
+}
+
+/* ゲームオーバー・結果・一時停止 */
+
+.overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  background: #142941f7;
+  color: white;
+  gap: 3%;
+  font-size: 4.5cqw;
+}
+
+.overlay h2 {
+  font: 900 12cqw var(--brush);
+  margin: 0;
+  color: #ffda73;
+}
+
+.overlay .cta {
+  height: 11%;
+}
+
+#last {
+  padding: 0 5%;
+  line-height: 1.8;
+}
+
+#pause {
+  background: var(--ink);
+  z-index: 5;
+}
+
+#result {
+  background:
+    repeating-linear-gradient(
+      2deg,
+      #d88642 0,
+      #e9a860 4px,
+      #efb976 26px
+    );
+  padding: 4%;
+  color: var(--ink);
+  gap: 2%;
+}
+
+#paper {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-evenly;
+  width: 100%;
+  height: 81%;
+  background: #fffaed;
+  padding: 2% 6%;
+  box-shadow: 0 4px 14px #54240655;
+  border-block: 5px double var(--ink);
+  font-size: min(4cqw, 2.35dvh, 19px);
+}
+
+#paper h2 {
+  font-size: 1.45em;
+  letter-spacing: .15em;
+  color: var(--ink);
+}
+
+#total {
+  font: bold 2.45em/1 system-ui;
+  color: #bf2d22;
+}
+
+#record {
+  color: #ac281c;
+}
+
+#paper section {
+  border-block: 2px dashed #ab9273;
+  padding: 3% 0;
+  line-height: 1.65;
+}
+
+#paper small {
+  display: block;
+  font-size: .84em;
+}
+
+#back {
+  font-size: .85em;
+  min-height: 24px;
+}
+
+#back:hover {
+  text-decoration: underline;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+  }
+}
+</style>
+</head>
+
+<body>
+<div id="app">
+
+  <!-- 全画面共通ナビゲーション -->
+  <nav>
+    <a href="/prototypes/">← 試作品の部屋</a>
+    <a href="/">デジログ トップ</a>
+    <button
+      id="sound"
+      aria-label="効果音"
+      aria-pressed="true"
+    >🔊</button>
+  </nav>
+
+  <main>
+
+    <!-- 寿司屋 -->
+    <div id="shop">
+
+      <div class="cloud"></div>
+      <div class="cloud r"></div>
+
+      <!-- タイトル画面用の装飾 -->
+      <div id="decor">
+
+        <div id="curtain">
+          <i></i>
+          <i></i>
+          <i></i>
+          <i></i>
+          <i></i>
+
+          <svg viewBox="0 0 60 60" fill="#fff4d5" aria-hidden="true">
+            <circle
+              cx="30" cy="30" r="27"
+              stroke="#fff4d5"
+              stroke-width="3"
+              fill="none"
+            />
+            <path d="M10 30Q24 13 40 28L50 21V39L40 32Q24 47 10 30"/>
+            <circle cx="20" cy="28" r="2" fill="#172B46"/>
+          </svg>
+        </div>
+
+        <div class="lamp">寿<br>司</div>
+        <div class="lamp r">寿<br>司</div>
+
+        <h1>
+          寿司食うか！？
+          <b>投げるか！？</b>
+        </h1>
+
+      </div>
+
+      <!-- オリジナル寿司職人イラスト -->
+      <svg
+        id="chef"
+        viewBox="0 0 300 210"
+        fill="#fffdf6"
+        stroke="#382431"
+        stroke-linejoin="round"
+        stroke-linecap="round"
+        stroke-width="5"
+        aria-hidden="true"
+      >
+        <!-- 法被 -->
+        <path
+          fill="#203954"
+          d="M42 208Q49 150 119 145H183Q250 149 258 208"
+        />
+
+        <path d="M67 208L86 157L117 143H183L214 157L231 208"/>
+
+        <path
+          d="M106 151L156 206M194 151L144 206"
+          fill="none"
+        />
+
+        <!-- 顔と耳 -->
+        <g fill="#ffc499">
+          <circle cx="71" cy="107" r="16"/>
+          <circle cx="229" cy="107" r="16"/>
+          <rect x="70" y="32" width="160" height="137" rx="64"/>
+        </g>
+
+        <!-- 髪 -->
+        <path
+          fill="#382431"
+          d="M73 100Q49 14 150 14T227 100L213 75L192 82L174 67Q146 85 90 75Z"
+        />
+
+        <!-- 帽子 -->
+        <path d="M72 61Q36 10 83 12Q98 -3 134 10Q165 -5 190 10Q249 2 228 61Z"/>
+        <path d="M65 51Q150 32 235 51V72Q150 57 65 72Z"/>
+
+        <circle cx="150" cy="54" r="9" fill="#d94132" stroke="none"/>
+
+        <!-- 眉毛と目 -->
+        <path
+          d="M94 92L118 97M206 92L182 97M103 116Q110 103 118 116M182 116Q190 103 197 116"
+          fill="none"
+          stroke-width="7"
+        />
+
+        <!-- 口 -->
+        <path
+          fill="#c13c38"
+          d="M131 129Q150 134 169 129Q150 168 131 129Z"
+        />
+
+        <!-- ほっぺ -->
+        <g stroke="none" fill="#f48d75">
+          <ellipse cx="97" cy="132" rx="13" ry="7"/>
+          <ellipse cx="203" cy="132" rx="13" ry="7"/>
+        </g>
+
+        <!-- 左手 -->
+        <path d="M42 187Q15 133 52 120Q83 118 81 162L105 179L90 206Z"/>
+
+        <path
+          fill="#ffc499"
+          d="M33 156Q12 152 23 136Q9 125 25 116Q21 101 42 103Q58 94 63 125Q89 114 80 143Q67 169 33 156Z"
+        />
+
+        <!-- 右手 -->
+        <path
+          fill="#ffc499"
+          d="M216 195Q213 162 245 163Q277 165 266 195Z"
+        />
+      </svg>
+
+      <!-- カウンター・皿・出題物 -->
+      <div id="wood"></div>
+      <div id="plate"></div>
+      <div id="item" aria-hidden="true"></div>
+
+      <!-- プレイ中のステータス -->
+      <div id="hud" hidden>
+
+        <div class="row">
+          <div id="cups"></div>
+          <div>
+            SCORE　
+            <span id="score">0</span>
+          </div>
+        </div>
+
+        <div class="row">
+          <span id="level"></span>
+          <span id="best"></span>
+        </div>
+
+        <div class="row">
+          <div id="track">
+            <div id="bar"></div>
+          </div>
+          <div id="clock">1.00秒</div>
+        </div>
+
+      </div>
+
+      <div id="msg"></div>
+      <div id="count"></div>
+
+    </div>
+
+    <!-- スタート画面 -->
+    <div id="home">
+
+      <p>
+        <strong>1秒</strong>で判断！ 寿司は食う、ほかは投げる
+      </p>
+
+      <button class="cta" id="start">
+        へい、お待ち！<small>▶ START</small>
+      </button>
+
+      <div id="bestLine"></div>
+
+    </div>
+
+    <!-- プレイ中の操作ボタン -->
+    <div id="hands" hidden>
+
+      <button id="eat">
+        <span>😋</span>
+        食う
+      </button>
+
+      <button id="toss">
+        <span>💨</span>
+        投げる
+      </button>
+
+    </div>
+
+    <!-- ゲームオーバー -->
+    <div class="overlay" id="over" hidden>
+      <h2>閉店！！</h2>
+      <div>GAME OVER</div>
+      <div id="last"></div>
+    </div>
+
+    <!-- 結果画面 -->
+    <div class="overlay" id="result" hidden>
+
+      <div id="paper">
+
+        <h2>本日のお会計</h2>
+
+        <div id="record"></div>
+        <div id="total"></div>
+        <div id="rank"></div>
+
+        <section id="details"></section>
+
+        <div id="rare"></div>
+        <small id="history"></small>
+
+      </div>
+
+      <button class="cta" id="retry">もう一丁！</button>
+      <button id="back">タイトルへ</button>
+
+    </div>
+
+    <!-- 自動一時停止 -->
+    <div class="overlay" id="pause" hidden>
+      <h2>小休止</h2>
+      <button class="cta" id="resume">再開する</button>
+    </div>
+
+  </main>
+</div>
+
+<script>
+"use strict";
+
+/* =========================================================
+   基本ユーティリティ
+========================================================= */
+
+const $ = id => document.getElementById(id);
+
+const fmt = n => n.toLocaleString("ja-JP");
+
+/* =========================================================
+   インラインSVG生成用ユーティリティ
+========================================================= */
+
+const svg = body => `
+  <svg
+    viewBox="0 0 200 140"
+    xmlns="http://www.w3.org/2000/svg"
+    stroke="#432731"
+    stroke-width="4"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  >
+    ${body}
+  </svg>
+`;
+
+const path = (d, c = "none") =>
+  `<path d="${d}" fill="${c}"/>`;
+
+const oval = (x, y, a, b, c) =>
+  `<ellipse cx="${x}" cy="${y}" rx="${a}" ry="${b}" fill="${c}"/>`;
+
+const box = (x, y, w, h, r, c) =>
+  `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${c}"/>`;
+
+/* いくら・コーン・納豆などの粒 */
+
+const dots = (c, r = 8) =>
+  Array.from({ length: 12 }, (_, i) => {
+    const x = 53 + 30 * (i % 4) + 6 * (Math.floor(i / 4) % 2);
+    const y = 30 + 12 * Math.floor(i / 4);
+
+    return `
+      <g stroke="#582a2155" stroke-width="2">
+        ${oval(x, y, r, r, c)}
+        ${oval(x - 2, y - 3, r * .36, 2, "#ffffffa0")}
+      </g>
+    `;
+  }).join("");
+
+const sea = "#203935";
+
+/* 握り寿司の共通シャリ */
+
+const rice =
+  box(28, 51, 144, 77, 31, "#fffdf2") +
+  `<path
+    stroke="#d7cfc1"
+    d="M44 98l5 4m18 12l7 -4m19 -14l6 2m23 13l6 3m17 -14l6 -3"
+  />`;
+
+/* 海苔帯 */
+
+const belt = path(
+  "M82 27H113L118 125H87Z",
+  sea
+);
+
+/* =========================================================
+   握り寿司のネタ生成
+========================================================= */
+
+function fish(c, mode) {
+  let top = path(
+    "M12 82Q12 38 52 26Q102 10 165 26Q184 32 188 66L176 83Q91 62 12 82Z",
+    c
+  );
+
+  // たまご
+  if (mode === "卵") {
+    return (
+      box(19, 25, 162, 54, 10, c) +
+      path("M20 48L43 34H162", "#ffe492")
+    );
+  }
+
+  // あなご
+  if (mode === "穴") {
+    return (
+      path(
+        "M3 98Q4 26 66 22H154Q196 29 197 98Q108 47 3 98",
+        "#ab582d"
+      ) +
+      path(
+        "M44 49L57 64M77 40L89 57M114 40L124 58M148 46L158 65"
+      )
+    );
+  }
+
+  // ハンバーグ
+  if (mode === "肉") {
+    return (
+      box(15, 23, 170, 58, 28, c) +
+      path(
+        "M45 36L72 69M77 33L104 66M112 33L139 66M145 36L162 55"
+      )
+    );
+  }
+
+  const accent = ({
+    "銀": "#648398",
+    "炙": "#98472c",
+    "海老": "#ed5736",
+    "鯛": "#e7666c",
+    "牛": "#78252d",
+    "血": "#b8423e",
+    "鯖": "#224a66",
+    "鰻": "#632b1b",
+    "蟹": "#df392a"
+  })[mode] || "#ffffff99";
+
+  // えびの尻尾
+  if (mode === "海老") {
+    top += path(
+      "M155 55L173 8L179 27L197 22L180 67Z",
+      "#ff6c40"
+    );
+  }
+
+  // たこの吸盤
+  if (mode === "蛸") {
+    return (
+      top +
+      oval(55, 49, 15, 11, "#ffe1d7") +
+      oval(95, 43, 15, 11, "#ffe1d7") +
+      oval(135, 44, 15, 11, "#ffe1d7")
+    );
+  }
+
+  // ほたて
+  if (mode === "貝") {
+    return (
+      oval(99, 49, 77, 34, c) +
+      path("M64 31Q43 46 64 64M135 31Q150 46 135 64")
+    );
+  }
+
+  // 血合い・皮・肉の縁
+  if (["血", "鯛", "銀", "牛"].includes(mode)) {
+    top += path(
+      "M25 55Q52 3 165 26L179 43Q97 24 25 55",
+      accent
+    );
+  } else {
+    let pattern;
+
+    if (mode === "蟹") {
+      pattern = "M34 56L152 37M38 69L164 48";
+    } else if (mode === "縁") {
+      pattern =
+        "M36 57q7 -19 16 0t16 0t16 0t16 0t16 0t16 0t16 0t16 0";
+    } else {
+      pattern =
+        "M47 39L64 64M78 30L97 60M112 30L131 61M145 36L161 61";
+    }
+
+    top += `
+      <g
+        stroke="${accent}"
+        stroke-width="${mode === "海老" ? 13 : 6}"
+      >
+        ${path(pattern)}
+      </g>
+    `;
+  }
+
+  // あじの刻みネギ
+  if (mode === "銀") {
+    top += `
+      <path
+        stroke="#3a912c"
+        stroke-width="8"
+        fill="none"
+        d="M78 28l26 -15m-9 12l28 4m-19 -7l8 -16"
+      />
+    `;
+  }
+
+  return top;
+}
+
+/* =========================================================
+   軍艦巻き生成
+========================================================= */
+
+function gunkan(c, type) {
+  const shell =
+    box(21, 39, 158, 88, 32, sea) +
+    oval(100, 44, 79, 32, sea) +
+    oval(100, 43, 69, 25, "ivory");
+
+  let filling;
+
+  if (type === "うに") {
+    filling =
+      box(46, 25, 108, 36, 16, c) +
+      path("M74 29v27m26 -27v27m26 -27v27");
+  } else {
+    filling = dots(c, type === "納豆" ? 9 : 12);
+  }
+
+  let garnish = "";
+
+  if (type === "ネギ") {
+    garnish = `
+      <path
+        stroke="#42962d"
+        stroke-width="9"
+        fill="none"
+        d="M71 31l19 -15m11 17l21 -12m-27 23l28 4"
+      />
+    `;
+  }
+
+  return (
+    shell +
+    filling +
+    garnish +
+    `<path
+      stroke="#628175"
+      fill="none"
+      d="M39 82l5 18m10 -15l4 22m100 -23l-4 17"
+    />`
+  );
+}
+
+/* =========================================================
+   巻き寿司生成
+========================================================= */
+
+function roll(c) {
+  const filling = c
+    ? box(81, 39, 38, 34, 6, c)
+    : (
+      box(72, 32, 28, 26, 5, "#ffae29") +
+      box(99, 38, 27, 38, 7, "#7cb443") +
+      oval(88, 69, 14, 12, "#d73937")
+    );
+
+  return (
+    box(40, 49, 120, 80, 30, sea) +
+    oval(100, 56, 60, 49, sea) +
+    oval(100, 56, 51, 41, "ivory") +
+    filling
+  );
+}
+
+/* =========================================================
+   アイテム登録
+========================================================= */
+
+const sushi = [];
+const other = [];
+
+function add(list, star, name, art) {
+  list.push({
+    star,
+    name,
+    eat: list === sushi,
+    html: svg(art)
+  });
+}
+
+/* =========================================================
+   寿司30種類
+========================================================= */
+
+// 握り寿司20種類
+// [名称, 難易度, 色, 描画モード, 海苔帯の有無]
+
+[
+  ["まぐろ", 1, "#e63140"],
+  ["サーモン", 1, "#ff793c"],
+  ["えび", 1, "#fff1ce", "海老"],
+  ["たまご", 1, "#ffbd25", "卵", 1],
+  ["大トロ", 1, "#ffa1a2"],
+  ["中トロ", 1, "#f45d70"],
+  ["いか", 2, "#d2eef1"],
+  ["たこ", 2, "#bd6590", "蛸"],
+  ["ほたて", 2, "#ffe3b4", "貝"],
+  ["あじ", 2, "#dbdfdf", "銀"],
+  ["さば", 2, "#9ebccd", "鯖"],
+  ["たい", 2, "#fff2ea", "鯛"],
+  ["はまち", 2, "#ffd4b3", "血"],
+  ["えんがわ", 2, "#dddeda", "縁"],
+  ["うなぎ", 2, "#b86a33", "鰻"],
+  ["あなご", 2, "", "穴"],
+  ["炙りサーモン", 2, "#ff9352", "炙"],
+  ["カニ", 2, "#fff1cf", "蟹"],
+  ["ローストビーフ寿司", 3, "#c84953", "牛"],
+  ["ハンバーグ寿司", 3, "#99512e", "肉", 1]
+].forEach(([name, n, c, m, wrap]) => {
+  add(
+    sushi,
+    n,
+    name,
+    rice + fish(c, m) + (wrap ? belt : "")
+  );
+});
+
+// 軍艦巻き6種類
+
+[
+  ["いくら", "#f66a19"],
+  ["うに", "#ffa51c"],
+  ["ネギトロ", "#ff878a", "ネギ"],
+  ["コーン", "#ffda2a"],
+  ["ツナマヨ", "#dbb28b"],
+  ["納豆", "#9b582c"]
+].forEach(([name, c, t], i) => {
+  add(
+    sushi,
+    i < 2 ? 1 : 2,
+    name + "軍艦",
+    gunkan(c, t || name)
+  );
+});
+
+// 巻き寿司3種類
+
+add(sushi, 2, "かっぱ巻き", roll("#83bb38"));
+add(sushi, 2, "鉄火巻き", roll("#de2c3b"));
+add(sushi, 2, "太巻き", roll());
+
+// いなり寿司
+
+add(
+  sushi,
+  3,
+  "いなり寿司",
+  box(23, 36, 154, 91, 29, "#d6893c") +
+  oval(100, 45, 76, 34, "#faaf4b") +
+  oval(100, 46, 64, 25, "ivory") +
+  dots("#fffdf7", 7) +
+  path("M43 87l18 16m90 -17l-16 19")
+);
+
+/* =========================================================
+   寿司以外40種類
+========================================================= */
+
+// 絵文字をSVGに格納して、他の出題物とサイズを統一
+
+function emoji(n, items) {
+  for (const entry of items.trim().split(/\s+/)) {
+    const [name, icon] = entry.split("/");
+
+    add(
+      other,
+      n,
+      name,
+      `<text
+        x="100"
+        y="111"
+        font-size="110"
+        font-family="Apple Color Emoji,Segoe UI Emoji,Noto Color Emoji,sans-serif"
+        stroke="none"
+        text-anchor="middle"
+      >${icon}</text>`
+    );
+  }
+}
+
+// 難易度★の絵文字22種類
+
+emoji(1, `
+  魚丸ごと/🐟
+  フグ/🐡
+  タコ丸ごと/🐙
+  イカ丸ごと/🦑
+  カニ丸ごと/🦀
+  ロブスター/🦞
+  ラーメン/🍜
+  団子/🍡
+  おでん/🍢
+  プリン/🍮
+  ハンバーガー/🍔
+  ピザ/🍕
+  スマホ/📱
+  靴/👟
+  靴下/🧦
+  野球ボール/⚾
+  サッカーボール/⚽
+  目覚まし時計/⏰
+  ゲームコントローラー/🎮
+  電池/🔋
+  鍵/🔑
+  爆弾/💣
+`);
+
+// 難易度★★の絵文字6種類
+
+emoji(2, `
+  生えび/🦐
+  貝殻付きほたて/🐚
+  きゅうり/🥒
+  白ご飯/🍚
+  天ぷら/🍤
+  トイレットペーパー/🧻
+`);
+
+// 難易度★★★の絵文字2種類
+
+emoji(3, `
+  おにぎり/🍙
+  石けん/🧼
+`);
+
+// 専用SVGの寿司以外10種類
+
+const obj = (n, name, art) =>
+  add(other, n, name, art);
+
+const lower = art =>
+  `<g transform="translate(0 32)">${art}</g>`;
+
+// まぐろの刺身
+
+obj(
+  3,
+  "まぐろの刺身",
+  lower(fish("#e63140"))
+);
+
+// サーモンの刺身
+
+obj(
+  3,
+  "サーモンの刺身",
+  lower(fish("#ff793c"))
+);
+
+// 卵焼き単体
+
+obj(
+  3,
+  "卵焼き単体",
+  lower(fish("#ffbd25", "卵"))
+);
+
+// いくら単体
+
+obj(
+  3,
+  "いくら単体",
+  lower(dots("#f66a19", 16))
+);
+
+// わさび
+
+obj(
+  2,
+  "わさび",
+  path(
+    "M23 109Q26 86 48 80Q43 67 73 58Q68 45 114 20Q101 44 130 54Q156 60 144 79Q175 87 178 109Q115 133 23 109",
+    "#9ec532"
+  ) +
+  path("M48 80Q105 64 144 79M73 58L130 54")
+);
+
+// 海苔
+
+obj(
+  2,
+  "海苔",
+  path(
+    "M18 47L155 10L185 91L48 129Z",
+    sea
+  ) +
+  path("M46 56L145 29M51 67L151 39")
+);
+
+// たい焼き
+
+obj(
+  2,
+  "たい焼き",
+  path(
+    "M11 76Q59 -5 142 56L185 26L177 73L187 117L141 94Q64 149 11 76",
+    "#d98636"
+  ) +
+  oval(50, 66, 5, 5, "#48251f") +
+  path(
+    "M65 48Q91 69 66 99M92 50L134 89M119 49L142 70M89 76L113 100M92 98L132 55M114 100L141 73"
+  )
+);
+
+// 金の延べ棒
+
+obj(
+  2,
+  "金の延べ棒",
+  path(
+    "M12 104L36 52L142 28L184 66L191 104Z",
+    "#dda022"
+  ) +
+  path(
+    "M36 52L142 28L181 54L64 82Z",
+    "#ffe161"
+  ) +
+  path("M64 82L60 104") +
+  `<text
+    x="88"
+    y="62"
+    stroke="none"
+    font-weight="bold"
+    fill="#965315"
+  >999</text>`
+);
+
+// 消しゴム
+
+obj(
+  3,
+  "消しゴム",
+  box(23, 43, 154, 72, 10, "#fffdf5") +
+  box(78, 43, 87, 72, 2, "#2276bd") +
+  box(78, 73, 87, 12, 1, "white")
+);
+
+// 招き猫
+
+obj(
+  1,
+  "招き猫",
+  box(53, 63, 90, 70, 20, "ivory") +
+  path(
+    "M55 56L56 10L82 25H114L141 10V69Q105 103 55 69Z",
+    "ivory"
+  ) +
+  box(139, 29, 30, 78, 14, "ivory") +
+  path("M73 51h10m28 0h10M93 64l6 4 6 -4M57 85H138") +
+  oval(98, 105, 18, 22, "gold")
+);
+
+/* =========================================================
+   特別アイテム・黄金の寿司
+   1種類、連続当選時用に2パターンの絵柄を用意
+========================================================= */
+
+const gold = [0, 1].map(i => ({
+  name: "黄金の寿司",
+  eat: true,
+  gold: true,
+  html: svg(
+    rice +
+    fish("#ffbf00") +
+    (i ? belt : "") +
+    path(
+      "M51 7L57 26L75 32L57 38L51 58L45 38L26 32L45 26Z",
+      "#fff9ac"
+    )
+  )
+}));
+
+/* 登録数の確認 */
+
+if (sushi.length !== 30 || other.length !== 40) {
+  throw new Error("アイテム登録数が正しくありません。");
+}
+
+/* =========================================================
+   難易度テーブル
+
+   [累計正解数, 称号, 正解後の間隔ms, ★, ★★, ★★★]
+========================================================= */
+
+const levels = [
+  [0,   "見習い",   600, 100,  0,  0],
+  [5,   "新米",     500,  80, 20,  0],
+  [10,  "半人前",   400,  60, 35,  5],
+  [20,  "一人前",   300,  45, 40, 15],
+  [30,  "職人",     250,  35, 40, 25],
+  [50,  "板前",     200,  25, 40, 35],
+  [75,  "大将",     150,  20, 40, 40],
+  [100, "寿司の神", 100,  15, 40, 45]
+];
+
+const level = n =>
+  levels.filter(row => row[0] <= n).length - 1;
+
+const LIMIT = 1000;
+const MISS_DELAY = 700;
+const GOLD_PROBABILITY = 1 / 100000;
+
+/* =========================================================
+   アイテム抽選
+========================================================= */
+
+function draw(lv, prev) {
+  // 毎問独立で黄金の寿司を抽選する。
+  // 体力、累計出題数、過去の当選数による補正は行わない。
+
+  if (Math.random() < GOLD_PROBABILITY) {
+    return prev === gold[0] ? gold[1] : gold[0];
+  }
+
+  // 寿司と寿司以外を各50%で抽選
+
+  const group = Math.random() < .5
+    ? sushi
+    : other;
+
+  // カテゴリ内で難易度を抽選
+
+  const [, , , a, b] = levels[lv];
+  const r = Math.random() * 100;
+
+  const star = r < a
+    ? 1
+    : r < a + b
+      ? 2
+      : 3;
+
+  // 同じ通常アイテムが連続しないようにする
+
+  const pool = group.filter(
+    v => v.star === star && v !== prev
+  );
+
+  return pool[Math.floor(Math.random() * pool.length)];
+}
+
+/* =========================================================
+   スコア計算
+========================================================= */
+
+function points(ms, combo) {
+  const bonus =
+    ms < 300 ? 50 :
+    ms < 500 ? 30 :
+    ms < 750 ? 10 :
+    0;
+
+  // 倍率を10倍した整数で保持し、浮動小数点誤差を抑える
+
+  const factor =
+    combo >= 50 ? 30 :
+    combo >= 30 ? 20 :
+    combo >= 20 ? 18 :
+    combo >= 10 ? 15 :
+    combo >= 5  ? 12 :
+    10;
+
+  return Math.floor((100 + bonus) * factor / 10);
+}
+
+/* =========================================================
+   ローカル記録
+========================================================= */
+
+const key = "sushi-choice.v1";
+
+const stats = {
+  best: 0,
+  combo: 0,
+  most: 0,
+  plays: 0,
+  correct: 0,
+  seen: 0,
+  got: 0
+};
+
+let storageOK = true;
+
+try {
+  const old = JSON.parse(
+    localStorage.getItem(key) || "{}"
+  );
+
+  if (old && typeof old === "object") {
+    for (const k in stats) {
+      if (
+        Number.isSafeInteger(old[k]) &&
+        old[k] >= 0
+      ) {
+        stats[k] = old[k];
+      }
+    }
+  }
+} catch {
+  storageOK = false;
+}
+
+function save() {
+  try {
+    localStorage.setItem(
+      key,
+      JSON.stringify(stats)
+    );
+
+    storageOK = true;
+  } catch {
+    // 保存できない環境でもゲーム自体は続行可能
+    storageOK = false;
+  }
+}
+
+/* =========================================================
+   Web Audio API
+========================================================= */
+
+let audio;
+let sound = true;
+
+function unlock() {
+  if (!sound) return;
+
+  try {
+    const Audio =
+      window.AudioContext ||
+      window.webkitAudioContext;
+
+    if (!audio && Audio) {
+      audio = new Audio();
+    }
+
+    if (audio?.state === "suspended") {
+      audio.resume().catch(() => {});
+    }
+  } catch {
+    // 効果音に対応していない環境でもゲームを続行
+  }
+}
+
+function play(...notes) {
+  if (!audio || !sound || document.hidden) return;
+
+  notes.forEach((freq, i) => {
+    const t = audio.currentTime + i * .075;
+
+    const o = audio.createOscillator();
+    const g = audio.createGain();
+
+    o.type = freq < 200 ? "triangle" : "sine";
+    o.frequency.value = freq;
+
+    g.gain.setValueAtTime(.001, t);
+
+    g.gain.exponentialRampToValueAtTime(
+      .15,
+      t + .006
+    );
+
+    g.gain.exponentialRampToValueAtTime(
+      .001,
+      t + .16
+    );
+
+    o.connect(g).connect(audio.destination);
+
+    o.start(t);
+    o.stop(t + .17);
+  });
+}
+
+$("sound").onclick = () => {
+  sound = !sound;
+
+  $("sound").textContent = sound ? "🔊" : "🔇";
+  $("sound").setAttribute("aria-pressed", String(sound));
+
+  unlock();
+  play(660);
+};
+
+/* =========================================================
+   描画・アニメーション
+========================================================= */
+
+const item = $("item");
+const msg = $("msg");
+
+const motion = window.matchMedia(
+  "(prefers-reduced-motion: reduce)"
+);
+
+function animate(el, frames, duration) {
+  if (!motion.matches && el.animate) {
+    el.animate(frames, {
+      duration,
+      fill: "forwards",
+      easing: "ease-out"
+    });
+  }
+}
+
+function cancelAnimations(el) {
+  if (el.getAnimations) {
+    el.getAnimations().forEach(a => a.cancel());
+  }
+}
+
+function showItem(v) {
+  cancelAnimations(item);
+
+  item.className = v?.gold ? "gold" : "";
+  item.innerHTML = v ? v.html : "";
+}
+
+function showScreen(s) {
+  for (const id of [
+    "home",
+    "decor",
+    "hands",
+    "hud",
+    "over",
+    "result"
+  ]) {
+    $(id).hidden = !(
+      (s === "home" && ["home", "decor"].includes(id)) ||
+      (s === "game" && ["hands", "hud"].includes(id)) ||
+      s === id
+    );
+  }
+
+  $("shop").hidden = s === "result";
+}
+
+function comboClass(n) {
+  return (
+    n >= 50 ? "combo50" :
+    n >= 30 ? "combo30" :
+    n >= 20 ? "combo20" :
+    n >= 10 ? "combo10" :
+    n >= 5 ? "combo5" :
+    ""
+  );
+}
+
+/* =========================================================
+   ゲーム状態
+========================================================= */
+
+let game = null;
+let current = null;
+
+// home  : タイトル
+// count : カウントダウン
+// ask   : 回答受付中
+// judge : 判定処理中
+// gap   : 次の問題までの演出
+// over  : ゲームオーバー演出
+// result: 結果画面
+
+let phase = "home";
+
+let startAt = 0;
+let duration = 0;
+
+let paused = false;
+let freezeAt = 0;
+let raf = 0;
+
+function enter(next, ms) {
+  phase = next;
+  startAt = performance.now();
+  duration = ms;
+}
+
+/* =========================================================
+   タイトル画面
+========================================================= */
+
+function title() {
+  cancelAnimationFrame(raf);
+
+  showScreen("home");
+
+  phase = "home";
+  current = null;
+  paused = false;
+
+  $("pause").hidden = true;
+  item.style.visibility = "";
+
+  msg.textContent = "";
+  msg.className = "";
+
+  $("count").textContent = "";
+
+  // タイトル画面にはサーモンを表示
+  showItem(sushi[1]);
+
+  $("bestLine").textContent =
+    `🏆 BEST ${fmt(stats.best)}　🔥 最大 ${stats.combo} コンボ`;
+}
+
+/* =========================================================
+   ステータス表示
+========================================================= */
+
+function hud() {
+  $("cups").innerHTML = [1, 2, 3]
+    .map(n => `
+      <span class="${n > game.hp ? "empty" : ""}">🍵</span>
+    `)
+    .join("");
+
+  $("cups").className = game.hp === 1
+    ? "danger"
+    : "";
+
+  $("cups").setAttribute(
+    "aria-label",
+    `体力 ${game.hp}`
+  );
+
+  $("score").textContent = fmt(game.score);
+
+  $("best").textContent =
+    "BEST " + fmt(stats.best);
+
+  const lv = level(game.ok);
+
+  $("level").textContent =
+    `Lv.${lv + 1}　${levels[lv][1]}`;
+}
+
+/* =========================================================
+   タイマー表示
+========================================================= */
+
+function timer(ms) {
+  const left = Math.max(
+    0,
+    Math.min(LIMIT, Math.ceil(ms))
+  );
+
+  // 0.01秒単位で表示
+  // 制限時間内に0.00秒と表示されることを防ぐ
+
+  $("clock").textContent =
+    (Math.ceil(left / 10) / 100).toFixed(2) + "秒";
+
+  $("bar").style.transform =
+    `scaleX(${left / LIMIT})`;
+
+  $("bar").style.background =
+    left > 600 ? "#65d78b" :
+    left > 300 ? "#ffcd50" :
+    "#fb523d";
+
+  $("clock").style.color =
+    left <= 300 ? "#ff8d80" : "#ffffff";
+}
+
+/* =========================================================
+   カウントダウン
+========================================================= */
+
+const calls = [
+  "三",
+  "二",
+  "一",
+  "へい、お待ち！"
+];
+
+function countdown(i) {
+  game.i = i;
+
+  $("count").textContent = calls[i];
+
+  play(i < 3 ? 180 : 780);
+
+  // 初回は合計1.5秒
+  // リトライ時は合計0.8秒
+
+  enter(
+    "count",
+    game.retry ? 200 : i < 3 ? 400 : 300
+  );
+}
+
+/* =========================================================
+   ゲーム開始
+========================================================= */
+
+function begin(retry) {
+  if (
+    phase !== "home" &&
+    phase !== "result"
+  ) {
+    return;
+  }
+
+  unlock();
+
+  cancelAnimationFrame(raf);
+
+  game = {
+    hp: 3,
+    ok: 0,
+    all: 0,
+    combo: 0,
+    max: 0,
+    score: 0,
+    time: 0,
+    eaten: 0,
+    seen: 0,
+    got: 0,
+    old: stats.best,
+    retry
+  };
+
+  stats.plays++;
+  save();
+
+  current = null;
+  paused = false;
+
+  showScreen("game");
+  showItem(null);
+
+  item.style.visibility = "";
+
+  msg.textContent = "";
+  msg.className = "";
+
+  $("pause").hidden = true;
+
+  hud();
+  timer(LIMIT);
+
+  countdown(0);
+
+  raf = requestAnimationFrame(tick);
+}
+
+/* =========================================================
+   次の問題を出す
+========================================================= */
+
+function serve() {
+  $("count").textContent = "";
+
+  current = draw(
+    level(game.ok),
+    current
+  );
+
+  showItem(current);
+
+  msg.className = comboClass(game.combo);
+
+  msg.innerHTML = game.combo
+    ? `<b>${game.combo >= 30 ? "🔥 " : ""}${game.combo} COMBO</b>`
+    : "";
+
+  if (current.gold) {
+    game.seen++;
+    stats.seen++;
+
+    save();
+
+    // 黄金の寿司出現専用効果音
+    play(784, 988, 1175, 1568, 2093);
+  } else {
+    play(255);
+  }
+
+  timer(LIMIT);
+
+  // 全レベル共通で選択時間は1,000ミリ秒
+
+  enter("ask", LIMIT);
+}
+
+/* =========================================================
+   ミス時のセリフ
+========================================================= */
+
+function missMessage(v, late) {
+  if (late) {
+    return "もう乾いちまったよ！";
+  }
+
+  const comments = {
+    "スマホ": "スマホを食べちまった！",
+    "靴": "それ、履くやつだぞ！",
+    "靴下": "それも履くやつだぞ！",
+    "爆弾": "腹の中で大爆発！",
+    "魚丸ごと": "まだ握ってねぇぞ！",
+    "まぐろの刺身": "シャリが足りねぇぞ！",
+    "サーモンの刺身": "シャリが足りねぇぞ！",
+    "大トロ": "それ高いやつだぞ！",
+    "黄金の寿司": "幻の一貫が飛んでった！",
+    "招き猫": "福まで食べちまった！",
+    "石けん": "口の中が泡だらけだ！",
+    "金の延べ棒": "金歯になっちまうぞ！",
+    "ゲームコントローラー": "それで遊ぶんだぞ！"
+  };
+
+  return comments[v.name] ||
+    (
+      v.eat
+        ? "せっかく握ったのに！"
+        : "そいつは寿司じゃねぇぞ！"
+    );
+}
+
+/* =========================================================
+   回答判定
+========================================================= */
+
+function answer(eat, when) {
+  // 二重判定、演出中の連打、非表示時の入力を無効化
+
+  if (
+    paused ||
+    phase !== "ask" ||
+    document.hidden ||
+    when < startAt
+  ) {
+    return;
+  }
+
+  const ms = when - startAt;
+
+  // 1,000ミリ秒以上は時間切れ
+
+  const late = ms >= LIMIT;
+
+  const ok =
+    !late &&
+    eat === current.eat;
+
+  // 最初の入力だけを受け付ける
+
+  phase = "judge";
+
+  game.all++;
+
+  timer(LIMIT - ms);
+
+  let delay = MISS_DELAY;
+
+  /* ------------------------------
+     正解
+  ------------------------------ */
+
+  if (ok) {
+    game.ok++;
+    game.combo++;
+    game.time += ms;
+
+    if (eat) {
+      game.eaten++;
+    }
+
+    const gain = points(
+      ms,
+      game.combo
+    );
+
+    game.score += gain;
+
+    game.max = Math.max(
+      game.max,
+      game.combo
+    );
+
+    let extra = "";
+
+    // 黄金の寿司による回復
+
+    if (current.gold) {
+      extra = game.hp < 3
+        ? "回復！"
+        : "極！";
+
+      game.hp = Math.min(
+        3,
+        game.hp + 1
+      );
+
+      game.got++;
+      stats.got++;
+
+      cancelAnimations($("cups"));
+
+      animate(
+        $("cups"),
+        [
+          { transform: "scale(1)" },
+          { transform: "scale(1.2)" },
+          { transform: "scale(1)" }
+        ],
+        240
+      );
+    }
+
+    // 記録更新
+
+    stats.correct++;
+
+    stats.combo = Math.max(
+      stats.combo,
+      game.max
+    );
+
+    stats.best = Math.max(
+      stats.best,
+      game.score
+    );
+
+    stats.most = Math.max(
+      stats.most,
+      game.ok
+    );
+
+    // 正解後の待ち時間は更新後のレベルで決定
+
+    delay = levels[level(game.ok)][2];
+
+    msg.className = comboClass(game.combo);
+
+    msg.innerHTML =
+      `<b>${extra} +${gain}　${game.combo} COMBO</b>`;
+
+    // 正解効果音
+
+    if (game.combo % 10 === 0 || current.gold) {
+      play(523, 659, 784, 1046);
+    } else {
+      play(eat ? 540 : 730, 960);
+    }
+  }
+
+  /* ------------------------------
+     不正解・時間切れ
+  ------------------------------ */
+
+  else {
+    game.hp--;
+    game.combo = 0;
+
+    const why =
+      `${late ? "時間切れ" : "ミス"}！ ` +
+      `${current.name} → ` +
+      `${current.eat ? "食う" : "投げる"}`;
+
+    msg.className = "bad";
+    msg.innerHTML = `<b>${why}</b>`;
+
+    const comment = missMessage(
+      current,
+      late
+    );
+
+    $("last").innerHTML =
+      `${comment}<br><small>${why}</small>`;
+
+    play(148, 98);
+
+    cancelAnimations($("cups"));
+
+    animate(
+      $("cups"),
+      [
+        { transform: "translateX(-6px)" },
+        { transform: "translateX(6px)" },
+        { transform: "none" }
+      ],
+      220
+    );
+  }
+
+  /* ------------------------------
+     食う・投げるアニメーション
+  ------------------------------ */
+
+  if (!late) {
+    animate(
+      item,
+      [
+        {
+          transform: "none",
+          opacity: 1
+        },
+        {
+          transform: eat
+            ? "translateY(45%) scale(.1)"
+            : "translateX(165%) translateY(-50%) rotate(230deg)",
+          opacity: 0
+        }
+      ],
+      Math.min(delay, 250)
+    );
+  }
+
+  save();
+  hud();
+
+  /* ------------------------------
+     ゲーム終了判定
+  ------------------------------ */
+
+  if (game.hp <= 0) {
+    showScreen("over");
+
+    play(392, 294, 196, 98);
+
+    enter("over", 1500);
+  } else {
+    enter("gap", delay);
+  }
+}
+
+/* =========================================================
+   結果画面
+========================================================= */
+
+function result() {
+  phase = "result";
+
+  showScreen("result");
+
+  const lv = level(game.ok);
+
+  const fresh =
+    game.score > game.old;
+
+  if (fresh) {
+    play(523, 659, 784, 1046, 1318);
+  }
+
+  $("record").textContent = fresh
+    ? "🏆 自己ベスト更新！"
+    : "SCORE";
+
+  $("total").textContent =
+    fmt(game.score);
+
+  $("rank").textContent =
+    `Lv.${lv + 1} ${levels[lv][1]}　BEST ${fmt(stats.best)}`;
+
+  const accuracy = game.all
+    ? (game.ok * 100 / game.all).toFixed(1) + "%"
+    : "0.0%";
+
+  const average = game.ok
+    ? (game.time / game.ok / 1000).toFixed(3) + " 秒"
+    : "—";
+
+  const rows = [
+    [
+      "正解数 / 出題数",
+      `${game.ok} / ${game.all} 問`
+    ],
+    [
+      "正答率",
+      accuracy
+    ],
+    [
+      "最大コンボ",
+      game.max + " 回"
+    ],
+    [
+      "平均反応速度",
+      average
+    ],
+    [
+      "🍣 食べた寿司",
+      game.eaten + " 貫"
+    ],
+    [
+      "💨 投げた物",
+      (game.ok - game.eaten) + " 個"
+    ]
+  ];
+
+  $("details").innerHTML = rows
+    .map(([k, v]) => `
+      <div class="row">
+        <span>${k}</span>
+        <span>${v}</span>
+      </div>
+    `)
+    .join("");
+
+  $("rare").innerHTML = `
+    ✨ 黄金の寿司　発見 ${game.seen}・獲得 ${game.got}
+    <small>
+      累計発見 ${stats.seen}・累計獲得 ${stats.got}
+    </small>
+  `;
+
+  $("history").innerHTML = `
+    最高 ${stats.combo} コンボ　最多正解 ${stats.most} 問
+    <br>
+    累計 ${fmt(stats.plays)} プレイ・${fmt(stats.correct)} 問正解
+    ${storageOK ? "" : "<br>この環境では記録を保存できません"}
+  `;
+
+  save();
+}
+
+/* =========================================================
+   メインゲームループ
+
+   performance.now() を基準に経過時間を計算する。
+   フレーム数には依存しない。
+========================================================= */
+
+function tick() {
+  if (paused) return;
+
+  if (document.hidden) {
+    pauseGame();
+    return;
+  }
+
+  const now = performance.now();
+
+  const left =
+    duration - (now - startAt);
+
+  if (left <= 0) {
+
+    // カウントダウン継続
+
+    if (
+      phase === "count" &&
+      game.i < 3
+    ) {
+      countdown(game.i + 1);
+    }
+
+    // 出題
+
+    else if (
+      phase === "count" ||
+      phase === "gap"
+    ) {
+      serve();
+    }
+
+    // 時間切れ
+
+    else if (phase === "ask") {
+      answer(null, now);
+    }
+
+    // 閉店演出の終了
+
+    else if (phase === "over") {
+      result();
+      return;
+    }
+
+  } else if (phase === "ask") {
+    timer(left);
+  }
+
+  raf = requestAnimationFrame(tick);
+}
+
+/* =========================================================
+   自動一時停止
+========================================================= */
+
+function pauseGame() {
+  if (
+    paused ||
+    phase === "home" ||
+    phase === "result"
+  ) {
+    return;
+  }
+
+  paused = true;
+
+  freezeAt = performance.now();
+
+  cancelAnimationFrame(raf);
+
+  // 復帰時に問題が見えないようにする
+
+  item.style.visibility = "hidden";
+
+  $("pause").hidden = false;
+}
+
+document.addEventListener(
+  "visibilitychange",
+  () => {
+    if (document.hidden) {
+      pauseGame();
+    }
+  }
+);
+
+window.addEventListener(
+  "pagehide",
+  pauseGame
+);
+
+/* 再開操作 */
+
+$("resume").onclick = () => {
+  if (!paused || document.hidden) return;
+
+  unlock();
+
+  cancelAnimationFrame(raf);
+
+  raf = requestAnimationFrame(() => {
+    if (document.hidden) return;
+
+    // 一時停止していた時間だけ開始時刻を後ろにずらす。
+    // これによって停止前の残り時間を正確に引き継ぐ。
+
+    startAt += performance.now() - freezeAt;
+
+    paused = false;
+
+    item.style.visibility = "";
+
+    $("pause").hidden = true;
+
+    tick();
+  });
+};
+
+/* =========================================================
+   タップ・マウス操作
+========================================================= */
+
+for (const [id, eat] of [
+  ["eat", true],
+  ["toss", false]
+]) {
+  const button = $(id);
+
+  // 指が画面に触れた瞬間に判定
+
+  button.addEventListener(
+    "pointerdown",
+    e => {
+      if (
+        e.button !== 0 ||
+        !e.isPrimary
+      ) {
+        return;
+      }
+
+      e.preventDefault();
+
+      // イベントが発生した時点のタイムスタンプを使用
+      // 一部ブラウザのUNIX時刻形式にも対応
+
+      const t = e.timeStamp > 1e12
+        ? e.timeStamp - performance.timeOrigin
+        : e.timeStamp;
+
+      answer(
+        eat,
+        t > 0 ? t : performance.now()
+      );
+    }
+  );
+
+  // キーボードや支援技術によるクリック用
+  // 通常のタップ後に発生するクリックは二重判定しない
+
+  button.addEventListener(
+    "click",
+    e => {
+      if (e.detail === 0) {
+        answer(
+          eat,
+          performance.now()
+        );
+      }
+    }
+  );
+}
+
+/* =========================================================
+   PC用キーボード操作
+
+   ← 食う
+   → 投げる
+========================================================= */
+
+window.addEventListener(
+  "keydown",
+  e => {
+    if (e.repeat) return;
+
+    if (
+      e.key === "ArrowLeft" ||
+      e.key === "ArrowRight"
+    ) {
+      if (
+        phase === "ask" &&
+        !paused
+      ) {
+        e.preventDefault();
+
+        answer(
+          e.key === "ArrowLeft",
+          performance.now()
+        );
+      }
+    }
+  }
+);
+
+/* =========================================================
+   画面遷移ボタン
+========================================================= */
+
+$("start").onclick = () => begin(false);
+
+$("retry").onclick = () => begin(true);
+
+$("back").onclick = title;
+
+/* =========================================================
+   初期表示
+========================================================= */
+
+title();
+
+</script>
+</body>
+</html>
