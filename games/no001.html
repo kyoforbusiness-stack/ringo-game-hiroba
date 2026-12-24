@@ -51,6 +51,12 @@ if(owner){document.addEventListener('DOMContentLoaded',function(){var b=document
 var s=document.createElement('script');s.async=true;s.setAttribute('crossorigin','anonymous');s.src='https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8757344984407172';document.head.appendChild(s);})();
 </script>
 <link rel="stylesheet" href="feel.css">
+<meta property="og:title" content="リンゴ仕分け｜デジログ">
+<meta property="og:description" content="落ちてくる青・赤のリンゴを同じ色の木箱へ仕分ける反射ゲーム。金リンゴはどちらでもOK。制限時間で何個仕分けられる？">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://digilog-jp.com/games/no001.html">
+<meta property="og:image" content="https://digilog-jp.com/assets/og/no001.jpg">
+<meta name="twitter:card" content="summary_large_image">
 </head><body><div id="wrap">
 <h1>🍎 No.001 リンゴ仕分け</h1>
 <div id="hud"><div>スコア<span id="score">0</span></div><div>コンボ<span id="combo">0</span></div><div>ミス<span id="miss">○○○</span></div><div>ベスト<span id="best">0</span></div><div>スピード<span id="speedLv">Lv.1</span></div></div>
@@ -272,4 +278,17 @@ document.addEventListener('click',function(e){if(!e.target.closest('#dnav'))clos
 document.addEventListener('keydown',function(e){if(e.key==='Escape')close()});
 })();
 </script>
+<div class="foot" style="margin:12px 0;font-size:14px;text-align:center"><a href="../index.html" style="margin:0 8px">🏠 デジログ トップ</a><a id="shareX" target="_blank" rel="noopener" style="margin:0 8px">𝕏でシェア</a><a id="shareLine" target="_blank" rel="noopener" style="margin:0 8px">LINE</a><button id="shareCopy" type="button">リンクをコピー</button><button id="shareInsta" type="button" style="background:linear-gradient(45deg,#f09433,#e6683c,#dc2743,#cc2366,#bc1888);color:#fff;border:none;border-radius:6px;padding:3px 10px;margin:0 8px;cursor:pointer;font:inherit">Instagram</button></div>
+<script>
+var DL_SITE_URL='https://digilog-jp.com/games/no001.html';
+function shareText(){return best>0?'『リンゴ仕分け』自己ベスト'+best+'点！落ちてくるリンゴを色で仕分けろ #デジログ':'『リンゴ仕分け』落ちてくるリンゴを色で仕分ける反射ゲーム #デジログ'}
+function dlUpdateShare(){
+ document.getElementById('shareX').href='https://twitter.com/intent/tweet?text='+encodeURIComponent(shareText())+'&url='+encodeURIComponent(DL_SITE_URL);
+ document.getElementById('shareLine').href='https://line.me/R/msg/text/?'+encodeURIComponent(shareText()+'\n'+DL_SITE_URL);
+}
+dlUpdateShare();
+document.getElementById('shareCopy').onclick=async()=>{try{await navigator.clipboard.writeText(shareText()+' '+DL_SITE_URL);document.getElementById('shareCopy').textContent='コピーしました！'}catch(e){prompt('コピーしてね',DL_SITE_URL)}setTimeout(()=>document.getElementById('shareCopy').textContent='リンクをコピー',2000)};
+document.getElementById('shareInsta').onclick=async()=>{const txt=shareText()+' '+DL_SITE_URL;if(navigator.share){try{await navigator.share({title:document.title,text:txt,url:DL_SITE_URL})}catch(e){}return}try{await navigator.clipboard.writeText(txt)}catch(e){}window.open('https://www.instagram.com/','_blank')};
+</script>
+<script src="../assets/digilog-story.js"></script>
 </body></html>

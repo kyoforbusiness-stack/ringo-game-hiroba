@@ -16,6 +16,8 @@ gtag('config', 'G-D11VPDPCDN');
 <meta property="og:description" content="3秒で注文を覚える瞬間記憶ゲーム。食堂の常連になれるか。">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://digilog-jp.com/games/no016.html">
+<meta property="og:image" content="https://digilog-jp.com/assets/og/no016.jpg">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://digilog-jp.com/games/no016.html">
 <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
 <style>
@@ -271,7 +273,8 @@ document.addEventListener('keydown',e=>{
 });
 const SITE_URL='https://digilog-jp.com/games/no016.html';
 function shareText(){
- return '『3秒メニュー注文』自己ベスト'+best()+'/5問！注文を3秒で覚えろ #デジログ';
+ const b=best();
+ return b?'『3秒メニュー注文』自己ベスト'+b+'/5問！注文を3秒で覚えろ #デジログ':'『3秒メニュー注文』注文を3秒で覚えて答える記憶ゲーム #デジログ';
 }
 function updateShare(){
  $('shareX').href='https://twitter.com/intent/tweet?text='+encodeURIComponent(shareText())+'&url='+encodeURIComponent(SITE_URL);
@@ -361,4 +364,5 @@ document.addEventListener('click',function(e){if(!e.target.closest('#dnav'))clos
 document.addEventListener('keydown',function(e){if(e.key==='Escape')close()});
 })();
 </script>
+<script src="../assets/digilog-story.js"></script>
 </body></html>

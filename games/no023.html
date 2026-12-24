@@ -16,6 +16,8 @@ gtag('config', 'G-D11VPDPCDN');
 <meta property="og:description" content="一瞬だけ光る数字を残像で読め。最終段階は約0.05秒表示！">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://digilog-jp.com/games/no023.html">
+<meta property="og:image" content="https://digilog-jp.com/assets/og/no023.jpg">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://digilog-jp.com/games/no023.html">
 <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
 <style>
@@ -285,7 +287,8 @@ document.addEventListener('keydown',e=>{
 });
 const SITE_URL='https://digilog-jp.com/games/no023.html';
 function shareText(){
- return '『ブラウン管・0.01秒フラッシュ』自己ベスト'+best()+'問正解！一瞬の数字、読める？ #デジログ';
+ const b=best();
+ return b?'『ブラウン管・0.01秒フラッシュ』自己ベスト'+b+'問正解！一瞬の数字、読める？ #デジログ':'『ブラウン管・0.01秒フラッシュ』一瞬の数字を読む観察ゲーム #デジログ';
 }
 function updateShare(){
  $('shareX').href='https://twitter.com/intent/tweet?text='+encodeURIComponent(shareText())+'&url='+encodeURIComponent(SITE_URL);
@@ -376,4 +379,5 @@ document.addEventListener('click',function(e){if(!e.target.closest('#dnav'))clos
 document.addEventListener('keydown',function(e){if(e.key==='Escape')close()});
 })();
 </script>
+<script src="../assets/digilog-story.js"></script>
 </body></html>

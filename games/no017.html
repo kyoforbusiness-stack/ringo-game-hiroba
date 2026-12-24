@@ -16,6 +16,8 @@ gtag('config', 'G-D11VPDPCDN');
 <meta property="og:description" content="縁日の玉隠し。速くなる入れ替え、目がついていくか。">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://digilog-jp.com/games/no017.html">
+<meta property="og:image" content="https://digilog-jp.com/assets/og/no017.jpg">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://digilog-jp.com/games/no017.html">
 <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
 <style>
@@ -270,7 +272,8 @@ document.addEventListener('keydown',e=>{
 });
 const SITE_URL='https://digilog-jp.com/games/no017.html';
 function shareText(){
- return '『紙コップ・玉隠し』自己ベスト'+best()+'/10回！玉の行方を追え #デジログ';
+ const b=best();
+ return b?'『紙コップ・玉隠し』自己ベスト'+b+'/10回！玉の行方を追え #デジログ':'『紙コップ・玉隠し』玉の行方を追う観察ゲーム #デジログ';
 }
 function updateShare(){
  $('shareX').href='https://twitter.com/intent/tweet?text='+encodeURIComponent(shareText())+'&url='+encodeURIComponent(SITE_URL);
@@ -360,4 +363,5 @@ document.addEventListener('click',function(e){if(!e.target.closest('#dnav'))clos
 document.addEventListener('keydown',function(e){if(e.key==='Escape')close()});
 })();
 </script>
+<script src="../assets/digilog-story.js"></script>
 </body></html>
