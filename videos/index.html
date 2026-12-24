@@ -46,6 +46,15 @@ gtag('config', 'G-D11VPDPCDN');
   .card p{margin:0 0 8px;font-size:13px;line-height:1.6;color:#333}
   .frame{position:relative;width:100%;aspect-ratio:9/16;background:#000}
   .frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+  .feature{background:#fff;border:3px outset #c0c0c0;padding:12px;display:grid;gap:14px}
+  @media(min-width:640px){.feature{grid-template-columns:minmax(0,340px) 1fr;align-items:start}}
+  .feature h3{margin:0 0 6px;font-size:20px;color:#000080}
+  .feature p{margin:0 0 10px;font-size:14px;line-height:1.8;color:#333}
+  .feature video{display:block;width:100%;aspect-ratio:9/16;background:#000;image-rendering:pixelated}
+  .chap{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 12px}
+  .chap button{min-height:44px;background:#c0c0c0;border:3px outset #fff;font-family:inherit;font-size:14px;font-weight:bold;color:#000;cursor:pointer}
+  .chap button:active,.chap button[aria-current="true"]{border-style:inset;background:#ffffcc}
+  .feature .note{font-size:12px;line-height:1.7;color:#555;margin:0}
   .soon{background:#fff4c8;border:3px dashed #b36a16;padding:12px;line-height:1.8;font-weight:bold}
   footer{margin-top:22px;text-align:center;font-size:14px;line-height:2}
 </style>
@@ -72,6 +81,21 @@ var s=document.createElement('script');s.async=true;s.setAttribute('crossorigin'
     </div>
 
     <hr class="rainbow">
+
+    <h2 class="sec">新作：筋肉痛が治るまで</h2>
+    <div class="feature">
+      <video id="kin" controls loop playsinline preload="none" poster="kinnikutsu.jpg" src="kinnikutsu.mp4" aria-label="筋肉痛が治るまで（ドット絵動画・36秒）"></video>
+      <div>
+        <h3>筋肉痛が治るまで</h3>
+        <p>階段で足がプルプルするあの日、太ももの中では何が起きているのか。36秒で、筋線維の中まで潜って見てきます。</p>
+        <div class="chap" id="chap" aria-label="見たい場面へ移動">
+          <button type="button" data-t="5.2">筋トレ中</button><button type="button" data-t="12.7">ブチッ！</button>
+          <button type="button" data-t="15.5">6時間後</button><button type="button" data-t="20.4">2日目</button>
+          <button type="button" data-t="24.6">4日目</button><button type="button" data-t="29">7日目</button>
+        </div>
+        <p class="note">※筋肉痛のしくみには、まだ分かっていない点もあります。動画は有力な考え方をもとに、細胞の大きさや日数を分かりやすく簡略化しています。痛みがとても強い・長引く、尿が茶色いといった時は、早めに医療機関へ。</p>
+      </div>
+    </div>
 
     <h2 class="sec">公開中の動画</h2>
     <div class="grid">
@@ -115,7 +139,6 @@ var s=document.createElement('script');s.async=true;s.setAttribute('crossorigin'
     <h2 class="sec">近日公開</h2>
     <div class="soon">
       筋トレ系シリーズを制作中です。<br>
-      ・筋肉痛が治るまで<br>
       ・プロテインが筋肉になるまで<br>
       公開したら、ここにも追加します。
     </div>
@@ -125,5 +148,19 @@ var s=document.createElement('script');s.async=true;s.setAttribute('crossorigin'
     </footer>
   </div>
 </div>
+<script>
+(function(){
+  var v=document.getElementById('kin'),b=[].slice.call(document.querySelectorAll('#chap button'));
+  b.forEach(function(x){x.addEventListener('click',function(){
+    var t=+x.dataset.t,go=function(){v.currentTime=t;};
+    if(v.readyState>0)go();else v.addEventListener('loadedmetadata',go,{once:true});
+    var p=v.play();if(p&&p.catch)p.catch(function(){});
+  });});
+  v.addEventListener('timeupdate',function(){
+    var on=null;b.forEach(function(x){if(v.currentTime>=+x.dataset.t-0.05)on=x;});
+    b.forEach(function(x){x.setAttribute('aria-current',x===on?'true':'false');});
+  });
+})();
+</script>
 </body>
 </html>
