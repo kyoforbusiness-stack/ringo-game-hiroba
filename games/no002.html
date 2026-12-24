@@ -62,6 +62,11 @@ var s=document.createElement('script');s.async=true;s.setAttribute('crossorigin'
   <div data-meter></div>
   <div class="caption" role="status"><b data-label></b><div data-hint></div></div>
   <div data-notice role="alert"></div>
+  <div class="nx-settle" data-settle hidden>
+    <p class="nx-settle-title" data-settle-title></p>
+    <p class="nx-settle-stats" data-settle-stats></p>
+    <button class="nx-settle-btn" type="button" data-settle-next>次の穂で挑戦する</button>
+  </div>
 </section>
 <style>
   #enokoro {
@@ -117,6 +122,15 @@ var s=document.createElement('script');s.async=true;s.setAttribute('crossorigin'
     opacity:0; transform:rotate(-18deg) scale(1.6);
   }
   #enokoro.stamped .stamp { opacity:.94; transform:rotate(-18deg); transition:transform .09s ease-out }
+</style>
+
+<style>
+.nx-settle{position:absolute;inset:0;z-index:30;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;background:rgba(16,22,40,.74);text-align:center;padding:20px}
+.nx-settle[hidden]{display:none}
+.nx-settle-title{font-size:clamp(20px,6vw,27px);font-weight:900;color:#fff;margin:0}
+.nx-settle-stats{font-size:clamp(14px,4vw,17px);color:#ffe28d;font-weight:700;margin:0}
+.nx-settle-btn{font:inherit;font-weight:900;font-size:17px;color:#fff;background:#ff7043;border:3px outset #ffab91;border-radius:10px;padding:10px 26px;cursor:pointer}
+.nx-settle-btn:active{border-style:inset}
 </style>
 <script type="module" src="assets/no002/game.bundle.min.js"></script>
 <section class="game-guide" style="max-width:480px;margin:14px auto 4px;padding:12px 14px;background:rgba(255,251,232,.95);color:#333;border:3px ridge #c9a227;text-align:left;line-height:1.75;font-size:14px"><h2 style="font-size:17px;margin:0 0 6px">遊び方とコツ</h2><p style="margin:0">長押しでネコジャラシが猫に近づきます。猫が飛びつく前に指を離せば勝ち。肉球とのすき間が小さいほど高得点で、5mm以内なら「金の穂」800点です。ただし触られたら、その穂の連勝記録はそこで終わり。記録は端末に残るので、同じ一本でどこまで連勝を伸ばせるかが勝負です。猫の耳と肩の動きが飛びつく合図。連勝するほど猫は速くなり、遊ぶほど猫も成長します。</p></section>
