@@ -30,7 +30,14 @@ button{font:inherit;font-weight:900;cursor:pointer}
 .start:active{border-style:inset}
 .foot{margin:12px 0;font-size:14px}.foot a{color:#b7ccff;margin:0 8px}
 #mute{position:absolute;top:6px;right:6px;z-index:6;background:#fff;border:2px outset #ccc;border-radius:8px;padding:4px 10px}
-</style></head><body><div id="wrap">
+</style><!-- 新作公開時: KEY とタイトル等を差し替える -->
+<meta property="og:title" content="タイトル｜デジログ">
+<meta property="og:description" content="説明文">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://digilog-jp.com/games/noXXX.html">
+<meta property="og:image" content="https://digilog-jp.com/assets/og/noXXX.jpg">
+<meta name="twitter:card" content="summary_large_image">
+</head><body><div id="wrap">
 <h1>No.000 タイトル</h1>
 <div id="hud"><div>スコア<span id="score">0</span></div><div>ベスト<span id="best">0</span></div></div>
 <div id="stage"><button id="mute" type="button">🔊</button>
@@ -61,4 +68,5 @@ $('shareCopy').onclick=async()=>{try{await navigator.clipboard.writeText(SITE_UR
 $('shareInsta').onclick=async()=>{const txt=document.title+' '+SITE_URL;if(navigator.share){try{await navigator.share({title:document.title,text:txt,url:SITE_URL})}catch(e){}return}try{await navigator.clipboard.writeText(txt)}catch(e){}window.open('https://www.instagram.com/','_blank')};
 $('startBtn').onclick=start;
 $('stage').addEventListener('pointerdown',e=>{if(state==='PLAYING'){/* 入力 */}});
-</script></body></html>
+</script><script src="../assets/digilog-story.js"></script>
+</body></html>

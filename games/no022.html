@@ -16,6 +16,8 @@ gtag('config', 'G-D11VPDPCDN');
 <meta property="og:description" content="縁日の射的。動く景品を狙い撃て、全弾命中でPERFECT！">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://digilog-jp.com/games/no022.html">
+<meta property="og:image" content="https://digilog-jp.com/assets/og/no022.jpg">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://digilog-jp.com/games/no022.html">
 <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
 <style>
@@ -329,7 +331,8 @@ document.addEventListener('keydown',e=>{
 });
 const SITE_URL='https://digilog-jp.com/games/no022.html';
 function shareText(){
- return '『縁日の射的』自己ベスト'+best()+'点！動く景品を狙い撃て #デジログ';
+ const b=best();
+ return b?'『縁日の射的』自己ベスト'+b+'点！動く景品を狙い撃て #デジログ':'『縁日の射的』動く景品を狙い撃つ射的ゲーム #デジログ';
 }
 function updateShare(){
  $('shareX').href='https://twitter.com/intent/tweet?text='+encodeURIComponent(shareText())+'&url='+encodeURIComponent(SITE_URL);
@@ -419,4 +422,5 @@ document.addEventListener('click',function(e){if(!e.target.closest('#dnav'))clos
 document.addEventListener('keydown',function(e){if(e.key==='Escape')close()});
 })();
 </script>
+<script src="../assets/digilog-story.js"></script>
 </body></html>

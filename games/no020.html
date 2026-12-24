@@ -16,6 +16,8 @@ gtag('config', 'G-D11VPDPCDN');
 <meta property="og:description" content="だるま落とし・一閃。真ん中で叩け、ズレたら崩れる。">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://digilog-jp.com/games/no020.html">
+<meta property="og:image" content="https://digilog-jp.com/assets/og/no020.jpg">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://digilog-jp.com/games/no020.html">
 <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
 <style>
@@ -275,7 +277,8 @@ document.addEventListener('keydown',e=>{
 });
 const SITE_URL='https://digilog-jp.com/games/no020.html';
 function shareText(){
- return '『だるま落とし・一閃』自己ベスト'+best()+'点！真ん中で叩き抜け #デジログ';
+ const b=best();
+ return b?'『だるま落とし・一閃』自己ベスト'+b+'点！真ん中で叩き抜け #デジログ':'『だるま落とし・一閃』真ん中で叩き抜く一閃ゲーム #デジログ';
 }
 function updateShare(){
  $('shareX').href='https://twitter.com/intent/tweet?text='+encodeURIComponent(shareText())+'&url='+encodeURIComponent(SITE_URL);
@@ -365,4 +368,5 @@ document.addEventListener('click',function(e){if(!e.target.closest('#dnav'))clos
 document.addEventListener('keydown',function(e){if(e.key==='Escape')close()});
 })();
 </script>
+<script src="../assets/digilog-story.js"></script>
 </body></html>
