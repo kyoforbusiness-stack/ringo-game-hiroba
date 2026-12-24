@@ -113,7 +113,9 @@ gtag('config', 'G-D11VPDPCDN');
   .portal span{font-size:12px;color:#555}.portal .prog{display:block;margin-top:6px;font-weight:900;color:#b8860b}
   .portal-sengoku{grid-column:1/-1;background:linear-gradient(115deg,#261c26,#862817);border-color:#e8b568}
   .portal-sengoku b{color:#fff0cb}.portal-sengoku span{color:#ffce8e}
-  .portal-puzzle{background:#f3e8ff}.portal-maze{background:#e2f7e9}
+  .portal-deadlift{background:#e8ecf7}
+.portal-sushi{background:#ffe9e4}
+.portal-puzzle{background:#f3e8ff}.portal-maze{background:#e2f7e9}
   .game{content-visibility:auto;contain-intrinsic-size:150px}
   #loadMore{width:100%;min-height:48px;font-size:16px;font-weight:900;font-family:inherit;background:#c0c0c0;border:3px outset #fff;cursor:pointer;margin-top:10px}
   .is-genre-hidden{display:none!important}
@@ -150,11 +152,13 @@ var s=document.createElement('script');s.async=true;s.setAttribute('crossorigin'
     <button type="button" class="genre-tab" role="tab" aria-selected="false" data-genre="puzzle">パズル<small>100問</small></button>
     <button type="button" class="genre-tab" role="tab" aria-selected="false" data-genre="maze">迷路<small>5面</small></button>
     <button type="button" class="genre-tab" role="tab" aria-selected="false" data-genre="rpg">戦国RPG<small>1本</small></button>
-    <button type="button" class="genre-tab" role="tab" aria-selected="false" data-genre="prototype">制作中<small>試作4本</small></button>
+    <button type="button" class="genre-tab" role="tab" aria-selected="false" data-genre="prototype">制作中<small>試作6本</small></button>
   </nav>
   </div>
   <div class="portal-grid" id="portalGrid">
-    <a class="portal portal-prototype" data-genre="prototype" href="prototypes/index.html"><span class="trial-label">試作品の部屋・4本</span><b>新作ゲーム制作中！</b><span>作りかけのゲームを遊んでみる ▶</span></a>
+    <a class="portal portal-prototype" data-genre="prototype" href="prototypes/index.html"><span class="trial-label">試作品の部屋・6本</span><b>新作ゲーム制作中！</b><span>作りかけのゲームを遊んでみる ▶</span></a>
+    <a class="portal portal-deadlift" data-genre="prototype" href="prototypes/deadlift.html"><div class="icon">🏋️</div><b>DeadLift</b><span>高速で動くカーソルを枠内で止めて挙げるタイミングゲーム。140kg初級〜300kg超級</span></a>
+    <a class="portal portal-sushi" data-genre="prototype" href="prototypes/sushi.html"><div class="icon">🍣</div><b>寿司食うか！？投げるか！？</b><span>出された物を1秒で判断。寿司は食う、ほかは投げる瞬発力ゲーム</span></a>
     <a class="portal portal-sengoku" data-genre="rpg" href="sengoku.html"><b>落ち武者ノ灯｜戦国アクションRPG</b><span>刀と奥義で幽城に挑む。敗れても、強さは残る。</span></a>
     <a class="portal portal-puzzle" data-genre="puzzle" href="puzzle.html"><div class="icon">🧩</div><b>パズルゲーム100問</b><span>盤面タップ式・全10種類の定番パズル</span><span class="prog" id="progPuzzle">0 / 100 クリア</span></a>
     <a class="portal portal-maze" data-genre="maze" href="maze.html"><div class="icon">🧭</div><b>迷路ゲーム 全5面</b><span>15×15・最短歩数チャレンジ</span><span class="prog" id="progMaze">0 / 5 クリア</span></a>
