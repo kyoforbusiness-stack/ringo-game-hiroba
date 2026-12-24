@@ -2,7 +2,7 @@
 
 各作品のスクリプトは draw(sc, t, u, fonts) と synth(tl, path) を用意して run() を呼ぶ。
 """
-import argparse, json, math, os, re, subprocess, wave
+import argparse, json, math, multiprocessing, os, re, subprocess, wave
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 
@@ -164,6 +164,9 @@ class Synth:
             w.setnchannels(1); w.setsampwidth(2); w.setframerate(s.sr); w.writeframes((m * 32767).astype('<i2').tobytes())
 
 
+_job = None                                      # 並列書き出しの子プロセスへ渡す関数
+def _work(i): return _job(i)
+
 def run(here, timeline, name, draw, synth):
     ap = argparse.ArgumentParser(); ap.add_argument('--font', required=True); ap.add_argument('--out', default=here)
     ap.add_argument('--stills', help='秒をカンマ区切りで。静止画だけを書き出す'); a = ap.parse_args()
@@ -174,14 +177,19 @@ def run(here, timeline, name, draw, synth):
     def frame(i):
         t = i / fps; sc = next(s for s in sc_ if s['start'] <= t + 1e-6 < s['end'])
         return draw(sc, t, t - sc['start'], fonts).render(lambda m: issues.setdefault(re.sub(r'\(.*?\)', '', m), round(t, 2)))
+    def small(i):                                # 540×960 で渡し、ffmpeg で整数倍する
+        n = len(issues); im = frame(i).resize((W * 2, H * 2), Image.NEAREST); return im.tobytes(), dict(list(issues.items())[n:])
     if a.stills:
         for x in a.stills.split(','): frame(round(float(x) * fps)).save(f'{a.out}/frame_{float(x):05.1f}.png')
     else:
         wav, mp4 = f'{a.out}/{name}_bgm.wav', f'{a.out}/{name}.mp4'; synth(tl, wav)
-        p = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{W*4}x{H*4}', '-r', str(fps), '-i', '-',
-            '-i', wav, '-vf', 'scale=out_color_matrix=bt709:out_range=tv', '-c:v', 'libx264', '-preset', 'medium', '-crf', '16', '-pix_fmt', 'yuv420p',
+        p = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{W*2}x{H*2}', '-r', str(fps), '-i', '-',
+            '-i', wav, '-vf', f'scale={W*4}:{H*4}:flags=neighbor:out_color_matrix=bt709:out_range=tv', '-c:v', 'libx264', '-preset', 'medium', '-crf', '16', '-pix_fmt', 'yuv420p',
             '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-c:a', 'aac', '-b:a', '160k', '-movflags', '+faststart',
             '-t', str(tl['duration']), mp4], stdin=subprocess.PIPE)
-        for i in range(round(tl['duration'] * fps)): p.stdin.write(frame(i).tobytes())
+        global _job; _job = small
+        with multiprocessing.get_context('fork').Pool(max(1, (os.cpu_count() or 2) - 1)) as pool:
+            for b, new in pool.imap(_work, range(round(tl['duration'] * fps)), 8):
+                p.stdin.write(b); [issues.setdefault(m, t) for m, t in new.items()]
         p.stdin.close(); assert p.wait() == 0; os.remove(wav); print(mp4)
     print('文字の自動検査:', '問題なし' if not issues else ''); [print('  ', m, f'({t}秒)') for m, t in issues.items()]
