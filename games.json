@@ -359,6 +359,15 @@
       "status": "published",
       "title": "パチンコ",
       "updated": "2026-12-25"
+    },
+    {
+      "description": "持ち球200点スタート、1回10点で回す3リールスロット。手動STOPの目押しでBIG（180点）・REG（90点）を狙い、リプレイとペアのFEVERで持ち球を増やすネオンスロット",
+      "genre": "slot",
+      "id": "no033",
+      "path": "games/no033.html",
+      "status": "published",
+      "title": "DEGILOG【777】",
+      "updated": "2026-12-26"
     }
   ],
   "site": "デジログ"
