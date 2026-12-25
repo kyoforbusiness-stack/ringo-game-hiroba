@@ -1,0 +1,1 @@
+{"hooks":{"PreToolUse":[{"hooks":[{"command":"sh \"$CLAUDE_PROJECT_DIR\"/.claude/hooks/guard.sh","type":"command"}],"matcher":"Bash"}]}}
