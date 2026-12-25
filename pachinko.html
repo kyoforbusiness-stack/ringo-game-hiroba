@@ -73,9 +73,6 @@ var s=document.createElement('script');s.async=true;s.setAttribute('crossorigin'
 <style>
 /* デジログ共通部品の配置調整（ゲーム本体のCSSとは競合しないよう後置きで上書き） */
 #dnav button{position:static;width:auto;height:auto;top:auto}
-.foot{position:fixed;left:50%;transform:translateX(-50%);bottom:10px;z-index:60;background:rgba(24,12,4,.78);border:1px solid rgba(228,189,125,.5);border-radius:999px;padding:5px 12px;white-space:nowrap;font-family:sans-serif}
-.foot button{position:static;width:auto;height:auto;top:auto;font:inherit}
-@media(max-width:768px){.foot{bottom:calc(66px + env(safe-area-inset-bottom));font-size:12px;max-width:96vw;white-space:normal;text-align:center}}
 </style>
 </head>
 <body>
@@ -1739,6 +1736,8 @@ return fetch(base+key+'&updateMask.fieldPaths=count',{method:'PATCH',headers:{'C
  #dnav .lb{font-size:12px}
  #dnavMenu{bottom:calc(100% + 8px);left:50%;transform:translateX(-50%)}
 }
+/* パチンコだけの例外：スマホ幅では下部固定バーを隠す（戻り導線はゲーム内の「ホームへ」ボタン） */
+@media(max-width:768px){#dnav{display:none}}
 </style>
 <nav id="dnav" aria-label="サイトナビ">
 <a href="index.html" aria-label="Home トップへ"><span class="ic">⌂</span><span class="lb">Home</span></a>
@@ -1781,27 +1780,5 @@ document.addEventListener('click',function(e){if(!e.target.closest('#dnav'))clos
 document.addEventListener('keydown',function(e){if(e.key==='Escape')close()});
 })();
 </script>
-<div class="foot" style="margin:12px 0;font-size:14px;text-align:center"><a href="index.html" style="margin:0 8px">🏠 デジログ トップ</a><a id="shareX" target="_blank" rel="noopener" style="margin:0 8px">𝕏でシェア</a><a id="shareLine" target="_blank" rel="noopener" style="margin:0 8px">LINE</a><button id="shareCopy" type="button">リンクをコピー</button><button id="shareInsta" type="button" style="background:linear-gradient(45deg,#f09433,#e6683c,#dc2743,#cc2366,#bc1888);color:#fff;border:none;border-radius:6px;padding:3px 10px;margin:0 8px;cursor:pointer;font:inherit">Instagram</button></div>
-<script>
-var DL_SITE_URL='https://digilog-jp.com/pachinko.html';
-function shareText(){
-  var prize='';
-  try{prize=(document.getElementById('r-prize').textContent||'').trim();}catch(e){}
-  if(prize){
-    return '『夕焼け遊技場』手打ちパチンコの鬼畜台で持ち帰るスコア '+prize+'！日輪の連チャンで跳ね上がる昭和の遊技場 #デジログ';
-  }
-  return '『夕焼け遊技場』手打ちパチンコの鬼畜台！100玉スタート、持ち玉がそのままスコア。日輪の連チャンで払い出しが跳ね上がる #デジログ';
-}
-function dlUpdateShare(){
- document.getElementById('shareX').href='https://twitter.com/intent/tweet?text='+encodeURIComponent(shareText())+'&url='+encodeURIComponent(DL_SITE_URL);
- document.getElementById('shareLine').href='https://line.me/R/msg/text/?'+encodeURIComponent(shareText()+'\n'+DL_SITE_URL);
-}
-dlUpdateShare();
-document.getElementById('shareX').addEventListener('click',dlUpdateShare);
-document.getElementById('shareLine').addEventListener('click',dlUpdateShare);
-document.getElementById('shareCopy').onclick=async()=>{try{await navigator.clipboard.writeText(shareText()+' '+DL_SITE_URL);document.getElementById('shareCopy').textContent='コピーしました！'}catch(e){prompt('コピーしてね',DL_SITE_URL)}setTimeout(()=>document.getElementById('shareCopy').textContent='リンクをコピー',2000)};
-document.getElementById('shareInsta').onclick=async()=>{const txt=shareText()+' '+DL_SITE_URL;if(navigator.share){try{await navigator.share({title:document.title,text:txt,url:DL_SITE_URL})}catch(e){}return}try{await navigator.clipboard.writeText(txt)}catch(e){}window.open('https://www.instagram.com/','_blank')};
-</script>
-<script src="assets/digilog-story.js"></script>
 </body>
 </html>
