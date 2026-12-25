@@ -13,9 +13,9 @@ gtag('config', 'G-D11VPDPCDN');
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>デジログ｜無料フラッシュ風ミニゲーム集</title>
-<meta name="description" content="昔ながらの面白フラッシュ風ミニゲーム集「デジログ」。直感ゲーム32本・パズル100問・迷路5面。登録不要・無料で、スマホでもパソコンでもブラウザでそのまま遊べます。">
+<meta name="description" content="昔ながらの面白フラッシュ風ミニゲーム集「デジログ」。直感ゲーム33本・パズル100問・迷路5面。登録不要・無料で、スマホでもパソコンでもブラウザでそのまま遊べます。">
 <meta property="og:title" content="デジログ｜無料フラッシュ風ミニゲーム集">
-<meta property="og:description" content="昔ながらの面白フラッシュ風ミニゲーム集。直感32本・パズル100問・迷路5面！登録不要・無料でブラウザですぐ遊べます。">
+<meta property="og:description" content="昔ながらの面白フラッシュ風ミニゲーム集。直感33本・パズル100問・迷路5面！登録不要・無料でブラウザですぐ遊べます。">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://digilog-jp.com/">
 <meta property="og:image" content="https://digilog-jp.com/assets/og/top.jpg">
@@ -148,7 +148,7 @@ var s=document.createElement('script');s.async=true;s.setAttribute('crossorigin'
   <div class="genrebar">
   <nav class="genre-tabs" role="tablist" aria-label="ゲームジャンル">
     <button type="button" class="genre-tab is-active" role="tab" aria-selected="true" data-genre="all">すべて<small>5カテゴリ</small></button>
-    <button type="button" class="genre-tab" role="tab" aria-selected="false" data-genre="intuition">直感<small>32本</small></button>
+    <button type="button" class="genre-tab" role="tab" aria-selected="false" data-genre="intuition">直感<small>33本</small></button>
     <button type="button" class="genre-tab" role="tab" aria-selected="false" data-genre="puzzle">パズル<small>100問</small></button>
     <button type="button" class="genre-tab" role="tab" aria-selected="false" data-genre="maze">迷路<small>5面</small></button>
     <button type="button" class="genre-tab" role="tab" aria-selected="false" data-genre="rpg">戦国RPG<small>1本</small></button>
@@ -161,7 +161,7 @@ var s=document.createElement('script');s.async=true;s.setAttribute('crossorigin'
     <a class="portal portal-puzzle" data-genre="puzzle" href="puzzle.html"><div class="icon">🧩</div><b>パズルゲーム100問</b><span>盤面タップ式・全10種類の定番パズル</span><span class="prog" id="progPuzzle">0 / 100 クリア</span></a>
     <a class="portal portal-maze" data-genre="maze" href="maze.html"><div class="icon">🧭</div><b>迷路ゲーム 全5面</b><span>15×15・最短歩数チャレンジ</span><span class="prog" id="progMaze">0 / 5 クリア</span></a>
   </div>
-<h2 class="sec" id="list">直感ゲーム一覧（全32本）</h2>
+<h2 class="sec" id="list">直感ゲーム一覧（全33本）</h2>
   <div id="intuitionTools" style="display:flex;gap:6px;flex-wrap:wrap;margin:10px 0">
     <input id="gameSearch" type="search" placeholder="ゲーム名で探す" style="flex:1;min-width:170px;font-size:16px;padding:10px;border:3px inset #c0c0c0">
     <button type="button" id="randomGame" style="font-size:16px;font-weight:900;padding:10px 14px">🎲 ランダムであそぶ</button>
@@ -200,6 +200,7 @@ var s=document.createElement('script');s.async=true;s.setAttribute('crossorigin'
     <div class="game"><div class="icon">👹</div><b>No.030 だるまさんがころんだ・縁側版</b><span>振り返る前に止まれ</span><br><a href="games/no030.html">▶ あそぶ</a></div>
     <div class="game"><div class="icon">🧹</div><b>No.031 手のひら・ホウキ立て</b><span>倒れる前に潜り込め</span><br><a href="games/no031.html">▶ あそぶ</a></div>
     <div class="game"><div class="icon">🔍</div><b>No.032 虫眼鏡・太陽で紙焦がし</b><span>焦点を一点に留めろ</span><br><a href="games/no032.html">▶ あそぶ</a></div>
+    <div class="game"><div class="icon">🎰</div><b>No.033 DEGILOG — ネオンスロット</b><span>目押しでそろえろ！</span><br><a href="games/no033.html">▶ あそぶ</a></div>
   </div>
 
   <button type="button" id="loadMore">残りの直感ゲームを表示</button>
@@ -212,7 +213,7 @@ var s=document.createElement('script');s.async=true;s.setAttribute('crossorigin'
   </div>
 <script>
 (function(){
-var NAMES={"puzzle": "🧩 パズルゲーム100問", "maze": "🧭 迷路ゲーム 全5面", "no001": "🍎 No.001 リンゴ仕分け", "no002": "🐱 No.002 触られたことのないネコジャラシ", "no003": "⏱️ No.003 ぴったり10秒", "no004": "🔴 No.004 光るボタン記憶", "no005": "⚔️ No.005 居合抜き・合図を待て", "no006": "🪙 No.006 10円玉はじき", "no007": "🐠 No.007 ポイ破れ寸前・金魚すくい", "no008": "💧 No.008 ギリギリ表面張力", "no009": "🐙 No.009 ロシアンたこ焼き", "no010": "🗡️ No.010 樽ダルマ危機一発", "no011": "📏 No.011 落ちてくる定規キャッチ", "no012": "🪰 No.012 ハエ叩き・縁側の午後", "no013": "🍬 No.013 駄菓子屋レジ暗算", "no014": "🚩 No.014 赤上げろ白上げろ", "no015": "🪧 No.015 看板まちがい探し", "no016": "🍜 No.016 3秒メニュー注文", "no017": "🥤 No.017 紙コップ・玉隠し", "no018": "⭐ No.018 縁日の型抜き", "no019": "🪡 No.019 針の穴・イライラ棒", "no020": "🔨 No.020 だるま落とし・一閃", "no021": "🏗️ No.021 積み上げタワー", "no022": "🎯 No.022 縁日の射的", "no023": "📺 No.023 ブラウン管・0.01秒フラッシュ", "no024": "🍮 No.024 ようかん・ぴったり等分カット", "no025": "🩺 No.025 保健室の聴力テスト", "no026": "🔥 No.026 一発着火・マッチ擦り", "no027": "🌙 No.027 夜中のふすま・そーっと開閉", "no028": "✏️ No.028 カセットテープ・鉛筆巻き戻し", "no029": "📻 No.029 ラジオ・周波数チューニング", "no030": "👹 No.030 だるまさんがころんだ・縁側版", "no031": "🧹 No.031 手のひら・ホウキ立て", "no032": "🔍 No.032 虫眼鏡・太陽で紙焦がし"};
+var NAMES={"puzzle": "🧩 パズルゲーム100問", "maze": "🧭 迷路ゲーム 全5面", "no001": "🍎 No.001 リンゴ仕分け", "no002": "🐱 No.002 触られたことのないネコジャラシ", "no003": "⏱️ No.003 ぴったり10秒", "no004": "🔴 No.004 光るボタン記憶", "no005": "⚔️ No.005 居合抜き・合図を待て", "no006": "🪙 No.006 10円玉はじき", "no007": "🐠 No.007 ポイ破れ寸前・金魚すくい", "no008": "💧 No.008 ギリギリ表面張力", "no009": "🐙 No.009 ロシアンたこ焼き", "no010": "🗡️ No.010 樽ダルマ危機一発", "no011": "📏 No.011 落ちてくる定規キャッチ", "no012": "🪰 No.012 ハエ叩き・縁側の午後", "no013": "🍬 No.013 駄菓子屋レジ暗算", "no014": "🚩 No.014 赤上げろ白上げろ", "no015": "🪧 No.015 看板まちがい探し", "no016": "🍜 No.016 3秒メニュー注文", "no017": "🥤 No.017 紙コップ・玉隠し", "no018": "⭐ No.018 縁日の型抜き", "no019": "🪡 No.019 針の穴・イライラ棒", "no020": "🔨 No.020 だるま落とし・一閃", "no021": "🏗️ No.021 積み上げタワー", "no022": "🎯 No.022 縁日の射的", "no023": "📺 No.023 ブラウン管・0.01秒フラッシュ", "no024": "🍮 No.024 ようかん・ぴったり等分カット", "no025": "🩺 No.025 保健室の聴力テスト", "no026": "🔥 No.026 一発着火・マッチ擦り", "no027": "🌙 No.027 夜中のふすま・そーっと開閉", "no028": "✏️ No.028 カセットテープ・鉛筆巻き戻し", "no029": "📻 No.029 ラジオ・周波数チューニング", "no030": "👹 No.030 だるまさんがころんだ・縁側版", "no031": "🧹 No.031 手のひら・ホウキ立て", "no032": "🔍 No.032 虫眼鏡・太陽で紙焦がし", "no033": "🎰 No.033 DEGILOG — ネオンスロット"};
 var url='https://firestore.googleapis.com/v1/projects/digilog-jp/databases/(default)/documents/plays?pageSize=100&key=AIzaSyBJC0hcGAc72oaBRDO_kOjqx1sSdoNql9o';
 fetch(url).then(function(r){return r.ok?r.json():null;}).then(function(d){
  if(!d||!d.documents||!d.documents.length)return;
@@ -250,7 +251,7 @@ fetch(url).then(function(r){return r.ok?r.json():null;}).then(function(d){
 
   <h2 class="sec">このサイトについて（デジログとは）</h2>
   <div class="textsec">
-    <p>「デジログ」は、デジタルなのにアナログっぽい、昔ながらの面白フラッシュ風ミニゲーム集です。説明を読まなくても触れば分かる、直感的ですぐ終わって、すぐもう一回遊べるゲームを集めました。金魚すくいや射的のような縁日の遊び、定規キャッチや旗上げのような学校・駄菓子屋の遊びなど、直感ゲーム全32本に加え、難易度別パズル100問と15×15迷路5面を公開しています。</p>
+    <p>「デジログ」は、デジタルなのにアナログっぽい、昔ながらの面白フラッシュ風ミニゲーム集です。説明を読まなくても触れば分かる、直感的ですぐ終わって、すぐもう一回遊べるゲームを集めました。金魚すくいや射的のような縁日の遊び、定規キャッチや旗上げのような学校・駄菓子屋の遊びなど、直感ゲーム全33本に加え、難易度別パズル100問と15×15迷路5面を公開しています。</p>
     <p>すべてのゲームは登録不要・無料で、スマホでもパソコンでもブラウザでそのまま遊べます。インストールは要りません。1回は10秒から1分ほどで終わるので、ちょっとした空き時間や、友達とスコアを競う飲み会の場にもぴったりです。ハイスコアはお使いの端末の中だけに保存されるので、次に来たときは自分の記録に挑戦できます。</p>
   </div>
 
@@ -272,7 +273,7 @@ fetch(url).then(function(r){return r.ok?r.json():null;}).then(function(d){
   <div class="textsec">
     <dl class="faq" style="margin:0">
       <dt>Q. ゲームは無料で遊べますか？</dt>
-      <dd>A. はい、直感ゲーム32本・パズル100問・迷路5面すべて無料です。課金要素はありません。</dd>
+      <dd>A. はい、直感ゲーム33本・パズル100問・迷路5面すべて無料です。課金要素はありません。</dd>
       <dt>Q. 会員登録やアプリのインストールは必要ですか？</dt>
       <dd>A. 不要です。ブラウザで開いて、そのまま遊べます。</dd>
       <dt>Q. ハイスコアはどこに保存されますか？</dt>
@@ -285,6 +286,7 @@ fetch(url).then(function(r){return r.ok?r.json():null;}).then(function(d){
   <h2 class="sec">更新履歴</h2>
   <table>
     <tr><th style="width:120px">日付</th><th>内容</th></tr>
+    <tr><td>2026/12/25</td><td>No.033「DEGILOG — ネオンスロット」を公開しました。全33本になりました。</td></tr>
     <tr><td>2026/12/19</td><td>ジャンル分け（直感／パズル／迷路）を導入。パズル100問と迷路5面を公開し、トップ表示を最適化しました。</td></tr>
     <tr><td>2026/12/19</td><td>遊ばれてるランキングTOP5（プレイ数自動集計）を追加しました。</td></tr>
     <tr><td>2026/12/19</td><td>No.032「虫眼鏡・太陽で紙焦がし」を公開しました。全32本になりました。</td></tr>

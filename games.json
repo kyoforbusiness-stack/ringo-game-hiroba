@@ -343,6 +343,16 @@
       "genre": "intuition"
     },
     {
+      "description": "横一列・3リールを目押しで止めるネオンスロット。デジログ印ぞろいとFEVERで高得点を狙う",
+      "id": "degilog-neon-slot",
+      "path": "games/no033.html",
+      "repository": "kyoforbusiness-stack/ringo-game-hiroba",
+      "status": "published",
+      "title": "DEGILOG — ネオンスロット",
+      "updated": "2026-12-25",
+      "genre": "intuition"
+    },
+    {
       "description": "初級〜超級の各25問、全100問・21種類の頭脳パズル。ヒント・解説・進捗保存付き",
       "genre": "puzzle",
       "id": "puzzle-100",
