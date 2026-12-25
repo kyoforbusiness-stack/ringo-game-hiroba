@@ -1,0 +1,842 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>猫が考えてることを当てろ！｜開発中・試作版</title>
+<style>
+:root{color-scheme:light;--ink:#273b36;--paper:#fffaf1;--green:#376453;--gold:#f9d47d;--line:#d8c8a9}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{margin:0;min-height:100%;background:#e9e1d3;color:var(--ink);font-family:system-ui,"Hiragino Kaku Gothic ProN","Yu Gothic",sans-serif}
+button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
+button:focus-visible{outline:3px solid #ad651a;outline-offset:2px}
+button:disabled{cursor:default}
+#app{width:min(100%,520px);height:100vh;height:100dvh;min-height:0;margin:auto;display:flex;flex-direction:column;overflow:hidden;background:var(--paper);padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+header{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:12px 16px;border-bottom:1px solid var(--line);flex:none}
+.brand{font-weight:800;font-size:13px;letter-spacing:.08em;color:var(--green)}
+#progress{font-size:13px;font-weight:800;font-variant-numeric:tabular-nums}
+.screen{flex:1;min-height:0;padding:16px;overflow:auto}
+#start,#result{display:flex;flex-direction:column;justify-content:safe center;gap:18px}
+h1,h2,p{margin:0}
+h1{font-size:clamp(28px,8vw,40px);line-height:1.27;letter-spacing:-.035em}
+h2{font-size:22px}
+.intro{display:grid;gap:8px;font-size:15px;line-height:1.6}
+.hero{display:grid;place-items:center;min-height:120px;border:1px solid var(--line);border-radius:20px;background:#f5e4bc;font-size:72px}
+.small{font-size:12px;line-height:1.5;color:#655c50}
+.primary{background:var(--green);border:0;border-radius:14px;color:white;font-weight:800;padding:14px 12px;min-height:52px}
+#play{display:flex;flex-direction:column;gap:8px;overflow:hidden;padding:10px 12px 12px}
+.status{display:flex;justify-content:space-between;align-items:center;gap:8px;flex:none;font-weight:800}
+#phase-label{font-size:14px}
+#time{font-variant-numeric:tabular-nums;font-size:21px;color:var(--green)}
+.time-track{height:6px;border-radius:8px;background:#e4d9c6;overflow:hidden;flex:none}
+#time-bar{height:100%;width:100%;background:var(--green);transform-origin:left;transform:scaleX(1)}
+#time-bar.urgent{background:#a4442d}
+#media{position:relative;isolation:isolate;flex:1;min-height:0;display:grid;place-items:center;overflow:hidden;border-radius:16px;border:1px solid #c8b994;background:linear-gradient(150deg,#f4e6c4,#e3d5b7)}
+#media.compact{flex:0 0 clamp(78px,15dvh,150px)}
+#video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#2e3831}
+#placeholder{position:absolute;inset:0;display:grid;place-items:center}
+.scene{display:flex;align-items:center;justify-content:center;gap:clamp(8px,7vw,32px);font-size:clamp(36px,14vw,80px);line-height:1;padding:4px}
+#cat{display:inline-block;transform-origin:50% 100%}
+#placeholder.moving #cat{animation:sway 1s ease-in-out infinite alternate}
+@keyframes sway{from{transform:translateX(0) rotate(-4deg)}to{transform:translateX(8px) rotate(5deg)}}
+#placeholder.frozen #cat{animation-play-state:paused}
+.media-tag{position:absolute;top:6px;left:6px;font-size:11px;background:#243b32;color:white;padding:3px 7px;border-radius:5px}
+#scene-label{position:absolute;bottom:5px;left:6px;right:6px;text-align:center;color:#3c392b;background:#fff9;border-radius:5px;font-size:12px;line-height:1.4;padding:3px}
+#prompt{font-size:clamp(15px,4.4vw,20px);font-weight:800;line-height:1.25;flex:none}
+#choices{flex:1;min-height:0;display:grid;grid-template-rows:repeat(4,minmax(min-content,1fr));gap:6px;overflow-y:auto;overscroll-behavior:contain;padding:2px}
+.choice{display:flex;align-items:center;gap:8px;text-align:left;min-height:46px;padding:7px 10px;background:#fff;border:1px solid #c5b99f;border-bottom:3px solid #b5a98b;border-radius:12px;font-size:clamp(13px,3.6vw,16px);line-height:1.35;font-weight:650;overflow-wrap:anywhere}
+.choice span:last-child{min-width:0;flex:1}
+.choice .letter{flex:none;width:25px;height:25px;display:grid;place-items:center;border-radius:50%;background:#eee5d3;font-size:13px;font-weight:800}
+.choice.correct{border-color:#397758;background:#e1f1e3}
+.choice.wrong{border-color:#b25a49;background:#f9e3db}
+#feedback{min-height:23px;font-size:13px;font-weight:800;flex:none}
+#result{justify-content:start}
+#score{font-size:clamp(42px,15vw,64px);font-weight:900;line-height:1;color:var(--green);letter-spacing:-.05em}
+#result-list{display:grid;gap:8px}
+.result-row{border:1px solid var(--line);background:white;border-radius:10px;padding:9px;display:grid;gap:4px;font-size:13px;overflow-wrap:anywhere}
+.result-row strong{color:var(--green)}
+.result-row .miss{color:#9f3c27}
+#error{padding:12px;color:#9f3c27;font-size:14px}
+@media(max-height:620px){header{padding:7px 12px}#play{gap:5px;padding:6px 8px 8px}#media.compact{flex-basis:68px}.choice{padding:5px 7px;font-size:13px;line-height:1.3}#feedback{min-height:18px}.scene{font-size:42px}#scene-label{font-size:10px}.media-tag{font-size:10px}#start,#result{gap:12px}.hero{min-height:90px;font-size:54px}}
+@media(prefers-reduced-motion:reduce){#placeholder.moving #cat{animation:none}}
+</style>
+</head>
+<body>
+<main id="app">
+  <header><span class="brand">デジログ / 開発中・試作版</span><span id="progress">全5問</span></header>
+  <section id="start" class="screen">
+    <div class="hero" aria-hidden="true">🐈</div>
+    <h1>猫が考えてることを当てろ！</h1>
+    <div class="intro"><p>猫の様子を3秒見て、止まった瞬間に考えていそうなことを選ぼう。</p><p>全5問・回答時間は1問7秒。</p></div>
+    <button id="start-button" class="primary" type="button">あそぶ</button>
+    <p class="small">仮の映像・サンプル文言による試作です。正解はゲーム内の仮設定で、猫の実際の思考を断定するものではありません。</p>
+  </section>
+  <section id="play" class="screen" hidden>
+    <div class="status"><span id="phase-label">映像を見てね</span><span id="time">3.0秒</span></div>
+    <div class="time-track" aria-hidden="true"><div id="time-bar"></div></div>
+    <div id="media">
+      <video id="video" muted playsinline preload="none" hidden></video>
+      <div id="placeholder">
+        <div class="scene" aria-hidden="true"><span id="cat">🐈</span><span id="prop"></span></div>
+      </div>
+      <div id="media-tag" class="media-tag">仮映像</div>
+      <span id="scene-label"></span>
+    </div>
+    <h2 id="prompt" hidden>猫は何を考えている？</h2>
+    <div id="choices" role="group" aria-label="選択肢" hidden></div>
+    <p id="feedback" role="status" hidden></p>
+  </section>
+  <section id="result" class="screen" hidden>
+    <h2>結果発表</h2><p id="score"></p><p id="result-message"></p>
+    <div id="result-list"></div>
+    <button id="retry" class="primary" type="button">もう一回</button>
+    <p class="small">正解は試作用に設定したものです。</p>
+  </section>
+  <p id="error" role="alert" hidden></p>
+</main>
+<!-- 文言は lines、映像との紐付けは scenes のみを差し替える。詳しくは cat-thought.md。 -->
+<script type="application/json" id="cat-game-data">
+{
+  "version": 1,
+  "lines": [
+    {
+      "id": "box-1-1",
+      "category": 1,
+      "text": "この箱に入ってみたい。"
+    },
+    {
+      "id": "box-1-2",
+      "category": 1,
+      "text": "中の匂いを確かめたい。"
+    },
+    {
+      "id": "box-2-1",
+      "category": 2,
+      "text": "新しい家、見つけた！"
+    },
+    {
+      "id": "box-2-2",
+      "category": 2,
+      "text": "この箱、今日から私の部屋ね。"
+    },
+    {
+      "id": "box-3-1",
+      "category": 3,
+      "text": "箱の中に秘密基地がある気がする。"
+    },
+    {
+      "id": "box-3-2",
+      "category": 3,
+      "text": "箱を開ければ別世界への入口かも。"
+    },
+    {
+      "id": "box-4-1",
+      "category": 4,
+      "text": "新しい箱は気になるけど、まず匂いを確認してから入居審査を始めることにした。"
+    },
+    {
+      "id": "box-4-2",
+      "category": 4,
+      "text": "ちょうどいい広さだし、人間に取られる前に今日の寝床として確保しておこう。"
+    },
+    {
+      "id": "meal-1-1",
+      "category": 1,
+      "text": "ごはんがほしい。"
+    },
+    {
+      "id": "meal-1-2",
+      "category": 1,
+      "text": "食べ物の匂いが気になる。"
+    },
+    {
+      "id": "meal-2-1",
+      "category": 2,
+      "text": "おかわり、まだですか？"
+    },
+    {
+      "id": "meal-2-2",
+      "category": 2,
+      "text": "私の晩ごはん、忘れてない？"
+    },
+    {
+      "id": "meal-3-1",
+      "category": 3,
+      "text": "器に向かって念を送ればごはんが増えるはず。"
+    },
+    {
+      "id": "meal-3-2",
+      "category": 3,
+      "text": "この器を見守れば、おやつが湧いてくるかも。"
+    },
+    {
+      "id": "meal-4-1",
+      "category": 4,
+      "text": "お腹が空いているので器をじっと見つめ、人間が気づいてごはんを足してくれるのを待っている。"
+    },
+    {
+      "id": "meal-4-2",
+      "category": 4,
+      "text": "空っぽの器を確認しながら、さりげなく人間の罪悪感を刺激する作戦に出た。"
+    },
+    {
+      "id": "window-1-1",
+      "category": 1,
+      "text": "外の動きが気になる。"
+    },
+    {
+      "id": "window-1-2",
+      "category": 1,
+      "text": "外から聞こえる音を探っている。"
+    },
+    {
+      "id": "window-2-1",
+      "category": 2,
+      "text": "今日は外の見張り当番だ。"
+    },
+    {
+      "id": "window-2-2",
+      "category": 2,
+      "text": "あの向こう、ちょっと行ってみたいな。"
+    },
+    {
+      "id": "window-3-1",
+      "category": 3,
+      "text": "窓の外に猫だけの放送局があるのかも。"
+    },
+    {
+      "id": "window-3-2",
+      "category": 3,
+      "text": "雲の動きから明日の予定を占っている。"
+    },
+    {
+      "id": "window-4-1",
+      "category": 4,
+      "text": "外で物音がしたので確認していたら、いつの間にか窓辺の見張り役になった気がしてきた。"
+    },
+    {
+      "id": "window-4-2",
+      "category": 4,
+      "text": "遠くの景色を眺めながら、もし自分が外を歩けたらどこまで行けるのか考えている。"
+    },
+    {
+      "id": "toy-1-1",
+      "category": 1,
+      "text": "動くものを捕まえたい。"
+    },
+    {
+      "id": "toy-1-2",
+      "category": 1,
+      "text": "遊びたい気分だ。"
+    },
+    {
+      "id": "toy-2-1",
+      "category": 2,
+      "text": "今だ、獲物をつかまえろ！"
+    },
+    {
+      "id": "toy-2-2",
+      "category": 2,
+      "text": "もう一回、動かしてくれないかな。"
+    },
+    {
+      "id": "toy-3-1",
+      "category": 3,
+      "text": "このおもちゃには意思があるのかもしれない。"
+    },
+    {
+      "id": "toy-3-2",
+      "category": 3,
+      "text": "これを倒せば一族の伝説になれるかも。"
+    },
+    {
+      "id": "toy-4-1",
+      "category": 4,
+      "text": "気になるおもちゃを見つけたので、油断したところを狙って一気に飛びかかるつもりだ。"
+    },
+    {
+      "id": "toy-4-2",
+      "category": 4,
+      "text": "動かなくなったおもちゃを前に、まだ罠かもしれないと慎重に次の一手を考えている。"
+    },
+    {
+      "id": "nap-1-1",
+      "category": 1,
+      "text": "休める場所を探している。"
+    },
+    {
+      "id": "nap-1-2",
+      "category": 1,
+      "text": "この場所で眠りたい。"
+    },
+    {
+      "id": "nap-2-1",
+      "category": 2,
+      "text": "ここ、ふかふかで最高。"
+    },
+    {
+      "id": "nap-2-2",
+      "category": 2,
+      "text": "誰にも邪魔されず昼寝したい。"
+    },
+    {
+      "id": "nap-3-1",
+      "category": 3,
+      "text": "このクッションは雲から切り取ったものかも。"
+    },
+    {
+      "id": "nap-3-2",
+      "category": 3,
+      "text": "ここで寝れば夢の世界に招待されるはず。"
+    },
+    {
+      "id": "nap-4-1",
+      "category": 4,
+      "text": "やわらかい場所を見つけたので、今日の予定を全部取り消して昼寝を始めようとしている。"
+    },
+    {
+      "id": "nap-4-2",
+      "category": 4,
+      "text": "眠いけれど人間が近くにいるので、安心できる位置を確かめてから丸くなることにした。"
+    },
+    {
+      "id": "other-1-1",
+      "category": 1,
+      "text": "遠くで水の音がした気がする。"
+    },
+    {
+      "id": "other-1-2",
+      "category": 1,
+      "text": "毛づくろいをしたい。"
+    },
+    {
+      "id": "other-1-3",
+      "category": 1,
+      "text": "知らない匂いがする。"
+    },
+    {
+      "id": "other-2-1",
+      "category": 2,
+      "text": "人間の仕事、今日は休みにしよう。"
+    },
+    {
+      "id": "other-2-2",
+      "category": 2,
+      "text": "そろそろ私の肖像画が必要だ。"
+    },
+    {
+      "id": "other-2-3",
+      "category": 2,
+      "text": "この家の家賃はいくらだろう。"
+    },
+    {
+      "id": "other-3-1",
+      "category": 3,
+      "text": "月に住む猫から連絡が来る予感がする。"
+    },
+    {
+      "id": "other-3-2",
+      "category": 3,
+      "text": "床の模様が古代文字に見えてきた。"
+    },
+    {
+      "id": "other-3-3",
+      "category": 3,
+      "text": "今なら透明になれるかもしれない。"
+    },
+    {
+      "id": "other-4-1",
+      "category": 4,
+      "text": "今日は世界中の猫が会議をする日なので、人間に知られないように出席方法を考えている。"
+    },
+    {
+      "id": "other-4-2",
+      "category": 4,
+      "text": "壁の模様に隠された暗号を見つけた気がして、解読できたら立派な探偵になれると考えている。"
+    },
+    {
+      "id": "other-4-3",
+      "category": 4,
+      "text": "どうやら今日の天気は自分のくしゃみで決まるらしいので、責任重大だと思っている。"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "box",
+      "label": "段ボールの中を見つめる猫",
+      "prop": "📦",
+      "videoSrc": "",
+      "answers": {
+        "1": [
+          "box-1-1",
+          "box-1-2"
+        ],
+        "2": [
+          "box-2-1",
+          "box-2-2"
+        ],
+        "3": [
+          "box-3-1",
+          "box-3-2"
+        ],
+        "4": [
+          "box-4-1",
+          "box-4-2"
+        ]
+      },
+      "distractors": {
+        "1": [
+          "other-1-1",
+          "other-1-2",
+          "other-1-3"
+        ],
+        "2": [
+          "other-2-1",
+          "other-2-2",
+          "other-2-3"
+        ],
+        "3": [
+          "other-3-1",
+          "other-3-2",
+          "other-3-3"
+        ],
+        "4": [
+          "other-4-1",
+          "other-4-2",
+          "other-4-3"
+        ]
+      }
+    },
+    {
+      "id": "meal",
+      "label": "ごはんの器を見つめる猫",
+      "prop": "🥣",
+      "videoSrc": "",
+      "answers": {
+        "1": [
+          "meal-1-1",
+          "meal-1-2"
+        ],
+        "2": [
+          "meal-2-1",
+          "meal-2-2"
+        ],
+        "3": [
+          "meal-3-1",
+          "meal-3-2"
+        ],
+        "4": [
+          "meal-4-1",
+          "meal-4-2"
+        ]
+      },
+      "distractors": {
+        "1": [
+          "other-1-1",
+          "other-1-2",
+          "other-1-3"
+        ],
+        "2": [
+          "other-2-1",
+          "other-2-2",
+          "other-2-3"
+        ],
+        "3": [
+          "other-3-1",
+          "other-3-2",
+          "other-3-3"
+        ],
+        "4": [
+          "other-4-1",
+          "other-4-2",
+          "other-4-3"
+        ]
+      }
+    },
+    {
+      "id": "window",
+      "label": "窓の向こうを見つめる猫",
+      "prop": "🪟",
+      "videoSrc": "",
+      "answers": {
+        "1": [
+          "window-1-1",
+          "window-1-2"
+        ],
+        "2": [
+          "window-2-1",
+          "window-2-2"
+        ],
+        "3": [
+          "window-3-1",
+          "window-3-2"
+        ],
+        "4": [
+          "window-4-1",
+          "window-4-2"
+        ]
+      },
+      "distractors": {
+        "1": [
+          "other-1-1",
+          "other-1-2",
+          "other-1-3"
+        ],
+        "2": [
+          "other-2-1",
+          "other-2-2",
+          "other-2-3"
+        ],
+        "3": [
+          "other-3-1",
+          "other-3-2",
+          "other-3-3"
+        ],
+        "4": [
+          "other-4-1",
+          "other-4-2",
+          "other-4-3"
+        ]
+      }
+    },
+    {
+      "id": "toy",
+      "label": "おもちゃを前にした猫",
+      "prop": "🧶",
+      "videoSrc": "",
+      "answers": {
+        "1": [
+          "toy-1-1",
+          "toy-1-2"
+        ],
+        "2": [
+          "toy-2-1",
+          "toy-2-2"
+        ],
+        "3": [
+          "toy-3-1",
+          "toy-3-2"
+        ],
+        "4": [
+          "toy-4-1",
+          "toy-4-2"
+        ]
+      },
+      "distractors": {
+        "1": [
+          "other-1-1",
+          "other-1-2",
+          "other-1-3"
+        ],
+        "2": [
+          "other-2-1",
+          "other-2-2",
+          "other-2-3"
+        ],
+        "3": [
+          "other-3-1",
+          "other-3-2",
+          "other-3-3"
+        ],
+        "4": [
+          "other-4-1",
+          "other-4-2",
+          "other-4-3"
+        ]
+      }
+    },
+    {
+      "id": "nap",
+      "label": "クッションに近づく猫",
+      "prop": "🛋️",
+      "videoSrc": "",
+      "answers": {
+        "1": [
+          "nap-1-1",
+          "nap-1-2"
+        ],
+        "2": [
+          "nap-2-1",
+          "nap-2-2"
+        ],
+        "3": [
+          "nap-3-1",
+          "nap-3-2"
+        ],
+        "4": [
+          "nap-4-1",
+          "nap-4-2"
+        ]
+      },
+      "distractors": {
+        "1": [
+          "other-1-1",
+          "other-1-2",
+          "other-1-3"
+        ],
+        "2": [
+          "other-2-1",
+          "other-2-2",
+          "other-2-3"
+        ],
+        "3": [
+          "other-3-1",
+          "other-3-2",
+          "other-3-3"
+        ],
+        "4": [
+          "other-4-1",
+          "other-4-2",
+          "other-4-3"
+        ]
+      }
+    }
+  ]
+}
+</script>
+<script id="cat-game-core">
+'use strict';
+const CatGame = (() => {
+  const CATEGORIES = [1, 2, 3, 4];
+  const WEIGHTS = [40, 30, 20, 10];
+  const QUESTION_COUNT = 5, WATCH_MS = 3000, ANSWER_MS = 7000, FEEDBACK_MS = 1100;
+  function unique(values) { return new Set(values).size === values.length; }
+  function validate(data) {
+    if (!data || data.version !== 1 || !Array.isArray(data.lines) || !Array.isArray(data.scenes)) throw Error('データ形式が不正です');
+    const lines = new Map(), texts = new Set(), sceneIds = new Set();
+    for (const line of data.lines) {
+      if (!line || typeof line.id !== 'string' || !line.id.trim() || lines.has(line.id) || !CATEGORIES.includes(line.category) || typeof line.text !== 'string' || !line.text.trim()) throw Error('文言のID・分類・本文を確認してください');
+      const normalized = line.text.normalize('NFKC').replace(/\s+/gu,'');
+      if (texts.has(normalized)) throw Error('重複文言: ' + line.id);
+      texts.add(normalized); lines.set(line.id, line);
+    }
+    if (data.scenes.length < QUESTION_COUNT) throw Error('場面は5件以上必要です');
+    for (const scene of data.scenes) {
+      if (!scene || typeof scene.id !== 'string' || !scene.id.trim() || sceneIds.has(scene.id) || typeof scene.label !== 'string' || !scene.label.trim() || typeof scene.prop !== 'string' || typeof scene.videoSrc !== 'string') throw Error('場面のID・ラベル・映像設定を確認してください');
+      sceneIds.add(scene.id);
+      for (const category of CATEGORIES) {
+        const answers = scene.answers?.[category], distractors = scene.distractors?.[category];
+        for (const ids of [answers, distractors]) {
+          if (!Array.isArray(ids) || ids.length < 2 || !unique(ids) || ids.some(id => lines.get(id)?.category !== category)) throw Error('場面 ' + scene.id + ' の分類 ' + category + ' に異なる候補が2件以上必要です');
+        }
+        if (answers.some(id => distractors.includes(id))) throw Error('正解・不正解の候補が重複: ' + scene.id);
+      }
+    }
+    return lines;
+  }
+  function shuffle(values, random) {
+    const a = [...values];
+    for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; }
+    return a;
+  }
+  function categoryFor(random, longUsed) {
+    const weights = WEIGHTS.map((w,i) => i === 3 && longUsed ? 0 : w);
+    let n = random() * weights.reduce((a,b)=>a+b,0);
+    for (let i=0;i<weights.length;i++) { n-=weights[i]; if (n < 0) return i+1; }
+    return 3;
+  }
+  function createRound(data, previous = {}, random = Math.random) {
+    const lines = validate(data), used = new Set();
+    let longUsed = false;
+    return shuffle(data.scenes, random).slice(0,QUESTION_COUNT).map(scene => {
+      const category = categoryFor(random, longUsed);
+      if (category === 4) longUsed = true;
+      const old = Array.isArray(previous[scene.id]) ? previous[scene.id] : [];
+      const options = CATEGORIES.map(c => {
+        const pool = c === category ? scene.answers[c] : scene.distractors[c];
+        // Each pool has >=2 unique IDs, and only one choice per category appeared last time.
+        const fresh = pool.filter(id=>!old.includes(id));
+        const available = fresh.length ? fresh : pool;
+        const unused = available.filter(id=>!used.has(id));
+        const candidates = unused.length ? unused : available;
+        const id = candidates[Math.floor(random()*candidates.length)];
+        used.add(id);
+        return lines.get(id);
+      });
+      return {scene, options:shuffle(options, random), correctId:options[category-1].id};
+    });
+  }
+  function nextHistory(previous, round) {
+    // Preserve the last shown set for a scene even when future scene pools have >5 scenes.
+    return {...previous,...Object.fromEntries(round.map(q=>[q.scene.id,q.options.map(o=>o.id)]))};
+  }
+  function startQuestion(now) { return {phase:'watch',deadline:now+WATCH_MS,answer:null}; }
+  function openAnswer(state, now) {
+    if (state.phase !== 'watch' || now < state.deadline) return state;
+    // The seven seconds start when the UI actually reveals choices, not in a delayed frame.
+    return {phase:'answer',deadline:now+ANSWER_MS,answer:null};
+  }
+  function resolve(state, question, choiceId, now) {
+    if (state.phase !== 'answer') return state;
+    if (now >= state.deadline) return {phase:'feedback',deadline:now+FEEDBACK_MS,answer:{id:null,correct:false}};
+    if (!question.options.some(option=>option.id===choiceId)) return state;
+    return {phase:'feedback',deadline:now+FEEDBACK_MS,answer:{id:choiceId,correct:choiceId===question.correctId}};
+  }
+  return {validate,createRound,nextHistory,startQuestion,openAnswer,resolve,WATCH_MS,ANSWER_MS,FEEDBACK_MS,QUESTION_COUNT};
+})();
+</script>
+<script id="cat-game-ui">
+'use strict';
+(() => {
+  const $=id=>document.getElementById(id);
+  const video=$('video'), placeholder=$('placeholder'), timeBar=$('time-bar');
+  const HISTORY_KEY='digilog.prototype.cat-thought.v1.options';
+  let previous={};
+  try {
+    const saved=JSON.parse(sessionStorage.getItem(HISTORY_KEY)||'{}');
+    if (saved && typeof saved==='object' && !Array.isArray(saved)) previous=saved;
+  } catch {}
+  let data,round=[],answers=[],index=0,state=null,raf=0,generation=0,loadTimer=0;
+  const progress=$('progress'),choices=$('choices'),feedback=$('feedback');
+  const now=()=>performance.now();
+  function show(screen) { for(const id of ['start','play','result']) $(id).hidden=id!==screen; }
+  function saveQuestion(question) {
+    previous=CatGame.nextHistory(previous,[question]);
+    try { sessionStorage.setItem(HISTORY_KEY,JSON.stringify(previous)); } catch {}
+  }
+  function stopMedia() {
+    clearTimeout(loadTimer);
+    video.onerror=null; video.onplaying=null;
+    video.pause();
+    video.removeAttribute('src');
+    video.load();
+    video.hidden=true;
+  }
+  function fallback() {
+    video.hidden=true; video.pause(); placeholder.hidden=false;
+    $('media-tag').textContent='仮映像';
+  }
+  function beginQuestion() {
+    const token=++generation, q=round[index];
+    cancelAnimationFrame(raf); stopMedia(); state=null;
+    progress.textContent=(index+1)+' / '+round.length+' 問';
+    $('scene-label').textContent=q.scene.label;
+    $('prop').textContent=q.scene.prop;
+    $('media').classList.remove('compact');
+    $('prompt').hidden=true; choices.hidden=true; choices.replaceChildren();
+    feedback.hidden=true; feedback.textContent='';
+    placeholder.classList.remove('moving','frozen');
+    $('phase-label').textContent='映像を準備中…'; $('time').textContent='3.0秒';
+    timeBar.classList.remove('urgent'); timeBar.style.transform='scaleX(1)';
+    fallback();
+    saveQuestion(q);
+    function watch() {
+      if (token!==generation || state) return;
+      clearTimeout(loadTimer);
+      state=CatGame.startQuestion(now());
+      $('phase-label').textContent='映像を見てね';
+      if (!placeholder.hidden) placeholder.classList.add('moving');
+      raf=requestAnimationFrame(tick);
+    }
+    if (q.scene.videoSrc) {
+      video.hidden=false; placeholder.hidden=true;
+      $('media-tag').textContent='映像';
+      const abandon=()=>{
+        if(token!==generation) return;
+        stopMedia(); fallback();
+        if (state?.phase==='watch') placeholder.classList.add('moving');
+        if (state?.phase==='answer' || state?.phase==='feedback') $('media-tag').textContent='仮映像・停止';
+        if (!state) watch();
+      };
+      video.onerror=abandon;
+      video.onplaying=watch;
+      loadTimer=setTimeout(abandon,1800);
+      video.src=q.scene.videoSrc;
+      try { const result=video.play(); if(result) result.catch(abandon); }
+      catch { abandon(); }
+    } else watch();
+  }
+  function reveal() {
+    video.pause();
+    placeholder.classList.add('frozen');
+    $('media').classList.add('compact');
+    $('media-tag').textContent=video.hidden?'仮映像・停止':'停止';
+    $('phase-label').textContent='制限時間内に選べ！';
+    $('prompt').hidden=false; choices.hidden=false; feedback.hidden=false;
+    round[index].options.forEach((option,i)=>{
+      const button=document.createElement('button');
+      button.type='button'; button.className='choice'; button.dataset.id=option.id;
+      const letter=document.createElement('span'); letter.className='letter'; letter.textContent='ABCD'[i]; letter.setAttribute('aria-hidden','true');
+      const text=document.createElement('span'); text.textContent=option.text;
+      button.append(letter,text); button.addEventListener('click',()=>answer(option.id));
+      choices.append(button);
+    });
+    choices.scrollTop=0;
+  }
+  function answer(id, timestamp=now()) {
+    if (!state || state.phase!=='answer') return;
+    const next=CatGame.resolve(state,round[index],id,timestamp);
+    if (next===state) return;
+    state=next;
+    const result=state.answer;
+    answers.push({question:round[index],...result});
+    for (const button of choices.children) {
+      button.disabled=true;
+      if (button.dataset.id===round[index].correctId) button.classList.add('correct');
+      else if (button.dataset.id===result.id) button.classList.add('wrong');
+    }
+    feedback.textContent=result.id===null?'時間切れ！':result.correct?'正解！':'残念、不正解。';
+    $('phase-label').textContent='答え合わせ';
+    $('time').textContent='—'; timeBar.style.transform='scaleX(0)';
+  }
+  function updateClock(timestamp) {
+    const span=state.phase==='watch'?CatGame.WATCH_MS:CatGame.ANSWER_MS;
+    const left=Math.max(0,state.deadline-timestamp);
+    $('time').textContent=(Math.ceil(left/100)/10).toFixed(1)+'秒';
+    timeBar.style.transform='scaleX('+Math.min(1,left/span)+')';
+    timeBar.classList.toggle('urgent',state.phase==='answer'&&left<=2000);
+  }
+  function tick(timestamp) {
+    if (!state) return;
+    if(state.phase==='watch' && timestamp>=state.deadline) {
+      // Freeze the frame before revealing choices; start the clock after rendering buttons.
+      reveal();
+      state=CatGame.openAnswer(state,now());
+      timestamp=now();
+    } else if(state.phase==='answer' && timestamp>=state.deadline) answer(null,timestamp);
+    else if(state.phase==='feedback' && timestamp>=state.deadline) {
+      if(++index===round.length) finish(); else beginQuestion();
+      return;
+    }
+    if (state.phase!=='feedback') updateClock(timestamp);
+    raf=requestAnimationFrame(tick);
+  }
+  function start() {
+    try {
+      round=CatGame.createRound(data,previous);
+      answers=[]; index=0; show('play'); beginQuestion();
+    } catch (error) {
+      $('error').textContent='試作データを確認してください：'+error.message; $('error').hidden=false;
+    }
+  }
+  function finish() {
+    ++generation; cancelAnimationFrame(raf); stopMedia(); state=null; show('result');
+    progress.textContent='全'+round.length+'問 終了';
+    const correct=answers.filter(a=>a.correct).length;
+    $('score').textContent=correct+' / '+round.length;
+    $('result-message').textContent=correct===5?'全問正解！':correct>=3?'いい読み！':'猫心はなかなか奥深い。';
+    $('result-list').replaceChildren();
+    answers.forEach((a,i)=>{
+      const row=document.createElement('div'); row.className='result-row';
+      const title=document.createElement('strong'); title.className=a.correct?'':'miss';
+      title.textContent=(i+1)+'問目 '+(a.correct?'○ 正解':a.id===null?'△ 時間切れ':'× 不正解');
+      const scene=document.createElement('span'); scene.textContent=a.question.scene.label;
+      const reply=document.createElement('span'); reply.textContent='あなた：'+(a.question.options.find(o=>o.id===a.id)?.text||'未回答');
+      const key=document.createElement('span'); key.textContent='設定上の正解：'+a.question.options.find(o=>o.id===a.question.correctId).text;
+      row.append(title,scene,reply,key); $('result-list').append(row);
+    });
+    $('result').scrollTop=0;
+  }
+  try {
+    data=JSON.parse($('cat-game-data').textContent);
+    CatGame.validate(data);
+    $('start-button').addEventListener('click',start); $('retry').addEventListener('click',start);
+  } catch (error) {
+    $('start-button').disabled=true; $('error').textContent='試作データを確認してください：'+error.message; $('error').hidden=false;
+  }
+})();
+</script>
+</body>
+</html>
