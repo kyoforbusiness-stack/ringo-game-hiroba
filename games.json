@@ -368,6 +368,15 @@
       "status": "published",
       "title": "落ち武者ノ灯｜戦国アクションRPG",
       "updated": "2026-12-19"
+    },
+    {
+      "description": "釘と風車のアナログ盤面に玉を打ち、中央STARTで液晶リールを回すパチンコ。大当たりでFEVER突入、出玉3倍",
+      "genre": "pachinko",
+      "id": "pachinko",
+      "path": "pachinko.html",
+      "status": "published",
+      "title": "パチンコ",
+      "updated": "2026-12-25"
     }
   ],
   "site": "デジログ"

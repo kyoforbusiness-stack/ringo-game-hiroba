@@ -1,0 +1,774 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-D11VPDPCDN"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-D11VPDPCDN');
+</script>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="dark" />
+<link rel="canonical" href="https://digilog-jp.com/pachinko.html">
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<meta name="description" content="釘と風車のアナログ盤面に玉を打ち込むデジログのパチンコ。中央START入賞で液晶リールが回転、数字が揃えば大当たり＆FEVERで出玉3倍！">
+<title>パチンコ｜デジログ</title>
+<style>
+  button,[role="button"],select,summary,input:not([type="checkbox"],[type="radio"]){min-height:2.25rem}
+  *{box-sizing:border-box}
+  :root{
+    --wood:#4a2c17; --wood2:#6b4226; --wood-dark:#2e1a0c;
+    --brass:#c9a227; --brass-hi:#f3d67b; --brass-lo:#7a5c10;
+    --paper:#f4ead2; --ink:#241a12;
+    --lcd:#061512; --lcd-green:#39ffb0; --lcd-amber:#ffc94d; --lcd-red:#ff5a5a; --lcd-cyan:#4de8ff;
+    --red:#c1272d; --red2:#8f1d22;
+    --panel:#1d1712;
+  }
+  html,body{margin:0;padding:0}
+  body{
+    font-family:"M PLUS Rounded 1c","Hiragino Maru Gothic ProN","Hiragino Kaku Gothic ProN",system-ui,sans-serif;
+    background:
+      radial-gradient(900px 500px at 20% -10%, rgba(201,162,39,.16), transparent 60%),
+      radial-gradient(800px 500px at 90% 0%, rgba(193,39,45,.14), transparent 55%),
+      #14100c;
+    color:#f5ead2;
+    padding:14px 12px calc(18px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)));
+  }
+  .wrap{max-width:1020px;margin:0 auto}
+
+  /* ===== 看板（アナログ） ===== */
+  .sign{
+    position:relative;text-align:center;
+    background:linear-gradient(180deg,#7a1f24,#5d151a 60%,#4a1013);
+    border:3px solid var(--brass); border-radius:14px;
+    padding:14px 12px 12px;
+    box-shadow:0 0 0 4px #2e1a0c, 0 10px 28px rgba(0,0,0,.55), inset 0 1px 0 rgba(255,255,255,.25);
+  }
+  .sign::before,.sign::after{content:"";position:absolute;width:11px;height:11px;border-radius:50%;
+    background:radial-gradient(circle at 35% 30%,var(--brass-hi),var(--brass-lo));top:8px}
+  .sign::before{left:10px}.sign::after{right:10px}
+  .sign .bulbs{display:flex;justify-content:center;gap:7px;margin-bottom:6px}
+  .sign .bulbs i{width:8px;height:8px;border-radius:50%;background:#5a3a10;transition:background .15s, box-shadow .15s}
+  .sign .bulbs i.on{background:var(--lcd-amber);box-shadow:0 0 9px 2px rgba(255,201,77,.75)}
+  .sign h1{
+    margin:0;font-family:"Zen Old Mincho","Hiragino Mincho ProN","Yu Mincho",serif;font-weight:900;letter-spacing:.14em;
+    font-size:clamp(30px,6.5vw,50px);color:#ffe9a8;
+    text-shadow:0 2px 0 #7a5c10,0 0 22px rgba(255,201,77,.45);
+  }
+  .sign p{margin:4px 0 0;font-size:12.5px;letter-spacing:.22em;color:#f3cfcf;font-weight:700}
+  .sign p b{color:var(--lcd-cyan);font-family:"DotGothic16",ui-monospace,Menlo,monospace;letter-spacing:.08em}
+
+  /* ===== レイアウト ===== */
+  .layout{display:grid;grid-template-columns:minmax(0,460px) 1fr;gap:16px;margin-top:16px;align-items:start}
+  @media (max-width:820px){.layout{grid-template-columns:1fr}}
+
+  /* ===== 筐体（木枠＋真鍮） ===== */
+  .cabinet{
+    background:linear-gradient(135deg,var(--wood2),var(--wood) 45%,var(--wood-dark));
+    border-radius:18px;padding:14px;position:relative;
+    box-shadow:0 14px 34px rgba(0,0,0,.6), inset 0 1px 0 rgba(255,255,255,.18), inset 0 -3px 0 rgba(0,0,0,.4);
+  }
+  .cabinet .screw{position:absolute;width:12px;height:12px;border-radius:50%;
+    background:radial-gradient(circle at 35% 30%,var(--brass-hi),var(--brass-lo) 70%);box-shadow:inset 0 -1px 2px rgba(0,0,0,.5)}
+  .cabinet .screw::after{content:"";position:absolute;left:1px;right:1px;top:5px;height:2px;background:rgba(46,26,12,.65);transform:rotate(38deg)}
+  .screw.tl{top:7px;left:7px}.screw.tr{top:7px;right:7px}.screw.bl{bottom:7px;left:7px}.screw.br{bottom:7px;right:7px}
+  .board-frame{background:#120d08;border-radius:10px;padding:7px;box-shadow:inset 0 0 0 2px #000, inset 0 0 18px rgba(0,0,0,.8)}
+  canvas#board{display:block;width:100%;height:auto;border-radius:6px;background:#efe3c2;touch-action:none}
+  .fever-banner{
+    display:none;margin-top:10px;text-align:center;font-family:"DotGothic16",ui-monospace,Menlo,monospace;
+    background:var(--lcd);color:var(--lcd-red);border:2px solid var(--brass);border-radius:8px;
+    padding:8px;font-size:19px;letter-spacing:.14em;
+  }
+  .fever-banner.show{display:block;animation:blink .5s steps(2) infinite}
+  @keyframes blink{50%{filter:brightness(1.5)}}
+  @media (prefers-reduced-motion: reduce){.fever-banner.show{animation:none}}
+
+  /* ===== デジタルパネル ===== */
+  .panel{display:flex;flex-direction:column;gap:14px}
+  .lcd{
+    background:var(--lcd);border:3px solid #000;border-radius:12px;position:relative;overflow:hidden;
+    box-shadow:0 0 0 2px var(--brass-lo), inset 0 0 26px rgba(57,255,176,.08), 0 8px 20px rgba(0,0,0,.5);
+    padding:14px;
+  }
+  .lcd::after{content:"";position:absolute;inset:0;pointer-events:none;
+    background:repeating-linear-gradient(0deg, rgba(255,255,255,.028) 0 1px, transparent 1px 3px)}
+  .lcd-label{font-size:11px;letter-spacing:.28em;color:#7d8f88;font-weight:800;margin-bottom:8px}
+  .reels{display:flex;gap:10px;justify-content:center}
+  .reel{
+    flex:1;max-width:104px;aspect-ratio:.92;background:#0d2b23;border:2px solid #1f4d3e;border-radius:8px;
+    display:flex;align-items:center;justify-content:center;
+    font-family:"DotGothic16",ui-monospace,Menlo,monospace;font-size:clamp(40px,9vw,58px);color:var(--lcd-green);
+    text-shadow:0 0 12px rgba(57,255,176,.8);
+  }
+  .reel.spinning{color:var(--lcd-cyan);text-shadow:0 0 12px rgba(77,232,255,.8)}
+  .reel.hit{color:#ffd94d;text-shadow:0 0 16px rgba(255,217,77,.95);border-color:#8a6d1f}
+  .reel-msg{margin-top:10px;text-align:center;font-family:"DotGothic16",ui-monospace,Menlo,monospace;font-size:16px;color:var(--lcd-amber);min-height:22px;letter-spacing:.06em}
+  .lamps{display:flex;gap:6px;justify-content:center;margin-top:10px}
+  .lamps i{width:13px;height:13px;border-radius:50%;background:#20302a;border:1px solid #000;transition:all .12s}
+  .lamps i.c1{background:#ff5a5a;box-shadow:0 0 10px 2px rgba(255,90,90,.7)}
+  .lamps i.c2{background:var(--lcd-amber);box-shadow:0 0 10px 2px rgba(255,201,77,.7)}
+  .lamps i.c3{background:var(--lcd-cyan);box-shadow:0 0 10px 2px rgba(77,232,255,.7)}
+  .lamps i.c4{background:var(--lcd-green);box-shadow:0 0 10px 2px rgba(57,255,176,.7)}
+
+  .counters{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .counter{background:var(--lcd);border-radius:10px;border:2px solid #000;box-shadow:0 0 0 2px #3a2c14;padding:9px 12px}
+  .counter span{display:block;font-size:11px;letter-spacing:.22em;color:#8fa39a;font-weight:800}
+  .counter strong{font-family:"DotGothic16",ui-monospace,Menlo,monospace;font-weight:400;font-size:29px;color:var(--lcd-green);text-shadow:0 0 9px rgba(57,255,176,.55)}
+  .counter.amber strong{color:var(--lcd-amber);text-shadow:0 0 9px rgba(255,201,77,.55)}
+  .counter.red strong{color:var(--lcd-red);text-shadow:0 0 9px rgba(255,90,90,.55)}
+  .counter small{font-family:"DotGothic16",ui-monospace,Menlo,monospace;color:#7d8f88;font-size:13px;margin-left:4px}
+
+  /* ===== ハンドル＆発射 ===== */
+  .controls{
+    background:linear-gradient(180deg,#2a2016,#1d1712);border:2px solid #3a2a18;border-radius:12px;padding:14px;
+  }
+  .handle-row{display:flex;gap:16px;align-items:center}
+  .dial-wrap{text-align:center;flex:none}
+  .dial{
+    width:92px;height:92px;border-radius:50%;margin:0 auto;position:relative;
+    background:radial-gradient(circle at 36% 30%, #6b6f75, #33363b 55%, #17181b);
+    border:3px solid var(--brass-lo);box-shadow:0 6px 14px rgba(0,0,0,.6), inset 0 2px 4px rgba(255,255,255,.35);
+  }
+  .dial .grip{position:absolute;left:50%;top:7px;width:14px;height:36px;margin-left:-7px;border-radius:8px;
+    background:linear-gradient(180deg,#e8e2d2,#a89a7c);box-shadow:0 2px 4px rgba(0,0,0,.5);transform-origin:7px 39px}
+  .dial-wrap .cap2{display:block;margin-top:6px;font-size:11px;letter-spacing:.18em;color:#cbbfa5}
+  .power-zone{flex:1;min-width:0}
+  .power-zone label{font-size:12px;font-weight:800;letter-spacing:.2em;color:#e8d9b5;display:flex;justify-content:space-between}
+  .power-zone label output{font-family:"DotGothic16",ui-monospace,Menlo,monospace;color:var(--lcd-amber);font-size:16px}
+  .gauge{height:20px;background:#0a0a0a;border:2px solid #000;border-radius:6px;overflow:hidden;margin:7px 0 4px}
+  .gauge i{display:block;height:100%;width:35%;background:repeating-linear-gradient(90deg,#39ffb0 0 8px,#2bd694 8px 10px);transition:width .05s linear}
+  .gauge i.hot{background:repeating-linear-gradient(90deg,#ffc94d 0 8px,#e8a91c 8px 10px)}
+  .gauge i.max{background:repeating-linear-gradient(90deg,#ff5a5a 0 8px,#d63a3a 8px 10px)}
+  input[type=range]{width:100%;accent-color:var(--brass);min-height:2.25rem}
+  .hint{font-size:11.5px;color:#a5937a;line-height:1.5;margin:2px 0 0}
+  .btn-row{display:flex;gap:10px;margin-top:12px;flex-wrap:wrap}
+  .launch{
+    flex:1;min-width:150px;min-height:58px;border:none;cursor:pointer;border-radius:999px;
+    font-family:"M PLUS Rounded 1c","Hiragino Maru Gothic ProN","Hiragino Kaku Gothic ProN",sans-serif;font-weight:800;font-size:20px;letter-spacing:.14em;color:#fff;
+    background:radial-gradient(circle at 50% 28%, #e05252, var(--red) 55%, var(--red2));
+    border:3px solid var(--brass);
+    box-shadow:0 6px 0 #5d1013, 0 10px 18px rgba(0,0,0,.55), inset 0 2px 3px rgba(255,255,255,.4);
+    user-select:none;-webkit-user-select:none;touch-action:none;
+  }
+  .launch:active,.launch.pressed{transform:translateY(4px);box-shadow:0 2px 0 #5d1013,0 5px 10px rgba(0,0,0,.5)}
+  .launch:disabled{filter:grayscale(.6) brightness(.7);cursor:not-allowed}
+  .sub-btn{
+    min-height:44px;padding:8px 14px;border-radius:10px;cursor:pointer;font-weight:800;font-size:13.5px;letter-spacing:.06em;
+    background:#efe3c2;color:var(--ink);border:2px solid var(--brass-lo);box-shadow:0 3px 0 #7a5c10;
+    font-family:"M PLUS Rounded 1c","Hiragino Maru Gothic ProN","Hiragino Kaku Gothic ProN",sans-serif;
+  }
+  .sub-btn:active{transform:translateY(2px);box-shadow:0 1px 0 #7a5c10}
+  .sub-btn[aria-pressed="true"]{background:var(--brass);color:#241a05}
+  .toggles{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+  .toggle{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:6px 12px;border-radius:999px;background:#120d08;border:1.5px solid #4a3a22;cursor:pointer;font-size:13px;font-weight:700;color:#e8d9b5}
+  .toggle input{width:19px;height:19px;accent-color:var(--brass)}
+
+  .howto{background:rgba(244,234,210,.06);border:1.5px dashed #6b5836;border-radius:12px;padding:12px 14px;font-size:13px;line-height:1.75;color:#e6d9bd}
+  .howto h2{margin:0 0 6px;font-size:14px;letter-spacing:.14em;color:#ffe9a8;font-family:"Zen Old Mincho","Hiragino Mincho ProN","Yu Mincho",serif}
+  .howto ul{margin:0;padding-left:18px}
+  .howto b{color:var(--lcd-amber)}
+  .log{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:5px}
+  .log li{font-family:"DotGothic16",ui-monospace,Menlo,monospace;font-size:13.5px;color:#9fe8cd;background:#0d0a07;border-left:4px solid var(--brass-lo);padding:6px 9px;border-radius:0 6px 6px 0}
+  .log li.big{color:#ffd94d;border-left-color:#ffd94d}
+  .log-title{font-size:11px;letter-spacing:.26em;color:#8fa39a;font-weight:800;margin-bottom:2px}
+  footer{margin-top:16px;text-align:center;font-size:11.5px;color:#8a795e;letter-spacing:.08em;line-height:1.7}
+
+  /* デジログ版追加：スマホ縦画面では操作系（発射・カウンタ）を盤面の直下に並べ替える */
+  @media (max-width:820px){
+    .controls{order:1}.counters{order:2}.lcd{order:3}.howto{order:4}.panel>div:last-child{order:5}
+  }
+</style>
+<script>
+/* AdSense guard (2026-12-23): owner devices never load ads, to prevent accidental self-clicks.
+   Set owner mode: open any page once with ?owner=1 (stored on that device). Clear with ?owner=0. */
+(function(){var owner=false;try{var q=new URLSearchParams(location.search);if(q.get('owner')==='1'){localStorage.setItem('dl_owner','1');}if(q.get('owner')==='0'){localStorage.removeItem('dl_owner');}owner=localStorage.getItem('dl_owner')==='1';}catch(e){}
+if(owner){document.addEventListener('DOMContentLoaded',function(){var b=document.createElement('div');b.textContent='OWNER MODE';b.setAttribute('style','position:fixed;left:6px;bottom:6px;z-index:99999;font-size:10px;padding:2px 6px;background:rgba(0,0,0,0.55);color:#fff;border-radius:4px;pointer-events:none;');document.body.appendChild(b);});return;}
+var s=document.createElement('script');s.async=true;s.setAttribute('crossorigin','anonymous');s.src='https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8757344984407172';document.head.appendChild(s);})();
+</script>
+<meta property="og:title" content="パチンコ｜デジログ">
+<meta property="og:description" content="釘と風車のアナログ盤面に玉を打ち込むデジログのパチンコ。中央START入賞で液晶リールが回転、数字が揃えば大当たり＆FEVERで出玉3倍！">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://digilog-jp.com/pachinko.html">
+<meta property="og:image" content="https://digilog-jp.com/assets/og/pachinko.jpg">
+<meta name="twitter:card" content="summary_large_image">
+</head>
+<body>
+<div class="wrap">
+
+  <header class="sign" aria-label="看板">
+    <div class="bulbs" id="signBulbs" aria-hidden="true"></div>
+    <h1>パチンコ</h1>
+    <p>アナログ盤面 × <b>DIGITAL REEL</b> ／ 羽根モノ気分でデジパチ演出</p>
+  </header>
+
+  <div class="layout">
+    <!-- 盤面 -->
+    <section class="cabinet" aria-label="パチンコ盤面">
+      <span class="screw tl"></span><span class="screw tr"></span><span class="screw bl"></span><span class="screw br"></span>
+      <div class="board-frame">
+        <canvas id="board" width="420" height="640" aria-label="釘とポケットのあるパチンコ盤面。玉が釘に当たって落ちていきます"></canvas>
+      </div>
+      <div class="fever-banner" id="feverBanner">★ FEVER TIME ★ 出玉 3倍 残り <span id="feverSec">20</span>秒</div>
+    </section>
+
+    <!-- 操作パネル -->
+    <aside class="panel">
+      <div class="lcd" aria-label="液晶リール">
+        <div class="lcd-label">LIQUID CRYSTAL REEL — 中央ポケット入賞で回転</div>
+        <div class="reels">
+          <div class="reel" id="reel0">3</div>
+          <div class="reel" id="reel1">8</div>
+          <div class="reel" id="reel2">5</div>
+        </div>
+        <div class="reel-msg" id="reelMsg">玉を打って、中央の START を狙え！</div>
+        <div class="lamps" id="lamps" aria-hidden="true"></div>
+      </div>
+
+      <div class="counters" aria-label="カウンタ">
+        <div class="counter"><span>持ち玉</span><strong id="cBalls">250</strong><small>玉</small></div>
+        <div class="counter amber"><span>差玉（獲得−追加貸玉）</span><strong id="cDiff">0</strong><small>玉</small></div>
+        <div class="counter"><span>打った玉</span><strong id="cShot">0</strong><small>発</small></div>
+        <div class="counter red"><span>大当たり</span><strong id="cJackpot">0</strong><small>回</small></div>
+      </div>
+
+      <div class="controls">
+        <div class="handle-row">
+          <div class="dial-wrap">
+            <div class="dial" aria-hidden="true"><div class="grip" id="grip"></div></div>
+            <span class="cap2">ハンドル</span>
+          </div>
+          <div class="power-zone">
+            <label for="power">打ち出しの強さ <output id="powerOut">62</output></label>
+            <div class="gauge"><i id="gaugeFill"></i></div>
+            <input type="range" id="power" min="25" max="100" value="62" aria-label="打ち出しの強さ">
+            <p class="hint">強すぎると天井に当たって左へ流れにくくなります。目安は <b style="color:#ffc94d">55〜75</b>。発射ボタンを長押しすると溜めて打てます。</p>
+          </div>
+        </div>
+        <div class="btn-row">
+          <button class="launch" id="launchBtn" type="button">● 発射（長押しで溜める）</button>
+        </div>
+        <div class="btn-row">
+          <button class="sub-btn" id="refillBtn" type="button">貸玉 +250（リセット）</button>
+          <button class="sub-btn" id="soundBtn" type="button" aria-pressed="true">音 ON</button>
+        </div>
+        <div class="toggles">
+          <label class="toggle"><input type="checkbox" id="autoChk"> オート発射（連打）</label>
+          <label class="toggle"><input type="checkbox" id="guideChk" checked> ポケットの出玉表示</label>
+        </div>
+      </div>
+
+      <div class="howto">
+        <h2>遊び方</h2>
+        <ul>
+          <li>発射 1発 = <b>1玉</b>消費。玉は右のレーンを上がり、釘に弾かれて落ちます。</li>
+          <li>下のポケット入賞で出玉：端 <b>10玉</b> ／ 内側 <b>3玉</b> ／ その隣 <b>15玉</b>。</li>
+          <li>中央 <b>START</b> 入賞で液晶リール回転（+4玉）。</li>
+          <li>数字が3つ揃えば<b>大当たり</b>。777 は特大、その他のゾロ目は中当たり。2つ揃いは小当たり 15玉。</li>
+          <li>大当たり後は <b>FEVER 20秒</b>、ポケット出玉が3倍になります。</li>
+        </ul>
+      </div>
+
+      <div>
+        <div class="log-title">RECENT — 最近の出来事</div>
+        <ul class="log" id="log"></ul>
+      </div>
+    </aside>
+  </div>
+
+  <footer>木枠と真鍮の筐体に、液晶とLEDを載せた一台。玉の音はアナログに、演出はデジタルに。<br>※ この台は遊び専用です。玉の増減はこの画面の中だけの記録です。</footer>
+</div>
+
+<script>
+(function(){
+"use strict";
+/* ============ 状態 ============ */
+var state = {
+  balls: 250, invested: 0, paidOut: 0, shot: 0, jackpots: 0,
+  feverUntil: 0, spinning: false, sound: true, auto: false
+};
+function fever(){ return Date.now() < state.feverUntil; }
+
+/* ============ DOM ============ */
+function $(id){ return document.getElementById(id); }
+var canvas = $("board"), ctx = canvas.getContext("2d");
+var cBalls=$("cBalls"), cDiff=$("cDiff"), cShot=$("cShot"), cJackpot=$("cJackpot");
+var reelEls=[$("reel0"),$("reel1"),$("reel2")], reelMsg=$("reelMsg");
+var powerInput=$("power"), powerOut=$("powerOut"), gaugeFill=$("gaugeFill"), grip=$("grip");
+var launchBtn=$("launchBtn"), logEl=$("log");
+
+/* 看板バルブ＆ランプ生成 */
+var bulbWrap=$("signBulbs"), bulbs=[];
+for(var i=0;i<15;i++){ var b=document.createElement("i"); bulbWrap.appendChild(b); bulbs.push(b); }
+var lampWrap=$("lamps"), lamps=[];
+for(var j=0;j<10;j++){ var l=document.createElement("i"); lampWrap.appendChild(l); lamps.push(l); }
+var lampTick=0;
+setInterval(function(){
+  lampTick++;
+  bulbs.forEach(function(el,idx){ el.className = ((idx+lampTick)%2===0)?"on":""; });
+  var active = state.spinning || fever();
+  lamps.forEach(function(el,idx){
+    el.className = "";
+    if(active){ el.className = "c" + (1 + ((idx+lampTick)%4)); }
+    else if(idx===lampTick%10){ el.className="c4"; }
+  });
+  if(fever()){
+    $("feverBanner").classList.add("show");
+    $("feverSec").textContent = Math.max(0, Math.ceil((state.feverUntil-Date.now())/1000));
+  } else { $("feverBanner").classList.remove("show"); }
+}, 180);
+
+function log(msg, big){
+  var li=document.createElement("li"); li.textContent=msg; if(big) li.className="big";
+  logEl.insertBefore(li, logEl.firstChild);
+  while(logEl.children.length>5) logEl.removeChild(logEl.lastChild);
+}
+function refreshCounters(){
+  window.__pachinkoStats={balls:state.balls,diff:state.paidOut-state.invested,shot:state.shot,jackpots:state.jackpots};
+  cBalls.textContent = state.balls;
+  cShot.textContent = state.shot;
+  cJackpot.textContent = state.jackpots;
+  var diff = state.paidOut - state.invested; /* 差玉 = 獲得総額 − 投資総額 */
+  cDiff.textContent = (diff>0?"+":"") + diff;
+  cDiff.style.color = diff>=0 ? "" : "#ff5a5a";
+}
+
+/* ============ 音（Web Audio） ============ */
+var AC=null;
+function ac(){ if(!AC){ try{ AC=new (window.AudioContext||window.webkitAudioContext)(); }catch(e){} } if(AC&&AC.state==="suspended") AC.resume(); return AC; }
+function blip(freq, dur, type, gain, slideTo){
+  if(!state.sound) return; var a=ac(); if(!a) return;
+  var o=a.createOscillator(), g=a.createGain();
+  o.type=type||"square"; o.frequency.setValueAtTime(freq, a.currentTime);
+  if(slideTo) o.frequency.exponentialRampToValueAtTime(slideTo, a.currentTime+dur);
+  g.gain.setValueAtTime(gain||0.05, a.currentTime);
+  g.gain.exponentialRampToValueAtTime(0.0001, a.currentTime+dur);
+  o.connect(g); g.connect(a.destination); o.start(); o.stop(a.currentTime+dur);
+}
+function knock(vol){ /* アナログな玉の当たる音：短いノイズ */
+  if(!state.sound) return; var a=ac(); if(!a) return;
+  var len=a.sampleRate*0.03, buf=a.createBuffer(1,len,a.sampleRate), d=buf.getChannelData(0);
+  for(var i=0;i<len;i++) d[i]=(Math.random()*2-1)*(1-i/len);
+  var src=a.createBufferSource(); src.buffer=buf;
+  var f=a.createBiquadFilter(); f.type="bandpass"; f.frequency.value=1800+Math.random()*1600; f.Q.value=6;
+  var g=a.createGain(); g.gain.value=vol||0.12;
+  src.connect(f); f.connect(g); g.connect(a.destination); src.start();
+}
+var lastKnock=0;
+function pinSound(){ var n=performance.now(); if(n-lastKnock>45){ lastKnock=n; knock(0.10); } }
+
+/* ============ 盤面定義 ============ */
+var W=420, H=640, BALL_R=7, PIN_R=4;
+var PLAY_R=366; /* レーン仕切り x */
+var pins=[];
+(function buildPins(){
+  var rows=[[150,9],[186,10],[222,9],[258,10],[294,9],[330,10],[366,9],[402,10],[438,9]];
+  rows.forEach(function(r,ri){
+    var y=r[0], n=r[1];
+    for(var i=0;i<n;i++){
+      var x = 30 + i*((PLAY_R-48)/(n-1)) + (ri%2? 8 : -4);
+      if(x<22||x>PLAY_R-14) continue;
+      /* 中央下のスタート周辺は少し空ける */
+      if(y>380 && x>168 && x<200) continue;
+      pins.push({x:x,y:y});
+    }
+  });
+  /* 風車っぽい飾り釘（中央上） */
+  pins.push({x:184,y:118},{x:158,y:132},{x:210,y:132});
+})();
+/* 中央役物（アナログな風車） */
+var windmill={x:184,y:196,ang:0};
+var segments=[
+  /* レーン仕切り（下〜上） */
+  {x1:PLAY_R,y1:640,x2:PLAY_R,y2:104},
+  /* 天井アーチ誘導：レーン上部から左へ流す斜め壁（看板プレートの右側まで） */
+  {x1:PLAY_R,y1:104,x2:322,y2:50},
+  /* 中央スタートへの誘導レール（浅いV） */
+  {x1:96,y1:472,x2:158,y2:528},
+  {x1:272,y1:472,x2:210,y2:528}
+];
+var pockets=[];
+(function buildPockets(){
+  var defs=[
+    {label:"10", pay:10},{label:"3", pay:3},{label:"15", pay:15},
+    {label:"START", pay:4, start:true},
+    {label:"15", pay:15},{label:"3", pay:3},{label:"10", pay:10}
+  ];
+  var x0=10, totalW=PLAY_R-x0+2, w=totalW/defs.length;
+  defs.forEach(function(d,i){ pockets.push({x:x0+i*w, w:w, label:d.label, pay:d.pay, start:!!d.start}); });
+})();
+
+/* ============ 玉 ============ */
+var balls=[];
+var lastLaunchAt=0;
+function launch(power){
+  lastLaunchAt=performance.now();
+  if(state.balls<=0){ reelMsg.textContent="玉がありません。「貸玉 +250」を押してください"; blip(160,.18,"square",.06); return; }
+  if(balls.length>=14) return;
+  state.balls--; state.shot++;
+  var v = 13.5 + (power/100)*7.5; /* 上向き初速 */
+  balls.push({ x: PLAY_R+21, y: H-26, vx:(Math.random()-.5)*.3, vy:-v, inLane:true, born:Date.now() });
+  knock(0.16); blip(520,.06,"square",.03,760);
+  refreshCounters();
+}
+function segCollide(b,s){
+  var dx=s.x2-s.x1, dy=s.y2-s.y1, len2=dx*dx+dy*dy;
+  var t=((b.x-s.x1)*dx+(b.y-s.y1)*dy)/len2; t=Math.max(0,Math.min(1,t));
+  var px=s.x1+t*dx, py=s.y1+t*dy, ddx=b.x-px, ddy=b.y-py;
+  var dist=Math.sqrt(ddx*ddx+ddy*ddy), min=BALL_R+2;
+  if(dist<min && dist>0.001){
+    var nx=ddx/dist, ny=ddy/dist;
+    b.x=px+nx*min; b.y=py+ny*min;
+    var vn=b.vx*nx+b.vy*ny;
+    if(vn<0){ b.vx-=(1.72)*vn*nx; b.vy-=(1.72)*vn*ny; b.vx*=.94; b.vy*=.94; pinSound(); }
+  }
+}
+function stepBall(b, dt){
+  b.vy += 0.30*dt;
+  b.vx *= 0.999; b.vy *= 0.999;
+  b.x += b.vx*dt; b.y += b.vy*dt;
+  /* 外壁 */
+  if(b.x < BALL_R+4){ b.x=BALL_R+4; b.vx=Math.abs(b.vx)*.72; }
+  if(b.x > W-BALL_R-4){ b.x=W-BALL_R-4; b.vx=-Math.abs(b.vx)*.72; }
+  if(b.y < BALL_R+4){ b.y=BALL_R+4; b.vy=Math.abs(b.vy)*.6; }
+  /* レーンを抜けたら通常域 */
+  if(b.y<104) b.inLane=false;
+  segments.forEach(function(s){ segCollide(b,s); });
+  /* 釘 */
+  for(var i=0;i<pins.length;i++){
+    var p=pins[i], dx=b.x-p.x, dy=b.y-p.y, rr=BALL_R+PIN_R;
+    if(Math.abs(dx)>rr||Math.abs(dy)>rr) continue;
+    var d2=dx*dx+dy*dy;
+    if(d2<rr*rr && d2>0.01){
+      var d=Math.sqrt(d2), nx=dx/d, ny=dy/d;
+      b.x=p.x+nx*rr; b.y=p.y+ny*rr;
+      var vn=b.vx*nx+b.vy*ny;
+      if(vn<0){ b.vx-=1.8*vn*nx; b.vy-=1.8*vn*ny; b.vx*=.86; b.vy*=.86; b.vx+=(Math.random()-.5)*.22; pinSound(); }
+    }
+  }
+  /* 風車 */
+  var wx=b.x-windmill.x, wy=b.y-windmill.y, wr=BALL_R+13;
+  if(wx*wx+wy*wy < wr*wr){
+    var wd=Math.sqrt(wx*wx+wy*wy)||1, wnx=wx/wd, wny=wy/wd;
+    b.x=windmill.x+wnx*wr; b.y=windmill.y+wny*wr;
+    var wvn=b.vx*wnx+b.vy*wny;
+    if(wvn<0){ b.vx-=1.8*wvn*wnx; b.vy-=1.8*wvn*wny; b.vx+= -wny*1.4; b.vy+= wnx*0.4; pinSound(); }
+  }
+  /* ポケット判定 */
+  if(b.y > H-34){
+    for(var k=0;k<pockets.length;k++){
+      var pk=pockets[k];
+      if(b.x>=pk.x && b.x<pk.x+pk.w){ hitPocket(pk); return false; }
+    }
+    return false; /* どのポケットにも入らず落下＝アウト */
+  }
+  return true;
+}
+function hitPocket(pk){
+  var mult = fever()?3:1;
+  if(pk.start){
+    award(4*mult, "START 入賞 +"+(4*mult)+"玉");
+    spinReels();
+  } else {
+    award(pk.pay*mult, "ポケット "+pk.label+" → +"+(pk.pay*mult)+"玉");
+    blip(880,.09,"square",.05); setTimeout(function(){blip(1320,.12,"square",.05);},80);
+  }
+}
+function award(n, msg){
+  state.balls+=n; state.paidOut+=n; log(msg); refreshCounters();
+}
+
+/* ============ リール ============ */
+var SYMS=["7","2","3","4","5","6","8","9","★","V"];
+function spinReels(){
+  if(state.spinning) { reelMsg.textContent="リール回転中…（保留）"; return; }
+  state.spinning=true;
+  reelEls.forEach(function(el){ el.classList.add("spinning"); el.classList.remove("hit"); });
+  reelMsg.textContent="― リール回転中 ―";
+  blip(660,.08,"square",.05); 
+  /* 結果を先に決める */
+  var r=Math.random(), final;
+  if(r<0.06) final=["7","7","7"];
+  else if(r<0.15){ var s=SYMS[Math.floor(Math.random()*SYMS.length)]; if(s==="7") s="3"; final=[s,s,s]; }
+  else if(r<0.34){ var a=SYMS[Math.floor(Math.random()*SYMS.length)], b2=SYMS[Math.floor(Math.random()*SYMS.length)]; if(b2===a) b2="9"===a?"2":"9"; var pos=Math.floor(Math.random()*3); final=[a,a,a]; final[pos]=b2; }
+  else { do{ final=[SYMS[Math.floor(Math.random()*10)],SYMS[Math.floor(Math.random()*10)],SYMS[Math.floor(Math.random()*10)]]; }while(final[0]===final[1]||final[1]===final[2]||final[0]===final[2]); }
+  var timers=[], stopped=[false,false,false];
+  reelEls.forEach(function(el,idx){
+    timers[idx]=setInterval(function(){ el.textContent=SYMS[Math.floor(Math.random()*SYMS.length)]; },65);
+    setTimeout(function(){
+      clearInterval(timers[idx]); el.textContent=final[idx]; el.classList.remove("spinning"); stopped[idx]=true;
+      blip(440+idx*160,.1,"square",.06);
+      if(stopped[0]&&stopped[1]&&stopped[2]) finishSpin(final);
+    }, 750+idx*480);
+  });
+}
+function finishSpin(f){
+  state.spinning=false;
+  if(f[0]===f[1]&&f[1]===f[2]){
+    var big = f[0]==="7";
+    var prize = big?300:120;
+    state.jackpots++; state.feverUntil=Date.now()+20000;
+    reelEls.forEach(function(el){el.classList.add("hit");});
+    award(prize, (big?"★ 777 大当たり！ +":"ゾロ目 大当たり！ +")+prize+"玉");
+    reelMsg.textContent = big ? "★★★ 777 JACKPOT ★★★ FEVER突入！" : "★★ 大当たり ★★ FEVER突入！";
+    log("大当たり "+f.join("")+"  FEVER 20秒スタート", true);
+    [523,659,784,1046,1318].forEach(function(fr,i){ setTimeout(function(){blip(fr,.16,"square",.06);}, i*110); });
+  } else if(f[0]===f[1]||f[1]===f[2]||f[0]===f[2]){
+    award(15, "リーチ当たり（2つ揃い） +15玉");
+    reelMsg.textContent="おしい！ 2つ揃いで +15玉";
+    blip(784,.12,"square",.05);
+  } else {
+    reelMsg.textContent="ハズレ… またSTARTを狙おう";
+    blip(220,.16,"sawtooth",.04,180);
+  }
+  refreshCounters();
+}
+
+/* ============ 描画 ============ */
+function draw(){
+  ctx.clearRect(0,0,W,H);
+  /* 盤面地（アナログな生成り＋うっすら木目風ライン） */
+  var g=ctx.createLinearGradient(0,0,0,H); g.addColorStop(0,"#f6ecd4"); g.addColorStop(1,"#e9d9b4");
+  ctx.fillStyle=g; ctx.fillRect(0,0,W,H);
+  ctx.strokeStyle="rgba(160,120,60,.10)"; ctx.lineWidth=1;
+  for(var ly=24; ly<H; ly+=34){ ctx.beginPath(); ctx.moveTo(0,ly); ctx.bezierCurveTo(140,ly+5,280,ly-5,W,ly+3); ctx.stroke(); }
+  /* レーン */
+  ctx.fillStyle="rgba(193,39,45,.10)"; ctx.fillRect(PLAY_R,0,W-PLAY_R,H);
+  ctx.fillStyle="#8f1d22"; ctx.font="700 11px 'M PLUS Rounded 1c',sans-serif"; ctx.textAlign="center";
+  ctx.save(); ctx.translate(PLAY_R+22,300); ctx.rotate(Math.PI/2); ctx.fillText("発射レーン",0,4); ctx.restore();
+  /* 上部看板プレート */
+  ctx.fillStyle="#7a1f24"; roundRect(16,12,300,34,8); ctx.fill();
+  ctx.strokeStyle="#c9a227"; ctx.lineWidth=2; roundRect(16,12,300,34,8); ctx.stroke();
+  ctx.fillStyle="#ffe9a8"; ctx.font="900 17px 'Zen Old Mincho',serif"; ctx.textAlign="center";
+  ctx.fillText("特 賞 盤",166,35);
+  ctx.fillStyle="#241a12"; ctx.font="700 10px 'M PLUS Rounded 1c',sans-serif"; ctx.fillText("777 で FEVER", 352, 35);
+  /* 風車 */
+  windmill.ang += 0.03;
+  ctx.save(); ctx.translate(windmill.x,windmill.y); ctx.rotate(windmill.ang);
+  ctx.fillStyle="#c1272d";
+  for(var a=0;a<3;a++){ ctx.rotate(Math.PI*2/3); ctx.beginPath(); ctx.ellipse(0,-10,5.5,11,0,0,Math.PI*2); ctx.fill(); }
+  ctx.restore();
+  ctx.fillStyle="#7a5c10"; ctx.beginPath(); ctx.arc(windmill.x,windmill.y,4.5,0,Math.PI*2); ctx.fill();
+  ctx.fillStyle="#241a12"; ctx.font="700 10px 'M PLUS Rounded 1c',sans-serif"; ctx.textAlign="center";
+  ctx.fillText("風車", windmill.x, windmill.y+30);
+  /* 釘（真鍮） */
+  pins.forEach(function(p){
+    var pg=ctx.createRadialGradient(p.x-1.5,p.y-1.5,0.5,p.x,p.y,PIN_R+1);
+    pg.addColorStop(0,"#f3d67b"); pg.addColorStop(1,"#8a6d1f");
+    ctx.fillStyle=pg; ctx.beginPath(); ctx.arc(p.x,p.y,PIN_R,0,Math.PI*2); ctx.fill();
+  });
+  /* レール */
+  ctx.strokeStyle="#5d4a26"; ctx.lineWidth=3; ctx.lineCap="round";
+  segments.forEach(function(s){ ctx.beginPath(); ctx.moveTo(s.x1,s.y1); ctx.lineTo(s.x2,s.y2); ctx.stroke(); });
+  /* スタートチャッカー表示 */
+  ctx.fillStyle="#061512"; roundRect(146,H-118,92,26,6); ctx.fill();
+  ctx.strokeStyle="#c9a227"; ctx.lineWidth=1.5; roundRect(146,H-118,92,26,6); ctx.stroke();
+  ctx.fillStyle="#39ffb0"; ctx.font="16px 'DotGothic16',monospace"; ctx.textAlign="center";
+  ctx.fillText("▼ START ▼",192,H-99);
+  /* ポケット */
+  var showPay = $("guideChk").checked;
+  pockets.forEach(function(pk,i){
+    var isStart=pk.start;
+    ctx.fillStyle = isStart ? (fever()?"#ff5a5a":"#c1272d") : (i%2? "#31572c":"#274a35");
+    roundRect(pk.x+2,H-32,pk.w-4,30,5); ctx.fill();
+    ctx.strokeStyle="#c9a227"; ctx.lineWidth=1.4; roundRect(pk.x+2,H-32,pk.w-4,30,5); ctx.stroke();
+    ctx.fillStyle="#fff";
+    ctx.font= isStart? "800 10px 'M PLUS Rounded 1c',sans-serif" : "400 14px 'DotGothic16',monospace";
+    ctx.textAlign="center";
+    ctx.fillText(pk.label, pk.x+pk.w/2, H-18);
+    if(showPay && !isStart){ ctx.fillStyle="#5d4a26"; ctx.font="700 9px 'M PLUS Rounded 1c',sans-serif"; ctx.fillText("+"+pk.pay+"玉", pk.x+pk.w/2, H-40); }
+    /* 仕切り */
+    ctx.fillStyle="#7a5c10"; ctx.fillRect(pk.x-1.5,H-52,3,22);
+  });
+  /* 玉 */
+  balls.forEach(function(b){
+    var bg=ctx.createRadialGradient(b.x-2.5,b.y-3,1,b.x,b.y,BALL_R+1);
+    bg.addColorStop(0,"#ffffff"); bg.addColorStop(.45,"#d7dde3"); bg.addColorStop(1,"#7e8891");
+    ctx.fillStyle=bg; ctx.beginPath(); ctx.arc(b.x,b.y,BALL_R,0,Math.PI*2); ctx.fill();
+    ctx.strokeStyle="rgba(40,40,40,.35)"; ctx.lineWidth=.7; ctx.stroke();
+  });
+  /* 玉受け皿 */
+  ctx.fillStyle="#2e1a0c"; roundRect(PLAY_R+6,H-40,42,34,6); ctx.fill();
+  ctx.strokeStyle="#c9a227"; ctx.lineWidth=1.4; roundRect(PLAY_R+6,H-40,42,34,6); ctx.stroke();
+  ctx.fillStyle="#ffe9a8"; ctx.font="800 9px 'M PLUS Rounded 1c',sans-serif"; ctx.textAlign="center"; ctx.fillText("玉皿",PLAY_R+27,H-19);
+}
+function roundRect(x,y,w,h,r){ ctx.beginPath(); ctx.moveTo(x+r,y); ctx.arcTo(x+w,y,x+w,y+h,r); ctx.arcTo(x+w,y+h,x,y+h,r); ctx.arcTo(x,y+h,x,y,r); ctx.arcTo(x,y,x+w,y,r); ctx.closePath(); }
+
+/* ============ ループ ============ */
+var lastT=performance.now();
+function loop(now){
+  var dt=Math.min(2.2,(now-lastT)/16.7); lastT=now;
+  balls=balls.filter(function(b){ return stepBall(b,dt); });
+  draw();
+  requestAnimationFrame(loop);
+}
+requestAnimationFrame(loop);
+
+/* ============ 操作 ============ */
+function syncPower(){
+  var v=+powerInput.value;
+  powerOut.textContent=v;
+  gaugeFill.style.width=v+"%";
+  gaugeFill.className = v>88?"max":(v>72?"hot":"");
+  grip.style.transform="rotate("+(-70+(v-25)/75*140)+"deg)";
+}
+powerInput.addEventListener("input", syncPower); syncPower();
+
+var charging=false, chargeVal=25, chargeDir=1, chargeTimer=null;
+function startCharge(e){
+  if(e) e.preventDefault();
+  ac();
+  if(state.auto) return;
+  charging=true; launchBtn.classList.add("pressed");
+  chargeVal=25; chargeDir=1;
+  chargeTimer=setInterval(function(){
+    chargeVal += chargeDir*3.2;
+    if(chargeVal>=100){chargeVal=100;chargeDir=-1;}
+    if(chargeVal<=25){chargeVal=25;chargeDir=1;}
+    powerInput.value=Math.round(chargeVal); syncPower();
+  },16);
+}
+function endCharge(){
+  if(!charging) return;
+  charging=false; launchBtn.classList.remove("pressed");
+  clearInterval(chargeTimer);
+  launch(Math.round(chargeVal));
+}
+launchBtn.addEventListener("pointerdown", startCharge);
+launchBtn.addEventListener("pointerup", endCharge);
+launchBtn.addEventListener("pointerleave", endCharge);
+launchBtn.addEventListener("pointercancel", endCharge);
+/* 単なるクリック（キーボード等）でも打てるよう click で未発射なら発射 */
+launchBtn.addEventListener("click", function(){ if(!state.auto && performance.now()-lastLaunchAt>350) launch(+powerInput.value); });
+document.addEventListener("keydown", function(e){
+  if(e.code==="Space" && !e.repeat && document.activeElement.tagName!=="INPUT"){ e.preventDefault(); startCharge(); }
+});
+document.addEventListener("keyup", function(e){ if(e.code==="Space"){ e.preventDefault(); endCharge(); } });
+
+var autoTimer=null;
+$("autoChk").addEventListener("change", function(){
+  state.auto=this.checked;
+  if(state.auto){ ac(); autoTimer=setInterval(function(){ launch(58+Math.random()*22); },430); reelMsg.textContent="オート発射中…"; }
+  else { clearInterval(autoTimer); }
+});
+$("soundBtn").addEventListener("click", function(){
+  state.sound=!state.sound; this.textContent= state.sound?"音 ON":"音 OFF";
+  this.setAttribute("aria-pressed", state.sound?"true":"false");
+  if(state.sound) blip(880,.08,"square",.05);
+});
+$("refillBtn").addEventListener("click", function(){
+  state.balls+=250; state.invested+=250;
+  log("貸玉 +250玉（投資 累計 "+state.invested+"玉）");
+  reelMsg.textContent="250玉 追加しました。打ち直そう！";
+  blip(1046,.1,"square",.05); refreshCounters();
+});
+$("guideChk").addEventListener("change", function(){ draw(); });
+
+log("台の準備ができました。発射ボタン長押し → 離して発射");
+refreshCounters();
+})();
+</script>
+<script>
+/* プレイ数カウンター（個人情報なし・同一セッション1回） */
+(function(){try{
+var id='pachinko',k='digilog_played_'+id;
+try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');}catch(e){}
+var base='https://firestore.googleapis.com/v1/projects/digilog-jp/databases/(default)/documents/plays/'+id;
+var key='?key=AIzaSyBJC0hcGAc72oaBRDO_kOjqx1sSdoNql9o';
+fetch(base+key).then(function(r){return r.ok?r.json():null;}).then(function(d){
+var c=1;
+if(d&&d.fields&&d.fields.count&&d.fields.count.integerValue)c=parseInt(d.fields.count.integerValue,10)+1;
+return fetch(base+key+'&updateMask.fieldPaths=count',{method:'PATCH',headers:{'Content-Type':'application/json'},body:JSON.stringify({fields:{count:{integerValue:String(c)}}})});
+}).catch(function(){});
+}catch(e){}})();
+</script>
+<!-- digilog-nav -->
+<style>
+#dnav{position:fixed;z-index:9999;display:flex;gap:6px;font-family:sans-serif}
+#dnav a,#dnav button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;background:rgba(18,18,38,.85);color:#fff;border:2px solid #c9a227;border-radius:12px;text-decoration:none;font-weight:900;cursor:pointer;backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);box-sizing:border-box}
+#dnav a:active,#dnav button:active{background:rgba(80,60,10,.9)}
+#dnav .ic{font-size:17px;line-height:1}
+#dnav .lb{font-size:10px;line-height:1.1;white-space:nowrap}
+#dnavMenu{position:absolute;display:none;flex-direction:column;gap:6px;background:rgba(18,18,38,.95);border:2px solid #c9a227;border-radius:12px;padding:8px;min-width:176px}
+#dnavMenu.open{display:flex}
+#dnavMenu a,#dnavMenu button{flex-direction:row;font-size:13px;padding:9px 12px;border-radius:8px;white-space:nowrap}
+@media(min-width:769px){
+ #dnav{right:10px;top:50%;transform:translateY(-50%);flex-direction:column}
+ #dnav a,#dnav button{width:66px;padding:9px 2px}
+ #dnavMenu{right:calc(100% + 8px);top:50%;transform:translateY(-50%)}
+ #dnavMenu a,#dnavMenu button{width:auto}
+}
+@media(max-width:768px){
+ body{padding-bottom:70px}
+ #dnav{left:50%;transform:translateX(-50%);bottom:calc(8px + env(safe-area-inset-bottom));flex-direction:row}
+ #dnav a,#dnav button{flex-direction:row;gap:5px;padding:9px 14px;border-radius:999px;min-height:44px}
+ #dnav .lb{font-size:12px}
+ #dnavMenu{bottom:calc(100% + 8px);left:50%;transform:translateX(-50%)}
+}
+</style>
+<nav id="dnav" aria-label="サイトナビ">
+<a href="index.html" aria-label="Home トップへ"><span class="ic">⌂</span><span class="lb">Home</span></a>
+<button id="dnavShare" type="button" aria-label="Share シェア" aria-haspopup="true" aria-expanded="false"><span class="ic">↗</span><span class="lb">Share</span></button>
+<a href="contact.html" aria-label="お問い合わせ"><span class="ic">✉</span><span class="lb">お問い合わせ</span></a>
+<div id="dnavMenu" role="menu">
+<a id="dnavX" target="_blank" rel="noopener">Xでシェア</a>
+<a id="dnavThreads" target="_blank" rel="noopener">Threadsでシェア</a>
+<a id="dnavLine" target="_blank" rel="noopener">LINEでシェア</a>
+<button id="dnavInsta" type="button">Instagramでシェア</button>
+<button id="dnavCopy" type="button">URLをコピー</button>
+</div>
+</nav>
+<script>
+(function(){
+var btn=document.getElementById('dnavShare'),menu=document.getElementById('dnavMenu');
+var url=location.href,title=document.title;
+document.getElementById('dnavX').href='https://twitter.com/intent/tweet?text='+encodeURIComponent(title)+'&url='+encodeURIComponent(url);
+document.getElementById('dnavThreads').href='https://www.threads.net/intent/post?text='+encodeURIComponent(title+' '+url);
+document.getElementById('dnavLine').href='https://line.me/R/share?text='+encodeURIComponent(title+'\n'+url);
+document.getElementById('dnavInsta').addEventListener('click',function(){
+ var b=this;
+ function done(){b.textContent='コピーしました！';setTimeout(function(){b.textContent='Instagramでシェア';close()},1200)}
+ if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(title+' '+url).then(done).catch(function(){prompt('コピーしてね',url)})}
+ else prompt('コピーしてね',url);
+ window.open('https://www.instagram.com/','_blank');
+});
+function close(){menu.classList.remove('open');btn.setAttribute('aria-expanded','false')}
+btn.addEventListener('click',function(){
+ if(navigator.share){navigator.share({title:title,url:url}).catch(function(){});return}
+ var open=menu.classList.toggle('open');btn.setAttribute('aria-expanded',open?'true':'false');
+});
+document.getElementById('dnavCopy').addEventListener('click',function(){
+ var b=this;
+ function done(){b.textContent='コピーしました！';setTimeout(function(){b.textContent='URLをコピー';close()},1200)}
+ if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(url).then(done).catch(function(){prompt('コピーしてね',url)})}
+ else prompt('コピーしてね',url);
+});
+document.addEventListener('click',function(e){if(!e.target.closest('#dnav'))close()});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')close()});
+})();
+</script>
+<div class="foot" style="margin:12px 0;font-size:14px;text-align:center"><a href="index.html" style="margin:0 8px">🏠 デジログ トップ</a><a id="shareX" target="_blank" rel="noopener" style="margin:0 8px">𝕏でシェア</a><a id="shareLine" target="_blank" rel="noopener" style="margin:0 8px">LINE</a><button id="shareCopy" type="button">リンクをコピー</button><button id="shareInsta" type="button" style="background:linear-gradient(45deg,#f09433,#e6683c,#dc2743,#cc2366,#bc1888);color:#fff;border:none;border-radius:6px;padding:3px 10px;margin:0 8px;cursor:pointer;font:inherit">Instagram</button></div>
+<script>
+var DL_SITE_URL='https://digilog-jp.com/pachinko.html';
+function shareText(){
+  var s=window.__pachinkoStats;
+  if(s&&s.shot>0){
+    return '『パチンコ』差玉'+(s.diff>0?'+':'')+s.diff+'玉・大当たり'+s.jackpots+'回！アナログ盤面×液晶リール #デジログ';
+  }
+  return '『パチンコ』アナログ盤面×液晶リール！中央STARTで大当たりを狙え #デジログ';
+}
+function dlUpdateShare(){
+ document.getElementById('shareX').href='https://twitter.com/intent/tweet?text='+encodeURIComponent(shareText())+'&url='+encodeURIComponent(DL_SITE_URL);
+ document.getElementById('shareLine').href='https://line.me/R/msg/text/?'+encodeURIComponent(shareText()+'\n'+DL_SITE_URL);
+}
+dlUpdateShare();
+document.getElementById('shareX').addEventListener('click',dlUpdateShare);
+document.getElementById('shareLine').addEventListener('click',dlUpdateShare);
+document.getElementById('shareCopy').onclick=async()=>{try{await navigator.clipboard.writeText(shareText()+' '+DL_SITE_URL);document.getElementById('shareCopy').textContent='コピーしました！'}catch(e){prompt('コピーしてね',DL_SITE_URL)}setTimeout(()=>document.getElementById('shareCopy').textContent='リンクをコピー',2000)};
+document.getElementById('shareInsta').onclick=async()=>{const txt=shareText()+' '+DL_SITE_URL;if(navigator.share){try{await navigator.share({title:document.title,text:txt,url:DL_SITE_URL})}catch(e){}return}try{await navigator.clipboard.writeText(txt)}catch(e){}window.open('https://www.instagram.com/','_blank')};
+</script>
+<script src="assets/digilog-story.js"></script>
+</body>
+</html>
