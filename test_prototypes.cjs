@@ -41,7 +41,8 @@ const hub=fs.readFileSync(root+'/index.html','utf8');
 assert(top.includes('href="prototypes/index.html"'));
 assert(top.includes('data-genre="prototype"'));
 assert.equal((top.match(/href="games\/no\d{3}\.html">▶ あそぶ/g)||[]).length,32);
-for(const name of ['sengoku.html','puzzle.html','maze.html']) assert(top.includes('href="'+name+'"'));
+assert(top.includes('href="sengoku.html"'));
+assert(top.includes('href="games/no033.html"'));
 const keys=new Set();
 for(const name of [...files,'sengoku-trial.html']){
  const html=fs.readFileSync(root+'/'+name,'utf8');

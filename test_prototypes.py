@@ -19,8 +19,8 @@ with sync_playwright() as p:
         assert page.locator(".games .game").count() == 32
         assert page.locator(".portal").count() == 4
         assert page.locator(".portal-sengoku").get_attribute("href") == "sengoku.html"
-        assert page.locator(".portal-puzzle").get_attribute("href") == "puzzle.html"
-        assert page.locator(".portal-maze").get_attribute("href") == "maze.html"
+        assert page.locator(".portal-slot").get_attribute("href") == "games/no033.html"
+        assert page.locator(".portal-pachinko").get_attribute("href") is None
         page.locator('[data-genre="prototype"].genre-tab').click()
         assert page.locator(".portal-prototype").is_visible()
         assert not page.locator(".portal-sengoku").is_visible()
@@ -60,7 +60,7 @@ with sync_playwright() as p:
             assert page.url.endswith("/prototypes/index.html")
         page.get_by_text("← デジログ トップ", exact=True).click()
         assert page.url.endswith("/index.html")
-        for genre, selector in [("rpg", ".portal-sengoku"), ("maze", ".portal-maze"), ("puzzle", ".portal-puzzle"), ("intuition", ".games")]:
+        for genre, selector in [("rpg", ".portal-sengoku"), ("intuition", ".games")]:
             page.locator(f'button[data-genre="{genre}"]').click()
             assert page.locator(selector).is_visible()
             assert not page.locator(".portal-prototype").is_visible()

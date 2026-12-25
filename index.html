@@ -13,9 +13,9 @@ gtag('config', 'G-D11VPDPCDN');
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>デジログ｜無料フラッシュ風ミニゲーム集</title>
-<meta name="description" content="昔ながらの面白フラッシュ風ミニゲーム集「デジログ」。直感ゲーム32本・パズル100問・迷路5面。登録不要・無料で、スマホでもパソコンでもブラウザでそのまま遊べます。">
+<meta name="description" content="昔ながらの面白フラッシュ風ミニゲーム集「デジログ」。直感ゲーム32本・戦国RPGなど、登録不要・無料で、スマホでもパソコンでもブラウザでそのまま遊べます。">
 <meta property="og:title" content="デジログ｜無料フラッシュ風ミニゲーム集">
-<meta property="og:description" content="昔ながらの面白フラッシュ風ミニゲーム集。直感32本・パズル100問・迷路5面！登録不要・無料でブラウザですぐ遊べます。">
+<meta property="og:description" content="昔ながらの面白フラッシュ風ミニゲーム集。直感32本・戦国RPG！登録不要・無料でブラウザですぐ遊べます。">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://digilog-jp.com/">
 <meta property="og:image" content="https://digilog-jp.com/assets/og/top.jpg">
@@ -100,8 +100,8 @@ gtag('config', 'G-D11VPDPCDN');
 
   /* ジャンルタブ＋入口カード（Gemini案を既存デザインに合わせ調整） */
   .genrebar{position:sticky;top:0;z-index:50;background:#ffffe0;padding:8px 0 6px}
-  .genre-tabs{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}
-  @media(max-width:620px){.genre-tabs{grid-template-columns:repeat(3,minmax(0,1fr))}}
+  .genre-tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+  @media(max-width:620px){.genre-tabs{grid-template-columns:repeat(2,minmax(0,1fr))}}
   .portal-prototype{grid-column:1/-1;background:#fff4c8;border:3px dashed #b36a16;padding:12px 10px}
   .portal-prototype b{color:#7b3f00}.portal-prototype span{display:block;line-height:1.5;color:#533710}
   .portal-prototype .trial-label{font-weight:900;color:#7b3f00}
@@ -115,7 +115,16 @@ gtag('config', 'G-D11VPDPCDN');
   .portal span{font-size:12px;color:#555}.portal .prog{display:block;margin-top:6px;font-weight:900;color:#b8860b}
   .portal-sengoku{grid-column:1/-1;background:linear-gradient(115deg,#261c26,#862817);border-color:#e8b568}
   .portal-sengoku b{color:#fff0cb}.portal-sengoku span{color:#ffce8e}
-  .portal-puzzle{background:#f3e8ff}.portal-maze{background:#e2f7e9}
+  .banner-grid{display:grid;grid-template-columns:1fr;gap:10px;margin:10px 0}
+  .portal-slot{background:linear-gradient(180deg,#12002b,#2b0057 55%,#12002b);border:3px ridge #ff2ea6;box-shadow:0 0 14px rgba(255,46,166,.55),inset 0 0 18px rgba(0,229,255,.25)}
+  .portal-slot b{color:#ffe600;text-shadow:0 0 8px #ff2ea6,2px 2px 0 #7a007a;font-size:21px;letter-spacing:.04em}
+  .portal-slot span{color:#aef4ff}.portal-slot .prog{color:#ffe600}
+  .portal-slot .icon{filter:drop-shadow(0 0 6px #00e5ff)}
+  .portal-pachinko{background:linear-gradient(180deg,#5b0000,#a30000 45%,#ffd700 50%,#a30000 55%,#5b0000);border:3px ridge #ffd700;box-shadow:0 0 14px rgba(255,215,0,.5)}
+  .portal-pachinko b{color:#fff;text-shadow:2px 2px 0 #7a0000,0 0 10px #ffd700;font-size:21px;letter-spacing:.06em}
+  .portal-pachinko span{color:#fff8dc}.portal-pachinko .prog{color:#fff}
+  .banner-badge{display:inline-block;background:#ff0000;color:#fff;font-weight:900;font-size:12px;padding:2px 10px;border:2px solid #fff;border-radius:999px;animation:blink 1s steps(2) infinite}
+  .banner-soon{display:inline-block;background:#333;color:#ffd700;font-weight:900;font-size:12px;padding:2px 10px;border:2px solid #ffd700;border-radius:999px}
   .game{content-visibility:auto;contain-intrinsic-size:150px}
   #loadMore{width:100%;min-height:48px;font-size:16px;font-weight:900;font-family:inherit;background:#c0c0c0;border:3px outset #fff;cursor:pointer;margin-top:10px}
   .is-genre-hidden{display:none!important}
@@ -141,16 +150,14 @@ var s=document.createElement('script');s.async=true;s.setAttribute('crossorigin'
     <div style="font-size:12px;margin-top:4px">あなたは <span id="counterNum">1</span> 人目の訪問者です（この端末での回数）</div>
   </header>
   <nav class="nav">
-    <a href="#list">直感ゲーム</a><a href="puzzle.html">🧩 パズル100問</a><a href="maze.html">🧭 迷路5面</a><a href="#share">シェア</a><a href="prototypes/index.html">新作ゲーム制作中！</a><a href="videos/index.html">🎬 ドット動画解説</a>
+    <a href="#list">直感ゲーム</a><a href="#banners">🎰 パチンコ＆スロット</a><a href="#share">シェア</a><a href="prototypes/index.html">新作ゲーム制作中！</a><a href="videos/index.html">🎬 ドット動画解説</a>
   </nav>
   <hr class="rainbow">
 
   <div class="genrebar">
   <nav class="genre-tabs" role="tablist" aria-label="ゲームジャンル">
-    <button type="button" class="genre-tab is-active" role="tab" aria-selected="true" data-genre="all">すべて<small>5カテゴリ</small></button>
+    <button type="button" class="genre-tab is-active" role="tab" aria-selected="true" data-genre="all">すべて<small>3カテゴリ</small></button>
     <button type="button" class="genre-tab" role="tab" aria-selected="false" data-genre="intuition">直感<small>32本</small></button>
-    <button type="button" class="genre-tab" role="tab" aria-selected="false" data-genre="puzzle">パズル<small>100問</small></button>
-    <button type="button" class="genre-tab" role="tab" aria-selected="false" data-genre="maze">迷路<small>5面</small></button>
     <button type="button" class="genre-tab" role="tab" aria-selected="false" data-genre="rpg">戦国RPG<small>1本</small></button>
     <button type="button" class="genre-tab" role="tab" aria-selected="false" data-genre="prototype">制作中<small>試作4本</small></button>
   </nav>
@@ -158,8 +165,10 @@ var s=document.createElement('script');s.async=true;s.setAttribute('crossorigin'
   <div class="portal-grid" id="portalGrid">
     <a class="portal portal-prototype" data-genre="prototype" href="prototypes/index.html"><span class="trial-label">試作品の部屋・4本</span><b>新作ゲーム制作中！</b><span>作りかけのゲームを遊んでみる ▶</span></a>
     <a class="portal portal-sengoku" data-genre="rpg" href="sengoku.html"><b>落ち武者ノ灯｜戦国アクションRPG</b><span>刀と奥義で幽城に挑む。敗れても、強さは残る。</span></a>
-    <a class="portal portal-puzzle" data-genre="puzzle" href="puzzle.html"><div class="icon">🧩</div><b>パズルゲーム100問</b><span>盤面タップ式・全10種類の定番パズル</span><span class="prog" id="progPuzzle">0 / 100 クリア</span></a>
-    <a class="portal portal-maze" data-genre="maze" href="maze.html"><div class="icon">🧭</div><b>迷路ゲーム 全5面</b><span>15×15・最短歩数チャレンジ</span><span class="prog" id="progMaze">0 / 5 クリア</span></a>
+  </div>
+  <div class="banner-grid" id="banners">
+    <a class="portal portal-banner portal-pachinko" data-always="1" href="pachinko.html"><span class="banner-badge">NEW!</span><div class="icon">🔴⚪🔴</div><b>パチンコ</b><span>デジログ流パチンコ！釘と風車の盤面で、中央STARTの大当たり＆FEVERを狙え。</span><span class="prog">▶ あそぶ</span></a>
+    <a class="portal portal-banner portal-slot" data-always="1" href="games/no033.html"><span class="banner-badge">NEW!</span><div class="icon">🎰</div><b>DEGILOG ― ネオンスロット</b><span>目押しで狙え！3リール・FEVER＆JACKPOT搭載の本格スロット</span><span class="prog">▶ あそぶ</span></a>
   </div>
 <h2 class="sec" id="list">直感ゲーム一覧（全32本）</h2>
   <div id="intuitionTools" style="display:flex;gap:6px;flex-wrap:wrap;margin:10px 0">
@@ -212,7 +221,7 @@ var s=document.createElement('script');s.async=true;s.setAttribute('crossorigin'
   </div>
 <script>
 (function(){
-var NAMES={"puzzle": "🧩 パズルゲーム100問", "maze": "🧭 迷路ゲーム 全5面", "no001": "🍎 No.001 リンゴ仕分け", "no002": "🐱 No.002 触られたことのないネコジャラシ", "no003": "⏱️ No.003 ぴったり10秒", "no004": "🔴 No.004 光るボタン記憶", "no005": "⚔️ No.005 居合抜き・合図を待て", "no006": "🪙 No.006 10円玉はじき", "no007": "🐠 No.007 ポイ破れ寸前・金魚すくい", "no008": "💧 No.008 ギリギリ表面張力", "no009": "🐙 No.009 ロシアンたこ焼き", "no010": "🗡️ No.010 樽ダルマ危機一発", "no011": "📏 No.011 落ちてくる定規キャッチ", "no012": "🪰 No.012 ハエ叩き・縁側の午後", "no013": "🍬 No.013 駄菓子屋レジ暗算", "no014": "🚩 No.014 赤上げろ白上げろ", "no015": "🪧 No.015 看板まちがい探し", "no016": "🍜 No.016 3秒メニュー注文", "no017": "🥤 No.017 紙コップ・玉隠し", "no018": "⭐ No.018 縁日の型抜き", "no019": "🪡 No.019 針の穴・イライラ棒", "no020": "🔨 No.020 だるま落とし・一閃", "no021": "🏗️ No.021 積み上げタワー", "no022": "🎯 No.022 縁日の射的", "no023": "📺 No.023 ブラウン管・0.01秒フラッシュ", "no024": "🍮 No.024 ようかん・ぴったり等分カット", "no025": "🩺 No.025 保健室の聴力テスト", "no026": "🔥 No.026 一発着火・マッチ擦り", "no027": "🌙 No.027 夜中のふすま・そーっと開閉", "no028": "✏️ No.028 カセットテープ・鉛筆巻き戻し", "no029": "📻 No.029 ラジオ・周波数チューニング", "no030": "👹 No.030 だるまさんがころんだ・縁側版", "no031": "🧹 No.031 手のひら・ホウキ立て", "no032": "🔍 No.032 虫眼鏡・太陽で紙焦がし"};
+var NAMES={"no001": "🍎 No.001 リンゴ仕分け", "no002": "🐱 No.002 触られたことのないネコジャラシ", "no003": "⏱️ No.003 ぴったり10秒", "no004": "🔴 No.004 光るボタン記憶", "no005": "⚔️ No.005 居合抜き・合図を待て", "no006": "🪙 No.006 10円玉はじき", "no007": "🐠 No.007 ポイ破れ寸前・金魚すくい", "no008": "💧 No.008 ギリギリ表面張力", "no009": "🐙 No.009 ロシアンたこ焼き", "no010": "🗡️ No.010 樽ダルマ危機一発", "no011": "📏 No.011 落ちてくる定規キャッチ", "no012": "🪰 No.012 ハエ叩き・縁側の午後", "no013": "🍬 No.013 駄菓子屋レジ暗算", "no014": "🚩 No.014 赤上げろ白上げろ", "no015": "🪧 No.015 看板まちがい探し", "no016": "🍜 No.016 3秒メニュー注文", "no017": "🥤 No.017 紙コップ・玉隠し", "no018": "⭐ No.018 縁日の型抜き", "no019": "🪡 No.019 針の穴・イライラ棒", "no020": "🔨 No.020 だるま落とし・一閃", "no021": "🏗️ No.021 積み上げタワー", "no022": "🎯 No.022 縁日の射的", "no023": "📺 No.023 ブラウン管・0.01秒フラッシュ", "no024": "🍮 No.024 ようかん・ぴったり等分カット", "no025": "🩺 No.025 保健室の聴力テスト", "no026": "🔥 No.026 一発着火・マッチ擦り", "no027": "🌙 No.027 夜中のふすま・そーっと開閉", "no028": "✏️ No.028 カセットテープ・鉛筆巻き戻し", "no029": "📻 No.029 ラジオ・周波数チューニング", "no030": "👹 No.030 だるまさんがころんだ・縁側版", "no031": "🧹 No.031 手のひら・ホウキ立て", "no032": "🔍 No.032 虫眼鏡・太陽で紙焦がし"};
 var url='https://firestore.googleapis.com/v1/projects/digilog-jp/databases/(default)/documents/plays?pageSize=100&key=AIzaSyBJC0hcGAc72oaBRDO_kOjqx1sSdoNql9o';
 fetch(url).then(function(r){return r.ok?r.json():null;}).then(function(d){
  if(!d||!d.documents||!d.documents.length)return;
@@ -229,7 +238,7 @@ fetch(url).then(function(r){return r.ok?r.json():null;}).then(function(d){
    var li=document.createElement('li');
    li.style.display='flex';li.style.justifyContent='space-between';li.style.gap='8px';
    var left=document.createElement('span');
-   var a=document.createElement('a');a.href=(r.id==='puzzle'||r.id==='maze')?r.id+'.html':'games/'+r.id+'.html';a.textContent=NAMES[r.id];
+   var a=document.createElement('a');a.href='games/'+r.id+'.html';a.textContent=NAMES[r.id];
    left.append(document.createTextNode(medals[i]+' '),a);
    var right=document.createElement('span');right.textContent=r.count.toLocaleString()+'回';
    li.append(left,right);ol.appendChild(li);
@@ -250,7 +259,7 @@ fetch(url).then(function(r){return r.ok?r.json():null;}).then(function(d){
 
   <h2 class="sec">このサイトについて（デジログとは）</h2>
   <div class="textsec">
-    <p>「デジログ」は、デジタルなのにアナログっぽい、昔ながらの面白フラッシュ風ミニゲーム集です。説明を読まなくても触れば分かる、直感的ですぐ終わって、すぐもう一回遊べるゲームを集めました。金魚すくいや射的のような縁日の遊び、定規キャッチや旗上げのような学校・駄菓子屋の遊びなど、直感ゲーム全32本に加え、難易度別パズル100問と15×15迷路5面を公開しています。</p>
+    <p>「デジログ」は、デジタルなのにアナログっぽい、昔ながらの面白フラッシュ風ミニゲーム集です。説明を読まなくても触れば分かる、直感的ですぐ終わって、すぐもう一回遊べるゲームを集めました。金魚すくいや射的のような縁日の遊び、定規キャッチや旗上げのような学校・駄菓子屋の遊びなど、直感ゲーム全32本と戦国RPG「落ち武者ノ灯」を公開しています。パチンコ＆スロットの新コーナーも準備中です。</p>
     <p>すべてのゲームは登録不要・無料で、スマホでもパソコンでもブラウザでそのまま遊べます。インストールは要りません。1回は10秒から1分ほどで終わるので、ちょっとした空き時間や、友達とスコアを競う飲み会の場にもぴったりです。ハイスコアはお使いの端末の中だけに保存されるので、次に来たときは自分の記録に挑戦できます。</p>
   </div>
 
@@ -272,7 +281,7 @@ fetch(url).then(function(r){return r.ok?r.json():null;}).then(function(d){
   <div class="textsec">
     <dl class="faq" style="margin:0">
       <dt>Q. ゲームは無料で遊べますか？</dt>
-      <dd>A. はい、直感ゲーム32本・パズル100問・迷路5面すべて無料です。課金要素はありません。</dd>
+      <dd>A. はい、直感ゲーム32本・戦国RPGなど、掲載しているゲームはすべて無料です。課金要素はありません。</dd>
       <dt>Q. 会員登録やアプリのインストールは必要ですか？</dt>
       <dd>A. 不要です。ブラウザで開いて、そのまま遊べます。</dd>
       <dt>Q. ハイスコアはどこに保存されますか？</dt>
@@ -285,6 +294,7 @@ fetch(url).then(function(r){return r.ok?r.json():null;}).then(function(d){
   <h2 class="sec">更新履歴</h2>
   <table>
     <tr><th style="width:120px">日付</th><th>内容</th></tr>
+    <tr><td>2026/12/25</td><td>パズルゲーム100問・迷路ゲーム全5面の公開を終了しました。トップページにパチンコ＆スロットのコーナーバナーを設置しました。</td></tr>
     <tr><td>2026/12/19</td><td>ジャンル分け（直感／パズル／迷路）を導入。パズル100問と迷路5面を公開し、トップ表示を最適化しました。</td></tr>
     <tr><td>2026/12/19</td><td>遊ばれてるランキングTOP5（プレイ数自動集計）を追加しました。</td></tr>
     <tr><td>2026/12/19</td><td>No.032「虫眼鏡・太陽で紙焦がし」を公開しました。全32本になりました。</td></tr>
@@ -371,14 +381,14 @@ document.getElementById('topic-copy').onclick=function(){if(navigator.clipboard)
   var limit=(q||expanded||genre==='intuition')?matched.length:Math.min(INITIAL,matched.length);
   cards.forEach(function(c){c.style.display='none'});
   if(showInt)matched.slice(0,limit).forEach(function(c){c.style.display=''});
-  portals.forEach(function(p){p.classList.toggle('is-genre-hidden',!(genre==='all'||genre===p.dataset.genre))});
+  portals.forEach(function(p){p.classList.toggle('is-genre-hidden',!(genre==='all'||genre===p.dataset.genre||p.dataset.always))});
   listHead.style.display=showInt?'':'none';
   document.getElementById('intuitionTools').style.display=showInt?'flex':'none';
   document.querySelector('.games').style.display=showInt?'':'none';
   var remain=matched.length-limit;
   loadBtn.style.display=(showInt&&remain>0)?'':'none';
   if(remain>0)loadBtn.textContent='残りの直感ゲームを表示（あと'+remain+'本）';
-  count.textContent=!showInt?({puzzle:'パズル100問はこちらから',maze:'迷路5面はこちらから',rpg:'正式公開の戦国RPGはこちらから',prototype:'試作品の部屋はこちらから'}[genre]||'')
+  count.textContent=!showInt?({rpg:'正式公開の戦国RPGはこちらから',prototype:'試作品の部屋はこちらから'}[genre]||'')
     :q?matched.length+'本見つかりました':'直感ゲーム全'+cards.length+'本中 '+Math.min(limit,matched.length)+'本表示。カードをタップですぐ遊べます。';
  }
  tabs.forEach(function(t){t.addEventListener('click',function(){
@@ -394,17 +404,10 @@ document.getElementById('topic-copy').onclick=function(){if(navigator.clipboard)
  cards.forEach(function(c){c.addEventListener('click',function(e){
   if(e.target.tagName==='A')return;var a=c.querySelector('a');if(a)location.href=a.href})});
  var h=(location.hash||'').replace('#','');
- if(['intuition','puzzle','maze','rpg','prototype'].indexOf(h)>=0){
+ if(['intuition','rpg','prototype'].indexOf(h)>=0){
    genre=h;
    tabs.forEach(function(x){var on=x.dataset.genre===h;x.classList.toggle('is-active',on);x.setAttribute('aria-selected',on?'true':'false')});
  }
- // progress badges (deferred)
- requestAnimationFrame(function(){
-  try{var p=JSON.parse(localStorage.getItem('digilog_puzzle_progress_v1')||'{}');
-   if(Array.isArray(p.cleared))document.getElementById('progPuzzle').textContent=p.cleared.length+' / 100 クリア';}catch(e){}
-  try{var m=JSON.parse(localStorage.getItem('digilog_maze_best_v1')||'{}');
-   document.getElementById('progMaze').textContent=Object.keys(m).length+' / 5 クリア';}catch(e){}
- });
  show();
 })();
 </script>
