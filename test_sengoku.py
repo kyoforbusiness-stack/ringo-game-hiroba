@@ -27,17 +27,13 @@ def check_index(browser):
     page.goto("http://localhost/")
     card = page.locator('a[href="sengoku.html"]')
     assert card.count() == 1 and card.is_visible() and title in card.inner_text()
-    for genre in ("intuition", "puzzle", "maze", "all"):
+    for genre in ("intuition", "rpg", "all"):
         page.locator(f'.genre-tab[data-genre="{genre}"]').click(timeout=3000)
         assert (
             page.locator(".genre-tab[aria-selected=true]").get_attribute("data-genre")
             == genre
         )
-        assert card.is_visible() == (genre == "all")
-        for name in ("maze", "puzzle"):
-            assert page.locator(f".portal-{name}").is_visible() == (
-                genre in ("all", name)
-            )
+        assert card.is_visible() == (genre in ("all", "rpg"))
     assert not errors, errors
     page.close()
 

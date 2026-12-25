@@ -343,24 +343,6 @@
       "genre": "intuition"
     },
     {
-      "description": "初級〜超級の各25問、全100問・21種類の頭脳パズル。ヒント・解説・進捗保存付き",
-      "genre": "puzzle",
-      "id": "puzzle-100",
-      "path": "puzzle.html",
-      "status": "published",
-      "title": "パズルゲーム100問",
-      "updated": "2026-12-19"
-    },
-    {
-      "description": "AI会議室の5人が作った15×15迷路、全5面。最短歩数とベスト記録付き",
-      "genre": "maze",
-      "id": "maze-collection",
-      "path": "maze.html",
-      "status": "published",
-      "title": "迷路ゲーム 全5面",
-      "updated": "2026-12-19"
-    },
-    {
       "description": "死んでも還る侍となり、装備を鍛えて地下の幽城を攻める",
       "genre": "rpg",
       "id": "sengoku",
