@@ -27,7 +27,7 @@ def seg(t, a, b): return ease((t - a) / (b - a))
 class Frame:
     def __init__(s, bg, fonts):
         s.im = Image.new('RGB', (W, H), PAL[bg]); s.d = ImageDraw.Draw(s.im)
-        s.texts, s.fonts = [], fonts
+        s.texts, s.fonts, s.notes = [], fonts, []        # notes=絵の検査で見つけた問題
     def rect(s, x0, y0, x1, y1, c, o=None):
         s.d.rectangle([round(x0), round(y0), round(x1), round(y1)], PAL[c], PAL[o] if o else None)
     def circ(s, x, y, r, c, o=None):
@@ -60,6 +60,7 @@ class Frame:
     def render(s, check):
         s.im = s.im.resize((W * 2, H * 2), Image.NEAREST)
         d = ImageDraw.Draw(s.im); d.fontmode = '1'; boxes = []
+        for m in s.notes: check(m)
         for x, y, t, size, c, anc, ol, chip in s.texts:
             f = s.fonts(round(size * 2)); xy = (round(x * 2), round(y * 2)); sw = 4 if ol else 0
             b = d.textbbox(xy, t, font=f, anchor=anc, stroke_width=sw)
@@ -101,6 +102,42 @@ def label(f, x, y, t, tip=None, c='yel', anchor='la', frm=None, size=12.5):
     if tip:
         f.line([frm, tip], 'dark', 3); f.line([frm, tip], c); f.circ(*tip, 2, c, 'dark')
     f.text(x, y, t, size, c, anchor, chip=True)
+
+# 人物の比率（身長=1）。成人の体の計測でよく使われる値。頭だけは顔が読めるよう少し大きい
+BODY = dict(shoulder=.815, hip=.52, knee=.27, upper=.186, fore=.146, hand=.045, head=.15, half=.112, hiph=.082)
+
+def human(f, x, fy, h, hands=(None, None), shirt='teal', shade='dteal', pants='dgray', look=0, hat=None, apron=None, bob=0., legs=True, mouth=None):
+    """正面の人。骨の長さは身長hから決まり、伸び縮みしない。hands=手先の目標（届かなければ検査に記録）"""
+    Y = lambda k: fy - k * h; sy, B = Y(BODY['shoulder']) + bob, BODY; a, b = B['upper'] * h, (B['fore'] + B['hand'] * .6) * h; w = .062 * h
+    if legs:
+        for q in (-1, 1):
+            f.limb([(x + q * .05 * h, Y(B['hip'])), (x + q * .055 * h, Y(B['knee'])), (x + q * .058 * h, Y(.04))], pants, .088 * h)
+            f.poly([(x + q * .058 * h - .04 * h, Y(.045)), (x + q * .058 * h + .04 * h, Y(.045)), (x + q * .058 * h + (.04 + .02 * (q > 0)) * h, Y(0)), (x + q * .058 * h - (.04 + .02 * (q < 0)) * h, Y(0))], 'brown', 'dark')
+    f.rect(x - .028 * h, Y(.87) + bob, x + .028 * h, sy + 2, 'dskin')
+    f.poly([(x - B['half'] * h, sy), (x + B['half'] * h, sy), (x + .095 * h, Y(.62)), (x + B['hiph'] * h, Y(.48)), (x - B['hiph'] * h, Y(.48)), (x - .095 * h, Y(.62))], shirt, 'dark')
+    if apron: f.poly([(x - .06 * h, sy + .05 * h), (x + .06 * h, sy + .05 * h), (x + .088 * h, Y(.62)), (x + .088 * h, Y(.40)), (x - .088 * h, Y(.40)), (x - .088 * h, Y(.62))], apron, 'dark')
+    r = B['head'] / 2 * h; hx, hy = x + look * .012 * h, Y(1) + r + bob; f.circ(hx, hy, r, 'skin', 'dark'); R = lambda v: round(v)
+    f.d.chord([R(hx - r), R(hy - r), R(hx + r), R(hy + r)], 190, 350, PAL[hat or 'brown'], PAL['dark'])
+    if hat: f.rect(hx - r - 1, hy - .3 * r, hx + r + 1, hy - .08 * r, hat, 'dark')
+    e = max(1, h / 130)
+    for q in (-1, 1): f.rect(hx + (q * .36 + look * .22) * r - e / 2, hy + .12 * r, hx + (q * .36 + look * .22) * r + e / 2, hy + .12 * r + 1.6 * e, 'dark')
+    mx, my = hx + look * .22 * r, hy + .56 * r
+    if mouth == 'sad': f.line([(mx - 3 * e, my + 2 * e), (mx, my), (mx + 3 * e, my + 2 * e)], 'dred', e)
+    elif mouth == 'open': f.circ(mx, my, 2.2 * e, 'dred')
+    else: f.line([(mx - 2.5 * e, my), (mx, my + 1.4 * e), (mx + 2.5 * e, my)], 'dred', e)
+    out = []
+    for q, T in zip((-1, 1), hands):
+        S = (x + q * (B['half'] * h - w * .35), sy + w * .5); T = T or (S[0] + q * .035 * h, S[1] + (a + b) * .985)
+        d = math.dist(S, T); far = d / (a + b)
+        if far > 1.001: f.notes.append(f'比率: 手が腕の長さの{far:.2f}倍の位置にある')
+        d2 = clamp(d, abs(a - b) + .5, (a + b) * .999); ux, uy = ((T[0] - S[0]) / max(d, .01), (T[1] - S[1]) / max(d, .01)); T = (S[0] + ux * d2, S[1] + uy * d2)
+        k = (a * a - b * b + d2 * d2) / (2 * d2); m = math.sqrt(max(0, a * a - k * k)); c1, c2 = [(S[0] + ux * k - v * uy * m, S[1] + uy * k + v * ux * m) for v in (1, -1)]
+        E = max((c1, c2), key=lambda p: p[1] + q * (p[0] - x) * 2)            # ひじは体の外側へ曲がる
+        out.append((S, E, T))
+    for S, E, T in out:
+        f.limb([S, E, T], 'skin', w * .86); f.limb([S, E], shirt, w * 1.15); f.circ(*T, B['hand'] * h * .8, 'skin', 'dark')
+    return (hx, hy, r), out
+
 
 def bands(f, sc, u):
     f.rect(0, 0, W, TOP - 1, 'dark'); f.rect(0, BOT, W, H, 'dark')
