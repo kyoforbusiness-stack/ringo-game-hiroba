@@ -139,6 +139,27 @@ def human(f, x, fy, h, hands=(None, None), shirt='teal', shade='dteal', pants='d
     return (hx, hy, r), out
 
 
+def runner(f, x, fy, h, ph, shirt='teal', shade='dteal', pants='dgray', skin='skin', mouth='open', hop=.02, amp=1.):
+    """右向きに走る人。骨の長さは BODY の比率で固定し、関節の角度だけを動かす。戻り値は胸の位置と関節"""
+    B, v = BODY, lambda p, a, L: (p[0] + math.sin(a) * L * h, p[1] + math.cos(a) * L * h); w = .062 * h; lean = .1 * amp; J = {}
+    hip = (x, 0.)
+    for n, p in (('far', ph + math.pi), ('near', ph)):
+        th = (.12 + .6 * math.sin(p)) * amp; kn = v(hip, th, B['hip'] - B['knee']); sh = th - (.22 + 1.15 * max(0, math.cos(p))) * amp; an = v(kn, sh, B['knee'] - .04)
+        J[n] = [hip, kn, an, v(an, sh + 1.35, .075)]
+    dy = fy - .03 * h - hop * h * amp * abs(math.sin(ph)) - max(q[1] for n in J for q in J[n][2:]); mv = lambda p: (p[0], p[1] + dy)
+    J = {n: [mv(q) for q in P] for n, P in J.items()}; hip = mv(hip); S = v(hip, math.pi - lean, B['shoulder'] - B['hip'] - .02); A = {}
+    for n, p in (('far', ph), ('near', ph + math.pi)):
+        up = -.15 + .75 * amp * math.sin(p); E = v(S, up, B['upper']); A[n] = [S, E, v(E, up + 1.55 * amp, B['fore'] + B['hand'] * .6)]
+    def leg(P): f.limb(P[1:3], skin, .06 * h); f.limb(P[:2], pants, .088 * h); f.limb(P[2:], 'white', .035 * h)
+    def arm(P): f.limb(P, skin, w * .86); f.limb(P[:2], shirt, w * 1.1); f.circ(*P[2], B['hand'] * h * .8, skin, 'dark')
+    leg(J['far']); arm(A['far']); c, s_ = math.cos(lean), math.sin(lean); T = lambda a, b: (hip[0] + a * h * c + b * h * s_, hip[1] + a * h * s_ - b * h * c)
+    f.limb([T(.01, .27), T(.012, .345)], 'dskin', .05 * h)
+    f.poly([T(-.07, -.03), T(.065, -.03), T(.075, .12), T(.085, .22), T(.045, .29), T(-.05, .29), T(-.085, .2)], shirt, 'dark')
+    r = B['head'] / 2 * h; hx, hy = T(.025, 1 - B['hip'] - B['head'] / 2 - .02); f.circ(hx, hy, r, skin, 'dark'); R = round
+    f.d.chord([R(hx - r), R(hy - r), R(hx + r), R(hy + r)], 150, 335, PAL['brown'], PAL['dark']); e = max(1, h / 130)
+    f.rect(hx + .5 * r - e / 2, hy, hx + .5 * r + e / 2, hy + 1.6 * e, 'dark'); f.line([(hx + .5 * r, hy + .55 * r), (hx + .82 * r, hy + .5 * r)], 'dred', 2 * e if mouth == 'open' else e)
+    leg(J['near']); chest = T(.03, .2); return chest, J, A, lambda: arm(A['near'])
+
 def bands(f, sc, u):
     f.rect(0, 0, W, TOP - 1, 'dark'); f.rect(0, BOT, W, H, 'dark')
     f.rect(0, TOP - 1, W, TOP + 1, 'yel'); f.rect(0, BOT - 1, W, BOT + 1, 'yel')
