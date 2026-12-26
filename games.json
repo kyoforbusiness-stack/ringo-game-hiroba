@@ -34,14 +34,14 @@
       "genre": "intuition"
     },
     {
-      "description": "4色の光と音を覚えて押し返す記憶ゲーム",
+      "description": "星の海に浮かぶ光の粒子。その輝きを覚えてつなぐ、音と光の記憶ゲーム",
       "id": "hikaru-button",
       "path": "games/no004.html",
       "remake": "done",
       "repository": "kyoforbusiness-stack/ringo-game-hiroba",
       "status": "published",
-      "title": "光るボタン記憶",
-      "updated": "2026-12-18",
+      "title": "LUMINA 光の記憶",
+      "updated": "2026-12-26",
       "genre": "intuition"
     },
     {
