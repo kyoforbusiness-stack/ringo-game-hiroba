@@ -377,6 +377,15 @@
       "status": "published",
       "title": "居合鬼斬",
       "updated": "2026-12-27"
+    },
+    {
+      "description": "敵の視界をかいくぐり、見つからずに脱出地点を目指す3Dステルスゲーム。しゃがみ・ほふく・カメラ操作を使い分け、全3ステージのVR訓練ミッションに挑む",
+      "genre": "intuition",
+      "id": "stealth-vr",
+      "path": "games/no035.html",
+      "status": "published",
+      "title": "ステルスVR",
+      "updated": "2026-12-27"
     }
   ],
   "site": "デジログ"
