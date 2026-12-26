@@ -221,7 +221,7 @@ vec3 dream(int k,vec4 r,float t,out float key,out float vb){
   else{rho=sqrt(r.w)*.97;key=mix(.0,.24,rho);vb=.6;}
   float th=up?mix(-.16,1.36,v):mix(-1.42,-.1,v);
   float R=up?1.04*pow(max(sin(3.14159*pow(v,.9)),0.),.42)*(.84+.18*cos((v-.58)*5.4)):.74*pow(max(sin(3.14159*v),0.),.4)*(.88+.16*cos((v-.36)*6.));
-  vec2 a=vec2(cos(th),sin(th))*R*rho;float fl=.06+.84*pow(.5+.5*sin(t*3.6),1.3);
+  vec2 a=vec2(cos(th),sin(th))*R*rho;float fl=.06+.84*pow(max(.5+.5*sin(t*3.6),0.),1.3);
   return vec3(sd*(.025+a.x*cos(fl)),a.y+(up?.05:-.05),a.x*sin(fl)-.1*a.x*a.x);}
  if(k==2){ // 二重らせん
   float y=r.x*2.-1.;
@@ -311,7 +311,7 @@ void main(){
   T=ry(rx(L,uTilt.y),uTilt.x);T.xy+=uAnc;T+=a.yzw*uShake;
   h=uHold[sl];
   if(uRel>=0.){float n=nd(vec3(L.xy*(2.6/uSize),uSeed)).x,r=clamp(.5+.34*n+.27*dot(L.xy,uDir)/uSize+.14*(aS.w-.5),0.,1.);h*=1.-smoothstep(r,r+.1,uRel*1.12);}
-  float gu=uGust.y*exp(-pow((L.x/uSize/1.7-uGust.x)*3.2+a.x*.7,2.));h*=1.-gu;v+=vec3(.5,.8+aS.x,.5*(aS.y-.5))*gu*uDt*1.6;
+  float gx=(L.x/uSize/1.7-uGust.x)*3.2+a.x*.7,gu=uGust.y*exp(-gx*gx);h*=1.-gu;v+=vec3(.5,.8+aS.x,.5*(aS.y-.5))*gu*uDt*1.6;
   float lk=uLeak*(sl>2?1.5:1.);bool off=l>1.-lk;float fd=off?(1.-l)/lk:1.,on=h;
   jump=h>.5&&((c<c0&&!loop)||l<l0);if(off)h=0.;
   w=uW[sl]*(.75+.5*aS.x);
