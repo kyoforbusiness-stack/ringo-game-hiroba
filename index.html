@@ -166,10 +166,6 @@ var s=document.createElement('script');s.async=true;s.setAttribute('crossorigin'
     <a class="portal portal-prototype" data-genre="prototype" href="prototypes/index.html"><span class="trial-label">試作品の部屋・4本</span><b>新作ゲーム制作中！</b><span>作りかけのゲームを遊んでみる ▶</span></a>
     <a class="portal portal-sengoku" data-genre="rpg" href="sengoku.html"><b>落ち武者ノ灯｜戦国アクションRPG</b><span>刀と奥義で幽城に挑む。敗れても、強さは残る。</span></a>
   </div>
-  <div class="banner-grid" id="banners">
-    <a class="portal portal-banner portal-pachinko" data-always="1" href="pachinko.html"><span class="banner-badge">NEW!</span><div class="icon">🔴⚪🔴</div><b>パチンコ</b><span>手打ちパチンコの鬼畜台！100玉スタート、持ち玉がそのままスコア。日輪の連チャンで払い出しが跳ね上がる。</span><span class="prog">▶ あそぶ</span></a>
-    <a class="portal portal-banner portal-slot" data-always="1" href="games/no033.html"><span class="banner-badge">NEW!</span><div class="icon">🎰</div><b>DEGILOG ― ネオンスロット</b><span>持ち球200点で勝負！手動STOPでBIG・REGを狙う本格3リール</span><span class="prog">▶ あそぶ</span></a>
-  </div>
 <h2 class="sec" id="list">直感ゲーム一覧（全34本）</h2>
   <div id="intuitionTools" style="display:flex;gap:6px;flex-wrap:wrap;margin:10px 0">
     <input id="gameSearch" type="search" placeholder="ゲーム名で探す" style="flex:1;min-width:170px;font-size:16px;padding:10px;border:3px inset #c0c0c0">
@@ -248,6 +244,11 @@ fetch(url).then(function(r){return r.ok?r.json():null;}).then(function(d){
 }).catch(function(){});
 })();
 </script>
+
+  <div class="banner-grid" id="banners">
+    <a class="portal portal-banner portal-pachinko" data-always="1" href="pachinko.html"><span class="banner-badge">NEW!</span><div class="icon">🔴⚪🔴</div><b>パチンコ</b><span>手打ちパチンコの鬼畜台！100玉スタート、持ち玉がそのままスコア。日輪の連チャンで払い出しが跳ね上がる。</span><span class="prog">▶ あそぶ</span></a>
+    <a class="portal portal-banner portal-slot" data-always="1" href="games/no033.html"><span class="banner-badge">NEW!</span><div class="icon">🎰</div><b>DEGILOG ― ネオンスロット</b><span>持ち球200点で勝負！手動STOPでBIG・REGを狙う本格3リール</span><span class="prog">▶ あそぶ</span></a>
+  </div>
 
   <div class="share" id="share">
     <p>＼ スコアを自慢しよう！ ／</p>
