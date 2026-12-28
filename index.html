@@ -25,7 +25,10 @@ gtag('config', 'G-D11VPDPCDN');
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://digilog-jp.com/assets/og/top-v2.jpg">
 <link rel="canonical" href="https://digilog-jp.com/">
-<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg?v=2">
+<link rel="icon" type="image/png" sizes="192x192" href="assets/icon-192.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#03060f">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -152,7 +155,13 @@ footer .copy{grid-column:1/-1;font-size:13px}
 #dnavMenu{position:absolute;display:none;flex-direction:column;gap:6px;bottom:calc(100% + 8px);left:50%;transform:translateX(-50%);background:rgba(8,18,40,.96);border:1px solid var(--line);border-radius:14px;padding:8px;min-width:180px}
 #dnavMenu.open{display:flex}
 #dnavMenu a,#dnavMenu button{border-radius:10px}
+#intro{display:none}
+html.intro #intro{display:block;position:fixed;inset:0;z-index:10000;background:#03060f;transition:opacity .38s;touch-action:none;cursor:pointer}
+#intro.out{opacity:0;pointer-events:none}
+#introSky{position:absolute;inset:0;width:100%;height:100%}
+#introSkip{position:absolute;left:0;right:0;bottom:calc(28px + env(safe-area-inset-bottom));text-align:center;font-size:13px;color:rgba(169,184,214,.75)}
 </style>
+<script>/* 開いた瞬間の演出は1日1回だけ。動きを減らす設定の人には出さない */try{var d=new Date().toDateString();if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&localStorage.getItem('dl_intro')!==d){localStorage.setItem('dl_intro',d);document.documentElement.classList.add('intro')}}catch(e){}</script>
 <script>
 /* AdSense guard (2026-12-23): owner devices never load ads, to prevent accidental self-clicks.
    Set owner mode: open any page once with ?owner=1 (stored on that device). Clear with ?owner=0. */
@@ -162,6 +171,60 @@ var s=document.createElement('script');s.async=true;s.setAttribute('crossorigin'
 </script>
 </head>
 <body>
+<div id="intro" aria-hidden="true"><canvas id="introSky"></canvas><span id="introSkip">タップでスキップ</span></div>
+<script>
+/* 開いた瞬間の演出：光の粒が渦を巻いて DIGILOG に集まり、金の光が走って消える。
+   1日1回だけ、約1.5秒。タップで飛ばせる。動きを減らす設定の人には出さない。
+   本文は下で普通に読み込まれていて、この幕は上に重なるだけ。 */
+(function(){
+ var root=document.documentElement,box=document.getElementById('intro');
+ if(!root.classList.contains('intro')||!box)return;
+ var cv=document.getElementById('introSky'),cx=cv.getContext('2d'),done=false,raf=0;
+ function end(fast){
+  if(done)return;done=true;
+  box.classList.add('out');
+  setTimeout(function(){cancelAnimationFrame(raf);root.classList.remove('intro');if(box.parentNode)box.parentNode.removeChild(box)},fast?260:380);
+ }
+ setTimeout(end,2600); // 何があっても2.6秒で必ず消える
+ if(!cx){end(true);return}
+ var R=Math.min(window.devicePixelRatio||1,2),W=innerWidth,H=innerHeight;
+ cv.width=W*R;cv.height=H*R;cx.setTransform(R,0,0,R,0,0);
+ var o=document.createElement('canvas'),ox=o.getContext('2d'),fs=Math.min(W*.2,140);
+ o.width=W;o.height=Math.ceil(fs*1.3);
+ ox.fillStyle='#fff';ox.font='900 '+fs+'px "Arial Black","Helvetica Neue",sans-serif';ox.textAlign='center';ox.textBaseline='middle';ox.fillText('DIGILOG',W/2,o.height/2);
+ var img=ox.getImageData(0,0,o.width,o.height).data,step=W<500?5:6,top=H/2-o.height/2,P=[],cols=['#74d3f7','#74d3f7','#74d3f7','#eef5ff','#f6b65c'];
+ for(var y=0;y<o.height;y+=step)for(var x=0;x<o.width;x+=step)if(img[(y*o.width+x)*4+3]>128){
+  P.push({hx:x,hy:top+y,a:Math.random()*6.283,r:Math.max(W,H)*(.45+Math.random()*.4),c:cols[(Math.random()*cols.length)|0],s:Math.random()*6.283,bx:0,by:0});
+ }
+ var t0=performance.now(),burst=0;
+ function ease(u){return 1-Math.pow(1-u,3)}
+ function frame(now){
+  var t=(now-t0)/1000;
+  cx.globalCompositeOperation='source-over';cx.fillStyle='rgba(3,6,15,.35)';cx.fillRect(0,0,W,H); // 残像で光の尾を引く
+  cx.globalCompositeOperation='lighter';
+  var u=ease(Math.min(1,t/1.05)),k=Math.pow(1-u,1.5);
+  for(var i=0;i<P.length;i++){
+   var p=P[i],ang=p.a+u*7,x=p.hx+Math.cos(ang)*p.r*k,y=p.hy+Math.sin(ang)*p.r*k;
+   if(burst){var b=(now-burst)/1000;x+=p.bx*b*900;y+=p.by*b*900}
+   cx.globalAlpha=u<1?.5+.5*u:.6+.4*Math.sin(t*14+p.s);
+   cx.fillStyle=p.c;cx.fillRect(x-1.2,y-1.2,2.6,2.6);
+  }
+  if(t>1.02&&t<1.6){ // 集まった瞬間に金の光の輪
+   var q=(t-1.02)/.58;cx.globalAlpha=(1-q)*.9;cx.strokeStyle='#f6b65c';cx.lineWidth=3*(1-q)+.5;
+   cx.beginPath();cx.arc(W/2,H/2,20+q*Math.max(W,H)*.6,0,6.283);cx.stroke();
+  }
+  cx.globalAlpha=1;
+  if(t>1.35&&!done)end(false);
+  if(!done||burst)raf=requestAnimationFrame(frame);
+ }
+ raf=requestAnimationFrame(frame);
+ box.addEventListener('pointerdown',function(){
+  if(done)return;
+  for(var i=0;i<P.length;i++){var a=Math.random()*6.283;P[i].bx=Math.cos(a);P[i].by=Math.sin(a)}
+  burst=performance.now();end(true);
+ });
+})();
+</script>
 <header class="bar">
   <a class="brand" href="index.html" aria-label="デジログ トップ"><b>DIGILOG</b><small>デジタルなアナログ</small></a>
   <nav aria-label="サイト内"><a href="#games">ゲーム</a><a href="videos/index.html">動画</a><a href="#about">デジログとは</a></nav>
