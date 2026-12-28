@@ -40,7 +40,7 @@ const top=fs.readFileSync(require('path').join(__dirname,'index.html'),'utf8');
 const hub=fs.readFileSync(root+'/index.html','utf8');
 assert(top.includes('href="prototypes/index.html"'));
 assert(top.includes('data-genre="prototype"'));
-assert.equal((top.match(/href="games\/no\d{3}\.html">▶ あそぶ/g)||[]).length,32);
+assert.equal(new Set([...top.matchAll(/<a class="game"[^>]*href="(games\/no\d{3}\.html)"/g)].map(m=>m[1])).size,37);
 assert(top.includes('href="sengoku.html"'));
 assert(top.includes('href="games/no033.html"'));
 const keys=new Set();
@@ -56,4 +56,4 @@ for(const name of [...files,'sengoku-trial.html']){
  for(const match of html.matchAll(/<script(?:\s[^>]*)?>([\s\S]*?)<\/script>/g)) new vm.Script(match[1],{filename:name});
 }
 assert.equal(keys.size,4);
-console.log('PASS integration: 32 official games, 4 prototypes, direct back links, isolated storage and JS syntax');
+console.log('PASS integration: 37 official games, 4 prototypes, direct back links, isolated storage and JS syntax');
