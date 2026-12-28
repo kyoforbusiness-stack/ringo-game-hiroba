@@ -56,6 +56,27 @@ if(owner){document.addEventListener('DOMContentLoaded',function(){var b=document
 var s=document.createElement('script');s.async=true;s.setAttribute('crossorigin','anonymous');s.src='https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8757344984407172';document.head.appendChild(s);})();
 </script>
 <link rel="stylesheet" href="feel.css">
+<script src="tap-buttons.js" defer></script>
+<style>
+/* 横持ちのときは、開始・再挑戦と的を下のナビより上に収める。 */
+@media(orientation:landscape) and (max-height:500px){
+ #wrap{max-width:690px;display:grid;grid-template-columns:25% minmax(0,1fr);gap:4px 8px;padding:4px 12px}
+ h1{margin:0;align-self:end;font-size:15px}
+ #hud{display:grid;grid-template-columns:1fr 1fr;align-self:start;gap:5px 0;font-size:11px;padding:5px 0}
+ #hud span{font-size:14px}
+ #wrap #stage{grid-area:1/2/3/3;margin:0;min-height:248px;height:calc(100vh - 72px);height:calc(100dvh - 72px - env(safe-area-inset-bottom))}
+ #overlay{padding:6px 10px}
+ #overlay h2{font-size:17px;margin:0}
+ #overlay p{margin:4px 0;font-size:13px;line-height:1.4}
+ .start{margin-top:4px;font-size:18px;padding:6px 22px}
+ #msg{min-height:32px;font-size:13px;line-height:1.25}
+ #wrap .game-guide,#wrap .foot{grid-column:1/-1}
+}
+@media(min-width:769px) and (max-height:500px){
+ #wrap{max-width:min(690px,100vw - 160px)}
+ #wrap #stage{height:calc(100dvh - 10px)}
+}
+</style>
 </head><body><div id="wrap">
 <h1>🔍 No.032 虫眼鏡・太陽で紙焦がし</h1>
 <div id="hud"><div>熱量<span id="heat">0%</span></div><div>経過<span id="time">0.00</span></div><div>焦点<span id="focus">…</span></div><div>自己ベスト<span id="best">--.--</span></div></div>
@@ -104,7 +125,7 @@ function drawHud(){
 function draw(){
  const st=$('stage'),cv=$('cv'),r=st.getBoundingClientRect();
  const dpr=Math.min(2,window.devicePixelRatio||1);
- if(cv.width!==Math.round(r.width*dpr)){cv.width=Math.round(r.width*dpr);cv.height=Math.round(r.height*dpr)}
+ if(cv.width!==Math.round(r.width*dpr)||cv.height!==Math.round(r.height*dpr)){cv.width=Math.round(r.width*dpr);cv.height=Math.round(r.height*dpr)}
  const ctx=cv.getContext('2d');ctx.setTransform(dpr,0,0,dpr,0,0);
  const W=r.width,H=r.height,t=targetPos(),spot=spotPos();
  ctx.clearRect(0,0,W,H);
@@ -277,6 +298,7 @@ function loop(t){
  raf=requestAnimationFrame(loop);
 }
 function reset(){
+ releaseInputs();
  clearTimers();
  if(raf)cancelAnimationFrame(raf);raf=null;
  state='TITLE';elapsed=0;heat=0;perfectDone=false;dist=999;
@@ -330,6 +352,7 @@ $('stage').addEventListener('pointermove',e=>{
 function releasePointer(e){if(e.pointerId===activePointer)activePointer=null}
 $('stage').addEventListener('pointerup',releasePointer);
 $('stage').addEventListener('pointercancel',releasePointer);
+$('stage').addEventListener('lostpointercapture',releasePointer);
 function releaseInputs(){keyDir={x:0,y:0};activePointer=null}
 window.addEventListener('blur',releaseInputs);
 document.addEventListener('visibilitychange',()=>{if(document.hidden)releaseInputs()});
@@ -457,6 +480,11 @@ return fetch(base+key+'&updateMask.fieldPaths=count',{method:'PATCH',headers:{'C
  #dnav a,#dnav button{flex-direction:row;gap:5px;padding:9px 14px;border-radius:999px;min-height:44px}
  #dnav .lb{font-size:12px}
  #dnavMenu{bottom:calc(100% + 8px);left:50%;transform:translateX(-50%)}
+}
+@media(max-width:540px){
+ #dnav{width:calc(100% - 12px);gap:3px}
+ #dnav>a,#dnav>button{flex:1 1 0;min-width:0;flex-direction:column;gap:2px;padding:4px 0;border-radius:10px}
+ #dnav .lb{font-size:clamp(9px,2.78vw,12px)}
 }
 </style>
 <nav id="dnav" aria-label="サイトナビ">
