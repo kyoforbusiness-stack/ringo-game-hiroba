@@ -77,11 +77,10 @@ h2{font-size:clamp(24px,6vw,34px);line-height:1.2;margin:0 0 6px}
 .portal{display:flex;flex-direction:column;gap:4px;padding:16px;border-radius:18px;text-decoration:none;border:1px solid var(--line);background:var(--panel)}
 .portal b{font-family:"DotGothic16",sans-serif;font-weight:400;font-size:19px;line-height:1.3}
 .portal span{font-size:13px;color:var(--dim);line-height:1.5}
-.portal-sengoku,.portal-prototype{grid-column:1/-1}
+.portal-sengoku{grid-column:1/-1}
 .portal-sengoku{background:linear-gradient(115deg,rgba(38,18,22,.9),rgba(120,40,20,.75));border-color:rgba(232,181,104,.5)}
 .portal-pachinko{background:linear-gradient(160deg,rgba(110,10,10,.8),rgba(40,6,10,.9));border-color:rgba(255,120,90,.45)}
 .portal-slot{background:linear-gradient(160deg,rgba(60,0,90,.8),rgba(18,0,43,.9));border-color:rgba(255,79,184,.45)}
-.portal-prototype{border-style:dashed;background:rgba(246,182,92,.07)}
 .games{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 @media(min-width:760px){.games,.portals{grid-template-columns:repeat(4,minmax(0,1fr))}}
 .game{display:flex;flex-direction:column;gap:6px;padding:14px;border-radius:16px;background:var(--panel);border:1px solid var(--line);text-decoration:none;transition:border-color .2s,transform .15s;content-visibility:auto;contain-intrinsic-size:auto 130px}
@@ -198,13 +197,11 @@ var s=document.createElement('script');s.async=true;s.setAttribute('crossorigin'
       <button type="button" class="genre-tab" role="tab" aria-selected="false" data-genre="intuition">直感</button>
       <button type="button" class="genre-tab" role="tab" aria-selected="false" data-genre="adult">パチンコ・スロット</button>
       <button type="button" class="genre-tab" role="tab" aria-selected="false" data-genre="rpg">戦国RPG</button>
-      <button type="button" class="genre-tab" role="tab" aria-selected="false" data-genre="prototype">制作中</button>
     </nav>
     <div class="portals" id="portalGrid">
       <a class="portal portal-pachinko" data-genre="adult" href="pachinko.html"><b>パチンコ</b><span>昭和の手打ちパチンコの鬼畜台。100玉スタートで、持ち玉がそのままスコア。本物のお金は使いません。</span></a>
       <a class="portal portal-slot" data-genre="adult" href="games/no033.html"><b>DEGILOG 777</b><span>持ち球200点で勝負。手動STOPでBIG・REGを狙う3リールスロット。本物のお金は使いません。</span></a>
       <a class="portal portal-sengoku" data-genre="rpg" href="sengoku.html"><b>落ち武者ノ灯｜戦国アクションRPG</b><span>刀と奥義で幽城に挑む。敗れても、強さは残る。</span></a>
-      <a class="portal portal-prototype" data-genre="prototype" href="prototypes/index.html"><b>試作品の部屋</b><span>新作ゲーム制作中！作りかけのゲームを、遊んでもらいながら直しています。</span></a>
     </div>
     <div class="tools" id="intuitionTools">
       <input id="gameSearch" type="search" placeholder="ゲーム名で探す" aria-label="ゲーム名で探す">
@@ -253,9 +250,9 @@ var s=document.createElement('script');s.async=true;s.setAttribute('crossorigin'
     <button class="btn sub" id="loadMore" type="button">残りの直感ゲームを見る</button>
   </section>
 
-  <section class="rank" aria-labelledby="t-rank">
+  <section class="rank" id="rankSec" aria-labelledby="t-rank" hidden>
     <h2 id="t-rank">遊ばれてるランキング</h2>
-    <ol id="rankList"><li>集計中です。遊ばれたゲームから順にここへ出ます。</li></ol>
+    <ol id="rankList"></ol>
     <small>ゲームを開いた回数の自動集計です。個人情報は集めていません。</small>
   </section>
 
@@ -278,7 +275,7 @@ var s=document.createElement('script');s.async=true;s.setAttribute('crossorigin'
   <section aria-labelledby="t-picks">
     <h2 id="t-picks">おすすめゲーム紹介</h2>
 <article class="pick"><h3><a href="games/no001.html">No.001 リンゴ仕分け</a></h3><p>落ちてくる青と赤のリンゴを、同じ色の木箱へ仕分ける反射神経ゲームです。連続正解でFEVERが起きて得点が2倍になり、途中から木箱が左右入れ替わるので最後まで気が抜けません。初めての人におすすめです。コツは、リンゴの色を見たら迷わず押すこと。金のリンゴはどちらでも正解なので、見えたら即タップで300点です。</p></article>
-<article class="pick"><h3><a href="games/no002.html">No.002 触られたことのないネコジャラシ</a></h3><p>飛んでくるパンチを、顔に当たる直前で止めるチキンレースです。止めた距離がミリ単位で表示され、1ミリ以内ならPERFECT。度胸試しが好きな人や、友達と「どこまで近づけたか」を競いたい人に向いています。コツは相手ごとに違う速さを見極めること。早すぎても遅すぎても失敗なので、拳の大きさの変化をよく見てください。</p></article>
+<article class="pick"><h3><a href="games/no002.html">No.002 触られたことのないネコジャラシ</a></h3><p>ネコジャラシを猫の目の前までじりじり近づけて、飛びつかれる直前で引く3Dのチキンレースです。長押しで近づけ、指を離せば引きます。肉球とのすき間が小さいほど高得点で、5mm以内なら「金の穂」800点。触られたらその穂の連勝記録は終わりです。度胸試しが好きな人や、友達と連勝数を競いたい人に向いています。コツは猫の耳と肩の動きを見ること。そこが飛びつく合図で、連勝するほど猫は速くなります。</p></article>
 <article class="pick"><h3><a href="games/no003.html">No.003 ぴったり10秒</a></h3><p>スタートしてから、体内時計だけでちょうど10秒で止めるシンプルなゲームです。3秒を過ぎると表示が隠れるので、感覚だけが頼りになります。静かに集中したい人や、自分の体内時計に自信がある人におすすめです。コツは心の中で一定のリズムを刻むこと。日替わりモードでは目標時間が毎日変わるので、毎日の挑戦にもなります。</p></article>
 <article class="pick"><h3><a href="games/no007.html">No.007 ポイ破れ寸前・金魚すくい</a></h3><p>縁日の金魚すくいを再現した、丁寧さがものを言うゲームです。ポイの耐久度を見ながら、ゆっくりすくって持ち上げるのが基本で、乱暴に動かすとすぐに破れてしまいます。じっくり遊びたい人や、お祭りの雰囲気が好きな人におすすめです。コツは小さい金魚から確実にすくうこと。耐久度が残り少ない状態ですくえるとPERFECTボーナスが付きます。</p></article>
 <article class="pick"><h3><a href="games/no022.html">No.022 縁日の射的</a></h3><p>揺れる照準で棚の景品を狙う射的ゲームです。上の棚ほど高得点で、ど真ん中に当てるとボーナスが付きます。狙いを定める集中力が好きな人や、短時間でスコアを競いたい人におすすめです。コツは照準の揺れのリズムを読むこと。景品は横に流れているので、少し先を狙うと当たりやすくなります。10発すべて命中でPERFECTです。</p></article>
@@ -329,6 +326,13 @@ var s=document.createElement('script');s.async=true;s.setAttribute('crossorigin'
     <details>
       <summary id="t-hist">更新履歴</summary>
       <table><tbody>
+<tr><td>2026/12/28</td><td>トップページを新しいデザインに作り直しました。お問い合わせとプライバシーポリシーのページも新しくしました。</td></tr>
+<tr><td>2026/12/28</td><td>No.039「消えたドットを探せ！」とNo.038「ハエたたき 3D」を公開しました。直感ゲームは全38本になりました。</td></tr>
+<tr><td>2026/12/28</td><td>No.010「樽ダルマ危機一発」を3Dで作り直しました。DeadLiftをNo.036、「寿司食うか！？投げるか！？」をNo.037として正式公開しました。</td></tr>
+<tr><td>2026/12/28</td><td>ドット動画解説のページに新しい動画を追加しました。</td></tr>
+<tr><td>2026/12/27</td><td>No.034「居合鬼斬」とNo.035「ステルスVR」を公開しました。No.023「ブラウン管・0.01秒フラッシュ」を作り直し、3つの難易度を選べるようにしました。</td></tr>
+<tr><td>2026/12/27</td><td>No.004「LUMINA 光の記憶」とNo.009「ロシアンたこ焼き」を作り直しました。運営者情報と、各ゲームからプライバシーポリシーへのリンクを追加しました。</td></tr>
+<tr><td>2026/12/26</td><td>No.001「リンゴ仕分け」とNo.003「ぴったり10秒」を作り直しました。スロット「DEGILOG 777」（No.033）を公開し、パチンコを作り替えました。</td></tr>
 <tr><td>2026/12/25</td><td>パズルゲーム100問・迷路ゲーム全5面の公開を終了しました。トップページにパチンコ＆スロットのコーナーバナーを設置しました。</td></tr>
 <tr><td>2026/12/19</td><td>ジャンル分け（直感／パズル／迷路）を導入。パズル100問と迷路5面を公開し、トップ表示を最適化しました。</td></tr>
 <tr><td>2026/12/19</td><td>遊ばれてるランキングTOP5（プレイ数自動集計）を追加しました。</td></tr>
@@ -367,7 +371,6 @@ var s=document.createElement('script');s.async=true;s.setAttribute('crossorigin'
       <ul>
         <li><a href="privacy.html">プライバシーポリシー</a></li>
         <li><a href="contact.html">お問い合わせ・このサイトについて</a></li>
-        <li><a href="prototypes/index.html">試作品の部屋</a></li>
         <li><a href="videos/index.html">ドット動画解説</a></li>
       </ul>
     </div>
@@ -408,7 +411,7 @@ fetch(url).then(function(r){return r.ok?r.json():null;}).then(function(d){
    .sort(function(a,b){return b.count-a.count;}).slice(0,5);
  if(!rows.length)return;
  var medals=['🥇','🥈','🥉','4位','5位'];
- var ol=document.getElementById('rankList');ol.textContent='';
+ var ol=document.getElementById('rankList');ol.textContent='';document.getElementById('rankSec').hidden=false;
  rows.forEach(function(r,i){
    var li=document.createElement('li');
    li.style.display='flex';li.style.justifyContent='space-between';li.style.gap='8px';
@@ -517,7 +520,7 @@ tabs.forEach(t=>t.addEventListener('click',()=>{pick(t.dataset.genre);
 search.addEventListener('input',show);
 more.addEventListener('click',()=>{open=true;show()});
 document.getElementById('randomGame').addEventListener('click',()=>{location.href=cards[Math.floor(Math.random()*cards.length)].href});
-const h=location.hash.slice(1);if(['intuition','adult','rpg','prototype'].includes(h))pick(h);
+const h=location.hash.slice(1);if(['intuition','adult','rpg'].includes(h))pick(h);
 show();
 
 /* 光の粒子：集まって DIGILOG になり、指でなぞると散る。画面外・別タブでは止まる */

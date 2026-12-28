@@ -16,19 +16,15 @@ with sync_playwright() as p:
         errors = []
         page.on("pageerror", lambda e: errors.append(str(e)))
         page.goto(BASE + "/index.html")
-        assert page.locator(".games .game").count() == 37
-        assert page.locator(".portal").count() == 4
+        assert page.locator(".games .game").count() == 38
+        assert page.locator(".portal").count() == 3
         assert page.locator(".portal-sengoku").get_attribute("href") == "sengoku.html"
         assert page.locator(".portal-slot").get_attribute("href") == "games/no033.html"
         assert page.locator(".portal-pachinko").get_attribute("href") == "pachinko.html"
-        page.locator('[data-genre="prototype"].genre-tab').click()
-        assert page.locator(".portal-prototype").is_visible()
-        assert not page.locator(".portal-sengoku").is_visible()
-        assert not page.locator(".games").is_visible()
-        assert not page.locator("#gameSearch").is_visible()
-        page.reload()
-        assert page.locator('[data-genre="prototype"].genre-tab').get_attribute("aria-selected") == "true"
-        page.locator(".portal-prototype").click()
+        # AdSense審査対策（2026-12-28）: トップに試作品の部屋への導線を置かない
+        assert page.locator('a[href*="prototypes/"]').count() == 0
+        assert page.locator('[data-genre="prototype"]').count() == 0
+        page.goto(BASE + "/prototypes/index.html")
         assert page.locator("h1").inner_text() == "新作ゲーム制作中！"
         assert "完成してから出す、はやめました。" in page.locator("body").inner_text()
         assert page.locator(".game").count() == 4
@@ -63,8 +59,7 @@ with sync_playwright() as p:
         for genre, selector in [("rpg", ".portal-sengoku"), ("intuition", ".games")]:
             page.locator(f'button[data-genre="{genre}"]').click()
             assert page.locator(selector).is_visible()
-            assert not page.locator(".portal-prototype").is_visible()
         assert not errors, errors
-        print(f"{w}x{h}: 4試作起動、戻る、タブ、正式版セーブ分離、JSエラー0", flush=True)
+        print(f"{w}x{h}: トップに試作導線なし、4試作起動、戻る、正式版セーブ分離、JSエラー0", flush=True)
         ctx.close()
     browser.close()
