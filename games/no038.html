@@ -975,8 +975,19 @@ return fetch(base+key+'&updateMask.fieldPaths=count',{method:'PATCH',headers:{'C
  #dnavMenu{bottom:calc(100% + 8px);left:50%;transform:translateX(-50%)}
 }
 </style>
+<style>#dguide{position:fixed;inset:0;z-index:10000;display:flex;align-items:center;justify-content:center;padding:16px;box-sizing:border-box;background:rgba(0,0,0,.62)}#dguide[hidden]{display:none}#dguide .gg{position:relative;box-sizing:border-box;width:100%;max-width:560px;max-height:86vh;max-height:86dvh;overflow:auto;-webkit-overflow-scrolling:touch;touch-action:pan-y;background:rgba(14,18,34,.97);color:#e6ecf7;border:2px solid #c9a227;border-radius:14px;padding:20px 20px 14px;text-align:left;font:15px/1.9 "Hiragino Kaku Gothic ProN","Noto Sans JP",sans-serif;font-weight:400;letter-spacing:0;-webkit-user-select:text;user-select:text}#dguide h2{font-size:19px;margin:0 0 8px;color:#ffe08a}#dguide h3{font-size:16px;margin:16px 0 4px;color:#ffe08a}#dguide p{margin:0 0 8px}#dguideClose{position:sticky;top:0;float:right;margin:-6px -6px 6px 10px;min-height:40px;padding:0 14px;border-radius:999px;border:1px solid #c9a227;background:#1b2140;color:#fff;font:700 14px sans-serif;cursor:pointer}</style>
+<style>@media(max-width:768px){#dnavGuide .lb{display:none}}</style>
+<section id="dguide" class="game-guide" hidden aria-labelledby="dguideTitle"><div class="gg"><button id="dguideClose" type="button">閉じる</button>
+<h2 id="dguideTitle">遊び方とコツ</h2>
+<p>夏の縁側に飛んでくるハエを、30秒の間にどれだけ叩けるかを競う3Dのゲームです。ハエをクリックするか、画面をタップすると叩きます。空振りなしで18匹叩けば完全制覇です。</p>
+<h3>得点</h3>
+<p>黒いハエは100点、赤いハエは180点、金のハエは350点です。飛んでいる最中のハエに当てると50点が加わり、続けて当てると最大で100点のボーナスが付きます。終わると、退治した数、空中で叩いた数、命中率、最大の連続数、ベスト得点が表示されます。</p>
+<h3>コツ</h3>
+<p>ハエは果汁の近くに止まると、前脚をこすって顔や触角を掃除します。その脚をこする瞬間が狙い目です。空振りすると連続が途切れるので、飛び回っているハエを追いかけるより、止まりそうな場所で待つほうが確実です。タイトル画面の「ハエを観察」では、ハエをドラッグで回して体のつくりや動きをじっくり見られます。</p>
+</div></section>
 <nav id="dnav" aria-label="サイトナビ">
 <a href="../index.html" aria-label="Home トップへ"><span class="ic">⌂</span><span class="lb">Home</span></a>
+<button id="dnavGuide" type="button" aria-label="遊び方とコツ"><span class="ic">📖</span><span class="lb">遊び方</span></button>
 <button id="dnavShare" type="button" aria-label="Share シェア" aria-haspopup="true" aria-expanded="false"><span class="ic">↗</span><span class="lb">Share</span></button>
 <a href="../contact.html" aria-label="お問い合わせ"><span class="ic">✉</span><span class="lb">お問い合わせ</span></a>
 <a href="../privacy.html" aria-label="プライバシーポリシー"><span class="ic">🔒</span><span class="lb">プライバシー</span></a>
@@ -1018,4 +1029,5 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape')close()});
 })();
 </script>
 <script src="../assets/digilog-story.js"></script>
+<script>(function(){var d=document.getElementById("dguide");if(!d)return;var last=null;function open(e){if(e){e.preventDefault();e.stopPropagation()}last=document.activeElement;d.hidden=false;var c=document.getElementById("dguideClose");if(c)c.focus()}function close(){d.hidden=true;if(last&&last.focus)last.focus()}var b=document.getElementById("dnavGuide")||document.getElementById("bGuide");if(b)b.addEventListener("click",open);document.getElementById("dguideClose").addEventListener("click",function(e){e.stopPropagation();close()});d.addEventListener("click",function(e){e.stopPropagation();if(e.target===d)close()});["pointerdown","pointerup","pointermove","mousedown","mouseup","touchstart","touchmove","touchend","wheel","keyup"].forEach(function(t){d.addEventListener(t,function(e){e.stopPropagation()},{passive:true})});d.addEventListener("keydown",function(e){e.stopPropagation();if(e.key==="Escape")close()});})();</script>
 </body></html>
