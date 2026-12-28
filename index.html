@@ -72,6 +72,7 @@ h2{font-size:clamp(24px,6vw,34px);line-height:1.2;margin:0 0 6px}
 .today p{margin:0;color:var(--dim);font-size:15px}
 .today .go{grid-column:1/-1}
 .today .num{height:44px}
+.today .tthumb{grid-column:1/-1;display:block;width:100%;height:auto;aspect-ratio:16/10;max-height:240px;object-fit:cover;border-radius:14px;background:#0a1430}
 .row{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(220px,72%);gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px}
 @media(min-width:760px){.row{grid-auto-flow:row;grid-template-columns:repeat(4,minmax(0,1fr))}}
 .row .game{scroll-snap-align:start}
@@ -96,7 +97,8 @@ h2{font-size:clamp(24px,6vw,34px);line-height:1.2;margin:0 0 6px}
 .portal-slot{background:linear-gradient(160deg,rgba(60,0,90,.8),rgba(18,0,43,.9));border-color:rgba(255,79,184,.45)}
 .games{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 @media(min-width:760px){.games,.portals{grid-template-columns:repeat(4,minmax(0,1fr))}}
-.game{display:flex;flex-direction:column;gap:6px;padding:14px;border-radius:16px;background:var(--panel);border:1px solid var(--line);text-decoration:none;transition:border-color .2s,transform .15s;content-visibility:auto;contain-intrinsic-size:auto 130px}
+.game{display:flex;flex-direction:column;gap:6px;padding:14px;border-radius:16px;background:var(--panel);border:1px solid var(--line);text-decoration:none;transition:border-color .2s,transform .15s;content-visibility:auto;contain-intrinsic-size:auto 240px}
+.game .thumb{display:block;width:calc(100% + 28px);max-width:none;height:auto;aspect-ratio:16/10;object-fit:cover;margin:-14px -14px 4px;border-radius:15px 15px 0 0;background:#0a1430;border-bottom:1px solid var(--line)}
 .game:hover{border-color:rgba(116,211,247,.6)}
 .game:active,.portal:active{transform:scale(.98)}
 .game b{font-family:"DotGothic16",sans-serif;font-weight:400;font-size:16px;line-height:1.35}
@@ -248,17 +250,17 @@ var s=document.createElement('script');s.async=true;s.setAttribute('crossorigin'
   <section aria-labelledby="t-today">
     <h2 id="t-today">今日の1本</h2>
     <p class="lead">毎日ひとつ、光るゲームを選んでいます。</p>
-    <a class="today" id="today" href="games/no004.html"><i class="num" data-n="004" style="--c:#c9b8ff" aria-hidden="true"></i><div><h3>LUMINA 光の記憶</h3><p>音と光の記憶ゲーム</p></div><span class="btn main go">▶ あそぶ</span></a>
+    <a class="today" id="today" href="games/no004.html"><img class="tthumb" src="assets/thumbs/no004.webp" alt="" width="320" height="200" decoding="async"><i class="num" data-n="004" style="--c:#c9b8ff" aria-hidden="true"></i><div><h3>LUMINA 光の記憶</h3><p>音と光の記憶ゲーム</p></div><span class="btn main go">▶ あそぶ</span></a>
   </section>
 
   <section aria-labelledby="t-party">
     <h2 id="t-party">みんなで回して遊ぶなら</h2>
     <p class="lead">スマホ1台を順番に回して、一番を決めよう。</p>
     <div class="row">
-<a class="game" data-genre="intuition" href="games/no009.html"><i class="num" data-n="009" style="--c:#ff6a45" aria-hidden="true"></i><b>ロシアンたこ焼き</b><span>1個だけハバネロ入り</span></a>
-<a class="game" data-genre="intuition" href="games/no010.html"><i class="num" data-n="010" style="--c:#f6b65c" aria-hidden="true"></i><b>樽ダルマ危機一発</b><span>飛び出す前にやめられるか</span></a>
-<a class="game" data-genre="intuition" href="games/no003.html"><i class="num" data-n="003" style="--c:#74d3f7" aria-hidden="true"></i><b>ぴったり10秒</b><span>体内時計ストップウォッチ</span></a>
-<a class="game" data-genre="intuition" href="games/no002.html"><i class="num" data-n="002" style="--c:#ff829c" aria-hidden="true"></i><b>触られたことのないネコジャラシ</b><span>3Dチキンレース・一本の無敗記録</span></a>
+<a class="game" data-genre="intuition" href="games/no009.html"><img class="thumb" src="assets/thumbs/no009.webp" alt="" width="320" height="200" loading="lazy" decoding="async"><i class="num" data-n="009" style="--c:#ff6a45" aria-hidden="true"></i><b>ロシアンたこ焼き</b><span>1個だけハバネロ入り</span></a>
+<a class="game" data-genre="intuition" href="games/no010.html"><img class="thumb" src="assets/thumbs/no010.webp" alt="" width="320" height="200" loading="lazy" decoding="async"><i class="num" data-n="010" style="--c:#f6b65c" aria-hidden="true"></i><b>樽ダルマ危機一発</b><span>飛び出す前にやめられるか</span></a>
+<a class="game" data-genre="intuition" href="games/no003.html"><img class="thumb" src="assets/thumbs/no003.webp" alt="" width="320" height="200" loading="lazy" decoding="async"><i class="num" data-n="003" style="--c:#74d3f7" aria-hidden="true"></i><b>ぴったり10秒</b><span>体内時計ストップウォッチ</span></a>
+<a class="game" data-genre="intuition" href="games/no002.html"><img class="thumb" src="assets/thumbs/no002.webp" alt="" width="320" height="200" loading="lazy" decoding="async"><i class="num" data-n="002" style="--c:#ff829c" aria-hidden="true"></i><b>触られたことのないネコジャラシ</b><span>3Dチキンレース・一本の無敗記録</span></a>
     </div>
   </section>
 
@@ -282,44 +284,44 @@ var s=document.createElement('script');s.async=true;s.setAttribute('crossorigin'
     </div>
     <p class="lead" id="count" aria-live="polite"></p>
     <div class="games">
-<a class="game" data-genre="intuition" href="games/no001.html"><i class="num" data-n="001" style="--c:#58b4ff" aria-hidden="true"></i><b>リンゴ仕分け</b><span>反射神経ゲーム（リメイク済み）</span></a>
-<a class="game" data-genre="intuition" href="games/no002.html"><i class="num" data-n="002" style="--c:#ff829c" aria-hidden="true"></i><b>触られたことのないネコジャラシ</b><span>3Dチキンレース・一本の無敗記録</span></a>
-<a class="game" data-genre="intuition" href="games/no003.html"><i class="num" data-n="003" style="--c:#74d3f7" aria-hidden="true"></i><b>ぴったり10秒</b><span>体内時計ストップウォッチ</span></a>
-<a class="game" data-genre="intuition" href="games/no004.html"><i class="num" data-n="004" style="--c:#c9b8ff" aria-hidden="true"></i><b>LUMINA 光の記憶</b><span>音と光の記憶ゲーム</span></a>
-<a class="game" data-genre="intuition" href="games/no005.html"><i class="num" data-n="005" style="--c:#f6b65c" aria-hidden="true"></i><b>居合抜き・合図を待て</b><span>反射神経五人抜き</span></a>
-<a class="game" data-genre="intuition" href="games/no006.html"><i class="num" data-n="006" style="--c:#f6b65c" aria-hidden="true"></i><b>10円玉はじき</b><span>駄菓子屋の新幹線ゲーム</span></a>
-<a class="game" data-genre="intuition" href="games/no007.html"><i class="num" data-n="007" style="--c:#ff6a45" aria-hidden="true"></i><b>ポイ破れ寸前・金魚すくい</b><span>ゆっくり丁寧にすくえ</span></a>
-<a class="game" data-genre="intuition" href="games/no008.html"><i class="num" data-n="008" style="--c:#74d3f7" aria-hidden="true"></i><b>ギリギリ表面張力</b><span>溢れる限界まで注げ</span></a>
-<a class="game" data-genre="intuition" href="games/no009.html"><i class="num" data-n="009" style="--c:#ff6a45" aria-hidden="true"></i><b>ロシアンたこ焼き</b><span>1個だけハバネロ入り</span></a>
-<a class="game" data-genre="intuition" href="games/no010.html"><i class="num" data-n="010" style="--c:#f6b65c" aria-hidden="true"></i><b>樽ダルマ危機一発</b><span>飛び出す前にやめられるか</span></a>
-<a class="game" data-genre="intuition" href="games/no011.html"><i class="num" data-n="011" style="--c:#74d3f7" aria-hidden="true"></i><b>落ちてくる定規キャッチ</b><span>何cmで掴めるか</span></a>
-<a class="game" data-genre="intuition" href="games/no012.html"><i class="num" data-n="012" style="--c:#9ee37d" aria-hidden="true"></i><b>ハエ叩き・縁側の午後</b><span>30秒で何匹叩けるか</span></a>
-<a class="game" data-genre="intuition" href="games/no013.html"><i class="num" data-n="013" style="--c:#f6b65c" aria-hidden="true"></i><b>駄菓子屋レジ暗算</b><span>合計を暗算で当てろ</span></a>
-<a class="game" data-genre="intuition" href="games/no014.html"><i class="num" data-n="014" style="--c:#ff6a45" aria-hidden="true"></i><b>赤上げろ白上げろ</b><span>指示どおり旗を動かせ</span></a>
-<a class="game" data-genre="intuition" href="games/no015.html"><i class="num" data-n="015" style="--c:#74d3f7" aria-hidden="true"></i><b>看板まちがい探し</b><span>1つだけ違う看板を探せ</span></a>
-<a class="game" data-genre="intuition" href="games/no016.html"><i class="num" data-n="016" style="--c:#f6b65c" aria-hidden="true"></i><b>3秒メニュー注文</b><span>注文を3秒で覚えろ</span></a>
-<a class="game" data-genre="intuition" href="games/no017.html"><i class="num" data-n="017" style="--c:#ff829c" aria-hidden="true"></i><b>紙コップ・玉隠し</b><span>玉の行方を追え</span></a>
-<a class="game" data-genre="intuition" href="games/no018.html"><i class="num" data-n="018" style="--c:#f6b65c" aria-hidden="true"></i><b>縁日の型抜き</b><span>割らずに星を抜け</span></a>
-<a class="game" data-genre="intuition" href="games/no019.html"><i class="num" data-n="019" style="--c:#74d3f7" aria-hidden="true"></i><b>針の穴・イライラ棒</b><span>壁に触れずにゴールせよ</span></a>
-<a class="game" data-genre="intuition" href="games/no020.html"><i class="num" data-n="020" style="--c:#ff6a45" aria-hidden="true"></i><b>だるま落とし・一閃</b><span>真ん中で叩き抜け</span></a>
-<a class="game" data-genre="intuition" href="games/no021.html"><i class="num" data-n="021" style="--c:#9ee37d" aria-hidden="true"></i><b>積み上げタワー</b><span>ぴったり重ねて高く積め</span></a>
-<a class="game" data-genre="intuition" href="games/no022.html"><i class="num" data-n="022" style="--c:#ff829c" aria-hidden="true"></i><b>縁日の射的</b><span>揺れる照準で景品を落とせ</span></a>
-<a class="game" data-genre="intuition" href="games/no023.html"><i class="num" data-n="023" style="--c:#46ff8b" aria-hidden="true"></i><b>ブラウン管・0.01秒フラッシュ</b><span>一瞬の数字を残像で読め</span></a>
-<a class="game" data-genre="intuition" href="games/no024.html"><i class="num" data-n="024" style="--c:#c97a5a" aria-hidden="true"></i><b>ようかん・ぴったり等分カット</b><span>目測で均等に切れ</span></a>
-<a class="game" data-genre="intuition" href="games/no025.html"><i class="num" data-n="025" style="--c:#74d3f7" aria-hidden="true"></i><b>保健室の聴力テスト</b><span>極小ピー音を聞き取れ</span></a>
-<a class="game" data-genre="intuition" href="games/no026.html"><i class="num" data-n="026" style="--c:#ff6a45" aria-hidden="true"></i><b>一発着火・マッチ擦り</b><span>シュッと擦って一発着火</span></a>
-<a class="game" data-genre="intuition" href="games/no027.html"><i class="num" data-n="027" style="--c:#c9b8ff" aria-hidden="true"></i><b>夜中のふすま・そーっと開閉</b><span>音を出さずに開け切れ</span></a>
-<a class="game" data-genre="intuition" href="games/no028.html"><i class="num" data-n="028" style="--c:#f6b65c" aria-hidden="true"></i><b>カセットテープ・鉛筆巻き戻し</b><span>グルグル回して巻き戻せ</span></a>
-<a class="game" data-genre="intuition" href="games/no029.html"><i class="num" data-n="029" style="--c:#46ff8b" aria-hidden="true"></i><b>ラジオ・周波数チューニング</b><span>ノイズから放送局を探れ</span></a>
-<a class="game" data-genre="intuition" href="games/no030.html"><i class="num" data-n="030" style="--c:#ff6a45" aria-hidden="true"></i><b>だるまさんがころんだ・縁側版</b><span>振り返る前に止まれ</span></a>
-<a class="game" data-genre="intuition" href="games/no031.html"><i class="num" data-n="031" style="--c:#9ee37d" aria-hidden="true"></i><b>手のひら・ホウキ立て</b><span>倒れる前に潜り込め</span></a>
-<a class="game" data-genre="intuition" href="games/no032.html"><i class="num" data-n="032" style="--c:#f6b65c" aria-hidden="true"></i><b>虫眼鏡・太陽で紙焦がし</b><span>焦点を一点に留めろ</span></a>
-<a class="game" data-genre="intuition" href="games/no034.html"><i class="num" data-n="034" style="--c:#ff6a45" aria-hidden="true"></i><b>居合鬼斬</b><span>『斬』の合図で抜く瞬発力ゲーム</span></a>
-<a class="game" data-genre="intuition" href="games/no035.html"><i class="num" data-n="035" style="--c:#46ff8b" aria-hidden="true"></i><b>ステルスVR</b><span>敵の視界をかいくぐる3Dステルス</span></a>
-<a class="game" data-genre="intuition" href="games/no036.html"><i class="num" data-n="036" style="--c:#f6b65c" aria-hidden="true"></i><b>DeadLift</b><span>高速カーソルを枠内で止めて挙げるタイミングゲーム</span></a>
-<a class="game" data-genre="intuition" href="games/no037.html"><i class="num" data-n="037" style="--c:#ff829c" aria-hidden="true"></i><b>寿司食うか！？投げるか！？</b><span>出された物を1秒で判断。寿司は食う、ほかは投げる</span></a>
-<a class="game" data-genre="intuition" href="games/no038.html"><i class="num" data-n="038" style="--c:#9ee37d" aria-hidden="true"></i><b>ハエたたき 3D</b><span>30秒で何匹叩ける？夏の縁側の3Dハエたたき</span></a>
-<a class="game" data-genre="intuition" href="games/no039.html"><i class="num" data-n="039" style="--c:#74d3f7" aria-hidden="true"></i><b>消えたドットを探せ！</b><span>絵の中へ、どこまでも もぐれるズーム探検</span></a>
+<a class="game" data-genre="intuition" href="games/no001.html"><img class="thumb" src="assets/thumbs/no001.webp" alt="" width="320" height="200" loading="lazy" decoding="async"><i class="num" data-n="001" style="--c:#58b4ff" aria-hidden="true"></i><b>リンゴ仕分け</b><span>反射神経ゲーム（リメイク済み）</span></a>
+<a class="game" data-genre="intuition" href="games/no002.html"><img class="thumb" src="assets/thumbs/no002.webp" alt="" width="320" height="200" loading="lazy" decoding="async"><i class="num" data-n="002" style="--c:#ff829c" aria-hidden="true"></i><b>触られたことのないネコジャラシ</b><span>3Dチキンレース・一本の無敗記録</span></a>
+<a class="game" data-genre="intuition" href="games/no003.html"><img class="thumb" src="assets/thumbs/no003.webp" alt="" width="320" height="200" loading="lazy" decoding="async"><i class="num" data-n="003" style="--c:#74d3f7" aria-hidden="true"></i><b>ぴったり10秒</b><span>体内時計ストップウォッチ</span></a>
+<a class="game" data-genre="intuition" href="games/no004.html"><img class="thumb" src="assets/thumbs/no004.webp" alt="" width="320" height="200" loading="lazy" decoding="async"><i class="num" data-n="004" style="--c:#c9b8ff" aria-hidden="true"></i><b>LUMINA 光の記憶</b><span>音と光の記憶ゲーム</span></a>
+<a class="game" data-genre="intuition" href="games/no005.html"><img class="thumb" src="assets/thumbs/no005.webp" alt="" width="320" height="200" loading="lazy" decoding="async"><i class="num" data-n="005" style="--c:#f6b65c" aria-hidden="true"></i><b>居合抜き・合図を待て</b><span>反射神経五人抜き</span></a>
+<a class="game" data-genre="intuition" href="games/no006.html"><img class="thumb" src="assets/thumbs/no006.webp" alt="" width="320" height="200" loading="lazy" decoding="async"><i class="num" data-n="006" style="--c:#f6b65c" aria-hidden="true"></i><b>10円玉はじき</b><span>駄菓子屋の新幹線ゲーム</span></a>
+<a class="game" data-genre="intuition" href="games/no007.html"><img class="thumb" src="assets/thumbs/no007.webp" alt="" width="320" height="200" loading="lazy" decoding="async"><i class="num" data-n="007" style="--c:#ff6a45" aria-hidden="true"></i><b>ポイ破れ寸前・金魚すくい</b><span>ゆっくり丁寧にすくえ</span></a>
+<a class="game" data-genre="intuition" href="games/no008.html"><img class="thumb" src="assets/thumbs/no008.webp" alt="" width="320" height="200" loading="lazy" decoding="async"><i class="num" data-n="008" style="--c:#74d3f7" aria-hidden="true"></i><b>ギリギリ表面張力</b><span>溢れる限界まで注げ</span></a>
+<a class="game" data-genre="intuition" href="games/no009.html"><img class="thumb" src="assets/thumbs/no009.webp" alt="" width="320" height="200" loading="lazy" decoding="async"><i class="num" data-n="009" style="--c:#ff6a45" aria-hidden="true"></i><b>ロシアンたこ焼き</b><span>1個だけハバネロ入り</span></a>
+<a class="game" data-genre="intuition" href="games/no010.html"><img class="thumb" src="assets/thumbs/no010.webp" alt="" width="320" height="200" loading="lazy" decoding="async"><i class="num" data-n="010" style="--c:#f6b65c" aria-hidden="true"></i><b>樽ダルマ危機一発</b><span>飛び出す前にやめられるか</span></a>
+<a class="game" data-genre="intuition" href="games/no011.html"><img class="thumb" src="assets/thumbs/no011.webp" alt="" width="320" height="200" loading="lazy" decoding="async"><i class="num" data-n="011" style="--c:#74d3f7" aria-hidden="true"></i><b>落ちてくる定規キャッチ</b><span>何cmで掴めるか</span></a>
+<a class="game" data-genre="intuition" href="games/no012.html"><img class="thumb" src="assets/thumbs/no012.webp" alt="" width="320" height="200" loading="lazy" decoding="async"><i class="num" data-n="012" style="--c:#9ee37d" aria-hidden="true"></i><b>ハエ叩き・縁側の午後</b><span>30秒で何匹叩けるか</span></a>
+<a class="game" data-genre="intuition" href="games/no013.html"><img class="thumb" src="assets/thumbs/no013.webp" alt="" width="320" height="200" loading="lazy" decoding="async"><i class="num" data-n="013" style="--c:#f6b65c" aria-hidden="true"></i><b>駄菓子屋レジ暗算</b><span>合計を暗算で当てろ</span></a>
+<a class="game" data-genre="intuition" href="games/no014.html"><img class="thumb" src="assets/thumbs/no014.webp" alt="" width="320" height="200" loading="lazy" decoding="async"><i class="num" data-n="014" style="--c:#ff6a45" aria-hidden="true"></i><b>赤上げろ白上げろ</b><span>指示どおり旗を動かせ</span></a>
+<a class="game" data-genre="intuition" href="games/no015.html"><img class="thumb" src="assets/thumbs/no015.webp" alt="" width="320" height="200" loading="lazy" decoding="async"><i class="num" data-n="015" style="--c:#74d3f7" aria-hidden="true"></i><b>看板まちがい探し</b><span>1つだけ違う看板を探せ</span></a>
+<a class="game" data-genre="intuition" href="games/no016.html"><img class="thumb" src="assets/thumbs/no016.webp" alt="" width="320" height="200" loading="lazy" decoding="async"><i class="num" data-n="016" style="--c:#f6b65c" aria-hidden="true"></i><b>3秒メニュー注文</b><span>注文を3秒で覚えろ</span></a>
+<a class="game" data-genre="intuition" href="games/no017.html"><img class="thumb" src="assets/thumbs/no017.webp" alt="" width="320" height="200" loading="lazy" decoding="async"><i class="num" data-n="017" style="--c:#ff829c" aria-hidden="true"></i><b>紙コップ・玉隠し</b><span>玉の行方を追え</span></a>
+<a class="game" data-genre="intuition" href="games/no018.html"><img class="thumb" src="assets/thumbs/no018.webp" alt="" width="320" height="200" loading="lazy" decoding="async"><i class="num" data-n="018" style="--c:#f6b65c" aria-hidden="true"></i><b>縁日の型抜き</b><span>割らずに星を抜け</span></a>
+<a class="game" data-genre="intuition" href="games/no019.html"><img class="thumb" src="assets/thumbs/no019.webp" alt="" width="320" height="200" loading="lazy" decoding="async"><i class="num" data-n="019" style="--c:#74d3f7" aria-hidden="true"></i><b>針の穴・イライラ棒</b><span>壁に触れずにゴールせよ</span></a>
+<a class="game" data-genre="intuition" href="games/no020.html"><img class="thumb" src="assets/thumbs/no020.webp" alt="" width="320" height="200" loading="lazy" decoding="async"><i class="num" data-n="020" style="--c:#ff6a45" aria-hidden="true"></i><b>だるま落とし・一閃</b><span>真ん中で叩き抜け</span></a>
+<a class="game" data-genre="intuition" href="games/no021.html"><img class="thumb" src="assets/thumbs/no021.webp" alt="" width="320" height="200" loading="lazy" decoding="async"><i class="num" data-n="021" style="--c:#9ee37d" aria-hidden="true"></i><b>積み上げタワー</b><span>ぴったり重ねて高く積め</span></a>
+<a class="game" data-genre="intuition" href="games/no022.html"><img class="thumb" src="assets/thumbs/no022.webp" alt="" width="320" height="200" loading="lazy" decoding="async"><i class="num" data-n="022" style="--c:#ff829c" aria-hidden="true"></i><b>縁日の射的</b><span>揺れる照準で景品を落とせ</span></a>
+<a class="game" data-genre="intuition" href="games/no023.html"><img class="thumb" src="assets/thumbs/no023.webp" alt="" width="320" height="200" loading="lazy" decoding="async"><i class="num" data-n="023" style="--c:#46ff8b" aria-hidden="true"></i><b>ブラウン管・0.01秒フラッシュ</b><span>一瞬の数字を残像で読め</span></a>
+<a class="game" data-genre="intuition" href="games/no024.html"><img class="thumb" src="assets/thumbs/no024.webp" alt="" width="320" height="200" loading="lazy" decoding="async"><i class="num" data-n="024" style="--c:#c97a5a" aria-hidden="true"></i><b>ようかん・ぴったり等分カット</b><span>目測で均等に切れ</span></a>
+<a class="game" data-genre="intuition" href="games/no025.html"><img class="thumb" src="assets/thumbs/no025.webp" alt="" width="320" height="200" loading="lazy" decoding="async"><i class="num" data-n="025" style="--c:#74d3f7" aria-hidden="true"></i><b>保健室の聴力テスト</b><span>極小ピー音を聞き取れ</span></a>
+<a class="game" data-genre="intuition" href="games/no026.html"><img class="thumb" src="assets/thumbs/no026.webp" alt="" width="320" height="200" loading="lazy" decoding="async"><i class="num" data-n="026" style="--c:#ff6a45" aria-hidden="true"></i><b>一発着火・マッチ擦り</b><span>シュッと擦って一発着火</span></a>
+<a class="game" data-genre="intuition" href="games/no027.html"><img class="thumb" src="assets/thumbs/no027.webp" alt="" width="320" height="200" loading="lazy" decoding="async"><i class="num" data-n="027" style="--c:#c9b8ff" aria-hidden="true"></i><b>夜中のふすま・そーっと開閉</b><span>音を出さずに開け切れ</span></a>
+<a class="game" data-genre="intuition" href="games/no028.html"><img class="thumb" src="assets/thumbs/no028.webp" alt="" width="320" height="200" loading="lazy" decoding="async"><i class="num" data-n="028" style="--c:#f6b65c" aria-hidden="true"></i><b>カセットテープ・鉛筆巻き戻し</b><span>グルグル回して巻き戻せ</span></a>
+<a class="game" data-genre="intuition" href="games/no029.html"><img class="thumb" src="assets/thumbs/no029.webp" alt="" width="320" height="200" loading="lazy" decoding="async"><i class="num" data-n="029" style="--c:#46ff8b" aria-hidden="true"></i><b>ラジオ・周波数チューニング</b><span>ノイズから放送局を探れ</span></a>
+<a class="game" data-genre="intuition" href="games/no030.html"><img class="thumb" src="assets/thumbs/no030.webp" alt="" width="320" height="200" loading="lazy" decoding="async"><i class="num" data-n="030" style="--c:#ff6a45" aria-hidden="true"></i><b>だるまさんがころんだ・縁側版</b><span>振り返る前に止まれ</span></a>
+<a class="game" data-genre="intuition" href="games/no031.html"><img class="thumb" src="assets/thumbs/no031.webp" alt="" width="320" height="200" loading="lazy" decoding="async"><i class="num" data-n="031" style="--c:#9ee37d" aria-hidden="true"></i><b>手のひら・ホウキ立て</b><span>倒れる前に潜り込め</span></a>
+<a class="game" data-genre="intuition" href="games/no032.html"><img class="thumb" src="assets/thumbs/no032.webp" alt="" width="320" height="200" loading="lazy" decoding="async"><i class="num" data-n="032" style="--c:#f6b65c" aria-hidden="true"></i><b>虫眼鏡・太陽で紙焦がし</b><span>焦点を一点に留めろ</span></a>
+<a class="game" data-genre="intuition" href="games/no034.html"><img class="thumb" src="assets/thumbs/no034.webp" alt="" width="320" height="200" loading="lazy" decoding="async"><i class="num" data-n="034" style="--c:#ff6a45" aria-hidden="true"></i><b>居合鬼斬</b><span>『斬』の合図で抜く瞬発力ゲーム</span></a>
+<a class="game" data-genre="intuition" href="games/no035.html"><img class="thumb" src="assets/thumbs/no035.webp" alt="" width="320" height="200" loading="lazy" decoding="async"><i class="num" data-n="035" style="--c:#46ff8b" aria-hidden="true"></i><b>ステルスVR</b><span>敵の視界をかいくぐる3Dステルス</span></a>
+<a class="game" data-genre="intuition" href="games/no036.html"><img class="thumb" src="assets/thumbs/no036.webp" alt="" width="320" height="200" loading="lazy" decoding="async"><i class="num" data-n="036" style="--c:#f6b65c" aria-hidden="true"></i><b>DeadLift</b><span>高速カーソルを枠内で止めて挙げるタイミングゲーム</span></a>
+<a class="game" data-genre="intuition" href="games/no037.html"><img class="thumb" src="assets/thumbs/no037.webp" alt="" width="320" height="200" loading="lazy" decoding="async"><i class="num" data-n="037" style="--c:#ff829c" aria-hidden="true"></i><b>寿司食うか！？投げるか！？</b><span>出された物を1秒で判断。寿司は食う、ほかは投げる</span></a>
+<a class="game" data-genre="intuition" href="games/no038.html"><img class="thumb" src="assets/thumbs/no038.webp" alt="" width="320" height="200" loading="lazy" decoding="async"><i class="num" data-n="038" style="--c:#9ee37d" aria-hidden="true"></i><b>ハエたたき 3D</b><span>30秒で何匹叩ける？夏の縁側の3Dハエたたき</span></a>
+<a class="game" data-genre="intuition" href="games/no039.html"><img class="thumb" src="assets/thumbs/no039.webp" alt="" width="320" height="200" loading="lazy" decoding="async"><i class="num" data-n="039" style="--c:#74d3f7" aria-hidden="true"></i><b>消えたドットを探せ！</b><span>絵の中へ、どこまでも もぐれるズーム探検</span></a>
     </div>
     <button class="btn sub" id="loadMore" type="button">残りの直感ゲームを見る</button>
   </section>
@@ -572,6 +574,7 @@ const [href,title,desc,col]=TODAY[keys[day%keys.length]],tk=keys[day%keys.length
 const td=document.getElementById('today');
 td.href=href;document.getElementById('playToday').href=href;
 td.querySelector('h3').textContent=title;td.querySelector('p').textContent=desc;
+const tt=td.querySelector('.tthumb');if(tt)tt.src=`assets/thumbs/no${tk}.webp`;
 const tn=td.querySelector('.num');tn.dataset.n=tk;tn.style.setProperty('--c',col);tn.innerHTML=dots(tk);
 
 /* ジャンル・検索・もっと見る */
