@@ -16,11 +16,11 @@ with sync_playwright() as p:
         errors = []
         page.on("pageerror", lambda e: errors.append(str(e)))
         page.goto(BASE + "/index.html")
-        assert page.locator(".games .game").count() == 32
+        assert page.locator(".games .game").count() == 37
         assert page.locator(".portal").count() == 4
         assert page.locator(".portal-sengoku").get_attribute("href") == "sengoku.html"
         assert page.locator(".portal-slot").get_attribute("href") == "games/no033.html"
-        assert page.locator(".portal-pachinko").get_attribute("href") is None
+        assert page.locator(".portal-pachinko").get_attribute("href") == "pachinko.html"
         page.locator('[data-genre="prototype"].genre-tab').click()
         assert page.locator(".portal-prototype").is_visible()
         assert not page.locator(".portal-sengoku").is_visible()
