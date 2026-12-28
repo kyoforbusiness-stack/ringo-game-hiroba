@@ -20,34 +20,60 @@ gtag('config', 'G-D11VPDPCDN');
 <meta property="og:url" content="https://digilog-jp.com/videos/">
 <link rel="canonical" href="https://digilog-jp.com/videos/">
 <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+<meta property="og:image" content="https://digilog-jp.com/assets/og/top-v2.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DotGothic16&display=swap" rel="stylesheet">
 <style>
-  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-  body{margin:0;font-family:"MS PGothic","Hiragino Kaku Gothic ProN",sans-serif;background:#000080 url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24"><rect width="24" height="24" fill="%23000080"/><circle cx="4" cy="4" r="1.4" fill="%23ffffff" opacity="0.7"/><circle cx="16" cy="14" r="1" fill="%23ffff99" opacity="0.8"/><circle cx="9" cy="20" r="0.8" fill="%23ffffff" opacity="0.5"/></svg>');color:#222;min-height:100vh}
-  a{color:#0000ee} a:visited{color:#551a8b}
-  .wrap{max-width:820px;margin:0 auto;padding:10px 8px 30px}
-  .board{background:#ffffe0;border:4px ridge #c0c0c0;box-shadow:6px 6px 0 rgba(0,0,0,.45);padding:14px 14px 20px}
-  .backbar{margin:2px 0 10px;font-size:14px}
-  .backbar a{display:inline-block;background:#c0c0c0;border:3px outset #fff;padding:6px 14px;color:#000;text-decoration:none;font-weight:bold}
-  .backbar a:active{border-style:inset}
-  header{text-align:center;padding:8px 4px 4px}
-  h1{margin:0;font-size:clamp(28px,7.5vw,44px);letter-spacing:.04em;color:#ff0000;text-shadow:3px 3px 0 #ffff00,6px 6px 0 #0000ff;font-weight:900}
-  .sub{margin:10px 0 0;font-size:15px;font-weight:bold;color:#333;line-height:1.7}
-  hr.rainbow{height:8px;border:0;background:linear-gradient(90deg,red,orange,yellow,green,blue,purple);margin:14px 0}
-  h2.sec{background:#000080;color:#fff;font-size:19px;padding:6px 10px;margin:22px 0 10px;border:2px outset #c0c0c0}
-  h2.sec::before{content:"■ "}
-  .channel{background:#fff;border:3px inset #c0c0c0;padding:12px;text-align:center;margin:12px 0}
-  .channel p{margin:0 0 10px;font-weight:bold;line-height:1.7}
-  .subbtn{display:inline-block;background:#ff0000;color:#fff!important;text-decoration:none;font-weight:900;font-size:17px;padding:10px 22px;border:3px outset #ff8080;border-radius:8px}
-  .subbtn:active{border-style:inset}
-  .grid{display:grid;grid-template-columns:1fr;gap:18px}
-  @media(min-width:640px){.grid{grid-template-columns:1fr 1fr}}
-  .card{background:#fff;border:3px outset #c0c0c0;padding:10px}
-  .card h3{margin:0 0 4px;font-size:17px;color:#000080}
-  .card p{margin:0 0 8px;font-size:13px;line-height:1.6;color:#333}
-  .frame{position:relative;width:100%;aspect-ratio:9/16;background:#000}
-  .frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
-  .soon{background:#fff4c8;border:3px dashed #b36a16;padding:12px;line-height:1.8;font-weight:bold}
-  footer{margin-top:22px;text-align:center;font-size:14px;line-height:2}
+/* DIGILOG ドット動画解説（2026-12 新デザイン）: トップと同じ夜空の紺黒、水色と金 */
+:root{color-scheme:dark;--void:#03060f;--panel:rgba(14,26,54,.72);--ink:#eef5ff;--dim:#a9b8d6;--cyan:#74d3f7;--ember:#f6b65c;--line:rgba(150,190,255,.22)}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html{scroll-padding-top:64px}
+body{margin:0;background:var(--void);color:var(--ink);font:16px/1.75 "Hiragino Kaku Gothic ProN","Hiragino Sans","Yu Gothic","Noto Sans JP",Meiryo,sans-serif;overflow-x:clip}
+a{color:inherit}
+h1,h2,h3{font-family:"DotGothic16","Hiragino Kaku Gothic ProN",sans-serif;font-weight:400}
+a:focus-visible,button:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}
+.bar{position:sticky;top:0;z-index:50;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px max(16px,env(safe-area-inset-right)) 10px max(16px,env(safe-area-inset-left));padding-top:max(10px,env(safe-area-inset-top));background:rgba(3,6,15,.78);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:8px;text-decoration:none;white-space:nowrap}
+.brand b{font-family:"DotGothic16",sans-serif;font-weight:400;font-size:20px;letter-spacing:.04em;color:#fff}
+.brand small{font-size:12px;color:var(--dim)}
+.bar nav{display:flex;gap:2px}
+.bar nav a{font-size:14px;text-decoration:none;color:var(--dim);padding:10px 8px;border-radius:999px;white-space:nowrap}
+.bar nav a[aria-current]{color:#fff}
+@media(max-width:520px){.brand small{display:none}.bar{gap:6px;padding-left:12px;padding-right:12px}.bar nav a{font-size:13px;padding:10px 6px}}
+.hero{padding:40px 16px 8px;max-width:1080px;margin:0 auto;background:radial-gradient(90% 80% at 30% 0%,rgba(16,33,74,.9),transparent 70%)}
+.hero h1{font-size:clamp(30px,8vw,48px);line-height:1.15;margin:0 0 10px;text-shadow:0 0 24px rgba(116,211,247,.45)}
+.hero p{margin:0 0 10px;color:var(--dim);max-width:40em}
+.ch{display:inline-flex;align-items:center;min-height:48px;padding:0 18px;margin-top:6px;border-radius:14px;background:rgba(116,211,247,.1);border:1px solid rgba(116,211,247,.45);text-decoration:none;font-weight:700}
+section{padding:24px 16px 40px;max-width:1080px;margin:0 auto}
+.tabs{position:sticky;top:57px;z-index:40;display:flex;gap:8px;overflow-x:auto;padding:10px 0;background:var(--void)}
+.tab{flex:none;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--dim);font:700 15px/1 inherit;font-family:inherit;cursor:pointer;display:flex;align-items:center;gap:6px}
+.tab small{font-weight:400;font-size:12px;opacity:.8}
+.tab[aria-selected=true]{background:var(--ink);color:var(--void);border-color:var(--ink)}
+#lead{color:var(--dim);margin:6px 0 16px;min-height:1.7em}
+.list{display:grid;grid-template-columns:minmax(0,1fr);gap:14px}
+@media(min-width:760px){.list{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.vid{display:grid;grid-template-columns:132px minmax(0,1fr);gap:14px;align-items:start;padding:12px;border-radius:18px;background:var(--panel);border:1px solid var(--line)}
+.vid.open{grid-template-columns:minmax(0,1fr)}
+.play{position:relative;display:block;width:100%;aspect-ratio:9/16;border:0;padding:0;border-radius:12px;overflow:hidden;cursor:pointer;background:radial-gradient(circle at 50% 40%,#10214a,#050a18);background-image:radial-gradient(circle,rgba(116,211,247,.35) 0 1.4px,transparent 1.8px),radial-gradient(circle at 50% 40%,#10214a,#050a18);background-size:10px 10px,auto}
+.play img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.pi{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:rgba(246,182,92,.92);color:#1a1206;font-size:18px;box-shadow:0 0 20px rgba(246,182,92,.5)}
+.frame{width:100%;max-width:360px;margin:0 auto;aspect-ratio:9/16;border-radius:12px;overflow:hidden}
+.frame iframe{width:100%;height:100%;border:0;display:block}
+.tx small{color:var(--cyan);font-size:12px;font-weight:700}
+.tx h3{font-size:19px;line-height:1.3;margin:2px 0 6px}
+.tx p{margin:0 0 8px;color:var(--dim);font-size:14px;line-height:1.7}
+.tx a{font-size:13px;color:var(--cyan);text-decoration:none}
+.about{border-top:1px solid var(--line)}
+.about h2{font-size:24px;margin:0 0 8px}
+.about p{color:var(--dim);margin:0 0 10px;max-width:46em}
+footer{border-top:1px solid var(--line);background:#02040b;padding:26px 16px calc(26px + env(safe-area-inset-bottom));color:var(--dim);font-size:14px}
+footer ul{list-style:none;margin:0 auto;padding:0;max-width:1080px;display:flex;flex-wrap:wrap;gap:6px 18px}
+footer a{text-decoration:none;color:var(--ink)}
+footer p{max-width:1080px;margin:14px auto 0;font-size:13px}
+.is-hidden{display:none!important}
 </style>
 <script>
 /* AdSense guard (2026-12-23): owner devices never load ads, to prevent accidental self-clicks.
@@ -58,114 +84,86 @@ var s=document.createElement('script');s.async=true;s.setAttribute('crossorigin'
 </script>
 </head>
 <body>
-<div class="wrap">
-  <div class="board">
-    <div class="backbar"><a href="../index.html">← デジログ トップ</a></div>
-    <header>
-      <h1>ドット動画解説</h1>
-      <p class="sub">体の仕組みや身近なテーマを、ドット絵アニメーションで解説する動画集です。<br>ゲームの合間に、1本どうぞ。</p>
-    </header>
+<header class="bar">
+  <a class="brand" href="../index.html" aria-label="デジログ トップ"><b>DIGILOG</b><small>デジタルなアナログ</small></a>
+  <nav aria-label="サイト内"><a href="../index.html#games">ゲーム</a><a href="index.html" aria-current="page">動画</a><a href="../index.html#about">デジログとは</a></nav>
+</header>
 
-    <div class="channel">
-      <p>動画はYouTubeチャンネル「素材置き場forデジログ」で公開しています。<br>新作のお知らせはチャンネルで受け取れます。</p>
-      <a class="subbtn" href="https://www.youtube.com/@unspecified_many_Music" target="_blank" rel="noopener">▶ チャンネルを見る・登録する</a>
-    </div>
-
-    <hr class="rainbow">
-
-    <h2 class="sec">公開中の動画</h2>
-    <div class="grid">
-      <div class="card">
-        <h3>切り傷が治るまで</h3>
-        <p>擦り傷が治っていく、体の仕組みをドット絵で追います。</p>
-        <div class="frame"><iframe src="https://www.youtube.com/embed/cNLV_q79K2o" title="切り傷が治るまで【ドット絵】" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
-      </div>
-      <div class="card">
-        <h3>消化の全工程</h3>
-        <p>食べ物が体の中を通っていく全行程を、ドット絵で。</p>
-        <div class="frame"><iframe src="https://www.youtube.com/embed/-DeYjQYe2mc" title="消化の全工程【ドット絵】" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
-      </div>
-      <div class="card">
-        <h3>免疫のしくみ</h3>
-        <p>体を守る細胞たちは、どう働いているのか。</p>
-        <div class="frame"><iframe src="https://www.youtube.com/embed/Gq21AVKnmx0" title="免疫のしくみ【ドット絵】" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
-      </div>
-      <div class="card">
-        <h3>肺炎が治るまで</h3>
-        <p>肺の中で進んでいく、回復の様子をドット絵で。</p>
-        <div class="frame"><iframe src="https://www.youtube.com/embed/N73HiFaVnkI" title="肺炎が治るまで【ドット絵】" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
-      </div>
-      <div class="card">
-        <h3>タトゥーが消えない理由</h3>
-        <p>入れた色が、なぜ残り続けるのか。その仕組みを解説。</p>
-        <div class="frame"><iframe src="https://www.youtube.com/embed/cStp2NU1ygk" title="タトゥーが消えない理由【ドット絵】" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
-      </div>
-      <div class="card">
-        <h3>会社のお金の流れ</h3>
-        <p>会社のお金は、どこへ行くのか。ドット絵の物語で。</p>
-        <div class="frame"><iframe src="https://www.youtube.com/embed/pPebUjmSl3A" title="会社のお金の流れ【ドット絵】" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
-      </div>
-      <div class="card">
-        <h3>目隠しの行進</h3>
-        <p>みんなが向かう先にあるものは。ドット絵の物語で。</p>
-        <div class="frame"><iframe src="https://www.youtube.com/embed/B-ZeXAqJc40" title="目隠しの行進【ドット絵】" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
-      </div>
-      <div class="card">
-        <h3>イエス・キリストの誕生と生涯</h3>
-        <p>イエス・キリストの誕生から生涯を、ドット絵の物語でたどります。</p>
-        <div class="frame"><iframe src="https://www.youtube.com/embed/0AONQVyRGxE" title="イエス・キリストの誕生と生涯【ドット絵】" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
-      </div>
-      <div class="card">
-        <h3>筋肉痛が治るまで</h3>
-        <p>トレーニングのあとに遅れてやってくる痛みが、治るまでをドット絵で解説します。</p>
-        <div class="frame"><iframe src="https://www.youtube.com/embed/BbSCvhYVe7s" title="筋肉痛が治るまで【ドット絵】" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
-      </div>
-      <div class="card">
-        <h3>プロテインが筋肉になるまで</h3>
-        <p>飲んだプロテインが、筋肉の材料になるまでをドット絵で解説します。</p>
-        <div class="frame"><iframe src="https://www.youtube.com/embed/LfgoHvvevUw" title="プロテインが筋肉になるまで【ドット絵】" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
-      </div>
-      <div class="card">
-        <h3>睡眠で回復する仕組み</h3>
-        <p>眠っている間に進む、筋肉の回復の仕組みをドット絵で解説します。</p>
-        <div class="frame"><iframe src="https://www.youtube.com/embed/CRjgA735RBk" title="睡眠で回復する仕組み【ドット絵】" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
-      </div>
-      <div class="card">
-        <h3>筋肉が太くなるまで</h3>
-        <p>トレーニングで傷ついた筋肉が、回復して前より太くなるまでをドット絵で解説します。</p>
-        <div class="frame"><iframe src="https://www.youtube.com/embed/a50z83pKz8c" title="筋肉が太くなるまで【ドット絵】" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
-      </div>
-      <div class="card">
-        <h3>ベンチプレスで肩を痛める瞬間</h3>
-        <p>ベンチプレスで肩を痛める瞬間を、肩の断面とフォームで解説します。</p>
-        <div class="frame"><iframe src="https://www.youtube.com/embed/0z9W76SoEoU" title="ベンチプレスで肩を痛める瞬間【ドット絵】" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
-      </div>
-      <div class="card">
-        <h3>スクワットで膝が鳴る理由</h3>
-        <p>スクワットで膝が鳴る理由を、膝の断面で気泡の音とすじの音に分けて解説します。</p>
-        <div class="frame"><iframe src="https://www.youtube.com/embed/TG9R1vU6aZw" title="スクワットで膝が鳴る理由【ドット絵】" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
-      </div>
-      <div class="card">
-        <h3>パンプアップの正体</h3>
-        <p>トレーニングで筋肉が一時的に張る「パンプアップ」の仕組みをドット絵で解説します。</p>
-        <div class="frame"><iframe src="https://www.youtube.com/embed/1O7cp56hsF0" title="パンプアップの正体【ドット絵】" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
-      </div>
-      <div class="card">
-        <h3>乳酸は悪者じゃなかった</h3>
-        <p>筋肉痛の犯人とされてきた乳酸の正体をドット絵で解説します。</p>
-        <div class="frame"><iframe src="https://www.youtube.com/embed/TcDCW-8gAuI" title="乳酸は悪者じゃなかった【ドット絵】" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
-      </div>
-      <div class="card">
-        <h3>デッドリフトで腰を痛める瞬間</h3>
-        <p>デッドリフトで腰を痛める瞬間を、腰の断面とバーとの距離で解説します。</p>
-        <div class="frame"><iframe src="https://www.youtube.com/embed/7x9hfMRGxZE" title="デッドリフトで腰を痛める瞬間【ドット絵】" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
-      </div>
-    </div>
-
-    <footer>
-      <a href="../index.html">デジログ トップ</a>｜<a href="../privacy.html">プライバシーポリシー</a>｜<a href="../contact.html">お問い合わせ</a>｜<a href="https://www.youtube.com/@unspecified_many_Music" target="_blank" rel="noopener">YouTubeチャンネル</a>
-    </footer>
-  </div>
+<div class="hero">
+  <h1>ドット動画解説</h1>
+  <p>体のしくみや筋トレの科学、身近なテーマを、ドット絵のアニメーションで解説する縦型の短い動画です。ゲームの合間に、1本どうぞ。</p>
+  <p>動画はYouTubeチャンネル「素材置き場forデジログ」で公開しています。新作のお知らせはチャンネルで受け取れます。</p>
+  <a class="ch" href="https://www.youtube.com/@unspecified_many_Music" target="_blank" rel="noopener">▶ チャンネルを見る・登録する</a>
 </div>
+
+<main>
+  <section aria-labelledby="t-list">
+    <h2 id="t-list" style="font-size:26px;margin:0">公開中の動画</h2>
+    <nav class="tabs" role="tablist" aria-label="動画のジャンル">
+      <button type="button" class="tab" role="tab" aria-selected="true" data-genre="all">すべて<small>17本</small></button><button type="button" class="tab" role="tab" aria-selected="false" data-genre="train">筋トレの科学<small>9本</small></button><button type="button" class="tab" role="tab" aria-selected="false" data-genre="body">体のしくみ<small>5本</small></button><button type="button" class="tab" role="tab" aria-selected="false" data-genre="story">ドット絵の物語<small>3本</small></button>
+    </nav>
+    <p id="lead" aria-live="polite"></p>
+    <div class="list">
+<article class="vid" data-genre="train"><button class="play" type="button" data-id="a50z83pKz8c" aria-label="筋肉が太くなるまでを再生"><img src="https://i.ytimg.com/vi/a50z83pKz8c/hqdefault.jpg" alt="" loading="lazy" onerror="this.remove()"><span class="pi" aria-hidden="true">▶</span></button><div class="tx"><small>筋トレの科学</small><h3>筋肉が太くなるまで</h3><p>トレーニングで細かく傷ついた筋肉が、休んでいる間に修復されて、前より太くなるまでの流れをドット絵で追います。筋トレを始めたばかりで、なぜ休みが大事なのか知りたい人に向いた1本です。</p><a href="https://www.youtube.com/watch?v=a50z83pKz8c" target="_blank" rel="noopener">YouTubeで見る</a></div></article>
+<article class="vid" data-genre="train"><button class="play" type="button" data-id="BbSCvhYVe7s" aria-label="筋肉痛が治るまでを再生"><img src="https://i.ytimg.com/vi/BbSCvhYVe7s/hqdefault.jpg" alt="" loading="lazy" onerror="this.remove()"><span class="pi" aria-hidden="true">▶</span></button><div class="tx"><small>筋トレの科学</small><h3>筋肉痛が治るまで</h3><p>トレーニングの翌日や翌々日に遅れてやってくる痛みが、どう起きてどう治っていくのかをドット絵で解説します。痛みが出ている間の過ごし方を考えるきっかけにもなります。</p><a href="https://www.youtube.com/watch?v=BbSCvhYVe7s" target="_blank" rel="noopener">YouTubeで見る</a></div></article>
+<article class="vid" data-genre="train"><button class="play" type="button" data-id="TcDCW-8gAuI" aria-label="乳酸は悪者じゃなかったを再生"><img src="https://i.ytimg.com/vi/TcDCW-8gAuI/hqdefault.jpg" alt="" loading="lazy" onerror="this.remove()"><span class="pi" aria-hidden="true">▶</span></button><div class="tx"><small>筋トレの科学</small><h3>乳酸は悪者じゃなかった</h3><p>長く筋肉痛の犯人とされてきた乳酸が、体の中で本当はどんな役割をしているのかをドット絵で解説します。昔聞いた話と今の考え方の違いを、短い時間でつかめます。</p><a href="https://www.youtube.com/watch?v=TcDCW-8gAuI" target="_blank" rel="noopener">YouTubeで見る</a></div></article>
+<article class="vid" data-genre="train"><button class="play" type="button" data-id="1O7cp56hsF0" aria-label="パンプアップの正体を再生"><img src="https://i.ytimg.com/vi/1O7cp56hsF0/hqdefault.jpg" alt="" loading="lazy" onerror="this.remove()"><span class="pi" aria-hidden="true">▶</span></button><div class="tx"><small>筋トレの科学</small><h3>パンプアップの正体</h3><p>トレーニングの直後に筋肉が一時的にパンパンに張る「パンプアップ」が、体の中で何が起きた結果なのかをドット絵で解説します。トレーニングのあとに鏡を見て気になったことがある人に向いた1本です。</p><a href="https://www.youtube.com/watch?v=1O7cp56hsF0" target="_blank" rel="noopener">YouTubeで見る</a></div></article>
+<article class="vid" data-genre="train"><button class="play" type="button" data-id="LfgoHvvevUw" aria-label="プロテインが筋肉になるまでを再生"><img src="https://i.ytimg.com/vi/LfgoHvvevUw/hqdefault.jpg" alt="" loading="lazy" onerror="this.remove()"><span class="pi" aria-hidden="true">▶</span></button><div class="tx"><small>筋トレの科学</small><h3>プロテインが筋肉になるまで</h3><p>飲んだプロテインが消化され、運ばれて、筋肉の材料として使われるまでをドット絵で追います。プロテインを飲んでいる人も、これから試す人も、体の中の道すじを一度見ておくと選び方が変わります。</p><a href="https://www.youtube.com/watch?v=LfgoHvvevUw" target="_blank" rel="noopener">YouTubeで見る</a></div></article>
+<article class="vid" data-genre="train"><button class="play" type="button" data-id="CRjgA735RBk" aria-label="睡眠で回復する仕組みを再生"><img src="https://i.ytimg.com/vi/CRjgA735RBk/hqdefault.jpg" alt="" loading="lazy" onerror="this.remove()"><span class="pi" aria-hidden="true">▶</span></button><div class="tx"><small>筋トレの科学</small><h3>睡眠で回復する仕組み</h3><p>眠っている間に進む、筋肉の回復の仕組みをドット絵で解説します。トレーニングと同じくらい睡眠が大事と言われる理由が、目で見て分かります。</p><a href="https://www.youtube.com/watch?v=CRjgA735RBk" target="_blank" rel="noopener">YouTubeで見る</a></div></article>
+<article class="vid" data-genre="train"><button class="play" type="button" data-id="0z9W76SoEoU" aria-label="ベンチプレスで肩を痛める瞬間を再生"><img src="https://i.ytimg.com/vi/0z9W76SoEoU/hqdefault.jpg" alt="" loading="lazy" onerror="this.remove()"><span class="pi" aria-hidden="true">▶</span></button><div class="tx"><small>筋トレの科学</small><h3>ベンチプレスで肩を痛める瞬間</h3><p>ベンチプレスで肩を痛める瞬間を、肩の断面とフォームの両方から解説します。どの姿勢で肩に負担が集まるのかを知っておくと、重さを上げていく時の安心につながります。</p><a href="https://www.youtube.com/watch?v=0z9W76SoEoU" target="_blank" rel="noopener">YouTubeで見る</a></div></article>
+<article class="vid" data-genre="train"><button class="play" type="button" data-id="7x9hfMRGxZE" aria-label="デッドリフトで腰を痛める瞬間を再生"><img src="https://i.ytimg.com/vi/7x9hfMRGxZE/hqdefault.jpg" alt="" loading="lazy" onerror="this.remove()"><span class="pi" aria-hidden="true">▶</span></button><div class="tx"><small>筋トレの科学</small><h3>デッドリフトで腰を痛める瞬間</h3><p>デッドリフトで腰を痛める瞬間を、腰の断面と、バーと体との距離から解説します。なぜバーを体の近くに通すのかが、断面で見ると分かりやすくなります。</p><a href="https://www.youtube.com/watch?v=7x9hfMRGxZE" target="_blank" rel="noopener">YouTubeで見る</a></div></article>
+<article class="vid" data-genre="train"><button class="play" type="button" data-id="TG9R1vU6aZw" aria-label="スクワットで膝が鳴る理由を再生"><img src="https://i.ytimg.com/vi/TG9R1vU6aZw/hqdefault.jpg" alt="" loading="lazy" onerror="this.remove()"><span class="pi" aria-hidden="true">▶</span></button><div class="tx"><small>筋トレの科学</small><h3>スクワットで膝が鳴る理由</h3><p>スクワットで膝が鳴る理由を、膝の断面で「気泡の音」と「すじの音」に分けて解説します。膝からポキッと音がして気になっている人に向けた1本です。</p><a href="https://www.youtube.com/watch?v=TG9R1vU6aZw" target="_blank" rel="noopener">YouTubeで見る</a></div></article>
+<article class="vid" data-genre="body"><button class="play" type="button" data-id="cNLV_q79K2o" aria-label="切り傷が治るまでを再生"><img src="https://i.ytimg.com/vi/cNLV_q79K2o/hqdefault.jpg" alt="" loading="lazy" onerror="this.remove()"><span class="pi" aria-hidden="true">▶</span></button><div class="tx"><small>体のしくみ</small><h3>切り傷が治るまで</h3><p>擦り傷や切り傷が、血が止まってから新しい皮ふができるまでに、体の中でどんな順番で治っていくのかをドット絵で追います。毎日の小さなけがの裏側で、体がどう動いているのかが見えてきます。</p><a href="https://www.youtube.com/watch?v=cNLV_q79K2o" target="_blank" rel="noopener">YouTubeで見る</a></div></article>
+<article class="vid" data-genre="body"><button class="play" type="button" data-id="-DeYjQYe2mc" aria-label="消化の全工程を再生"><img src="https://i.ytimg.com/vi/-DeYjQYe2mc/hqdefault.jpg" alt="" loading="lazy" onerror="this.remove()"><span class="pi" aria-hidden="true">▶</span></button><div class="tx"><small>体のしくみ</small><h3>消化の全工程</h3><p>口に入れた食べ物が、胃や腸を通って体の中を進んでいく全行程をドット絵でたどります。食べたものがどこでどう変わっていくのかを、1本で通して見られます。</p><a href="https://www.youtube.com/watch?v=-DeYjQYe2mc" target="_blank" rel="noopener">YouTubeで見る</a></div></article>
+<article class="vid" data-genre="body"><button class="play" type="button" data-id="Gq21AVKnmx0" aria-label="免疫のしくみを再生"><img src="https://i.ytimg.com/vi/Gq21AVKnmx0/hqdefault.jpg" alt="" loading="lazy" onerror="this.remove()"><span class="pi" aria-hidden="true">▶</span></button><div class="tx"><small>体のしくみ</small><h3>免疫のしくみ</h3><p>体を外から守る細胞たちが、それぞれどんな役割でどう働いているのかをドット絵で解説します。かぜをひいた時に体の中で起きていることを想像しやすくなります。</p><a href="https://www.youtube.com/watch?v=Gq21AVKnmx0" target="_blank" rel="noopener">YouTubeで見る</a></div></article>
+<article class="vid" data-genre="body"><button class="play" type="button" data-id="N73HiFaVnkI" aria-label="肺炎が治るまでを再生"><img src="https://i.ytimg.com/vi/N73HiFaVnkI/hqdefault.jpg" alt="" loading="lazy" onerror="this.remove()"><span class="pi" aria-hidden="true">▶</span></button><div class="tx"><small>体のしくみ</small><h3>肺炎が治るまで</h3><p>肺の中で炎症が起き、それがおさまって回復していくまでの様子をドット絵で追います。目に見えない肺の中の変化を、順番に見ていく1本です。</p><a href="https://www.youtube.com/watch?v=N73HiFaVnkI" target="_blank" rel="noopener">YouTubeで見る</a></div></article>
+<article class="vid" data-genre="body"><button class="play" type="button" data-id="cStp2NU1ygk" aria-label="タトゥーが消えない理由を再生"><img src="https://i.ytimg.com/vi/cStp2NU1ygk/hqdefault.jpg" alt="" loading="lazy" onerror="this.remove()"><span class="pi" aria-hidden="true">▶</span></button><div class="tx"><small>体のしくみ</small><h3>タトゥーが消えない理由</h3><p>皮ふに入れた色が、なぜ何年たっても残り続けるのか、その仕組みをドット絵で解説します。タトゥーについて、入れる前に知っておきたい人にも向いています。</p><a href="https://www.youtube.com/watch?v=cStp2NU1ygk" target="_blank" rel="noopener">YouTubeで見る</a></div></article>
+<article class="vid" data-genre="story"><button class="play" type="button" data-id="pPebUjmSl3A" aria-label="会社のお金の流れを再生"><img src="https://i.ytimg.com/vi/pPebUjmSl3A/hqdefault.jpg" alt="" loading="lazy" onerror="this.remove()"><span class="pi" aria-hidden="true">▶</span></button><div class="tx"><small>ドット絵の物語</small><h3>会社のお金の流れ</h3><p>会社のお金は、どこへ行くのか。その流れを、ドット絵の物語で描きます。ふだん目に見えにくいお金の動きを、絵で追える1本です。</p><a href="https://www.youtube.com/watch?v=pPebUjmSl3A" target="_blank" rel="noopener">YouTubeで見る</a></div></article>
+<article class="vid" data-genre="story"><button class="play" type="button" data-id="B-ZeXAqJc40" aria-label="目隠しの行進を再生"><img src="https://i.ytimg.com/vi/B-ZeXAqJc40/hqdefault.jpg" alt="" loading="lazy" onerror="this.remove()"><span class="pi" aria-hidden="true">▶</span></button><div class="tx"><small>ドット絵の物語</small><h3>目隠しの行進</h3><p>目隠しをしたまま、みんなが同じ方向へ歩いていく。その先に何があるのかを描いた、ドット絵の短い物語です。見終わったあとに少し考えたくなる1本です。</p><a href="https://www.youtube.com/watch?v=B-ZeXAqJc40" target="_blank" rel="noopener">YouTubeで見る</a></div></article>
+<article class="vid" data-genre="story"><button class="play" type="button" data-id="0AONQVyRGxE" aria-label="イエス・キリストの誕生と生涯を再生"><img src="https://i.ytimg.com/vi/0AONQVyRGxE/hqdefault.jpg" alt="" loading="lazy" onerror="this.remove()"><span class="pi" aria-hidden="true">▶</span></button><div class="tx"><small>ドット絵の物語</small><h3>イエス・キリストの誕生と生涯</h3><p>イエス・キリストの誕生から生涯までを、ドット絵の物語でたどります。長い歴史の流れを、短い時間で順番に見られます。</p><a href="https://www.youtube.com/watch?v=0AONQVyRGxE" target="_blank" rel="noopener">YouTubeで見る</a></div></article>
+    </div>
+  </section>
+
+  <section class="about" aria-labelledby="t-about">
+    <h2 id="t-about">ドット動画解説について</h2>
+    <p>ふだんは目に見えない体の中の変化や、仕組みの流れを、ドット絵で一つずつ描いて見せる動画です。1本は1分前後なので、気になったテーマからどれでも見られます。</p>
+    <p>「筋トレの科学」は、トレーニングをしている人がつまずきやすい痛みや回復の話。「体のしくみ」は、けがや病気が治っていく体の働き。「ドット絵の物語」は、お金の流れや歴史をドット絵の短い物語にしたものです。</p>
+    <p>再生ボタンを押すと、このページの中でYouTubeの動画が始まります。体の不調が気になる時は、動画だけで判断せず、医師などの専門家に相談してください。</p>
+  </section>
+</main>
+
+<footer>
+  <ul>
+    <li><a href="../index.html">デジログ トップ</a></li>
+    <li><a href="../privacy.html">プライバシーポリシー</a></li>
+    <li><a href="../contact.html">お問い合わせ</a></li>
+    <li><a href="https://www.youtube.com/@unspecified_many_Music" target="_blank" rel="noopener">YouTubeチャンネル</a></li>
+  </ul>
+  <p>© デジログ ｜ 運営者名：デジログ</p>
+</footer>
+
+<script>
+{
+const tabs=[...document.querySelectorAll('.tab')],vids=[...document.querySelectorAll('.vid')],lead=document.getElementById('lead');
+const LEAD={all:'気になる動画を押すと、その場で再生できます。',train:'トレーニングの痛み、回復、ケガの瞬間を、体の中から見る動画です。',body:'けがや病気が治っていく、体の中の働きを追う動画です。',story:'お金の流れや歴史を、ドット絵の短い物語で描いた動画です。'};
+function show(g){
+ tabs.forEach(t=>t.setAttribute('aria-selected',String(t.dataset.genre===g)));
+ vids.forEach(v=>v.classList.toggle('is-hidden',g!=='all'&&v.dataset.genre!==g));
+ lead.textContent=LEAD[g]||LEAD.all;
+}
+tabs.forEach(t=>t.addEventListener('click',()=>{show(t.dataset.genre);if(history.replaceState)history.replaceState(null,'',location.pathname+location.search+(t.dataset.genre==='all'?'':'#'+t.dataset.genre))}));
+const h=location.hash.slice(1);show(LEAD[h]&&h!=='all'?h:'all');
+/* 押した時だけYouTubeを読み込む（ページを軽くするため） */
+document.querySelector('.list').addEventListener('click',e=>{
+ const b=e.target.closest('.play');if(!b)return;
+ const v=b.closest('.vid'),id=b.dataset.id,t=v.querySelector('h3').textContent;
+ const f=document.createElement('div');f.className='frame';
+ const i=document.createElement('iframe');
+ i.src='https://www.youtube.com/embed/'+encodeURIComponent(id)+'?autoplay=1&playsinline=1';
+ i.title=t+'【ドット絵】';i.allow='accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture';i.allowFullscreen=true;
+ f.appendChild(i);b.replaceWith(f);v.classList.add('open');
+});
+}
+</script>
 </body>
 </html>
