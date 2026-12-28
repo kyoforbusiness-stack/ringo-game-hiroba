@@ -38,8 +38,9 @@ const files=['twilight-mine.html','mahoroba-lineage.html','script-arena.html'];
 // Integration checks: preserve formal game routes and isolate trial keys.
 const top=fs.readFileSync(require('path').join(__dirname,'index.html'),'utf8');
 const hub=fs.readFileSync(root+'/index.html','utf8');
-assert(top.includes('href="prototypes/index.html"'));
-assert(top.includes('data-genre="prototype"'));
+// AdSense審査対策（2026-12-28）: トップから試作品の部屋への導線は外す。部屋そのものは直接URLで残す。
+assert(!top.includes('prototypes/'));
+assert(!top.includes('data-genre="prototype"'));
 assert.equal(new Set([...top.matchAll(/<a class="game"[^>]*href="(games\/no\d{3}\.html)"/g)].map(m=>m[1])).size,38);
 assert(top.includes('href="sengoku.html"'));
 assert(top.includes('href="games/no033.html"'));
