@@ -24,7 +24,11 @@ function gameFeel(onMute) {
     unlock();
     if (!audio) return;
     const t = audio.currentTime + delay;
-    const osc = audio.createOscillator(), gain = audio.createGain();
+    let osc, gain;
+    try {
+      osc = audio.createOscillator();
+      gain = audio.createGain();
+    } catch { return; } // Keep input and round transitions running without sound.
     osc.type = type;
     osc.frequency.setValueAtTime(from, t);
     if (from !== to) osc.frequency.exponentialRampToValueAtTime(to, t + duration);
