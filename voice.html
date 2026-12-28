@@ -49,6 +49,8 @@ article p{margin:0 0 14px}
 .pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:6px 0 18px}
 .trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:6px 0 18px}
 @media(max-width:520px){.trio{grid-template-columns:repeat(2,minmax(0,1fr))}.trio figure:last-child{grid-column:1/-1;max-width:50%;justify-self:center}}
+.one{max-width:320px;margin:6px auto 18px}
+.pair,.trio{align-items:start}
 figure{margin:0;padding:8px;border-radius:14px;background:var(--panel);border:1px solid var(--line)}
 figure img{display:block;width:100%;height:auto;border-radius:8px}
 figcaption{font-size:13px;line-height:1.6;color:var(--dim);margin-top:6px}
@@ -80,48 +82,66 @@ var s=document.createElement('script');s.async=true;s.setAttribute('crossorigin'
 </div>
 <article>
 <h2>デジタルなのに、どこかアナログ</h2>
-<p>このサイトのテーマは「デジタルなのに、どこかアナログ」です。金魚すくいや射的、型抜きみたいな縁日の遊び。定規キャッチや旗上げみたいな学校の遊び。駄菓子屋のレジで暗算したり、10円玉をはじいたり。夜中にふすまをそーっと開けたり、ラジオのつまみを回して放送局を探したり、カセットテープを鉛筆で巻き戻したり。スマホがない時代に夢中になっていたあの感じを、光の粒やドット絵でもう一回作り直したくて始めました。</p>
-<p>だから見た目にもこだわっています。サイトもゲームも、夜空に光の粒が集まってくるような雰囲気にそろえました。懐かしい遊びなのに、画面の中ではちゃんと今っぽく光っている。そのちぐはぐさが、デジログらしさだと思っています。</p>
-<p>中でも「消えたドットを探せ！」は自信作です。机の上の一枚の絵から、ズームでどこまでも絵の中にもぐっていって、逃げたドットを探す。回路の街、夜の港、コーヒーの中の銀河、縁日の金魚の水そう。絵の奥に絵がある、という感覚を、画面いっぱいに味わってもらえたらうれしいです。</p>
+<p>このサイトのテーマは「デジタルなのに、どこかアナログ」です。金魚すくいや型抜きみたいな縁日の遊び。定規キャッチや旗上げみたいな学校の遊び。駄菓子屋のレジで暗算したり、10円玉をはじいたり。夜中にふすまをそーっと開けたり、ラジオのつまみを回して放送局を探したり。スマホがない時代に夢中になっていたあの感じを、光の粒やドット絵でもう一回作り直したくて始めました。</p>
+<p>懐かしい遊びなのに、画面の中ではちゃんと今っぽく光っている。そのちぐはぐさが、デジログらしさだと思っています。中でも「消えたドットを探せ！」は自信作です。一枚の絵からズームでどこまでも絵の中にもぐって、逃げたドットを探す。回路の街、夜の港、コーヒーの中の銀河、縁日の金魚の水そう。絵の奥に絵がある感覚を、画面いっぱいに味わってもらえたらうれしいです。</p>
 
 <h2>触れば分かる、10秒で、もう一回</h2>
-<p>決めているのは、説明を読まなくても触れば分かること。1回は10秒から1分。ちょっとした待ち時間に遊んで、気づいたら「もう一回」を押している。それくらいの距離感がちょうどいいと思っています。</p>
-<p>登録もお金もいらないし、記録は自分の端末の中にだけ残ります。パチンコやスロットも、本物のお金は使いません。誰でも、思い立ったらすぐ遊べる場所にしたかったんです。</p>
-<p>ひとりで自分の記録に挑むのもいいけれど、スマホ1台を順番に回して、誰が一番かを決めるのも楽しい遊び方です。「ロシアンたこ焼き」や「樽ダルマ危機一発」、「ぴったり10秒」は、みんなでわいわい回すのにちょうどいいゲームだと思っています。</p>
+<p>決めているのは、説明を読まなくても触れば分かること。1回は10秒から1分。ちょっとした待ち時間に遊んで、気づいたら「もう一回」を押している。それくらいの距離感がちょうどいいと思っています。登録もお金もいらないし、記録は自分の端末の中にだけ残ります。パチンコやスロットも、本物のお金は使いません。</p>
+<p>スマホ1台を順番に回して、誰が一番かを決めるのも楽しい遊び方です。「ロシアンたこ焼き」や「樽ダルマ危機一発」、「ぴったり10秒」は、みんなでわいわい回すのにちょうどいいゲームです。</p>
 
 <h2>気に入らなければ、作り直す</h2>
-<p>ただ、軽いゲームだからといって手は抜きたくない。一度出したゲームも、遊んでみて物足りなければ作り直しています。</p>
-<p>「ぴったり10秒」は、数字が粒になって散っていく様子に、時間を忘れて見とれてしまうものにしたかった。「ロシアンたこ焼き」は、簡単な絵ではなく本物みたいなたこ焼きで、画面から「熱そう」が伝わるように。「ようかん」は、切った時の手ごたえと音まで。「樽ダルマ危機一発」は3Dにして、刺すたびに緊張が走るように作り替えました。「ブラウン管・0.01秒フラッシュ」は、ふつうの人が中級をやっとクリアできるくらいまで難しくしています。</p>
-<p>遊びの核は変えずに、見た目と手ざわりを作り直す。そうやって、少しずつ「ずっと遊べるもの」に近づけています。戦国RPG「落ち武者ノ灯」も、自分で遊んで「簡単すぎる、単調すぎる」と感じたところから、何度も手を入れています。「敗れても、強さは残る」。何度倒れても、少しずつ奥へ進めるようになる手ごたえを大事にしています。</p>
+<p>軽いゲームだからといって、手は抜きたくない。一度出したゲームも、遊んでみて物足りなければ作り直しています。いちばん最初に作った「リンゴ仕分け」も、そのひとつです。</p>
+<div class="pair">
+<figure><img src="assets/voice/no001-1218.webp" width="480" height="890" loading="lazy" alt="最初のリンゴ仕分け。黄色の画面にスタートボタンと青い箱・赤い箱"><figcaption><b>12月18日</b> 最初のリンゴ仕分け。</figcaption></figure>
+<figure><img src="assets/voice/no001-now.webp" width="480" height="1040" loading="lazy" alt="今のリンゴ仕分け。暗い画面に青と赤に分かれた光るリンゴ"><figcaption><b>今</b> 遊び方はそのままに、見た目を作り直しました。</figcaption></figure>
+</div>
+<p>「ロシアンたこ焼き」は、画面から「熱そう」が伝わるように。「ようかん」は、切った時の手ごたえと音まで。「樽ダルマ危機一発」は3Dにして、刺すたびに緊張が走るように。「ブラウン管・0.01秒フラッシュ」は、ふつうの人が中級をやっとクリアできるくらいまで難しくしました。遊びの核は変えずに、見た目と手ざわりを作り直す。戦国RPG「落ち武者ノ灯」も、自分で遊んで「簡単すぎる、単調すぎる」と感じたところから、何度も手を入れています。「敗れても、強さは残る」。何度倒れても、少しずつ奥へ進めるようになる手ごたえを大事にしています。</p>
 
 <h2>サイトも、こうやって変わってきた</h2>
-<p>作り直してきたのは、ゲームだけではありません。サイトそのものも、何度も姿を変えてきました。最初は「リンゴ仕分け」1本だけを載せた、「アナログなデジタル」という名前のページでした。昔のフラッシュゲームのサイトみたいな、黄色と紺のにぎやかな見た目です。</p>
+<p>作り直してきたのは、ゲームだけではありません。最初は「リンゴ仕分け」1本だけを載せた、「アナログなデジタル」という名前のページでした。名前を「デジログ」に変えて、12月24日には朱色の角印のロゴができました。</p>
+<div class="pair">
+<figure><img src="assets/voice/logo-art.webp" width="480" height="480" loading="lazy" alt="朱色の角印風のロゴ。デジログの文字"><figcaption><b>12月24日</b> ロゴの元絵。</figcaption></figure>
+<figure><img src="assets/voice/top-1224.webp" width="480" height="890" loading="lazy" alt="ロゴが入ったトップページ。黄色の背景に朱色のロゴ"><figcaption><b>同じ日</b> ロゴが入ったトップ。</figcaption></figure>
+</div>
+<p>作りかけのゲームを置いておく「試作品の部屋」も作りました。そこに置いていた「DeadLift」と「寿司食うか！？投げるか！？」は、12月28日に本採用になって、今はNo.036とNo.037として並んでいます。</p>
+<div class="one">
+<figure><img src="assets/voice/proto-room.webp" width="480" height="890" loading="lazy" alt="試作品の部屋。文字の決闘、落ち武者ノ灯、DeadLift、寿司のカード"><figcaption><b>12月28日</b> 試作品の部屋。</figcaption></figure>
+</div>
+<p>スロットは、絵柄の元になる絵を用意するところから作り込みました。</p>
+<div class="pair">
+<figure><img src="assets/voice/slot-art.webp" width="480" height="320" loading="lazy" alt="スロットの絵柄。7、ダイヤ、星、チェリー、惑星、稲妻"><figcaption><b>12月24日</b> 絵柄の元絵。</figcaption></figure>
+<figure><img src="assets/voice/slot-now.webp" width="480" height="375" loading="lazy" alt="今のスロット画面。夜の街を背景に3つのリール"><figcaption><b>今</b> スロット「DEGILOG」。</figcaption></figure>
+</div>
+<p>ゲームが増えるにつれて、ゲームと同じ光の粒の世界に、サイトもそろえたくなりました。</p>
 <div class="trio">
-<figure><img src="assets/voice/top-1218.webp" width="480" height="890" loading="lazy" alt="最初のトップページ。黄色の背景に赤い文字で「アナログなデジタル」"><figcaption><b>12月18日</b> 最初の姿。サイト名は「アナログなデジタル」で、ゲームは1本だけ。</figcaption></figure>
-<figure><img src="assets/voice/top-1228.webp" width="480" height="890" loading="lazy" alt="作り直す前のトップページ。紺の枠に赤いロゴと「DEGILOG」の文字"><figcaption><b>12月28日の夕方まで</b> 名前を「デジログ」に変え、ゲームは30本を超えました。</figcaption></figure>
-<figure><img src="assets/voice/top-now.webp" width="480" height="890" loading="lazy" alt="今のトップページ。夜空に光の粒で描かれたDIGILOGの文字"><figcaption><b>今</b> 開くと光の粒が集まって「DIGILOG」の文字になります。</figcaption></figure>
+<figure><img src="assets/voice/top-1218.webp" width="480" height="890" loading="lazy" alt="最初のトップページ。黄色の背景に赤い文字で「アナログなデジタル」"><figcaption><b>12月18日</b> 最初の姿。ゲームは1本だけ。</figcaption></figure>
+<figure><img src="assets/voice/top-1228.webp" width="480" height="890" loading="lazy" alt="作り直す前のトップページ。紺の枠に赤いロゴと「DEGILOG」の文字"><figcaption><b>12月28日の夕方まで</b> ゲームは30本を超えました。</figcaption></figure>
+<figure><img src="assets/voice/top-now.webp" width="480" height="890" loading="lazy" alt="今のトップページ。夜空に光の粒で描かれたDIGILOGの文字"><figcaption><b>今</b> 光の粒が集まって「DIGILOG」の文字になります。</figcaption></figure>
 </div>
-<p>ゲームが増えるにつれて、ゲームと同じ光の粒の世界に、サイトもそろえたくなりました。作り直したあとも、スマホで見るとメニューの文字が途中で折れていたり、カードの番号が見出しと重なっていたり。そういう所を、自分のスマホで見ては一つずつ直しています。</p>
+<p>作り直したあとも、スマホで見るとメニューの文字が途中で折れていたり。そういう所を、自分のスマホで見ては一つずつ直しています。</p>
 <div class="pair">
-<figure><img src="assets/voice/menu-before.webp" width="480" height="890" loading="lazy" alt="直す前のスマホ画面。上のメニューの文字が二行に折れている"><figcaption><b>直す前</b> スマホで見ると、上のメニューの文字が途中で折れていました。</figcaption></figure>
-<figure><img src="assets/voice/menu-after.webp" width="480" height="890" loading="lazy" alt="直したあとの画面。メニューが一行に収まったゲーム一覧"><figcaption><b>直したあと</b> メニューは一行に収まり、ゲーム一覧も見やすくなりました。</figcaption></figure>
+<figure><img src="assets/voice/menu-before.webp" width="480" height="812" loading="lazy" alt="直す前のスマホ画面。上のメニューの文字が二行に折れている"><figcaption><b>直す前</b> メニューの文字が折れていました。</figcaption></figure>
+<figure><img src="assets/voice/menu-after.webp" width="480" height="890" loading="lazy" alt="直したあとの画面。メニューが一行に収まったゲーム一覧"><figcaption><b>直したあと</b> 一行に収まりました。</figcaption></figure>
 </div>
-<p>ドット絵の動画を並べたページも、最初は動画を縦に並べただけでした。今は「筋トレの科学」「体のしくみ」「ドット絵の物語」に分けて、気になるものから選べるようにしています。</p>
+<p>ドット絵の動画のページも、最初は動画を縦に並べただけでした。今はジャンルに分けて、気になるものから選べます。サイトのアイコンも、ドットの「D」にそろえました。</p>
 <div class="pair">
-<figure><img src="assets/voice/videos-before.webp" width="480" height="890" loading="lazy" alt="前の動画ページ。黄色の背景に動画が縦に並んでいる"><figcaption><b>前</b> 動画を上から順に並べただけのページ。</figcaption></figure>
-<figure><img src="assets/voice/videos-now.webp" width="480" height="890" loading="lazy" alt="今の動画ページ。紺の背景にジャンルのタブと動画のカード"><figcaption><b>今</b> ジャンルで分けて、その場で再生できるページに。</figcaption></figure>
+<figure><img src="assets/voice/videos-before.webp" width="480" height="890" loading="lazy" alt="前の動画ページ。黄色の背景に動画が縦に並んでいる"><figcaption><b>前</b> 上から順に並べただけ。</figcaption></figure>
+<figure><img src="assets/voice/videos-now.webp" width="480" height="890" loading="lazy" alt="今の動画ページ。紺の背景にジャンルのタブと動画のカード"><figcaption><b>今</b> ジャンルで分けて、その場で再生。</figcaption></figure>
 </div>
-<p class="note">画面の写真は、サイトの昔の版と今の版を写したものです。スマホの画面の写真は、通知や時刻などが写る部分を切り取っています。</p>
+<div class="one">
+<figure><img src="assets/voice/icon-d.webp" width="480" height="244" loading="lazy" alt="サイトのアイコン。紺の四角に水色の点で描いたDの文字"><figcaption><b>今</b> ドットの「D」のアイコン。</figcaption></figure>
+</div>
+<p class="note">画面の写真は、サイトの昔の版と今の版を写したものです。スマホで撮った写真は、ブラウザのアドレス欄や通知、時刻などが写る部分を切り取っています。</p>
 
 <h2>AIと一緒に、でも最後は自分の手で</h2>
-<p>作る時は、AIの力もたくさん借りています。いくつかのAIに意見を出し合ってもらって、遊び方や見せ方を詰めていくこともあります。</p>
-<p>でも、どこが面白くて、どこがまだ足りないかを決めるのは、最後は自分で遊んだ時の感覚です。絵の中の人の腕の長さが不自然なだけで、気持ちが冷めてしまう。そういう小さな違和感は、数字では見つかりません。だから、完成するまで隠しておくより、遊んでもらいながら直していきたい。気づいたことがあれば、<a href="contact.html">お問い合わせ</a>から気軽に教えてください。それが次の改良になります。</p>
+<p>作る時は、AIの力もたくさん借りています。いくつかのAIに意見を出し合ってもらって、遊び方や見せ方を詰めていくこともあります。サイトへの反映や記録は、Museという相棒のAIが手伝ってくれていて、このページの写真もMuseが集めてくれたものです。</p>
+<p>でも、どこが面白くて、どこがまだ足りないかを決めるのは、最後は自分で遊んだ時の感覚です。だから、完成するまで隠しておくより、遊んでもらいながら直していきたい。気づいたことがあれば、<a href="contact.html">お問い合わせ</a>から気軽に教えてください。</p>
 
 <h2>ゲームの外でも</h2>
-<p>ゲームのほかに、体のしくみや、地面を掘って土台を作る工事、こんにゃくや豆腐のような身近な食べ物の作られ方を、ドット絵で解説するショート動画も作っています。ゲームの合間に、<a href="videos/index.html">1本見てもらえたら</a>うれしいです。</p>
+<p>体のしくみや工事、身近な食べ物の作られ方を、ドット絵で解説するショート動画も作っています。ゲームの合間に、<a href="videos/index.html">1本見てもらえたら</a>うれしいです。</p>
 
 <h2>これから</h2>
-<p>これからは、お店に置いてもらえるデジログにもしていきたい。バーでの一勝負で、その場にいる人同士がスコアを見せ合って盛り上がる。病院やお店の待ち時間に、何となく開いて、呼ばれるまでの数分が少し短く感じる。そんな場面がどこかで一つでも生まれたら、作ってよかったと思えます。お店にとっても、置いてあるだけでお客さんが喜ぶ、ちょっとしたサービスになれたら最高です。</p>
+<p>これからは、お店に置いてもらえるデジログにもしていきたい。バーでの一勝負で、その場にいる人同士がスコアを見せ合って盛り上がる。病院やお店の待ち時間に何となく開いて、呼ばれるまでの数分が少し短く感じる。そんな場面がどこかで一つでも生まれたら、作ってよかったと思えます。</p>
 <p>このサイトの広告で入ったお金は、もっといいものを作るために、次の制作に回していくつもりです。</p>
 <p>今日も、10秒だけ遊んでいってください。</p>
 
