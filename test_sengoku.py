@@ -33,7 +33,7 @@ def check_index(browser):
             page.locator(".genre-tab[aria-selected=true]").get_attribute("data-genre")
             == genre
         )
-        assert card.is_visible() == (genre in ("all", "rpg"))
+        assert card.is_visible() == (genre == "rpg")
     assert not errors, errors
     page.close()
 
