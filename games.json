@@ -404,6 +404,15 @@
       "title": "寿司食うか！？投げるか！？",
       "updated": "2026-12-28",
       "genre": "intuition"
+    },
+    {
+      "description": "夏の縁側でハエを叩く3Dハエたたき。制限時間30秒、黒ハエ100点・赤ハエ180点・金ハエ350点。空中撃破と連続撃破でボーナス、空振りなし18匹以上で完全制覇",
+      "id": "fly-strike",
+      "path": "games/no038.html",
+      "status": "published",
+      "title": "ハエたたき 3D",
+      "updated": "2026-12-28",
+      "genre": "intuition"
     }
   ],
   "site": "デジログ"
