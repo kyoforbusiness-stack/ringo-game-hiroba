@@ -113,6 +113,12 @@ h2{font-size:clamp(24px,6vw,34px);line-height:1.2;margin:0 0 6px}
 .about{display:grid;gap:22px}
 @media(min-width:760px){.about{grid-template-columns:1.2fr 1fr}}
 .about p{margin:0 0 12px}
+.support{margin-top:26px;padding:18px;border:1px dashed rgba(246,182,92,.45);border-radius:18px;background:rgba(246,182,92,.05);display:grid;gap:12px}
+.support h3{margin:0;font-size:17px;color:var(--ember)}
+.support p{margin:0;color:var(--dim);font-size:15px}
+.support a.coffee{justify-self:start;display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 18px;border-radius:999px;border:1px solid rgba(246,182,92,.6);color:var(--ink);text-decoration:none;font-weight:800;font-size:15px}
+.support a.coffee:hover{background:rgba(246,182,92,.12)}
+.support small{color:var(--dim);font-size:12px}
 .steps{display:grid;gap:10px}
 .step{display:grid;grid-template-columns:44px 1fr;gap:12px;align-items:center;padding:12px 14px;border-radius:14px;border:1px solid var(--line);background:var(--panel)}
 .step i{font-style:normal;font-family:"DotGothic16",sans-serif;font-size:26px;color:var(--ember);text-align:center}
@@ -344,6 +350,12 @@ var s=document.createElement('script');s.async=true;s.setAttribute('crossorigin'
         <div class="step"><i>3</i><div><b>もう一回</b><span>自分の記録に、何度でも挑戦。</span></div></div>
       </div>
     </div>
+    <div class="support" id="support">
+      <h3>作者を応援する</h3>
+      <p>デジログは個人で作っています。広告やみなさんからの応援は、AIや制作の道具に使って、もっと面白いゲームを作るために役立てます。気に入ったゲームがあったら、コーヒー一杯分の応援をもらえるとうれしいです。</p>
+      <a class="coffee" href="https://ofuse.me/ac9fd83c" target="_blank" rel="noopener">☕ 作者にコーヒーを一杯おごる</a>
+      <small>応援サービス「OFUSE」のページが別のタブで開きます。応援しなくても、すべてのゲームは無料で遊べます。</small>
+    </div>
   </section>
 
   <section aria-labelledby="t-picks">
@@ -447,6 +459,7 @@ var s=document.createElement('script');s.async=true;s.setAttribute('crossorigin'
         <li><a href="contact.html">お問い合わせ・このサイトについて</a></li>
         <li><a href="videos/index.html">デジログ動画一覧</a></li>
         <li><a href="owners.html">【経営者様へ】QRコード設置のご案内</a></li>
+        <li><a href="https://ofuse.me/ac9fd83c" target="_blank" rel="noopener">作者にコーヒーを一杯おごる（OFUSE）</a></li>
       </ul>
     </div>
     <div>
