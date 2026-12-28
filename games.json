@@ -386,6 +386,24 @@
       "status": "published",
       "title": "ステルスVR",
       "updated": "2026-12-27"
+    },
+    {
+      "description": "高速で動くカーソルを緑のゾーンで止めてバーベルを挙げるタイミングゲーム。成功するたびに20kgずつ増量し、140kg初級・200kg中級・250kg上級・300kg超級を目指す",
+      "id": "deadlift",
+      "path": "games/no036.html",
+      "status": "published",
+      "title": "DeadLift",
+      "updated": "2026-12-28",
+      "genre": "intuition"
+    },
+    {
+      "description": "出された物を1秒で判断する瞬発力ゲーム。寿司は食う、ほかは投げる。体力はお茶3つ分で、1/100,000の確率で出現する黄金の寿司を取ると回復する",
+      "id": "sushi",
+      "path": "games/no037.html",
+      "status": "published",
+      "title": "寿司食うか！？投げるか！？",
+      "updated": "2026-12-28",
+      "genre": "intuition"
     }
   ],
   "site": "デジログ"
