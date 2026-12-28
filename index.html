@@ -22,112 +22,125 @@ gtag('config', 'G-D11VPDPCDN');
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://digilog-jp.com/">
 <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DotGothic16&display=swap" rel="stylesheet">
 <style>
-  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-  body{margin:0;font-family:"MS PGothic","Hiragino Kaku Gothic ProN",sans-serif;background:#000080 url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24"><rect width="24" height="24" fill="%23000080"/><circle cx="4" cy="4" r="1.4" fill="%23ffffff" opacity="0.7"/><circle cx="16" cy="14" r="1" fill="%23ffff99" opacity="0.8"/><circle cx="9" cy="20" r="0.8" fill="%23ffffff" opacity="0.5"/></svg>');color:#222;min-height:100vh}
-  a{color:#0000ee} a:visited{color:#551a8b}
-  .wrap{max-width:820px;margin:0 auto;padding:10px 8px 30px}
-  .board{background:#ffffe0;border:4px ridge #c0c0c0;box-shadow:6px 6px 0 rgba(0,0,0,.45);padding:14px 14px 20px}
-  .marquee{background:#000;color:#00ff00;font-weight:bold;padding:5px 0;border:2px inset #808080;overflow:hidden;white-space:nowrap;font-size:14px}
-  .marquee span{display:inline-block;padding-left:100%;animation:mq 18s linear infinite}
-  @keyframes mq{to{transform:translateX(-100%)}}
-  header{text-align:center;padding:16px 4px 4px}
-  h1{margin:0;font-size:clamp(34px,9vw,58px);letter-spacing:.06em;color:#ff0000;text-shadow:3px 3px 0 #ffff00,6px 6px 0 #0000ff;font-weight:900}
-  .sub{margin:10px 0 0;font-size:15px;font-weight:bold;color:#333}
-  .counter{margin:12px auto 0;display:inline-block;background:#000;color:#00ff00;font-family:"Courier New",monospace;font-weight:bold;padding:4px 14px;border:2px inset #808080;letter-spacing:.35em}
-  .nav{margin:14px 0 4px;text-align:center;font-size:14px}
-  .nav a{display:inline-block;background:#c0c0c0;border:3px outset #fff;padding:6px 14px;margin:2px;color:#000;text-decoration:none;font-weight:bold}
-  .nav a:active{border-style:inset}
-  hr.rainbow{height:8px;border:0;background:linear-gradient(90deg,red,orange,yellow,green,blue,purple);margin:14px 0}
-  h2.sec{background:#000080;color:#fff;font-size:19px;padding:6px 10px;margin:20px 0 10px;border:2px outset #c0c0c0}
-  h2.sec::before{content:"■ "}
-  .new{color:#ff0000;font-weight:bold;animation:blink 1s steps(2) infinite}
-  @keyframes blink{50%{opacity:0}}
-  .hud{display:flex;gap:6px;justify-content:space-between;margin:10px 0;font-weight:bold}
-  .hud div{background:#fff;border:3px inset #c0c0c0;padding:6px 8px;flex:1;text-align:center;font-size:13px}
-  .hud span{display:block;font-size:22px;font-family:"Courier New",monospace}
-  #stage{-webkit-user-select:none;-webkit-touch-callout:none;position:relative;height:min(62vh,520px);min-height:380px;background:linear-gradient(180deg,#87ceeb,#e0f6ff 70%,#ffe9b8);border:4px ridge #808080;overflow:hidden;touch-action:none;user-select:none}
-  .cloud{position:absolute;background:#fff;border-radius:999px;opacity:.9}
-  .apple{position:absolute;width:64px;height:64px;margin-left:-32px;filter:drop-shadow(0 4px 4px rgba(0,0,0,.2))}
-  .apple svg{width:100%;height:100%}
-  .boxes{position:absolute;left:0;right:0;bottom:0;display:flex;gap:8px;padding:8px}
-  .box{flex:1;padding:14px 6px 12px;text-align:center;font-weight:900;font-size:18px;color:#fff;cursor:pointer;border:4px outset #fff;text-shadow:1px 1px 0 #000}
-  .box small{display:block;font-size:12px}
-  .box.blue{background:#0000cd}.box.red{background:#dc143c}
-  .box.flash{filter:brightness(1.5)}
-  .box.shake{animation:shake .3s}
-  @keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
-  #overlay{overflow-y:auto;position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:safe center;gap:12px;background:rgba(255,255,224,.92);text-align:center;padding:20px;z-index:5}
-  #overlay h3{margin:0;font-size:32px;color:#ff0000;text-shadow:2px 2px 0 #ffff00}
-  #overlay p{margin:0;line-height:1.7;font-weight:bold}
-  button.start{background:#c0c0c0;border:4px outset #fff;padding:12px 36px;font-size:20px;font-weight:900;cursor:pointer;font-family:inherit}
-  button.start:active{border-style:inset}
-  #fever{position:absolute;top:14px;left:50%;transform:translateX(-50%);font-size:30px;font-weight:900;color:#ff4500;text-shadow:2px 2px 0 #ffff00;display:none;z-index:4}
-  #judge{position:absolute;top:64px;left:50%;transform:translateX(-50%);font-size:24px;font-weight:900;z-index:4;text-shadow:2px 2px 0 #fff}
-  table{width:100%;border-collapse:collapse;background:#fff;font-size:15px}
-  th,td{border:2px ridge #c0c0c0;padding:7px 8px;text-align:left}
-  th{background:#000080;color:#fff}
-  td.num,th.num{text-align:right;font-family:"Courier New",monospace;font-weight:bold}
-  tr.gold td{background:#fff3b0;font-weight:bold}
-  .games{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px}
-  .game{background:#fff;border:3px outset #c0c0c0;padding:14px;text-align:center}
-  .game .icon{font-size:42px;height:64px;display:flex;align-items:center;justify-content:center}
-  .game b{display:block;margin:6px 0 2px;font-size:17px}
-  .game span{font-size:12px;color:#555}
-  .soon{opacity:.6}
-  .share{text-align:center;margin:16px 0 4px}
-  .share p{font-weight:bold;margin:0 0 8px}
-  .share a,.share button{display:inline-block;border:3px outset #fff;padding:9px 16px;margin:3px;color:#fff;text-decoration:none;font-weight:bold;font-size:15px;cursor:pointer;font-family:inherit}
-  .share a:active,.share button:active{border-style:inset}
-  .s-x{background:#000}.s-line{background:#06c755}.s-fb{background:#1877f2}.s-copy{background:#808080}.s-insta{background:linear-gradient(45deg,#f09433,#e6683c,#dc2743,#cc2366,#bc1888)}
-  ul.how{line-height:1.9;margin:6px 0;padding-left:22px}
-  .textsec{background:#fff;border:3px ridge #c0c0c0;padding:12px 16px;line-height:1.85;font-size:15px}
-  .textsec p{margin:8px 0}
-  .pick{border-bottom:2px dotted #c0c0c0;padding:10px 0}
-  .pick:last-child{border-bottom:0}
-  .pick b{font-size:16px;color:#000080}
-  .faq dt{font-weight:900;color:#000080;margin-top:12px}
-  .faq dd{margin:4px 0 0}
-  .adslot{border:2px dashed #999;background:#f5f5f5;color:#888;text-align:center;padding:18px 8px;margin:18px 0;font-size:13px}
-  footer{text-align:center;color:#fff;font-size:13px;padding:14px 0 6px;line-height:1.9}
-  footer a{color:#ffff99}
-  .nameform{display:flex;gap:6px;justify-content:center;flex-wrap:wrap}
-  .nameform input{font-size:16px;padding:8px;border:3px inset #c0c0c0;width:180px;font-family:inherit}
-  .hud div{white-space:nowrap;font-size:12px}
-  .game{cursor:pointer}
-  .game a{display:inline-block;padding:8px 14px;margin-top:6px;background:#000080;color:#fff!important;text-decoration:none;font-weight:900;border-radius:6px}
-  @media(max-width:520px){.hud{gap:4px}.hud div{padding:5px 2px}}
-
-  /* ジャンルタブ＋入口カード（Gemini案を既存デザインに合わせ調整） */
-  .genrebar{position:sticky;top:0;z-index:50;background:#ffffe0;padding:8px 0 6px}
-  .genre-tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
-  @media(max-width:620px){.genre-tabs{grid-template-columns:repeat(2,minmax(0,1fr))}}
-  .portal-prototype{grid-column:1/-1;background:#fff4c8;border:3px dashed #b36a16;padding:12px 10px}
-  .portal-prototype b{color:#7b3f00}.portal-prototype span{display:block;line-height:1.5;color:#533710}
-  .portal-prototype .trial-label{font-weight:900;color:#7b3f00}
-  .genre-tab{min-height:48px;border:3px outset #c0c0c0;background:#fff;font-family:inherit;font-weight:900;font-size:15px;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px}
-  .genre-tab small{font-size:10px;color:#555}
-  .genre-tab.is-active{background:#000080;color:#fff;border-style:inset}
-  .genre-tab.is-active small{color:#ffff99}
-  .portal-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0}
-  .portal{display:block;text-decoration:none;color:#222;border:3px outset #c0c0c0;padding:14px 10px;text-align:center;min-height:44px}
-  .portal .icon{font-size:38px}.portal b{display:block;font-size:17px;margin:4px 0 2px;color:#000080}
-  .portal span{font-size:12px;color:#555}.portal .prog{display:block;margin-top:6px;font-weight:900;color:#b8860b}
-  .portal-sengoku{grid-column:1/-1;background:linear-gradient(115deg,#261c26,#862817);border-color:#e8b568}
-  .portal-sengoku b{color:#fff0cb}.portal-sengoku span{color:#ffce8e}
-  .banner-grid{display:grid;grid-template-columns:1fr;gap:10px;margin:10px 0}
-  .portal-slot{background:linear-gradient(180deg,#12002b,#2b0057 55%,#12002b);border:3px ridge #ff2ea6;box-shadow:0 0 14px rgba(255,46,166,.55),inset 0 0 18px rgba(0,229,255,.25)}
-  .portal-slot b{color:#ffe600;text-shadow:0 0 8px #ff2ea6,2px 2px 0 #7a007a;font-size:21px;letter-spacing:.04em}
-  .portal-slot span{color:#aef4ff}.portal-slot .prog{color:#ffe600}
-  .portal-slot .icon{filter:drop-shadow(0 0 6px #00e5ff)}
-  .portal-pachinko{background:linear-gradient(180deg,#5b0000,#a30000 45%,#ffd700 50%,#a30000 55%,#5b0000);border:3px ridge #ffd700;box-shadow:0 0 14px rgba(255,215,0,.5)}
-  .portal-pachinko b{color:#fff;text-shadow:2px 2px 0 #7a0000,0 0 10px #ffd700;font-size:21px;letter-spacing:.06em}
-  .portal-pachinko span{color:#fff8dc}.portal-pachinko .prog{color:#fff}
-  .banner-badge{display:inline-block;background:#ff0000;color:#fff;font-weight:900;font-size:12px;padding:2px 10px;border:2px solid #fff;border-radius:999px;animation:blink 1s steps(2) infinite}
-  .banner-soon{display:inline-block;background:#333;color:#ffd700;font-weight:900;font-size:12px;padding:2px 10px;border:2px solid #ffd700;border-radius:999px}
-  .game{content-visibility:auto;contain-intrinsic-size:150px}
-  #loadMore{width:100%;min-height:48px;font-size:16px;font-weight:900;font-family:inherit;background:#c0c0c0;border:3px outset #fff;cursor:pointer;margin-top:10px}
-  .is-genre-hidden{display:none!important}
+/* DIGILOG トップ（2026-12 新デザイン）: 夜空の紺黒、水色と金の光、ドットの見出し */
+:root{color-scheme:dark;--void:#03060f;--deep:#081228;--panel:rgba(14,26,54,.72);--ink:#eef5ff;--dim:#a9b8d6;--cyan:#74d3f7;--ember:#f6b65c;--line:rgba(150,190,255,.22)}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--void);color:var(--ink);font:16px/1.75 "Hiragino Kaku Gothic ProN","Hiragino Sans","Yu Gothic","Noto Sans JP",Meiryo,sans-serif;overflow-x:clip;padding-bottom:calc(72px + env(safe-area-inset-bottom))}
+a{color:inherit}
+h1,h2,h3,.dot{font-family:"DotGothic16","Hiragino Kaku Gothic ProN",sans-serif;font-weight:400}
+.bar{position:sticky;top:0;z-index:50;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px max(16px,env(safe-area-inset-right)) 10px max(16px,env(safe-area-inset-left));padding-top:max(10px,env(safe-area-inset-top));background:rgba(3,6,15,.78);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:8px;text-decoration:none}
+.brand b{font-family:"DotGothic16",sans-serif;font-weight:400;font-size:20px;letter-spacing:.04em;color:#fff}
+.brand small{font-size:12px;color:var(--dim)}
+.bar nav{display:flex;gap:2px}
+.bar nav a{font-size:14px;text-decoration:none;color:var(--dim);padding:10px 8px;border-radius:999px}
+.bar nav a:hover{color:#fff}
+.hero{position:relative;min-height:min(78svh,720px);display:grid;align-content:end;padding:0 16px 26px;overflow:hidden;background:radial-gradient(120% 70% at 50% 30%,#10214a 0%,#081228 45%,var(--void) 100%);touch-action:pan-y}
+#sky{position:absolute;inset:0;width:100%;height:100%;display:block}
+.hero-in{position:relative;max-width:640px;margin:0 auto;width:100%;text-align:center}
+.hero h1{font-size:clamp(28px,7.4vw,46px);line-height:1.15;margin:0 0 10px;text-shadow:0 0 24px rgba(116,211,247,.45)}
+.hero h1 small{display:block;font-size:14px;color:var(--dim);margin-bottom:6px}
+.hero p{margin:0 auto 18px;color:var(--dim);max-width:34em}
+.cta{display:grid;gap:10px;max-width:420px;margin:0 auto}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;min-height:56px;padding:0 18px;border-radius:16px;font-weight:900;font-size:18px;text-decoration:none;border:0;cursor:pointer;font-family:inherit}
+.btn.main{background:linear-gradient(180deg,#ffd58f,#f6b65c);color:#1a1206;box-shadow:0 0 0 1px rgba(255,220,160,.6),0 8px 30px rgba(246,182,92,.35)}
+.btn.sub{background:rgba(116,211,247,.1);color:var(--ink);border:1px solid rgba(116,211,247,.45);min-height:50px;font-size:16px}
+a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}
+.note{font-size:13px;color:var(--dim);margin-top:12px}
+.hint{position:absolute;left:0;right:0;top:18px;text-align:center;font-size:13px;color:rgba(169,184,214,.7);pointer-events:none;transition:opacity .4s}
+section{padding:40px 16px;max-width:1080px;margin:0 auto}
+h2{font-size:clamp(24px,6vw,34px);line-height:1.2;margin:0 0 6px}
+.lead{color:var(--dim);margin:0 0 18px}
+.today{display:grid;grid-template-columns:auto 1fr;gap:16px;align-items:center;padding:18px;border-radius:20px;background:linear-gradient(135deg,rgba(116,211,247,.12),rgba(246,182,92,.1));border:1px solid var(--line);text-decoration:none}
+.today h3{font-size:24px;margin:2px 0 4px;line-height:1.25}
+.today p{margin:0;color:var(--dim);font-size:15px}
+.today .go{grid-column:1/-1}
+.today .num{height:44px}
+.row{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(220px,72%);gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px}
+@media(min-width:760px){.row{grid-auto-flow:row;grid-template-columns:repeat(4,minmax(0,1fr))}}
+.row .game{scroll-snap-align:start}
+.genre-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 14px}
+.genre-tab{min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--dim);font:700 15px/1 inherit;font-family:inherit;cursor:pointer}
+.genre-tab[aria-selected=true]{background:var(--ink);color:var(--void);border-color:var(--ink)}
+.tools{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 14px}
+.tools input{flex:1;min-width:170px;min-height:48px;font:16px inherit;font-family:inherit;padding:0 14px;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.04);color:var(--ink)}
+.tools input::placeholder{color:var(--dim)}
+.portals{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:0 0 12px}
+.portal{display:flex;flex-direction:column;gap:4px;padding:16px;border-radius:18px;text-decoration:none;border:1px solid var(--line);background:var(--panel)}
+.portal b{font-family:"DotGothic16",sans-serif;font-weight:400;font-size:19px;line-height:1.3}
+.portal span{font-size:13px;color:var(--dim);line-height:1.5}
+.portal-sengoku,.portal-prototype{grid-column:1/-1}
+.portal-sengoku{background:linear-gradient(115deg,rgba(38,18,22,.9),rgba(120,40,20,.75));border-color:rgba(232,181,104,.5)}
+.portal-pachinko{background:linear-gradient(160deg,rgba(110,10,10,.8),rgba(40,6,10,.9));border-color:rgba(255,120,90,.45)}
+.portal-slot{background:linear-gradient(160deg,rgba(60,0,90,.8),rgba(18,0,43,.9));border-color:rgba(255,79,184,.45)}
+.portal-prototype{border-style:dashed;background:rgba(246,182,92,.07)}
+.games{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+@media(min-width:760px){.games,.portals{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.game{display:flex;flex-direction:column;gap:6px;padding:14px;border-radius:16px;background:var(--panel);border:1px solid var(--line);text-decoration:none;transition:border-color .2s,transform .15s;content-visibility:auto;contain-intrinsic-size:auto 130px}
+.game:hover{border-color:rgba(116,211,247,.6)}
+.game:active,.portal:active{transform:scale(.98)}
+.game b{font-family:"DotGothic16",sans-serif;font-weight:400;font-size:16px;line-height:1.35}
+.game span{font-size:13px;color:var(--dim);line-height:1.5}
+.num{display:block;height:22px}
+.num svg{height:100%;width:auto;display:block;overflow:visible}
+.num circle{fill:var(--c)}
+#count{min-height:1.7em}
+#loadMore{margin-top:14px;width:100%}
+.is-genre-hidden{display:none!important}
+.rank ol{list-style:none;margin:0;padding:14px 16px;border-radius:16px;border:1px solid var(--line);background:var(--panel);line-height:2.1;font-size:16px}
+.rank a{text-decoration:none;color:var(--cyan)}
+.rank small{display:block;color:var(--dim);font-size:13px;margin-top:8px}
+.about{display:grid;gap:22px}
+@media(min-width:760px){.about{grid-template-columns:1.2fr 1fr}}
+.about p{margin:0 0 12px}
+.steps{display:grid;gap:10px}
+.step{display:grid;grid-template-columns:44px 1fr;gap:12px;align-items:center;padding:12px 14px;border-radius:14px;border:1px solid var(--line);background:var(--panel)}
+.step i{font-style:normal;font-family:"DotGothic16",sans-serif;font-size:26px;color:var(--ember);text-align:center}
+.step b{display:block}
+.step span{font-size:14px;color:var(--dim)}
+.pick{padding:16px 0;border-bottom:1px solid var(--line)}
+.pick h3{font-size:19px;margin:0 0 6px}
+.pick h3 a{text-decoration:none;color:var(--cyan)}
+.pick p{margin:0;color:var(--dim)}
+details{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;font-weight:700;padding:12px 0;min-height:44px;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::before{content:"+";display:inline-block;width:1.4em;color:var(--cyan)}
+details[open] summary::before{content:"−"}
+details>p{margin:0 0 12px 1.4em;color:var(--dim)}
+details a{color:var(--cyan)}
+.share{display:flex;flex-wrap:wrap;gap:8px}
+.share a,.share button{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.05);color:var(--ink);font:700 14px inherit;font-family:inherit;text-decoration:none;cursor:pointer}
+#topic-msg{min-height:1.6em;color:var(--ember);font-size:14px;margin-top:6px}
+.band{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;padding:20px;border-radius:20px;background:linear-gradient(90deg,rgba(116,211,247,.14),rgba(116,211,247,.02));border:1px solid var(--line)}
+.band h2{font-size:24px}
+.band p{margin:0;color:var(--dim)}
+table{width:100%;border-collapse:collapse;font-size:14px}
+td{padding:8px 4px;border-bottom:1px solid var(--line);vertical-align:top;color:var(--dim)}
+td:first-child{white-space:nowrap;padding-right:12px;color:var(--ink)}
+.adwrap{max-width:1080px;margin:0 auto;padding:0 16px}
+footer{border-top:1px solid var(--line);background:#02040b;padding:30px 16px 30px;color:var(--dim);font-size:14px}
+footer .in{max-width:1080px;margin:0 auto;display:grid;gap:18px}
+@media(min-width:760px){footer .in{grid-template-columns:repeat(3,minmax(0,1fr))}}
+footer h3{font-size:16px;color:var(--ink);margin:0 0 6px}
+footer ul{list-style:none;margin:0;padding:0}
+footer li{padding:4px 0}
+footer a{text-decoration:none;color:var(--ink)}
+footer .blank{color:var(--ember)}
+footer .copy{grid-column:1/-1;font-size:13px}
+/* 下の固定ナビ（既存の Home / Share / お問い合わせ） */
+#dnav{position:fixed;z-index:9999;display:flex;gap:6px;left:50%;transform:translateX(-50%);bottom:calc(8px + env(safe-area-inset-bottom));flex-direction:row}
+#dnav a,#dnav button{display:flex;align-items:center;justify-content:center;gap:5px;min-height:44px;padding:0 14px;border-radius:999px;background:rgba(8,18,40,.86);color:var(--ink);border:1px solid rgba(116,211,247,.45);text-decoration:none;font:700 13px inherit;font-family:inherit;cursor:pointer;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);white-space:nowrap}
+#dnav .ic{font-size:16px;line-height:1}
+#dnavMenu{position:absolute;display:none;flex-direction:column;gap:6px;bottom:calc(100% + 8px);left:50%;transform:translateX(-50%);background:rgba(8,18,40,.96);border:1px solid var(--line);border-radius:14px;padding:8px;min-width:180px}
+#dnavMenu.open{display:flex}
+#dnavMenu a,#dnavMenu button{border-radius:10px}
 </style>
 <script>
 /* AdSense guard (2026-12-23): owner devices never load ads, to prevent accidental self-clicks.
@@ -138,88 +151,246 @@ var s=document.createElement('script');s.async=true;s.setAttribute('crossorigin'
 </script>
 </head>
 <body>
-<div class="wrap">
-<div class="board">
-  <div class="marquee"><span>★☆★ ようこそ「デジログ」へ！ 昔ながらの面白フラッシュ風ミニゲーム集です。ブックマークよろしくね！ ★☆★</span></div>
-  <header>
-    <img src="assets/logo.svg" alt="デジログ ロゴ" width="1254" height="1254" style="width:min(132px,34vw);height:auto;display:block;margin:0 auto 6px">
-    <h1>DEGILOG</h1>
-    <div style="text-align:center;font-size:13px;letter-spacing:.35em;color:#b7ccff;margin-top:2px">デジタルなアナログ</div>
-    <p class="sub">～ 昔ながらの面白フラッシュ風・無料ミニゲーム集 ～</p>
-    <div class="counter" id="counter">000001</div>
-    <div style="font-size:12px;margin-top:4px">あなたは <span id="counterNum">1</span> 人目の訪問者です（この端末での回数）</div>
-  </header>
-  <nav class="nav">
-    <a href="#list">直感ゲーム</a><a href="#banners">🎰 パチンコ＆スロット</a><a href="#share">シェア</a><a href="prototypes/index.html">新作ゲーム制作中！</a><a href="videos/index.html">🎬 ドット動画解説</a>
-  </nav>
-  <hr class="rainbow">
+<header class="bar">
+  <a class="brand" href="index.html" aria-label="デジログ トップ"><b>DIGILOG</b><small>デジタルなアナログ</small></a>
+  <nav aria-label="サイト内"><a href="#games">ゲーム</a><a href="videos/index.html">動画</a><a href="#about">デジログとは</a></nav>
+</header>
 
-  <div class="genrebar">
-  <nav class="genre-tabs" role="tablist" aria-label="ゲームジャンル">
-    <button type="button" class="genre-tab is-active" role="tab" aria-selected="true" data-genre="all">すべて<small>3カテゴリ</small></button>
-    <button type="button" class="genre-tab" role="tab" aria-selected="false" data-genre="intuition">直感<small>37本</small></button>
-    <button type="button" class="genre-tab" role="tab" aria-selected="false" data-genre="rpg">戦国RPG<small>1本</small></button>
-    <button type="button" class="genre-tab" role="tab" aria-selected="false" data-genre="prototype">制作中<small>試作4本</small></button>
-  </nav>
+<div class="hero" id="top">
+  <canvas id="sky" aria-hidden="true"></canvas>
+  <div class="hint" id="hint" aria-hidden="true">指でなぞると、光がほどけます</div>
+  <div class="hero-in">
+    <h1><small>デジログ｜無料ミニゲーム集</small>触れば分かる。<br>10秒で、もう一回。</h1>
+    <p>登録なし・無料のミニゲーム集。スマホでそのまま遊べます。</p>
+    <div class="cta">
+      <a class="btn main" id="playToday" href="games/no004.html">▶ 今日の1本をあそぶ</a>
+      <button class="btn sub" id="randomGame" type="button">おまかせで1本</button>
+    </div>
+    <div class="note">1回10秒〜1分。ハイスコアはこのスマホの中だけに残ります。</div>
   </div>
-  <div class="portal-grid" id="portalGrid">
-    <a class="portal portal-prototype" data-genre="prototype" href="prototypes/index.html"><span class="trial-label">試作品の部屋・4本</span><b>新作ゲーム制作中！</b><span>作りかけのゲームを遊んでみる ▶</span></a>
-    <a class="portal portal-sengoku" data-genre="rpg" href="sengoku.html"><b>落ち武者ノ灯｜戦国アクションRPG</b><span>刀と奥義で幽城に挑む。敗れても、強さは残る。</span></a>
-  </div>
-<h2 class="sec" id="list">直感ゲーム一覧（全37本）</h2>
-  <div id="intuitionTools" style="display:flex;gap:6px;flex-wrap:wrap;margin:10px 0">
-    <input id="gameSearch" type="search" placeholder="ゲーム名で探す" style="flex:1;min-width:170px;font-size:16px;padding:10px;border:3px inset #c0c0c0">
-    <button type="button" id="randomGame" style="font-size:16px;font-weight:900;padding:10px 14px">🎲 ランダムであそぶ</button>
-  </div>
-  <p id="gameCount" style="font-size:13px;margin:0 0 8px"></p>
-  <div class="games">
-    <div class="game"><div class="icon"><svg viewBox="0 0 32 32" width="64" height="64" shape-rendering="crispEdges" style="display:block;margin:0 auto" aria-hidden="true"><path fill="#0d1024" d="M2 0h28v1h1v1h1v28h-1v1h-1v1H2v-1H1v-1H0V2h1V1h1z"/><path fill="#141938" d="M1 1h30v1H1zM0 3h32v1H0zM0 5h32v1H0zM0 7h32v1H0zM0 9h32v1H0zM0 11h32v1H0zM0 13h32v1H0zM0 15h32v1H0zM0 17h32v1H0zM0 19h32v1H0zM0 21h32v1H0zM0 23h32v1H0zM0 25h32v1H0zM0 27h32v1H0zM0 29h32v1H0zM2 31h28v1H2z"/><path fill="#ffc93a" d="M21 0h3v1h-3zM18 1h3v1h-3zM24 1h1v2h-1zM15 2h3v1h-3zM14 3h1v3h-1zM17 3h1v1h-1zM23 3h1v2h-1zM11 5h2v1h-2zM22 5h1v2h-1zM9 6h2v1h-2zM13 6h1v1h-1zM21 6h1v1h-1zM7 7h2v1h-2zM23 7h2v1h-2zM6 8h1v1h-1zM25 8h1v1h-1zM5 9h1v2h-1zM26 9h1v2h-1zM4 11h1v6h-1zM27 11h1v6h-1zM5 17h1v2h-1zM26 17h1v2h-1zM6 19h1v1h-1zM25 19h1v1h-1zM7 20h1v2h-1zM24 20h1v2h-1zM3 21h4v1h-4zM8 21h2v1h-2zM15 21h2v1h-2zM22 21h2v1h-2zM25 21h4v1h-4zM2 22h1v7h-1zM29 22h1v7h-1zM3 29h26v1h-26z"/><path fill="#5f4f2b" d="M18 0h3v1h-3zM24 0h1v1h-1zM15 1h3v1h-3zM25 1h1v2h-1zM14 2h1v1h-1zM13 3h1v3h-1zM24 3h1v2h-1zM11 4h2v1h-2zM9 5h2v1h-2zM23 5h1v2h-1zM7 6h2v1h-2zM24 6h1v1h-1zM6 7h1v1h-1zM25 7h1v1h-1zM5 8h1v1h-1zM26 8h1v1h-1zM4 9h1v2h-1zM27 9h1v2h-1zM3 11h1v6h-1zM28 11h1v6h-1zM4 17h1v2h-1zM27 17h1v2h-1zM5 19h1v2h-1zM26 19h1v2h-1zM3 20h2v1h-2zM6 20h1v1h-1zM25 20h1v1h-1zM27 20h2v1h-2zM2 21h1v1h-1zM29 21h1v1h-1zM1 22h1v7h-1zM30 22h1v7h-1zM2 29h1v1h-1zM29 29h1v1h-1zM3 30h26v1h-26z"/><path fill="#f8323f" d="M17 7h1v1h-1zM20 7h3v1h-3zM16 8h1v1h-1zM21 8h4v1h-4zM22 9h4v7h-4zM26 11h1v3h-1zM16 12h1v6h-1zM17 13h1v4h-1zM18 16h7v1h-7zM18 17h6v1h-6zM17 18h6v1h-6zM18 23h3v2h-3zM23 23h5v1h-5zM24 24h4v1h-4zM18 26h3v2h-3zM24 26h4v2h-4zM23 27h1v1h-1z"/><path fill="#2f8bff" d="M11 6h2v1h-2zM9 7h1v1h-1zM12 7h3v1h-3zM7 8h2v1h-2zM13 8h3v1h-3zM6 9h2v9h-2zM14 9h2v8h-2zM5 11h1v6h-1zM8 12h1v7h-1zM9 13h1v6h-1zM10 16h4v3h-4zM14 17h1v1h-1zM7 18h1v1h-1z"/><path fill="#fff" d="M9 9h1v1h-1zM8 10h1v2h-1zM10 12h4v2h-4zM18 12h4v2h-4zM12 14h2v2h-2zM18 14h2v2h-2zM9 23h2v5h-2zM21 23h2v5h-2zM8 24h1v3h-1zM23 24h1v3h-1zM7 25h1v1h-1zM24 25h1v1h-1z"/><path fill="#0a0716" d="M14 6h1v1h-1zM17 6h1v1h-1zM15 7h2v1h-2zM10 14h2v2h-2zM20 14h2v2h-2zM15 17h1v1h-1zM17 17h1v1h-1zM14 18h1v1h-1zM16 18h1v1h-1zM10 21h5v1h-5zM17 21h5v1h-5zM15 22h2v7h-2z"/><path fill="#1f6bff" d="M4 23h5v1h-5zM11 23h3v2h-3zM4 24h4v1h-4zM4 26h4v2h-4zM11 26h3v2h-3zM8 27h1v1h-1z"/><path fill="#b3102f" d="M26 14h1v3h-1zM25 16h1v3h-1zM24 17h1v3h-1zM23 18h1v3h-1zM16 19h7v2h-7z"/><path fill="#ff9a86" d="M18 7h2v5h-2zM17 8h1v5h-1zM20 8h1v4h-1zM16 9h1v3h-1zM21 9h1v3h-1z"/><path fill="#5be84c" d="M21 1h3v2h-3zM18 2h3v2h-3zM21 3h1v1h-1zM17 4h3v1h-3zM22 4h1v1h-1zM17 5h2v1h-2zM20 5h2v1h-2zM18 6h3v1h-3z"/><path fill="#8fd0ff" d="M10 7h2v5h-2zM9 8h1v1h-1zM12 8h1v4h-1zM8 9h1v1h-1zM13 9h1v3h-1zM9 10h1v3h-1z"/><path fill="#0f3ba8" d="M14 23h1v6h-1zM4 25h3v1h-3zM11 25h3v1h-3zM4 28h10v1h-10z"/><path fill="#8e0c28" d="M28 23h1v6h-1zM18 25h3v1h-3zM25 25h3v1h-3zM18 28h10v1h-10z"/><path fill="#1748c9" d="M6 18h1v1h-1zM15 18h1v3h-1zM7 19h8v1h-8zM8 20h7v1h-7z"/><path fill="#6fb6ff" d="M3 22h12v1h-12zM3 23h1v6h-1z"/><path fill="#ff8d7c" d="M17 22h12v1h-12zM17 23h1v6h-1z"/><path fill="#a8632b" d="M15 3h2v4h-2z"/><path fill="#1f8f3a" d="M22 3h1v1h-1zM20 4h2v1h-2zM19 5h1v1h-1z"/></svg></div><b>No.001 リンゴ仕分け</b><span>反射神経ゲーム（リメイク済み）</span><br><a href="games/no001.html">▶ あそぶ</a></div>
-    <div class="game"><div class="icon">🐱</div><b>No.002 触られたことのないネコジャラシ</b><span>3Dチキンレース・一本の無敗記録</span><br><a href="games/no002.html">▶ あそぶ</a></div>
-    <div class="game"><div class="icon"><svg viewBox="0 0 32 32" width="64" height="64" shape-rendering="crispEdges" style="display:block;margin:0 auto" aria-hidden="true"><path fill="#0d1024" d="M2 0h28v1h1v1h1v28h-1v1h-1v1H2v-1H1v-1H0V2h1V1h1z"/><path fill="#141938" d="M1 1h30v1H1zM0 3h32v1H0zM0 5h32v1H0zM0 7h32v1H0zM0 9h32v1H0zM0 11h32v1H0zM0 13h32v1H0zM0 15h32v1H0zM0 17h32v1H0zM0 19h32v1H0zM0 21h32v1H0zM0 23h32v1H0zM0 25h32v1H0zM0 27h32v1H0zM0 29h32v1H0zM2 31h28v1H2z"/><path fill="#0a2f45" d="M12 9h7v1h-7zM10 10h5v3h-5zM16 10h5v3h-5zM9 11h1v3h-1zM15 11h1v2h-1zM21 11h1v12h-1zM8 13h1v4h-1zM12 13h3v1h-3zM20 13h1v11h-1zM22 13h1v4h-1zM12 14h2v11h-2zM7 15h1v4h-1zM9 15h1v5h-1zM16 15h2v4h-2zM23 15h1v4h-1zM8 18h1v3h-1zM22 18h1v3h-1zM14 20h1v5h-1zM19 20h1v4h-1zM9 21h3v2h-3zM15 21h4v2h-4zM10 23h2v1h-2zM16 23h3v2h-3zM15 24h1v1h-1z"/><path fill="#22e6ff" d="M13 0h5v1h-5zM12 1h1v2h-1zM18 1h1v2h-1zM13 3h1v3h-1zM17 3h1v3h-1zM23 3h1v1h-1zM26 4h3v1h-3zM11 5h2v1h-2zM14 5h3v1h-3zM18 5h2v1h-2zM9 6h2v1h-2zM20 6h2v1h-2zM8 7h1v1h-1zM22 7h1v1h-1zM29 7h1v1h-1zM7 8h1v1h-1zM23 8h1v1h-1zM25 8h1v1h-1zM6 9h1v1h-1zM24 9h1v1h-1zM5 10h1v2h-1zM25 10h1v1h-1zM24 11h1v1h-1zM4 12h1v2h-1zM26 12h2v1h-2zM25 13h1v1h-1zM3 14h1v6h-1zM26 14h1v1h-1zM27 15h1v5h-1zM4 20h1v2h-1zM26 20h1v2h-1zM5 22h1v2h-1zM25 22h1v2h-1zM6 24h1v1h-1zM24 24h1v1h-1zM7 25h1v1h-1zM23 25h1v1h-1zM8 26h1v1h-1zM22 26h1v1h-1zM9 27h2v1h-2zM20 27h2v1h-2zM11 28h9v1h-9z"/><path fill="#8b97ba" d="M22 8h1v3h-1zM23 9h1v4h-1zM24 10h1v1h-1zM24 12h2v1h-2zM24 13h1v11h-1zM25 14h1v8h-1zM26 15h1v5h-1zM23 21h1v4h-1zM6 22h2v2h-2zM8 23h1v3h-1zM22 23h1v3h-1zM7 24h1v1h-1zM9 24h2v3h-2zM20 24h2v3h-2zM11 25h2v3h-2zM18 25h2v3h-2zM13 26h5v2h-5z"/><path fill="#14596e" d="M12 0h1v1h-1zM18 0h1v1h-1zM11 1h1v2h-1zM19 1h1v2h-1zM12 3h1v2h-1zM18 3h1v2h-1zM11 4h1v1h-1zM19 4h1v1h-1zM9 5h2v1h-2zM20 5h2v1h-2zM8 6h1v1h-1zM22 6h1v1h-1zM7 7h1v1h-1zM23 7h1v1h-1zM6 8h1v1h-1zM5 9h1v1h-1zM25 9h1v1h-1zM4 10h1v2h-1zM26 10h1v2h-1zM3 12h1v2h-1zM26 13h1v1h-1zM2 14h1v6h-1zM27 14h1v1h-1zM28 15h1v5h-1zM3 20h1v2h-1zM27 20h1v2h-1zM4 22h1v2h-1zM26 22h1v2h-1zM5 24h1v1h-1zM25 24h1v1h-1zM6 25h1v1h-1zM24 25h1v1h-1zM7 26h1v1h-1zM23 26h1v1h-1zM8 27h1v1h-1zM22 27h1v1h-1zM9 28h2v1h-2zM20 28h2v1h-2zM11 29h9v1h-9z"/><path fill="#8ff4ff" d="M28 2h1v1h-1zM27 6h1v1h-1zM26 8h2v2h-2zM10 13h2v8h-2zM15 13h4v2h-4zM9 14h1v1h-1zM14 14h1v6h-1zM19 14h1v2h-1zM15 15h1v6h-1zM18 16h1v5h-1zM19 17h1v2h-1zM16 19h2v2h-2zM9 20h1v1h-1z"/><path fill="#fff" d="M11 6h5v2h-5zM9 7h2v3h-2zM16 7h1v1h-1zM8 8h1v3h-1zM11 8h2v1h-2zM7 9h1v4h-1zM6 10h1v7h-1zM5 12h1v4h-1zM4 14h1v1h-1z"/><path fill="#c9d3ea" d="M16 6h4v1h-4zM17 7h5v1h-5zM18 8h4v1h-4zM24 8h1v1h-1zM20 9h2v1h-2zM25 11h1v1h-1zM4 15h1v5h-1zM5 16h1v6h-1zM6 17h1v5h-1zM7 21h1v1h-1z"/><path fill="#0a0716" d="M13 8h5v1h-5zM11 9h1v1h-1zM19 9h1v1h-1zM9 10h1v1h-1zM21 10h1v1h-1zM8 11h1v2h-1zM22 11h1v2h-1zM7 13h1v2h-1zM23 13h1v2h-1zM7 19h1v2h-1zM23 19h1v2h-1zM8 21h1v2h-1zM22 21h1v2h-1zM9 23h1v1h-1zM21 23h1v1h-1zM11 24h1v1h-1zM19 24h1v1h-1zM13 25h5v1h-5z"/><path fill="#ffc93a" d="M13 1h5v2h-5z"/><path fill="#9aa7c8" d="M14 3h3v2h-3z"/><path fill="#3c86a8" d="M15 10h1v1h-1zM8 17h1v1h-1zM22 17h1v1h-1zM15 23h1v1h-1z"/><path fill="#2f8fb0" d="M19 13h1v1h-1zM18 15h1v1h-1zM19 16h1v1h-1zM19 19h1v1h-1z"/><path fill="#ff9f43" d="M24 5h1v1h-1zM28 9h1v1h-1z"/><path fill="#ff4fb8" d="M29 4h1v1h-1z"/></svg></div><b>No.003 ぴったり10秒</b><span>体内時計ストップウォッチ</span><br><a href="games/no003.html">▶ あそぶ</a></div>
-    <div class="game"><div class="icon"><svg viewBox="0 0 32 32" width="64" height="64" shape-rendering="crispEdges" style="display:block;margin:0 auto" aria-hidden="true"><path fill="#0d1024" d="M2 0h28v1h1v1h1v28h-1v1h-1v1H2v-1H1v-1H0V2h1V1h1z"/><path fill="#141938" d="M1 1h30v1H1zM0 3h32v1H0zM0 5h32v1H0zM0 7h32v1H0zM0 9h32v1H0zM0 11h32v1H0zM0 13h32v1H0zM0 15h32v1H0zM0 17h32v1H0zM0 19h32v1H0zM0 21h32v1H0zM0 23h32v1H0zM0 25h32v1H0zM0 27h32v1H0zM0 29h32v1H0zM2 31h28v1H2z"/><path fill="#fff" d="M8 7h2v4h-2zM22 7h2v4h-2zM7 8h1v2h-1zM10 8h1v2h-1zM21 8h1v2h-1zM24 8h1v2h-1zM8 20h2v4h-2zM21 20h2v8h-2zM7 21h1v2h-1zM10 21h1v2h-1zM24 23h2v2h-2zM23 24h1v1h-1zM26 24h2v2h-2zM20 25h1v2h-1zM24 25h1v3h-1zM26 26h1v2h-1zM23 27h1v1h-1zM25 27h1v1h-1zM27 27h1v1h-1z"/><path fill="#27a8ff" d="M6 5h6v1h-6zM5 6h3v1h-3zM10 6h3v1h-3zM5 7h2v1h-2zM11 7h2v1h-2zM5 8h1v4h-1zM12 8h1v4h-1zM6 10h1v3h-1zM11 10h1v3h-1zM7 11h1v2h-1zM10 11h1v2h-1zM8 12h2v1h-2z"/><path fill="#c23cff" d="M20 5h6v1h-6zM19 6h3v1h-3zM24 6h3v1h-3zM19 7h2v1h-2zM25 7h2v1h-2zM19 8h1v4h-1zM26 8h1v4h-1zM20 10h1v3h-1zM25 10h1v3h-1zM21 11h1v2h-1zM24 11h1v2h-1zM22 12h2v1h-2z"/><path fill="#ff9d1e" d="M6 18h6v1h-6zM5 19h3v1h-3zM10 19h3v1h-3zM5 20h2v1h-2zM11 20h2v1h-2zM5 21h1v4h-1zM12 21h1v4h-1zM6 23h1v3h-1zM11 23h1v3h-1zM7 24h1v2h-1zM10 24h1v2h-1zM8 25h2v1h-2z"/><path fill="#1d6eac" d="M6 3h6v1h-6zM5 4h1v1h-1zM12 4h1v1h-1zM4 5h1v1h-1zM13 5h1v1h-1zM3 6h1v6h-1zM14 6h1v6h-1zM4 12h1v1h-1zM13 12h1v1h-1zM5 13h1v1h-1zM12 13h1v1h-1zM6 14h6v1h-6z"/><path fill="#a36720" d="M6 16h6v1h-6zM5 17h1v1h-1zM12 17h1v1h-1zM4 18h1v1h-1zM13 18h1v1h-1zM3 19h1v6h-1zM14 19h1v6h-1zM4 25h1v1h-1zM13 25h1v1h-1zM5 26h1v1h-1zM12 26h1v1h-1zM6 27h6v1h-6z"/><path fill="#513722" d="M6 15h6v1h-6zM5 16h1v1h-1zM12 16h1v1h-1zM4 17h1v1h-1zM13 17h1v1h-1zM3 18h1v1h-1zM14 18h1v1h-1zM2 19h1v6h-1zM15 24h1v1h-1zM3 25h1v1h-1zM14 25h1v1h-1zM4 26h1v1h-1zM13 26h1v1h-1zM5 27h1v1h-1zM12 27h1v1h-1zM6 28h6v1h-6z"/><path fill="#143b61" d="M6 2h6v1h-6zM5 3h1v1h-1zM12 3h1v1h-1zM4 4h1v1h-1zM13 4h1v1h-1zM3 5h1v1h-1zM14 5h1v1h-1zM2 6h1v6h-1zM15 6h1v6h-1zM3 12h1v1h-1zM14 12h1v1h-1zM4 13h1v1h-1zM13 13h1v1h-1zM5 14h1v1h-1zM12 14h1v1h-1z"/><path fill="#401c61" d="M20 2h6v1h-6zM19 3h1v1h-1zM26 3h1v1h-1zM18 4h1v1h-1zM27 4h1v1h-1zM17 5h1v1h-1zM28 5h1v1h-1zM16 6h1v6h-1zM29 6h1v6h-1zM17 12h1v1h-1zM28 12h1v1h-1zM18 13h1v1h-1zM27 13h1v1h-1zM26 14h1v1h-1z"/><path fill="#0a0716" d="M21 19h2v1h-2zM20 20h1v5h-1zM23 20h1v4h-1zM24 22h2v1h-2zM26 23h2v1h-2zM28 24h1v4h-1zM19 25h1v2h-1zM20 27h1v1h-1zM21 28h1v1h-1zM27 28h1v1h-1zM22 29h5v1h-5z"/><path fill="#1458d8" d="M6 4h6v1h-6zM5 5h1v1h-1zM12 5h1v1h-1zM4 6h1v6h-1zM13 6h1v6h-1zM5 12h1v1h-1zM12 12h1v1h-1zM6 13h6v1h-6z"/><path fill="#7414c4" d="M20 4h6v1h-6zM19 5h1v1h-1zM26 5h1v1h-1zM18 6h1v6h-1zM27 6h1v6h-1zM19 12h1v1h-1zM26 12h1v1h-1zM20 13h6v1h-6z"/><path fill="#124c47" d="M19 14h6v1h-6zM18 15h1v1h-1zM25 15h1v1h-1zM17 16h1v1h-1zM26 16h1v1h-1zM16 17h1v1h-1zM27 17h1v1h-1zM15 18h1v6h-1zM28 18h1v6h-1zM16 24h1v1h-1zM17 25h1v1h-1zM18 26h1v1h-1zM19 27h1v1h-1z"/><path fill="#d45a00" d="M6 17h6v1h-6zM5 18h1v1h-1zM12 18h1v1h-1zM4 19h1v6h-1zM13 19h1v6h-1zM5 25h1v1h-1zM12 25h1v1h-1zM6 26h6v1h-6z"/><path fill="#7d2bac" d="M20 3h6v1h-6zM19 4h1v1h-1zM26 4h1v1h-1zM18 5h1v1h-1zM27 5h1v1h-1zM17 6h1v6h-1zM28 6h1v6h-1zM18 12h1v1h-1zM27 12h1v1h-1zM19 13h1v1h-1zM26 13h1v1h-1zM25 14h1v1h-1z"/><path fill="#1fe6a2" d="M19 17h6v1h-6zM18 18h3v1h-3zM23 18h3v1h-3zM18 19h2v1h-2zM24 19h2v1h-2zM18 20h1v4h-1zM25 20h1v2h-1zM19 22h1v3h-1z"/><path fill="#189572" d="M19 15h6v1h-6zM18 16h1v1h-1zM25 16h1v1h-1zM17 17h1v1h-1zM26 17h1v1h-1zM16 18h1v6h-1zM27 18h1v5h-1zM17 24h1v1h-1zM18 25h1v1h-1z"/><path fill="#04885f" d="M19 16h6v1h-6zM18 17h1v1h-1zM25 17h1v1h-1zM17 18h1v6h-1zM26 18h1v5h-1zM18 24h1v1h-1z"/><path fill="#dcf6ff" d="M8 6h2v1h-2zM6 8h1v2h-1zM11 8h1v2h-1zM8 11h2v1h-2z"/><path fill="#f9dcff" d="M22 6h2v1h-2zM20 8h1v2h-1zM25 8h1v2h-1zM22 11h2v1h-2z"/><path fill="#fff4d0" d="M8 19h2v1h-2zM6 21h1v2h-1zM11 21h1v2h-1zM8 24h2v1h-2z"/><path fill="#e4fff2" d="M21 18h2v1h-2zM19 20h1v2h-1zM24 20h1v2h-1z"/><path fill="#9aa7c8" d="M23 25h1v2h-1zM25 25h1v2h-1zM27 26h1v1h-1z"/><path fill="#c9d3ea" d="M22 28h5v1h-5z"/><path fill="#b9ecff" d="M7 7h1v1h-1zM10 7h1v1h-1zM7 10h1v1h-1zM10 10h1v1h-1z"/><path fill="#f3b9ff" d="M21 7h1v1h-1zM24 7h1v1h-1zM21 10h1v1h-1zM24 10h1v1h-1z"/><path fill="#c7ccff" d="M17 13h1v1h-1zM16 14h1v1h-1zM15 15h1v1h-1zM14 16h1v1h-1z"/><path fill="#ffe9a0" d="M7 20h1v1h-1zM10 20h1v1h-1zM7 23h1v1h-1zM10 23h1v1h-1z"/><path fill="#c9ffe6" d="M20 19h1v1h-1zM23 19h1v1h-1z"/></svg></div><b>No.004 LUMINA 光の記憶</b><span>音と光の記憶ゲーム</span><br><a href="games/no004.html">▶ あそぶ</a></div>
-    <div class="game"><div class="icon"><svg viewBox="0 0 32 32" width="64" height="64" shape-rendering="crispEdges" style="display:block;margin:0 auto" aria-hidden="true"><path fill="#0d1024" d="M2 0h28v1h1v1h1v28h-1v1h-1v1H2v-1H1v-1H0V2h1V1h1z"/><path fill="#141938" d="M1 1h30v1H1zM0 3h32v1H0zM0 5h32v1H0zM0 7h32v1H0zM0 9h32v1H0zM0 11h32v1H0zM0 13h32v1H0zM0 15h32v1H0zM0 17h32v1H0zM0 19h32v1H0zM0 21h32v1H0zM0 23h32v1H0zM0 25h32v1H0zM0 27h32v1H0zM0 29h32v1H0zM2 31h28v1H2z"/><path fill="#ff4fb8" d="M25 1h4v1h-4zM24 2h1v8h-1zM29 2h1v8h-1zM11 4h5v1h-5zM8 5h3v1h-3zM16 5h3v1h-3zM7 6h1v1h-1zM19 6h1v1h-1zM6 7h1v1h-1zM20 7h1v1h-1zM5 8h1v1h-1zM21 8h1v1h-1zM4 9h1v2h-1zM22 9h1v2h-1zM25 10h1v3h-1zM28 10h1v3h-1zM3 11h1v9h-1zM23 11h1v9h-1zM26 12h2v1h-2zM24 13h1v3h-1zM29 13h1v3h-1zM25 16h4v1h-4zM1 19h2v1h-2zM24 19h7v1h-7zM0 20h1v3h-1zM31 20h1v3h-1zM1 23h5v1h-5zM22 23h9v1h-9zM6 24h1v1h-1zM22 24h1v1h-1zM7 25h1v1h-1zM19 25h3v1h-3zM8 26h3v1h-3zM16 26h3v1h-3zM11 27h5v1h-5z"/><path fill="#5f2556" d="M25 0h4v1h-4zM24 1h1v1h-1zM29 1h1v1h-1zM23 2h1v9h-1zM30 2h1v8h-1zM11 3h5v1h-5zM8 4h3v1h-3zM16 4h3v1h-3zM7 5h1v1h-1zM19 5h1v1h-1zM6 6h1v1h-1zM20 6h1v1h-1zM5 7h1v1h-1zM21 7h1v1h-1zM4 8h1v1h-1zM22 8h1v1h-1zM3 9h1v2h-1zM24 10h1v3h-1zM29 10h1v3h-1zM2 11h1v8h-1zM30 13h1v3h-1zM24 16h1v3h-1zM29 16h1v1h-1zM25 17h4v2h-4zM1 18h1v1h-1zM29 18h2v1h-2zM0 19h1v1h-1zM31 19h1v1h-1zM0 23h1v1h-1zM31 23h1v1h-1zM1 24h5v1h-5zM23 24h8v1h-8zM6 25h1v1h-1zM22 25h1v1h-1zM7 26h1v1h-1zM19 26h3v1h-3zM8 27h3v1h-3zM16 27h3v1h-3zM11 28h5v1h-5z"/><path fill="#ffd3a3" d="M8 11h11v1h-11zM5 12h2v5h-2zM10 12h7v1h-7zM20 12h2v5h-2zM12 13h3v4h-3zM11 14h1v3h-1zM15 14h1v3h-1zM7 16h4v1h-4zM16 16h4v1h-4z"/><path fill="#0a0716" d="M9 8h1v1h-1zM17 8h1v1h-1zM6 11h2v1h-2zM19 11h2v1h-2zM7 12h3v1h-3zM17 12h3v1h-3zM9 13h3v1h-3zM15 13h3v1h-3zM9 14h2v2h-2zM16 14h2v2h-2zM20 17h2v1h-2zM8 18h2v1h-2zM19 18h1v2h-1zM22 18h1v2h-1zM4 19h4v1h-4zM10 19h4v1h-4zM15 19h4v1h-4zM6 23h2v1h-2zM10 23h4v1h-4zM15 23h5v1h-5zM8 24h2v1h-2zM19 24h1v1h-1z"/><path fill="#fff" d="M8 7h11v1h-11zM7 13h2v3h-2zM18 13h2v3h-2zM14 17h1v8h-1zM10 20h4v1h-4zM15 20h5v1h-5zM11 21h3v1h-3zM15 21h3v1h-3zM23 21h1v1h-1zM25 21h1v1h-1zM27 21h1v1h-1zM29 21h1v1h-1zM13 22h1v1h-1zM15 22h1v1h-1z"/><path fill="#2b3590" d="M20 8h1v3h-1zM21 9h1v2h-1zM22 11h1v7h-1zM17 18h2v1h-2zM7 24h1v1h-1zM10 24h4v2h-4zM15 24h4v2h-4zM8 25h2v1h-2zM14 25h1v2h-1zM11 26h3v1h-3zM15 26h1v1h-1z"/><path fill="#4656c4" d="M12 5h4v1h-4zM13 6h6v1h-6zM19 7h1v4h-1zM14 10h5v1h-5zM5 11h1v1h-1zM21 11h1v1h-1zM4 12h1v7h-1zM5 17h1v2h-1zM6 18h2v1h-2zM10 18h4v1h-4zM15 18h2v1h-2z"/><path fill="#ffe23a" d="M26 2h3v8h-3zM26 10h2v2h-2zM26 13h3v3h-3z"/><path fill="#7f93ff" d="M11 5h1v2h-1zM8 6h3v1h-3zM12 6h1v1h-1zM7 7h1v4h-1zM6 8h1v3h-1zM5 9h1v2h-1zM8 10h6v1h-6zM4 11h1v1h-1z"/><path fill="#5b7bff" d="M22 20h9v1h-9zM22 21h1v1h-1zM24 21h1v1h-1zM26 21h1v1h-1zM28 21h1v1h-1zM30 21h1v1h-1z"/><path fill="#dd9a68" d="M6 17h8v1h-8zM15 17h5v1h-5z"/><path fill="#ffc93a" d="M20 18h1v7h-1zM8 19h1v5h-1z"/><path fill="#c98a16" d="M21 18h1v7h-1zM9 19h1v5h-1z"/><path fill="#fff7b0" d="M25 2h1v8h-1zM25 13h1v3h-1z"/><path fill="#8b97ba" d="M8 9h11v1h-11z"/><path fill="#c9d3ea" d="M8 8h1v1h-1zM10 8h7v1h-7zM18 8h1v1h-1z"/><path fill="#3247b0" d="M22 22h9v1h-9z"/><path fill="#ff7a78" d="M1 20h7v1h-7z"/><path fill="#d3182f" d="M1 21h7v1h-7z"/><path fill="#8e0c28" d="M1 22h7v1h-7z"/><path fill="#86aee0" d="M10 22h3v1h-3zM16 22h4v1h-4z"/><path fill="#dff2ff" d="M10 21h1v1h-1zM18 21h2v1h-2z"/></svg></div><b>No.005 居合抜き・合図を待て</b><span>反射神経五人抜き</span><br><a href="games/no005.html">▶ あそぶ</a></div>
-    <div class="game"><div class="icon">🪙</div><b>No.006 10円玉はじき</b><span>駄菓子屋の新幹線ゲーム</span><br><a href="games/no006.html">▶ あそぶ</a></div>
-    <div class="game"><div class="icon">🐠</div><b>No.007 ポイ破れ寸前・金魚すくい</b><span>ゆっくり丁寧にすくえ</span><br><a href="games/no007.html">▶ あそぶ</a></div>
-    <div class="game"><div class="icon">💧</div><b>No.008 ギリギリ表面張力</b><span>溢れる限界まで注げ</span><br><a href="games/no008.html">▶ あそぶ</a></div>
-    <div class="game"><div class="icon"><svg viewBox="0 0 32 32" width="64" height="64" shape-rendering="crispEdges" style="display:block;margin:0 auto" aria-hidden="true"><path fill="#0d1024" d="M2 0h28v1h1v1h1v28h-1v1h-1v1H2v-1H1v-1H0V2h1V1h1z"/><path fill="#141938" d="M1 1h30v1H1zM0 3h32v1H0zM0 5h32v1H0zM0 7h32v1H0zM0 9h32v1H0zM0 11h32v1H0zM0 13h32v1H0zM0 15h32v1H0zM0 17h32v1H0zM0 19h32v1H0zM0 21h32v1H0zM0 23h32v1H0zM0 25h32v1H0zM0 27h32v1H0zM0 29h32v1H0zM2 31h28v1H2z"/><path fill="#ffc93a" d="M3 1h2v1h-2zM2 2h1v2h-1zM5 2h1v1h-1zM24 2h1v1h-1zM6 3h1v1h-1zM23 3h1v5h-1zM25 3h1v2h-1zM3 4h2v1h-2zM7 4h1v1h-1zM5 5h1v1h-1zM8 5h1v1h-1zM26 5h1v2h-1zM28 5h1v1h-1zM6 6h1v2h-1zM9 6h6v1h-6zM27 6h1v1h-1zM29 6h1v4h-1zM7 7h1v1h-1zM15 7h2v1h-2zM20 7h1v1h-1zM5 8h1v1h-1zM17 8h1v1h-1zM19 8h1v3h-1zM21 8h2v1h-2zM4 9h1v1h-1zM18 9h1v1h-1zM22 9h1v1h-1zM3 10h1v1h-1zM30 10h1v4h-1zM2 11h1v3h-1zM1 14h1v4h-1zM29 14h1v1h-1zM30 15h1v5h-1zM2 18h1v3h-1zM29 20h1v3h-1zM3 21h1v2h-1zM19 21h1v2h-1zM2 22h1v1h-1zM4 22h1v1h-1zM18 22h1v1h-1zM20 22h1v1h-1zM28 22h1v1h-1zM1 23h1v5h-1zM30 23h1v5h-1zM2 28h1v1h-1zM29 28h1v1h-1zM3 29h26v1h-26z"/><path fill="#5f4f2b" d="M3 0h2v1h-2zM2 1h1v1h-1zM5 1h1v1h-1zM24 1h1v1h-1zM1 2h1v2h-1zM6 2h1v1h-1zM23 2h1v1h-1zM25 2h1v1h-1zM7 3h1v1h-1zM22 3h1v5h-1zM26 3h1v2h-1zM2 4h1v1h-1zM8 4h1v1h-1zM28 4h1v1h-1zM3 5h2v1h-2zM9 5h6v1h-6zM27 5h1v1h-1zM29 5h1v1h-1zM5 6h1v2h-1zM15 6h2v1h-2zM20 6h1v1h-1zM30 6h1v4h-1zM17 7h1v1h-1zM19 7h1v1h-1zM21 7h1v1h-1zM4 8h1v1h-1zM18 8h1v1h-1zM3 9h1v1h-1zM2 10h1v1h-1zM31 10h1v4h-1zM1 11h1v3h-1zM0 14h1v4h-1zM30 14h1v1h-1zM31 15h1v5h-1zM1 18h1v3h-1zM30 20h1v3h-1zM2 21h1v1h-1zM1 22h1v1h-1zM0 23h1v5h-1zM31 23h1v5h-1zM1 28h1v1h-1zM30 28h1v1h-1zM2 29h1v1h-1zM29 29h1v1h-1zM3 30h26v1h-26z"/><path fill="#5a668f" d="M2 25h6v3h-6zM15 25h15v3h-15zM8 26h7v2h-7z"/><path fill="#c26c22" d="M17 14h1v5h-1zM20 14h1v4h-1zM18 15h2v4h-2zM13 19h4v2h-4zM19 19h1v2h-1zM17 20h2v2h-2zM4 21h5v1h-5zM10 21h3v4h-3zM14 21h3v3h-3zM5 22h5v1h-5zM13 22h1v3h-1zM17 22h1v1h-1zM6 23h4v1h-4zM8 24h2v1h-2zM14 24h1v1h-1z"/><path fill="#0a0716" d="M20 11h1v3h-1zM22 11h5v1h-5zM21 12h1v1h-1zM27 12h1v1h-1zM28 13h1v1h-1zM21 14h1v4h-1zM8 15h1v4h-1zM16 15h1v4h-1zM24 15h1v1h-1zM29 15h1v1h-1zM7 16h1v3h-1zM15 16h1v3h-1zM25 16h1v3h-1zM28 16h1v3h-1zM6 17h1v2h-1zM14 17h1v2h-1zM20 18h1v3h-1zM10 20h3v1h-3zM9 21h1v1h-1zM13 21h1v1h-1zM5 23h1v1h-1zM17 23h1v1h-1zM21 23h2v1h-2zM26 23h2v1h-2zM6 24h2v1h-2zM15 24h2v1h-2zM23 24h3v1h-3zM8 25h7v1h-7z"/><path fill="#f2a448" d="M12 13h5v2h-5zM2 14h1v4h-1zM3 15h1v6h-1zM11 15h3v4h-3zM4 16h2v3h-2zM9 16h2v4h-2zM6 19h3v2h-3zM11 19h2v1h-2zM4 20h2v1h-2zM9 20h1v1h-1z"/><path fill="#6a2609" d="M10 7h3v1h-3zM14 7h1v4h-1zM6 8h1v1h-1zM11 8h3v1h-3zM15 8h1v2h-1zM7 9h3v1h-3zM13 9h1v1h-1zM8 10h1v1h-1zM4 11h1v3h-1zM6 11h1v2h-1zM10 11h1v5h-1zM12 11h1v2h-1zM16 11h1v2h-1zM18 11h1v4h-1zM3 12h1v3h-1zM5 12h1v1h-1zM7 12h3v1h-3zM11 12h1v2h-1zM13 12h3v1h-3zM17 12h1v2h-1zM19 12h1v3h-1zM8 13h1v1h-1zM9 14h1v2h-1z"/><path fill="#ff7a1e" d="M24 3h1v6h-1zM25 5h1v4h-1zM28 6h1v7h-1zM26 7h2v4h-2zM20 8h1v3h-1zM23 8h1v3h-1zM21 9h1v3h-1zM22 10h1v1h-1zM29 10h1v4h-1zM27 11h1v1h-1z"/><path fill="#b3102f" d="M28 14h1v2h-1zM29 16h1v4h-1zM27 17h1v3h-1zM25 19h2v1h-2zM28 19h1v1h-1zM23 20h2v4h-2zM20 21h3v1h-3zM21 22h2v1h-2zM25 22h3v1h-3zM25 23h1v1h-1z"/><path fill="#fff6d6" d="M5 9h2v2h-2zM10 9h3v2h-3zM16 9h2v2h-2zM4 10h1v1h-1zM7 10h1v2h-1zM9 10h1v2h-1zM13 10h1v2h-1zM15 10h1v2h-1zM18 10h1v1h-1zM3 11h1v1h-1zM8 11h1v1h-1zM14 11h1v1h-1zM19 11h1v1h-1z"/><path fill="#ff3b2a" d="M25 12h2v4h-2zM27 13h1v4h-1zM26 16h1v3h-1zM24 17h1v3h-1zM21 18h3v2h-3zM21 20h2v1h-2z"/><path fill="#333c60" d="M3 28h26v1h-26z"/><path fill="#a3b0d4" d="M2 23h3v2h-3zM18 23h3v2h-3zM28 23h2v2h-2zM5 24h1v1h-1zM17 24h1v1h-1zM21 24h2v1h-2zM26 24h2v1h-2z"/><path fill="#ff8a5c" d="M22 12h3v3h-3zM21 13h1v1h-1zM22 15h2v3h-2zM24 16h1v1h-1z"/><path fill="#ffdc9a" d="M5 13h3v2h-3zM4 14h1v2h-1zM8 14h1v1h-1zM11 14h1v1h-1zM5 15h1v1h-1z"/><path fill="#fff" d="M6 15h2v1h-2zM14 15h2v1h-2zM6 16h1v1h-1zM14 16h1v1h-1zM25 20h4v1h-4z"/><path fill="#7dff6a" d="M13 7h1v1h-1zM8 8h1v1h-1zM16 8h1v1h-1zM5 11h1v1h-1zM11 11h1v1h-1zM17 11h1v1h-1zM9 13h1v1h-1z"/><path fill="#d9a55c" d="M5 3h1v1h-1zM6 4h1v1h-1zM7 5h1v1h-1zM8 6h1v1h-1zM9 7h1v1h-1z"/><path fill="#ff4f8e" d="M3 2h2v2h-2z"/><path fill="#fff0c4" d="M5 4h1v1h-1zM6 5h1v1h-1zM7 6h1v1h-1zM8 7h1v1h-1z"/><path fill="#ffe25a" d="M24 9h2v2h-2z"/><path fill="#ff6f55" d="M4 19h2v1h-2zM17 19h2v1h-2z"/><path fill="#5c0618" d="M25 21h4v1h-4z"/><path fill="#9c4a1c" d="M7 8h1v1h-1zM9 8h2v1h-2z"/></svg></div><b>No.009 ロシアンたこ焼き</b><span>1個だけハバネロ入り</span><br><a href="games/no009.html">▶ あそぶ</a></div>
-    <div class="game"><div class="icon"><svg viewBox="0 0 32 32" width="64" height="64" shape-rendering="crispEdges" style="display:block;margin:0 auto" aria-hidden="true"><path fill="#0d1024" d="M2 0h28v1h1v1h1v28h-1v1h-1v1H2v-1H1v-1H0V2h1V1h1z"/><path fill="#141938" d="M1 1h30v1H1zM0 3h32v1H0zM0 5h32v1H0zM0 7h32v1H0zM0 9h32v1H0zM0 11h32v1H0zM0 13h32v1H0zM0 15h32v1H0zM0 17h32v1H0zM0 19h32v1H0zM0 21h32v1H0zM0 23h32v1H0zM0 25h32v1H0zM0 27h32v1H0zM0 29h32v1H0zM2 31h28v1H2z"/><path fill="#22e6ff" d="M12 1h8v1h-8zM10 2h2v1h-2zM20 2h2v1h-2zM9 3h1v1h-1zM22 3h1v1h-1zM8 4h1v2h-1zM23 4h1v2h-1zM7 6h1v2h-1zM24 6h1v2h-1zM6 8h1v6h-1zM25 8h1v6h-1zM0 11h2v1h-2zM30 11h2v1h-2zM2 12h1v1h-1zM29 12h1v1h-1zM0 13h1v1h-1zM3 13h1v1h-1zM28 13h1v1h-1zM31 13h1v1h-1zM1 14h1v1h-1zM4 14h2v1h-2zM7 14h1v2h-1zM24 14h1v2h-1zM26 14h2v1h-2zM30 14h1v1h-1zM2 15h1v1h-1zM6 15h1v2h-1zM25 15h1v2h-1zM29 15h1v1h-1zM3 16h1v1h-1zM8 16h1v1h-1zM23 16h1v1h-1zM28 16h1v1h-1zM2 17h1v2h-1zM7 17h1v1h-1zM24 17h1v1h-1zM29 17h1v2h-1zM4 18h1v1h-1zM27 18h1v1h-1zM3 19h1v1h-1zM5 19h1v1h-1zM26 19h1v1h-1zM28 19h1v1h-1zM6 20h1v5h-1zM25 20h1v5h-1zM7 25h1v3h-1zM24 25h1v3h-1zM8 28h1v2h-1zM23 28h1v2h-1zM9 30h14v1h-14z"/><path fill="#14596e" d="M12 0h8v1h-8zM10 1h2v1h-2zM20 1h2v1h-2zM9 2h1v1h-1zM22 2h1v1h-1zM8 3h1v1h-1zM23 3h1v1h-1zM7 4h1v2h-1zM24 4h1v2h-1zM6 6h1v2h-1zM25 6h1v2h-1zM5 8h1v6h-1zM26 8h1v6h-1zM0 10h2v1h-2zM30 10h2v1h-2zM2 11h1v1h-1zM29 11h1v1h-1zM3 12h1v1h-1zM28 12h1v1h-1zM4 13h1v1h-1zM27 13h1v1h-1zM0 14h1v1h-1zM31 14h1v1h-1zM1 15h1v1h-1zM30 15h1v1h-1zM2 16h1v1h-1zM7 16h1v1h-1zM24 16h1v1h-1zM29 16h1v1h-1zM1 17h1v2h-1zM30 17h1v2h-1zM2 19h1v1h-1zM4 19h1v1h-1zM27 19h1v1h-1zM29 19h1v1h-1zM3 20h1v1h-1zM5 20h1v5h-1zM26 20h1v5h-1zM28 20h1v1h-1zM6 25h1v3h-1zM25 25h1v3h-1zM7 28h1v2h-1zM24 28h1v2h-1zM8 30h1v1h-1zM23 30h1v1h-1zM9 31h14v1h-14z"/><path fill="#0a0716" d="M11 5h3v2h-3zM18 5h3v2h-3zM10 6h1v2h-1zM21 6h1v2h-1zM14 7h1v1h-1zM17 7h1v1h-1zM9 8h1v1h-1zM19 8h2v3h-2zM22 8h1v1h-1zM18 9h1v2h-1zM10 13h1v1h-1zM14 13h4v1h-4zM21 13h1v1h-1zM11 14h4v1h-4zM17 14h4v1h-4zM8 17h16v1h-16zM9 20h1v2h-1zM22 20h1v2h-1zM8 21h1v1h-1zM10 21h1v1h-1zM21 21h1v1h-1zM23 21h1v1h-1zM15 22h1v2h-1z"/><path fill="#fff" d="M11 7h3v6h-3zM18 7h3v1h-3zM10 8h1v4h-1zM14 8h1v4h-1zM17 8h2v1h-2zM21 8h1v4h-1zM17 9h1v3h-1zM18 11h3v2h-3zM1 12h1v1h-1zM30 12h1v1h-1zM3 14h1v1h-1zM28 14h1v1h-1zM5 17h1v1h-1zM26 17h1v1h-1zM6 18h1v1h-1zM25 18h1v1h-1zM7 19h1v1h-1zM24 19h1v1h-1zM8 20h1v1h-1zM23 20h1v1h-1z"/><path fill="#ad102e" d="M21 3h1v3h-1zM22 4h1v4h-1zM23 6h1v10h-1zM24 8h1v6h-1zM22 13h1v4h-1zM8 14h1v2h-1zM21 14h1v3h-1zM9 15h3v2h-3zM15 15h2v2h-2zM20 15h1v2h-1zM12 16h3v1h-3zM17 16h3v1h-3z"/><path fill="#f9c190" d="M14 6h4v1h-4zM15 7h2v6h-2zM9 9h1v4h-1zM22 9h1v4h-1zM10 12h1v1h-1zM14 12h1v1h-1zM17 12h1v1h-1zM21 12h1v1h-1zM11 13h3v1h-3zM18 13h3v1h-3zM15 14h2v1h-2zM12 15h3v1h-3zM17 15h3v1h-3z"/><path fill="#bf702c" d="M12 20h4v1h-4zM17 20h3v5h-3zM12 21h2v4h-2zM13 25h3v1h-3zM17 25h2v1h-2zM13 28h3v2h-3zM17 28h2v2h-2z"/><path fill="#d9a03a" d="M8 18h1v1h-1zM10 18h1v1h-1zM12 18h1v1h-1zM14 18h1v1h-1zM16 18h1v1h-1zM18 18h1v1h-1zM20 18h1v1h-1zM22 18h1v1h-1zM9 19h1v1h-1zM11 19h1v1h-1zM13 19h1v1h-1zM15 19h1v1h-1zM17 19h1v1h-1zM19 19h1v1h-1zM21 19h1v1h-1zM8 26h1v1h-1zM10 26h1v1h-1zM12 26h1v1h-1zM14 26h1v1h-1zM16 26h1v1h-1zM18 26h1v1h-1zM20 26h1v1h-1zM22 26h1v1h-1zM9 27h1v1h-1zM11 27h1v1h-1zM13 27h1v1h-1zM15 27h1v1h-1zM17 27h1v1h-1zM19 27h1v1h-1zM21 27h1v1h-1zM23 27h1v1h-1z"/><path fill="#ffc93a" d="M15 2h2v1h-2zM12 3h1v1h-1zM14 3h1v1h-1zM17 3h1v1h-1zM19 3h1v1h-1zM15 4h2v1h-2zM6 14h1v1h-1zM25 14h1v1h-1zM5 15h1v2h-1zM26 15h1v2h-1zM4 16h1v2h-1zM27 16h1v2h-1zM3 17h1v2h-1zM28 17h1v2h-1zM14 21h3v1h-3zM14 22h1v2h-1zM16 22h1v2h-1z"/><path fill="#ff6a55" d="M12 2h3v1h-3zM10 3h2v2h-2zM13 3h1v2h-1zM15 3h2v1h-2zM9 4h1v4h-1zM12 4h1v1h-1zM14 4h1v2h-1zM10 5h1v1h-1zM15 5h3v1h-3zM8 6h1v4h-1zM7 8h1v1h-1z"/><path fill="#e39a4c" d="M11 20h1v5h-1zM7 21h1v4h-1zM8 22h2v4h-2zM10 25h1v1h-1zM12 25h1v1h-1zM9 28h3v2h-3z"/><path fill="#87481b" d="M20 20h1v5h-1zM24 21h1v4h-1zM22 22h2v4h-2zM19 25h1v1h-1zM21 25h1v1h-1zM20 28h3v2h-3z"/><path fill="#ea2633" d="M17 2h3v1h-3zM18 3h1v2h-1zM20 3h1v2h-1zM17 4h1v1h-1zM19 4h1v1h-1zM7 9h1v5h-1zM8 10h1v4h-1zM9 13h1v2h-1zM10 14h1v1h-1z"/><path fill="#6e3411" d="M10 20h1v1h-1zM16 20h1v1h-1zM21 20h1v1h-1zM10 22h1v3h-1zM21 22h1v3h-1zM11 25h1v1h-1zM16 25h1v1h-1zM20 25h1v1h-1zM12 28h1v2h-1zM16 28h1v2h-1zM19 28h1v2h-1z"/><path fill="#ffe08a" d="M9 18h1v1h-1zM11 18h1v1h-1zM13 18h1v1h-1zM15 18h1v1h-1zM17 18h1v1h-1zM19 18h1v1h-1zM21 18h1v1h-1zM23 18h1v1h-1zM9 26h1v1h-1zM11 26h1v1h-1zM13 26h1v1h-1zM15 26h1v1h-1zM17 26h1v1h-1zM19 26h1v1h-1zM21 26h1v1h-1zM23 26h1v1h-1z"/><path fill="#8a5a10" d="M10 19h1v1h-1zM12 19h1v1h-1zM14 19h1v1h-1zM16 19h1v1h-1zM18 19h1v1h-1zM20 19h1v1h-1zM22 19h1v1h-1zM8 27h1v1h-1zM10 27h1v1h-1zM12 27h1v1h-1zM14 27h1v1h-1zM16 27h1v1h-1zM18 27h1v1h-1zM20 27h1v1h-1zM22 27h1v1h-1z"/><path fill="#8fa8ff" d="M0 12h1v1h-1zM31 12h1v1h-1zM2 13h1v2h-1zM29 13h1v2h-1zM4 15h1v1h-1zM27 15h1v1h-1z"/><path fill="#dff2ff" d="M6 17h1v1h-1zM25 17h1v1h-1zM7 18h1v1h-1zM24 18h1v1h-1zM8 19h1v1h-1zM23 19h1v1h-1z"/><path fill="#8fb0dc" d="M5 18h1v1h-1zM26 18h1v1h-1zM6 19h1v1h-1zM25 19h1v1h-1zM7 20h1v1h-1zM24 20h1v1h-1z"/><path fill="#3f58d6" d="M1 13h1v1h-1zM30 13h1v1h-1zM3 15h1v1h-1zM28 15h1v1h-1z"/><path fill="#c98a16" d="M14 24h3v1h-3z"/></svg></div><b>No.010 樽ダルマ危機一発</b><span>飛び出す前にやめられるか</span><br><a href="games/no010.html">▶ あそぶ</a></div>
-    <div class="game"><div class="icon">📏</div><b>No.011 落ちてくる定規キャッチ</b><span>何cmで掴めるか</span><br><a href="games/no011.html">▶ あそぶ</a></div>
-    <div class="game"><div class="icon">🪰</div><b>No.012 ハエ叩き・縁側の午後</b><span>30秒で何匹叩けるか</span><br><a href="games/no012.html">▶ あそぶ</a></div>
-    <div class="game"><div class="icon">🍬</div><b>No.013 駄菓子屋レジ暗算</b><span>合計を暗算で当てろ</span><br><a href="games/no013.html">▶ あそぶ</a></div>
-    <div class="game"><div class="icon">🚩</div><b>No.014 赤上げろ白上げろ</b><span>指示どおり旗を動かせ</span><br><a href="games/no014.html">▶ あそぶ</a></div>
-    <div class="game"><div class="icon">🪧</div><b>No.015 看板まちがい探し</b><span>1つだけ違う看板を探せ</span><br><a href="games/no015.html">▶ あそぶ</a></div>
-    <div class="game"><div class="icon">🍜</div><b>No.016 3秒メニュー注文</b><span>注文を3秒で覚えろ</span><br><a href="games/no016.html">▶ あそぶ</a></div>
-    <div class="game"><div class="icon">🥤</div><b>No.017 紙コップ・玉隠し</b><span>玉の行方を追え</span><br><a href="games/no017.html">▶ あそぶ</a></div>
-    <div class="game"><div class="icon">⭐</div><b>No.018 縁日の型抜き</b><span>割らずに星を抜け</span><br><a href="games/no018.html">▶ あそぶ</a></div>
-    <div class="game"><div class="icon">🪡</div><b>No.019 針の穴・イライラ棒</b><span>壁に触れずにゴールせよ</span><br><a href="games/no019.html">▶ あそぶ</a></div>
-    <div class="game"><div class="icon">🔨</div><b>No.020 だるま落とし・一閃</b><span>真ん中で叩き抜け</span><br><a href="games/no020.html">▶ あそぶ</a></div>
-    <div class="game"><div class="icon">🏗️</div><b>No.021 積み上げタワー</b><span>ぴったり重ねて高く積め</span><br><a href="games/no021.html">▶ あそぶ</a></div>
-    <div class="game"><div class="icon">🎯</div><b>No.022 縁日の射的</b><span>揺れる照準で景品を落とせ</span><br><a href="games/no022.html">▶ あそぶ</a></div>
-    <div class="game"><div class="icon"><svg viewBox="0 0 32 32" width="64" height="64" shape-rendering="crispEdges" style="display:block;margin:0 auto" aria-hidden="true"><path fill="#0d1024" d="M2 0h28v1h1v1h1v28h-1v1h-1v1H2v-1H1v-1H0V2h1V1h1z"/><path fill="#141938" d="M1 1h30v1H1zM0 3h32v1H0zM0 5h32v1H0zM0 7h32v1H0zM0 9h32v1H0zM0 11h32v1H0zM0 13h32v1H0zM0 15h32v1H0zM0 17h32v1H0zM0 19h32v1H0zM0 21h32v1H0zM0 23h32v1H0zM0 25h32v1H0zM0 27h32v1H0zM0 29h32v1H0zM2 31h28v1H2z"/><path fill="#7dff4a" d="M7 0h3v1h-3zM22 0h3v1h-3zM6 1h1v2h-1zM10 1h1v1h-1zM21 1h1v1h-1zM25 1h1v2h-1zM11 2h1v1h-1zM20 2h1v1h-1zM7 3h3v1h-3zM12 3h1v1h-1zM19 3h1v1h-1zM22 3h3v1h-3zM10 4h1v1h-1zM13 4h1v1h-1zM18 4h1v1h-1zM21 4h1v1h-1zM11 5h1v2h-1zM14 5h1v1h-1zM17 5h1v1h-1zM20 5h1v2h-1zM4 6h7v1h-7zM12 6h1v1h-1zM15 6h2v1h-2zM19 6h1v1h-1zM21 6h7v1h-7zM3 7h1v1h-1zM28 7h1v1h-1zM2 8h1v18h-1zM29 8h1v18h-1zM3 26h1v1h-1zM28 26h1v1h-1zM4 27h2v1h-2zM10 27h12v1h-12zM26 27h2v1h-2zM5 28h1v1h-1zM10 28h1v1h-1zM21 28h1v1h-1zM26 28h1v1h-1zM6 29h4v1h-4zM22 29h4v1h-4z"/><path fill="#e0803a" d="M4 8h24v1h-24zM4 9h1v16h-1zM23 9h5v1h-5zM23 10h2v1h-2zM27 10h1v1h-1zM23 11h1v14h-1zM24 13h1v6h-1zM27 13h1v12h-1zM25 14h2v1h-2zM25 17h2v2h-2zM24 20h3v1h-3zM24 22h3v1h-3zM5 24h18v1h-18zM24 24h3v1h-3z"/><path fill="#336131" d="M6 0h1v1h-1zM10 0h1v1h-1zM21 0h1v1h-1zM25 0h1v1h-1zM5 1h1v2h-1zM11 1h1v1h-1zM20 1h1v1h-1zM26 1h1v2h-1zM12 2h1v1h-1zM19 2h1v1h-1zM6 3h1v1h-1zM13 3h1v1h-1zM18 3h1v1h-1zM25 3h1v1h-1zM7 4h3v2h-3zM14 4h1v1h-1zM17 4h1v1h-1zM22 4h3v2h-3zM4 5h3v1h-3zM10 5h1v1h-1zM15 5h2v1h-2zM21 5h1v1h-1zM25 5h3v1h-3zM3 6h1v1h-1zM28 6h1v1h-1zM2 7h1v1h-1zM29 7h1v1h-1zM1 8h1v18h-1zM30 8h1v18h-1zM2 26h1v1h-1zM29 26h1v1h-1zM3 27h1v1h-1zM28 27h1v1h-1zM4 28h1v1h-1zM11 28h10v1h-10zM27 28h1v1h-1zM5 29h1v1h-1zM10 29h1v1h-1zM21 29h1v1h-1zM26 29h1v1h-1zM6 30h4v1h-4zM22 30h4v1h-4z"/><path fill="#0a0716" d="M5 9h18v1h-18zM5 10h2v1h-2zM21 10h2v1h-2zM5 11h1v13h-1zM22 11h1v13h-1zM26 11h1v1h-1zM25 15h1v1h-1zM6 22h1v2h-1zM21 22h1v2h-1zM7 23h14v1h-14z"/><path fill="#9c4d18" d="M28 8h1v18h-1zM3 25h25v1h-25zM4 26h24v1h-24z"/><path fill="#eafff0" d="M8 12h4v2h-4zM15 12h6v2h-6zM7 13h1v2h-1zM12 13h1v3h-1zM8 14h1v1h-1zM11 14h1v7h-1zM19 14h2v1h-2zM18 15h2v1h-2zM9 16h2v1h-2zM17 16h2v5h-2zM12 17h1v3h-1zM7 18h2v2h-2zM9 19h2v2h-2zM8 20h1v1h-1z"/><path fill="#0d7a44" d="M7 10h14v1h-14zM6 12h2v1h-2zM12 12h3v1h-3zM21 12h1v1h-1zM6 14h1v1h-1zM14 14h2v1h-2zM6 16h3v1h-3zM14 16h3v1h-3zM21 16h1v1h-1zM6 18h1v1h-1zM9 18h2v1h-2zM14 18h3v1h-3zM20 18h2v1h-2zM6 20h2v1h-2zM14 20h3v1h-3zM20 20h2v1h-2zM7 22h14v1h-14z"/><path fill="#0a5a34" d="M6 11h16v1h-16zM6 13h1v1h-1zM13 13h2v1h-2zM6 15h2v1h-2zM10 15h1v1h-1zM14 15h4v1h-4zM6 17h4v1h-4zM13 17h4v1h-4zM20 17h2v1h-2zM6 19h1v1h-1zM14 19h3v1h-3zM20 19h2v1h-2zM6 21h3v1h-3zM13 21h5v1h-5zM20 21h2v1h-2z"/><path fill="#ffb978" d="M4 7h24v1h-24zM3 8h1v17h-1z"/><path fill="#19c768" d="M21 13h1v3h-1zM9 14h2v1h-2zM13 14h1v3h-1zM16 14h3v1h-3zM8 15h2v1h-2zM20 15h1v2h-1zM12 16h1v1h-1zM19 16h1v6h-1zM10 17h1v1h-1zM13 18h1v3h-1zM12 20h1v2h-1zM9 21h3v1h-3zM18 21h1v1h-1z"/><path fill="#6b7596" d="M6 27h4v2h-4zM22 27h4v2h-4z"/><path fill="#ffe27a" d="M25 10h2v1h-2zM24 11h2v2h-2zM27 11h1v2h-1zM26 12h1v2h-1zM25 13h1v1h-1zM26 15h1v2h-1zM25 16h1v1h-1z"/><path fill="#c9d3ea" d="M9 1h1v2h-1zM10 2h1v2h-1zM11 3h1v2h-1zM12 4h1v2h-1zM13 5h1v2h-1zM14 6h1v1h-1z"/><path fill="#8b97ba" d="M22 1h1v2h-1zM21 2h1v2h-1zM20 3h1v2h-1zM19 4h1v2h-1zM18 5h1v2h-1zM17 6h1v1h-1z"/><path fill="#6b2f0c" d="M24 19h3v1h-3zM24 21h3v1h-3zM24 23h3v1h-3z"/><path fill="#ff4f5e" d="M7 1h2v2h-2zM23 1h2v2h-2z"/></svg></div><b>No.023 ブラウン管・0.01秒フラッシュ</b><span>一瞬の数字を残像で読め</span><br><a href="games/no023.html">▶ あそぶ</a></div>
-    <div class="game"><div class="icon"><svg viewBox="0 0 32 32" width="64" height="64" shape-rendering="crispEdges" style="display:block;margin:0 auto" aria-hidden="true"><path fill="#0d1024" d="M2 0h28v1h1v1h1v28h-1v1h-1v1H2v-1H1v-1H0V2h1V1h1z"/><path fill="#141938" d="M1 1h30v1H1zM0 3h32v1H0zM0 5h32v1H0zM0 7h32v1H0zM0 9h32v1H0zM0 11h32v1H0zM0 13h32v1H0zM0 15h32v1H0zM0 17h32v1H0zM0 19h32v1H0zM0 21h32v1H0zM0 23h32v1H0zM0 25h32v1H0zM0 27h32v1H0zM0 29h32v1H0zM2 31h28v1H2z"/><path fill="#57213f" d="M2 16h11v1h-11zM15 16h11v1h-11zM2 17h2v7h-2zM7 17h14v1h-14zM24 17h2v7h-2zM7 18h6v3h-6zM15 18h6v3h-6zM4 19h3v5h-3zM21 19h3v5h-3zM13 20h2v1h-2zM7 21h1v3h-1zM11 21h2v3h-2zM15 21h2v3h-2zM20 21h1v3h-1zM8 23h3v1h-3zM13 23h2v1h-2zM17 23h3v1h-3z"/><path fill="#ffc93a" d="M12 0h4v1h-4zM11 1h1v10h-1zM16 1h1v10h-1zM13 2h2v1h-2zM10 4h1v1h-1zM12 4h4v1h-4zM17 4h1v1h-1zM5 10h6v1h-6zM17 10h13v1h-13zM4 11h1v1h-1zM30 11h1v10h-1zM3 12h1v1h-1zM2 13h1v1h-1zM1 14h1v10h-1zM29 21h1v1h-1zM30 22h1v2h-1zM0 24h1v2h-1zM31 24h1v2h-1zM1 26h1v1h-1zM30 26h1v1h-1zM2 27h2v1h-2zM28 27h2v1h-2zM4 28h1v1h-1zM27 28h1v1h-1zM5 29h22v1h-22z"/><path fill="#5f4f2b" d="M11 0h1v1h-1zM16 0h1v1h-1zM10 1h1v3h-1zM17 1h1v3h-1zM9 4h1v1h-1zM18 4h1v1h-1zM10 5h1v5h-1zM17 5h1v5h-1zM5 9h5v1h-5zM18 9h12v1h-12zM4 10h1v1h-1zM30 10h1v1h-1zM3 11h1v1h-1zM31 11h1v10h-1zM2 12h1v1h-1zM1 13h1v1h-1zM0 14h1v10h-1zM30 21h1v1h-1zM31 22h1v2h-1zM0 26h1v1h-1zM31 26h1v1h-1zM1 27h1v1h-1zM30 27h1v1h-1zM2 28h2v1h-2zM28 28h2v1h-2zM4 29h1v1h-1zM27 29h1v1h-1zM5 30h22v1h-22z"/><path fill="#8f4668" d="M5 11h6v1h-6zM17 11h12v1h-12zM4 12h1v1h-1zM11 12h1v3h-1zM17 12h1v3h-1zM25 12h3v1h-3zM3 13h1v2h-1zM5 13h6v2h-6zM16 13h1v2h-1zM18 13h9v1h-9zM2 14h1v1h-1zM4 14h1v1h-1zM12 14h1v1h-1zM15 14h1v1h-1zM18 14h8v1h-8z"/><path fill="#2fae4c" d="M1 25h12v1h-12zM15 25h16v1h-16zM4 27h2v1h-2zM7 27h4v1h-4zM12 27h1v1h-1zM15 27h3v2h-3zM19 27h4v1h-4zM24 27h4v1h-4zM5 28h2v1h-2zM8 28h4v1h-4zM18 28h1v1h-1zM20 28h4v1h-4zM25 28h2v1h-2z"/><path fill="#1c7a38" d="M2 26h28v1h-28zM6 27h1v1h-1zM11 27h1v1h-1zM18 27h1v1h-1zM23 27h1v1h-1zM7 28h1v1h-1zM12 28h1v1h-1zM19 28h1v1h-1zM24 28h1v1h-1z"/><path fill="#74345a" d="M29 11h1v10h-1zM28 12h1v3h-1zM27 13h1v3h-1zM26 14h1v10h-1zM28 17h1v3h-1zM27 18h1v3h-1zM28 21h1v1h-1zM27 22h1v1h-1z"/><path fill="#b86f90" d="M2 15h11v1h-11zM15 15h11v1h-11z"/><path fill="#ffd35a" d="M28 15h1v2h-1zM27 16h1v2h-1zM5 17h2v1h-2zM22 17h2v1h-2zM4 18h2v1h-2zM21 18h2v1h-2zM28 20h1v1h-1zM9 21h2v1h-2zM18 21h2v1h-2zM27 21h1v1h-1zM8 22h2v1h-2zM17 22h2v1h-2z"/><path fill="#2e0f22" d="M2 24h11v1h-11zM15 24h11v1h-11z"/><path fill="#ff4a4a" d="M13 15h2v2h-2zM13 18h2v2h-2zM13 21h2v2h-2zM13 24h2v2h-2zM13 27h2v2h-2z"/><path fill="#fff" d="M14 5h2v8h-2zM14 13h1v1h-1z"/><path fill="#f0c4d8" d="M5 12h6v1h-6zM18 12h7v1h-7zM4 13h1v1h-1z"/><path fill="#6be86a" d="M28 22h2v3h-2zM27 23h1v2h-1zM1 24h1v1h-1zM26 24h1v1h-1zM30 24h1v1h-1z"/><path fill="#cfe6ff" d="M13 5h1v9h-1z"/><path fill="#0a0716" d="M11 11h1v1h-1zM16 11h1v2h-1zM12 12h1v2h-1zM15 13h1v1h-1zM13 14h2v1h-2z"/><path fill="#8a5024" d="M13 1h3v1h-3zM15 2h1v2h-1zM13 3h2v1h-2z"/><path fill="#8fa6c8" d="M12 5h1v7h-1z"/><path fill="#fff0a8" d="M4 17h1v1h-1zM21 17h1v1h-1zM8 21h1v1h-1zM17 21h1v1h-1z"/><path fill="#d9901f" d="M6 18h1v1h-1zM23 18h1v1h-1zM10 22h1v1h-1zM19 22h1v1h-1z"/><path fill="#c98a4a" d="M12 1h1v3h-1z"/></svg></div><b>No.024 ようかん・ぴったり等分カット</b><span>目測で均等に切れ</span><br><a href="games/no024.html">▶ あそぶ</a></div>
-    <div class="game"><div class="icon">🩺</div><b>No.025 保健室の聴力テスト</b><span>極小ピー音を聞き取れ</span><br><a href="games/no025.html">▶ あそぶ</a></div>
-    <div class="game"><div class="icon">🔥</div><b>No.026 一発着火・マッチ擦り</b><span>シュッと擦って一発着火</span><br><a href="games/no026.html">▶ あそぶ</a></div>
-    <div class="game"><div class="icon">🌙</div><b>No.027 夜中のふすま・そーっと開閉</b><span>音を出さずに開け切れ</span><br><a href="games/no027.html">▶ あそぶ</a></div>
-    <div class="game"><div class="icon">✏️</div><b>No.028 カセットテープ・鉛筆巻き戻し</b><span>グルグル回して巻き戻せ</span><br><a href="games/no028.html">▶ あそぶ</a></div>
-    <div class="game"><div class="icon">📻</div><b>No.029 ラジオ・周波数チューニング</b><span>ノイズから放送局を探れ</span><br><a href="games/no029.html">▶ あそぶ</a></div>
-    <div class="game"><div class="icon">👹</div><b>No.030 だるまさんがころんだ・縁側版</b><span>振り返る前に止まれ</span><br><a href="games/no030.html">▶ あそぶ</a></div>
-    <div class="game"><div class="icon">🧹</div><b>No.031 手のひら・ホウキ立て</b><span>倒れる前に潜り込め</span><br><a href="games/no031.html">▶ あそぶ</a></div>
-    <div class="game"><div class="icon">🔍</div><b>No.032 虫眼鏡・太陽で紙焦がし</b><span>焦点を一点に留めろ</span><br><a href="games/no032.html">▶ あそぶ</a></div>
-    <div class="game"><div class="icon"><svg viewBox="0 0 32 32" width="64" height="64" shape-rendering="crispEdges" style="display:block;margin:0 auto" aria-hidden="true"><path fill="#0d1024" d="M2 0h28v1h1v1h1v28h-1v1h-1v1H2v-1H1v-1H0V2h1V1h1z"/><path fill="#141938" d="M1 1h30v1H1zM0 3h32v1H0zM0 5h32v1H0zM0 7h32v1H0zM0 9h32v1H0zM0 11h32v1H0zM0 13h32v1H0zM0 15h32v1H0zM0 17h32v1H0zM0 19h32v1H0zM0 21h32v1H0zM0 23h32v1H0zM0 25h32v1H0zM0 27h32v1H0zM0 29h32v1H0zM2 31h28v1H2z"/><path fill="#22e6ff" d="M3 0h1v9h-1zM6 0h1v1h-1zM23 0h1v1h-1zM26 0h1v4h-1zM7 1h1v1h-1zM22 1h1v1h-1zM30 1h1v1h-1zM8 2h1v2h-1zM21 2h1v1h-1zM29 2h1v1h-1zM20 3h1v2h-1zM28 3h1v1h-1zM31 3h1v1h-1zM9 4h1v1h-1zM13 4h4v1h-4zM25 4h1v1h-1zM27 4h1v1h-1zM30 4h1v1h-1zM10 5h3v1h-3zM17 5h3v1h-3zM24 5h1v1h-1zM26 5h1v1h-1zM29 5h1v1h-1zM23 6h1v1h-1zM25 6h1v1h-1zM28 6h1v1h-1zM22 7h1v1h-1zM24 7h1v1h-1zM27 7h1v1h-1zM29 7h1v5h-1zM21 8h1v1h-1zM23 8h1v1h-1zM26 8h1v1h-1zM4 9h1v1h-1zM20 9h1v1h-1zM22 9h1v1h-1zM25 9h1v1h-1zM5 10h1v2h-1zM19 10h1v1h-1zM21 10h1v1h-1zM24 10h1v1h-1zM18 11h1v1h-1zM20 11h1v1h-1zM23 11h1v1h-1zM4 12h1v7h-1zM17 12h1v1h-1zM19 12h1v1h-1zM22 12h1v1h-1zM28 12h1v1h-1zM16 13h1v1h-1zM18 13h1v1h-1zM21 13h1v1h-1zM27 13h1v2h-1zM15 14h1v1h-1zM17 14h1v1h-1zM20 14h1v1h-1zM14 15h1v1h-1zM16 15h1v1h-1zM19 15h1v1h-1zM28 15h1v7h-1zM13 16h1v1h-1zM15 16h1v1h-1zM18 16h1v1h-1zM12 17h1v1h-1zM14 17h1v1h-1zM17 17h1v1h-1zM11 18h1v1h-1zM13 18h1v1h-1zM16 18h1v1h-1zM5 19h1v3h-1zM10 19h1v1h-1zM12 19h1v1h-1zM15 19h1v1h-1zM9 20h1v1h-1zM11 20h1v1h-1zM14 20h1v1h-1zM8 21h1v1h-1zM10 21h1v1h-1zM13 21h1v1h-1zM6 22h1v1h-1zM9 22h1v1h-1zM12 22h1v1h-1zM27 22h1v2h-1zM7 23h1v1h-1zM11 23h1v1h-1zM6 24h1v1h-1zM8 24h1v1h-1zM26 24h1v1h-1zM5 25h1v1h-1zM9 25h1v1h-1zM25 25h1v1h-1zM4 26h1v1h-1zM8 26h1v1h-1zM10 26h1v1h-1zM24 26h1v1h-1zM3 27h1v1h-1zM7 27h1v1h-1zM11 27h2v1h-2zM23 27h1v1h-1zM2 28h1v1h-1zM6 28h1v1h-1zM13 28h3v1h-3zM20 28h3v1h-3zM1 29h1v2h-1zM5 29h1v1h-1zM16 29h4v1h-4zM4 30h1v1h-1zM2 31h2v1h-2z"/><path fill="#14596e" d="M2 0h1v9h-1zM7 0h1v1h-1zM22 0h1v1h-1zM27 0h1v4h-1zM8 1h1v1h-1zM21 1h1v1h-1zM29 1h1v1h-1zM9 2h1v2h-1zM20 2h1v1h-1zM28 2h1v1h-1zM13 3h4v1h-4zM19 3h1v2h-1zM10 4h3v1h-3zM17 4h2v1h-2zM26 4h1v1h-1zM31 4h1v1h-1zM25 5h1v1h-1zM30 5h1v1h-1zM24 6h1v1h-1zM29 6h1v1h-1zM23 7h1v1h-1zM30 7h1v5h-1zM22 8h1v1h-1zM3 9h1v1h-1zM21 9h1v1h-1zM4 10h1v2h-1zM20 10h1v1h-1zM19 11h1v1h-1zM3 12h1v7h-1zM18 12h1v1h-1zM29 12h1v1h-1zM17 13h1v1h-1zM28 13h1v2h-1zM16 14h1v1h-1zM15 15h1v1h-1zM29 15h1v7h-1zM14 16h1v1h-1zM13 17h1v1h-1zM12 18h1v1h-1zM4 19h1v3h-1zM11 19h1v1h-1zM10 20h1v1h-1zM9 21h1v1h-1zM5 22h1v1h-1zM28 22h1v2h-1zM6 23h1v1h-1zM5 24h1v1h-1zM27 24h1v1h-1zM4 25h1v1h-1zM26 25h1v1h-1zM3 26h1v1h-1zM9 26h1v1h-1zM25 26h1v1h-1zM2 27h1v1h-1zM8 27h1v1h-1zM10 27h1v1h-1zM24 27h1v1h-1zM1 28h1v1h-1zM7 28h1v1h-1zM11 28h2v1h-2zM23 28h1v1h-1zM0 29h1v1h-1zM6 29h1v1h-1zM13 29h3v1h-3zM20 29h3v1h-3zM5 30h1v1h-1zM16 30h4v1h-4zM4 31h1v1h-1z"/><path fill="#ef2a35" d="M15 5h2v1h-2zM16 6h4v2h-4zM20 7h1v2h-1zM17 8h3v2h-3zM17 10h2v1h-2zM16 11h2v1h-2zM16 12h1v1h-1zM23 12h1v2h-1zM8 13h1v1h-1zM22 13h1v1h-1zM5 14h1v5h-1zM21 14h1v1h-1zM6 15h2v5h-2zM13 15h1v1h-1zM20 15h1v6h-1zM8 16h5v1h-5zM19 16h1v6h-1zM8 17h4v1h-4zM18 17h1v2h-1zM8 18h3v1h-3zM17 18h1v1h-1zM8 19h1v1h-1zM16 19h1v3h-1zM21 19h1v1h-1zM15 20h1v2h-1zM14 21h1v1h-1zM17 21h2v1h-2z"/><path fill="#ff7a5f" d="M13 5h2v10h-2zM10 6h3v5h-3zM15 6h1v8h-1zM9 7h1v4h-1zM8 8h1v2h-1zM16 8h1v3h-1zM7 9h1v1h-1zM6 10h1v5h-1zM11 11h2v1h-2zM5 12h1v2h-1zM7 12h2v1h-2zM12 12h1v4h-1zM7 13h1v2h-1z"/><path fill="#0a0716" d="M7 10h2v2h-2zM9 11h2v2h-2zM11 12h1v1h-1zM24 13h2v2h-2zM10 14h2v2h-2zM22 14h2v2h-2zM21 15h1v1h-1zM21 17h2v2h-2zM9 19h1v1h-1zM6 20h2v1h-2zM15 22h1v5h-1zM20 22h1v5h-1zM23 22h1v4h-1zM12 23h1v3h-1zM16 23h4v4h-4zM11 24h1v1h-1zM13 26h2v1h-2zM21 26h2v1h-2z"/><path fill="#b01030" d="M24 11h1v2h-1zM25 12h1v1h-1zM26 13h1v11h-1zM24 15h2v2h-2zM27 15h1v7h-1zM25 17h1v8h-1zM22 19h3v3h-3zM8 20h1v1h-1zM21 20h1v2h-1zM20 21h1v1h-1zM24 22h1v4h-1zM23 26h1v1h-1zM13 27h10v1h-10zM16 28h4v1h-4z"/><path fill="#e8b04a" d="M4 4h1v5h-1zM5 5h2v5h-2zM22 5h2v1h-2zM7 6h3v1h-3zM20 6h3v1h-3zM7 7h2v1h-2zM21 7h1v1h-1zM28 7h1v5h-1zM7 8h1v1h-1zM27 8h1v5h-1zM26 9h1v4h-1zM25 10h1v2h-1z"/><path fill="#fff" d="M30 2h1v1h-1zM29 3h1v1h-1zM28 4h1v1h-1zM27 5h1v1h-1zM26 6h1v1h-1zM25 7h1v1h-1zM24 8h1v1h-1zM23 9h1v1h-1zM22 10h1v1h-1zM21 11h1v1h-1zM20 12h1v1h-1zM19 13h1v1h-1zM18 14h1v1h-1zM17 15h1v1h-1zM16 16h1v1h-1zM15 17h1v1h-1zM14 18h1v1h-1zM13 19h1v1h-1zM12 20h1v1h-1zM11 21h1v1h-1zM10 22h1v1h-1zM13 22h2v4h-2zM16 22h4v1h-4zM21 22h2v4h-2z"/><path fill="#fff0b8" d="M4 0h2v4h-2zM24 0h2v4h-2zM6 1h1v4h-1zM23 1h1v4h-1zM7 2h1v4h-1zM22 2h1v3h-1zM21 3h1v3h-1zM5 4h1v1h-1zM8 4h1v2h-1zM24 4h1v1h-1zM9 5h1v1h-1zM20 5h1v1h-1z"/><path fill="#6f9fe0" d="M30 3h1v1h-1zM29 4h1v1h-1zM28 5h1v1h-1zM27 6h1v1h-1zM26 7h1v1h-1zM25 8h1v1h-1zM24 9h1v1h-1zM23 10h1v1h-1zM22 11h1v1h-1zM21 12h1v1h-1zM20 13h1v1h-1zM19 14h1v1h-1zM18 15h1v1h-1zM17 16h1v1h-1zM16 17h1v1h-1zM15 18h1v1h-1zM14 19h1v1h-1zM13 20h1v1h-1zM12 21h1v1h-1zM11 22h1v1h-1zM10 23h1v1h-1z"/><path fill="#ffe23a" d="M9 13h3v1h-3zM8 14h2v2h-2zM21 16h3v1h-3zM23 17h2v2h-2z"/><path fill="#f4f0ff" d="M6 25h1v2h-1zM7 26h1v1h-1zM4 27h1v2h-1zM5 28h1v1h-1zM2 29h1v2h-1zM3 30h1v1h-1z"/><path fill="#ffc93a" d="M6 21h1v1h-1zM7 22h1v1h-1zM8 23h1v1h-1zM9 24h1v1h-1zM10 25h1v1h-1zM11 26h1v1h-1z"/><path fill="#c98a16" d="M7 21h1v1h-1zM8 22h1v1h-1zM9 23h1v1h-1zM10 24h1v1h-1zM11 25h1v1h-1zM12 26h1v1h-1z"/><path fill="#3247b0" d="M7 25h2v1h-2zM5 27h2v1h-2zM3 29h2v1h-2z"/><path fill="#8e0c28" d="M17 19h2v2h-2z"/><path fill="#5b7bff" d="M7 24h1v1h-1zM5 26h1v1h-1zM3 28h1v1h-1z"/><path fill="#bfe9ff" d="M31 2h1v1h-1z"/></svg></div><b>No.034 居合鬼斬</b><span>『斬』の合図で抜く瞬発力ゲーム</span><br><a href="games/no034.html">▶ あそぶ</a></div>
-    <div class="game"><div class="icon">🥷</div><b>No.035 ステルスVR</b><span>敵の視界をかいくぐる3Dステルス</span><br><a href="games/no035.html">▶ あそぶ</a></div>
-    <div class="game"><div class="icon"><svg viewBox="0 0 32 32" width="64" height="64" shape-rendering="crispEdges" style="display:block;margin:0 auto" aria-hidden="true"><path fill="#0d1024" d="M2 0h28v1h1v1h1v28h-1v1h-1v1H2v-1H1v-1H0V2h1V1h1z"/><path fill="#141938" d="M1 1h30v1H1zM0 3h32v1H0zM0 5h32v1H0zM0 7h32v1H0zM0 9h32v1H0zM0 11h32v1H0zM0 13h32v1H0zM0 15h32v1H0zM0 17h32v1H0zM0 19h32v1H0zM0 21h32v1H0zM0 23h32v1H0zM0 25h32v1H0zM0 27h32v1H0zM0 29h32v1H0zM2 31h28v1H2z"/><path fill="#7dff4a" d="M4 0h3v1h-3zM25 0h3v1h-3zM3 1h1v2h-1zM7 1h1v5h-1zM24 1h1v5h-1zM28 1h1v2h-1zM2 2h1v1h-1zM29 2h1v1h-1zM1 3h1v3h-1zM30 3h1v3h-1zM8 4h3v1h-3zM21 4h3v1h-3zM11 5h10v1h-10zM0 6h1v3h-1zM31 6h1v3h-1zM1 9h1v2h-1zM7 9h5v1h-5zM20 9h5v1h-5zM30 9h1v2h-1zM7 10h1v5h-1zM11 10h1v1h-1zM20 10h1v1h-1zM24 10h1v5h-1zM2 11h2v1h-2zM28 11h2v1h-2zM3 12h1v1h-1zM28 12h1v1h-1zM4 13h3v1h-3zM25 13h3v1h-3zM6 15h1v4h-1zM25 15h1v4h-1zM7 19h1v3h-1zM24 19h1v3h-1zM8 22h1v3h-1zM23 22h1v3h-1zM2 24h6v1h-6zM9 24h1v1h-1zM22 24h1v1h-1zM24 24h6v1h-6zM1 25h1v5h-1zM30 25h1v5h-1zM2 30h16v1h-16zM20 30h10v1h-10zM18 31h2v1h-2z"/><path fill="#336131" d="M3 0h1v1h-1zM7 0h1v1h-1zM24 0h1v1h-1zM28 0h1v1h-1zM2 1h1v1h-1zM8 1h1v3h-1zM23 1h1v3h-1zM29 1h1v1h-1zM1 2h1v1h-1zM30 2h1v1h-1zM0 3h1v3h-1zM9 3h2v1h-2zM21 3h2v1h-2zM31 3h1v3h-1zM11 4h10v1h-10zM0 9h1v2h-1zM31 9h1v2h-1zM1 11h1v1h-1zM30 11h1v1h-1zM2 12h1v1h-1zM29 12h1v1h-1zM3 13h1v1h-1zM28 13h1v1h-1zM4 14h3v1h-3zM25 14h3v1h-3zM5 15h1v4h-1zM26 15h1v4h-1zM6 19h1v3h-1zM25 19h1v3h-1zM7 22h1v2h-1zM24 22h1v2h-1zM2 23h5v1h-5zM25 23h5v1h-5zM1 24h1v1h-1zM30 24h1v1h-1zM0 25h1v5h-1zM31 25h1v5h-1zM1 30h1v1h-1zM30 30h1v1h-1zM2 31h16v1h-16zM20 31h10v1h-10z"/><path fill="#ffb887" d="M8 5h1v3h-1zM10 5h1v3h-1zM21 5h1v3h-1zM23 5h1v3h-1zM9 6h1v2h-1zM22 6h1v2h-1zM8 10h2v12h-2zM21 10h2v12h-2zM7 15h1v4h-1zM10 15h1v4h-1zM23 15h2v4h-2z"/><path fill="#0a0716" d="M12 14h1v1h-1zM19 14h1v1h-1zM13 15h2v1h-2zM17 15h2v1h-2zM12 16h1v1h-1zM19 16h1v1h-1zM2 25h16v1h-16zM20 25h10v1h-10zM2 26h1v4h-1zM29 26h1v4h-1zM3 29h15v1h-15zM20 29h9v1h-9z"/><path fill="#ff7a1e" d="M11 18h1v7h-1zM20 18h1v7h-1zM12 20h2v5h-2zM18 20h2v4h-2zM14 21h4v4h-4zM9 22h2v2h-2zM21 22h2v2h-2zM10 24h1v1h-1zM21 24h1v1h-1z"/><path fill="#39446c" d="M3 26h9v3h-9zM22 26h7v3h-7z"/><path fill="#fff" d="M11 11h4v2h-4zM17 11h4v2h-4zM13 18h1v2h-1zM15 18h1v2h-1zM17 18h1v2h-1zM18 19h1v1h-1zM18 24h2v7h-2z"/><path fill="#e6edfa" d="M1 6h1v2h-1zM7 6h1v2h-1zM11 6h10v2h-10zM24 6h1v2h-1zM30 6h1v2h-1z"/><path fill="#fc989f" d="M4 1h1v12h-1zM25 1h1v12h-1z"/><path fill="#f8323f" d="M5 1h1v12h-1zM26 1h1v12h-1z"/><path fill="#99212f" d="M6 1h1v12h-1zM27 1h1v12h-1z"/><path fill="#e0854f" d="M9 5h1v1h-1zM22 5h1v1h-1zM8 8h3v1h-3zM21 8h3v1h-3zM10 10h1v5h-1zM23 10h1v5h-1zM10 19h1v3h-1zM23 19h1v3h-1z"/><path fill="#e8744a" d="M19 13h2v1h-2zM20 14h1v4h-1zM19 15h1v1h-1zM18 16h1v2h-1zM16 17h2v1h-2zM19 17h1v3h-1zM12 18h1v2h-1zM14 20h4v1h-4z"/><path fill="#ff9f73" d="M17 13h2v2h-2zM16 14h1v3h-1zM11 15h1v3h-1zM15 15h1v3h-1zM13 16h2v2h-2zM17 16h1v1h-1zM12 17h1v1h-1z"/><path fill="#97c5ff" d="M2 3h1v8h-1zM28 3h1v8h-1z"/><path fill="#2056a2" d="M3 3h1v8h-1zM29 3h1v8h-1z"/><path fill="#4a2a18" d="M12 9h8v2h-8z"/><path fill="#1fce5f" d="M12 26h3v3h-3zM20 26h2v3h-2z"/><path fill="#7a86a8" d="M1 8h1v1h-1zM7 8h1v1h-1zM11 8h10v1h-10zM24 8h1v1h-1zM30 8h1v1h-1z"/><path fill="#ffc79c" d="M11 13h6v1h-6zM11 14h1v1h-1zM13 14h3v1h-3zM12 15h1v1h-1z"/><path fill="#ffe23a" d="M15 26h3v3h-3z"/><path fill="#8b97ba" d="M14 18h1v2h-1zM16 18h1v2h-1zM18 18h1v1h-1z"/><path fill="#e8232f" d="M15 11h2v2h-2z"/></svg></div><b>No.036 DeadLift</b><span>高速カーソルを枠内で止めて挙げるタイミングゲーム</span><br><a href="games/no036.html">▶ あそぶ</a></div>
-    <div class="game"><div class="icon"><svg viewBox="0 0 32 32" width="64" height="64" shape-rendering="crispEdges" style="display:block;margin:0 auto" aria-hidden="true"><path fill="#0d1024" d="M2 0h28v1h1v1h1v28h-1v1h-1v1H2v-1H1v-1H0V2h1V1h1z"/><path fill="#141938" d="M1 1h30v1H1zM0 3h32v1H0zM0 5h32v1H0zM0 7h32v1H0zM0 9h32v1H0zM0 11h32v1H0zM0 13h32v1H0zM0 15h32v1H0zM0 17h32v1H0zM0 19h32v1H0zM0 21h32v1H0zM0 23h32v1H0zM0 25h32v1H0zM0 27h32v1H0zM0 29h32v1H0zM2 31h28v1H2z"/><path fill="#fff" d="M22 2h1v8h-1zM26 2h1v6h-1zM21 3h1v7h-1zM23 3h3v1h-3zM27 3h1v4h-1zM20 4h1v1h-1zM23 4h1v1h-1zM25 4h1v1h-1zM28 4h1v1h-1zM20 7h1v2h-1zM23 8h3v1h-3zM23 9h2v1h-2zM23 10h1v1h-1zM11 18h3v3h-3zM15 18h6v1h-6zM7 19h4v1h-4zM14 19h2v5h-2zM17 19h7v1h-7zM5 20h2v5h-2zM8 20h3v1h-3zM16 20h2v4h-2zM19 20h6v1h-6zM4 21h1v3h-1zM7 21h2v3h-2zM10 21h1v1h-1zM12 21h2v2h-2zM18 21h1v1h-1zM21 21h4v1h-4zM9 22h1v2h-1zM20 22h2v2h-2zM23 22h2v1h-2zM12 23h1v4h-1zM22 23h2v4h-2zM7 24h1v3h-1zM10 24h2v3h-2zM17 24h3v1h-3zM24 24h1v2h-1zM5 25h1v1h-1zM8 25h2v1h-2zM13 25h1v2h-1zM16 25h1v2h-1zM18 25h4v1h-4zM6 26h1v1h-1zM9 26h1v1h-1zM14 26h2v1h-2zM17 26h2v1h-2zM20 26h2v1h-2z"/><path fill="#ff7a3c" d="M9 12h3v1h-3zM13 12h5v1h-5zM19 12h3v3h-3zM7 13h4v1h-4zM12 13h5v1h-5zM18 13h1v4h-1zM22 13h1v1h-1zM24 13h1v5h-1zM5 14h5v1h-5zM11 14h5v1h-5zM17 14h1v3h-1zM23 14h1v4h-1zM25 14h1v3h-1zM4 15h5v1h-5zM10 15h5v1h-5zM16 15h1v2h-1zM19 15h2v1h-2zM22 15h1v3h-1zM26 15h1v1h-1zM3 16h5v1h-5zM9 16h5v1h-5zM15 16h1v1h-1zM19 16h1v1h-1zM21 16h1v2h-1zM27 16h1v5h-1zM2 17h5v1h-5zM8 17h3v1h-3zM26 17h1v3h-1zM28 17h1v3h-1zM2 18h4v1h-4zM25 18h1v1h-1zM2 19h3v1h-3zM3 20h1v1h-1z"/><path fill="#ff4fb8" d="M22 1h5v1h-5zM21 2h1v1h-1zM27 2h1v1h-1zM20 3h1v1h-1zM28 3h1v1h-1zM19 4h1v5h-1zM29 4h1v5h-1zM20 9h1v2h-1zM28 9h1v1h-1zM9 10h11v1h-11zM21 10h1v1h-1zM27 10h1v1h-1zM7 11h2v1h-2zM22 11h5v1h-5zM5 12h2v1h-2zM25 12h1v1h-1zM4 13h1v1h-1zM26 13h1v1h-1zM3 14h1v1h-1zM27 14h1v1h-1zM2 15h1v1h-1zM28 15h1v1h-1zM1 16h1v2h-1zM29 16h1v3h-1zM0 18h1v2h-1zM24 19h1v1h-1zM30 19h1v1h-1zM1 20h1v1h-1zM25 20h1v1h-1zM29 20h1v1h-1zM2 21h1v1h-1zM26 21h1v4h-1zM28 21h1v1h-1zM3 22h1v3h-1zM27 22h1v1h-1zM4 25h1v1h-1zM25 25h1v1h-1zM5 26h1v1h-1zM24 26h1v1h-1zM6 27h1v1h-1zM23 27h1v1h-1zM7 28h3v1h-3zM20 28h3v1h-3zM10 29h10v1h-10z"/><path fill="#5f2556" d="M22 0h5v1h-5zM21 1h1v1h-1zM27 1h1v1h-1zM20 2h1v1h-1zM28 2h1v1h-1zM19 3h1v1h-1zM29 3h1v1h-1zM18 4h1v6h-1zM30 4h1v5h-1zM17 9h1v1h-1zM19 9h1v1h-1zM29 9h1v1h-1zM7 10h2v1h-2zM28 10h1v1h-1zM5 11h2v1h-2zM27 11h1v1h-1zM4 12h1v1h-1zM26 12h1v1h-1zM3 13h1v1h-1zM27 13h1v1h-1zM2 14h1v1h-1zM28 14h1v1h-1zM1 15h1v1h-1zM29 15h1v1h-1zM0 16h1v2h-1zM30 16h1v3h-1zM31 19h1v1h-1zM0 20h1v1h-1zM30 20h1v1h-1zM1 21h1v1h-1zM29 21h1v1h-1zM2 22h1v3h-1zM28 22h1v1h-1zM27 23h1v2h-1zM3 25h1v1h-1zM26 25h1v1h-1zM4 26h1v1h-1zM25 26h1v1h-1zM5 27h1v1h-1zM24 27h1v1h-1zM6 28h1v1h-1zM23 28h1v1h-1zM7 29h3v1h-3zM20 29h3v1h-3zM10 30h10v1h-10z"/><path fill="#b9c6e6" d="M27 7h2v2h-2zM26 8h1v2h-1zM25 9h1v2h-1zM27 9h1v1h-1zM24 10h1v1h-1zM25 21h1v4h-1zM7 27h16v1h-16zM10 28h10v1h-10z"/><path fill="#0a0716" d="M23 2h3v1h-3zM24 4h1v4h-1zM20 5h1v2h-1zM23 5h1v3h-1zM25 5h1v3h-1zM28 5h1v2h-1zM22 10h1v1h-1zM26 10h1v1h-1zM11 21h1v3h-1zM19 21h1v3h-1zM10 22h1v2h-1zM18 22h1v2h-1zM13 24h1v1h-1zM16 24h1v1h-1zM14 25h2v1h-2z"/><path fill="#ffb38a" d="M9 11h13v1h-13zM7 12h2v1h-2zM22 12h3v1h-3zM5 13h2v1h-2zM25 13h1v1h-1zM4 14h1v1h-1zM26 14h1v1h-1zM3 15h1v1h-1zM27 15h1v1h-1zM2 16h1v1h-1zM28 16h1v1h-1zM1 18h1v1h-1zM29 19h1v1h-1z"/><path fill="#d94a1c" d="M11 17h10v1h-10zM7 18h4v1h-4zM21 18h4v1h-4zM1 19h1v1h-1zM5 19h2v1h-2zM25 19h1v1h-1zM2 20h1v1h-1zM4 20h1v1h-1zM26 20h1v1h-1zM28 20h1v1h-1zM3 21h1v1h-1zM27 21h1v1h-1z"/><path fill="#22e6ff" d="M10 3h8v1h-8zM13 6h5v1h-5zM8 9h9v1h-9z"/><path fill="#ffe3cf" d="M12 12h1v1h-1zM18 12h1v1h-1zM11 13h1v1h-1zM17 13h1v1h-1zM23 13h1v1h-1zM10 14h1v1h-1zM16 14h1v1h-1zM22 14h1v1h-1zM9 15h1v1h-1zM15 15h1v1h-1zM21 15h1v1h-1zM8 16h1v1h-1zM14 16h1v1h-1zM20 16h1v1h-1zM26 16h1v1h-1zM7 17h1v1h-1zM25 17h1v1h-1zM6 18h1v1h-1z"/><path fill="#d5def2" d="M14 18h1v1h-1zM16 19h1v1h-1zM7 20h1v1h-1zM18 20h1v1h-1zM9 21h1v1h-1zM20 21h1v1h-1zM22 22h1v1h-1zM13 23h1v1h-1zM24 23h1v1h-1zM4 24h1v1h-1zM6 25h1v1h-1zM17 25h1v1h-1zM8 26h1v1h-1zM19 26h1v1h-1z"/><path fill="#0d7f9c" d="M6 3h2v1h-2zM10 6h2v1h-2zM4 9h2v1h-2z"/><path fill="#ffa3a3" d="M8 24h2v1h-2zM20 24h2v1h-2z"/><path fill="#ff6f7f" d="M14 24h2v1h-2z"/></svg></div><b>No.037 寿司食うか！？投げるか！？</b><span>出された物を1秒で判断。寿司は食う、ほかは投げる</span><br><a href="games/no037.html">▶ あそぶ</a></div>
-    <div class="game"><div class="icon">🪰</div><b>No.038 ハエたたき 3D</b><span>30秒で何匹叩ける？夏の縁側の3Dハエたたき</span><br><a href="games/no038.html">▶ あそぶ</a></div>
-  </div>
+</div>
 
-  <button type="button" id="loadMore">残りの直感ゲームを表示</button>
-  <h2 class="sec" id="ranking">🏆 遊ばれてるランキング TOP5</h2>
-  <div style="padding:14px 18px;background:#fffbe8;color:#333;border:3px ridge #c9a227;margin:10px 0">
-    <ol id="rankList" style="list-style:none;margin:0;padding:0;line-height:2;font-size:17px;font-weight:700">
-      <li style="text-align:center;font-weight:400;font-size:15px">プレイ数の集計を開始しました。遊ばれたゲームから順にここへ表示されます。</li>
-    </ol>
-    <p style="text-align:center;font-size:12px;color:#777;margin:8px 0 0">※ゲームを開いた回数の自動集計です（個人情報は集めていません）</p>
+<main>
+  <section aria-labelledby="t-today">
+    <h2 id="t-today">今日の1本</h2>
+    <p class="lead">毎日ひとつ、光るゲームを選んでいます。</p>
+    <a class="today" id="today" href="games/no004.html"><i class="num" data-n="004" style="--c:#c9b8ff" aria-hidden="true"></i><div><h3>No.004 LUMINA 光の記憶</h3><p>音と光の記憶ゲーム</p></div><span class="btn main go">▶ あそぶ</span></a>
+  </section>
+
+  <section aria-labelledby="t-party">
+    <h2 id="t-party">みんなで回して遊ぶなら</h2>
+    <p class="lead">スマホ1台を順番に回して、一番を決めよう。</p>
+    <div class="row">
+<a class="game" data-genre="intuition" href="games/no009.html"><i class="num" data-n="009" style="--c:#ff6a45" aria-hidden="true"></i><b>No.009 ロシアンたこ焼き</b><span>1個だけハバネロ入り</span></a>
+<a class="game" data-genre="intuition" href="games/no010.html"><i class="num" data-n="010" style="--c:#f6b65c" aria-hidden="true"></i><b>No.010 樽ダルマ危機一発</b><span>飛び出す前にやめられるか</span></a>
+<a class="game" data-genre="intuition" href="games/no003.html"><i class="num" data-n="003" style="--c:#74d3f7" aria-hidden="true"></i><b>No.003 ぴったり10秒</b><span>体内時計ストップウォッチ</span></a>
+<a class="game" data-genre="intuition" href="games/no002.html"><i class="num" data-n="002" style="--c:#ff829c" aria-hidden="true"></i><b>No.002 触られたことのないネコジャラシ</b><span>3Dチキンレース・一本の無敗記録</span></a>
+    </div>
+  </section>
+
+  <section id="games" aria-labelledby="list">
+    <h2 id="list">ゲーム一覧</h2>
+    <p class="lead">直感ゲーム37本と、パチンコ・スロット、戦国RPG。カードを押すとすぐ遊べます。</p>
+    <nav class="genre-tabs" role="tablist" aria-label="ゲームジャンル">
+      <button type="button" class="genre-tab" role="tab" aria-selected="true" data-genre="all">すべて</button>
+      <button type="button" class="genre-tab" role="tab" aria-selected="false" data-genre="intuition">直感</button>
+      <button type="button" class="genre-tab" role="tab" aria-selected="false" data-genre="adult">パチンコ・スロット</button>
+      <button type="button" class="genre-tab" role="tab" aria-selected="false" data-genre="rpg">戦国RPG</button>
+      <button type="button" class="genre-tab" role="tab" aria-selected="false" data-genre="prototype">制作中</button>
+    </nav>
+    <div class="portals" id="portalGrid">
+      <a class="portal portal-pachinko" data-genre="adult" href="pachinko.html"><b>パチンコ</b><span>昭和の手打ちパチンコの鬼畜台。100玉スタートで、持ち玉がそのままスコア。本物のお金は使いません。</span></a>
+      <a class="portal portal-slot" data-genre="adult" href="games/no033.html"><b>DEGILOG 777</b><span>持ち球200点で勝負。手動STOPでBIG・REGを狙う3リールスロット。本物のお金は使いません。</span></a>
+      <a class="portal portal-sengoku" data-genre="rpg" href="sengoku.html"><b>落ち武者ノ灯｜戦国アクションRPG</b><span>刀と奥義で幽城に挑む。敗れても、強さは残る。</span></a>
+      <a class="portal portal-prototype" data-genre="prototype" href="prototypes/index.html"><b>試作品の部屋</b><span>新作ゲーム制作中！作りかけのゲームを、遊んでもらいながら直しています。</span></a>
+    </div>
+    <div class="tools" id="intuitionTools">
+      <input id="gameSearch" type="search" placeholder="ゲーム名で探す" aria-label="ゲーム名で探す">
+    </div>
+    <p class="lead" id="count" aria-live="polite"></p>
+    <div class="games">
+<a class="game" data-genre="intuition" href="games/no001.html"><i class="num" data-n="001" style="--c:#58b4ff" aria-hidden="true"></i><b>No.001 リンゴ仕分け</b><span>反射神経ゲーム（リメイク済み）</span></a>
+<a class="game" data-genre="intuition" href="games/no002.html"><i class="num" data-n="002" style="--c:#ff829c" aria-hidden="true"></i><b>No.002 触られたことのないネコジャラシ</b><span>3Dチキンレース・一本の無敗記録</span></a>
+<a class="game" data-genre="intuition" href="games/no003.html"><i class="num" data-n="003" style="--c:#74d3f7" aria-hidden="true"></i><b>No.003 ぴったり10秒</b><span>体内時計ストップウォッチ</span></a>
+<a class="game" data-genre="intuition" href="games/no004.html"><i class="num" data-n="004" style="--c:#c9b8ff" aria-hidden="true"></i><b>No.004 LUMINA 光の記憶</b><span>音と光の記憶ゲーム</span></a>
+<a class="game" data-genre="intuition" href="games/no005.html"><i class="num" data-n="005" style="--c:#f6b65c" aria-hidden="true"></i><b>No.005 居合抜き・合図を待て</b><span>反射神経五人抜き</span></a>
+<a class="game" data-genre="intuition" href="games/no006.html"><i class="num" data-n="006" style="--c:#f6b65c" aria-hidden="true"></i><b>No.006 10円玉はじき</b><span>駄菓子屋の新幹線ゲーム</span></a>
+<a class="game" data-genre="intuition" href="games/no007.html"><i class="num" data-n="007" style="--c:#ff6a45" aria-hidden="true"></i><b>No.007 ポイ破れ寸前・金魚すくい</b><span>ゆっくり丁寧にすくえ</span></a>
+<a class="game" data-genre="intuition" href="games/no008.html"><i class="num" data-n="008" style="--c:#74d3f7" aria-hidden="true"></i><b>No.008 ギリギリ表面張力</b><span>溢れる限界まで注げ</span></a>
+<a class="game" data-genre="intuition" href="games/no009.html"><i class="num" data-n="009" style="--c:#ff6a45" aria-hidden="true"></i><b>No.009 ロシアンたこ焼き</b><span>1個だけハバネロ入り</span></a>
+<a class="game" data-genre="intuition" href="games/no010.html"><i class="num" data-n="010" style="--c:#f6b65c" aria-hidden="true"></i><b>No.010 樽ダルマ危機一発</b><span>飛び出す前にやめられるか</span></a>
+<a class="game" data-genre="intuition" href="games/no011.html"><i class="num" data-n="011" style="--c:#74d3f7" aria-hidden="true"></i><b>No.011 落ちてくる定規キャッチ</b><span>何cmで掴めるか</span></a>
+<a class="game" data-genre="intuition" href="games/no012.html"><i class="num" data-n="012" style="--c:#9ee37d" aria-hidden="true"></i><b>No.012 ハエ叩き・縁側の午後</b><span>30秒で何匹叩けるか</span></a>
+<a class="game" data-genre="intuition" href="games/no013.html"><i class="num" data-n="013" style="--c:#f6b65c" aria-hidden="true"></i><b>No.013 駄菓子屋レジ暗算</b><span>合計を暗算で当てろ</span></a>
+<a class="game" data-genre="intuition" href="games/no014.html"><i class="num" data-n="014" style="--c:#ff6a45" aria-hidden="true"></i><b>No.014 赤上げろ白上げろ</b><span>指示どおり旗を動かせ</span></a>
+<a class="game" data-genre="intuition" href="games/no015.html"><i class="num" data-n="015" style="--c:#74d3f7" aria-hidden="true"></i><b>No.015 看板まちがい探し</b><span>1つだけ違う看板を探せ</span></a>
+<a class="game" data-genre="intuition" href="games/no016.html"><i class="num" data-n="016" style="--c:#f6b65c" aria-hidden="true"></i><b>No.016 3秒メニュー注文</b><span>注文を3秒で覚えろ</span></a>
+<a class="game" data-genre="intuition" href="games/no017.html"><i class="num" data-n="017" style="--c:#ff829c" aria-hidden="true"></i><b>No.017 紙コップ・玉隠し</b><span>玉の行方を追え</span></a>
+<a class="game" data-genre="intuition" href="games/no018.html"><i class="num" data-n="018" style="--c:#f6b65c" aria-hidden="true"></i><b>No.018 縁日の型抜き</b><span>割らずに星を抜け</span></a>
+<a class="game" data-genre="intuition" href="games/no019.html"><i class="num" data-n="019" style="--c:#74d3f7" aria-hidden="true"></i><b>No.019 針の穴・イライラ棒</b><span>壁に触れずにゴールせよ</span></a>
+<a class="game" data-genre="intuition" href="games/no020.html"><i class="num" data-n="020" style="--c:#ff6a45" aria-hidden="true"></i><b>No.020 だるま落とし・一閃</b><span>真ん中で叩き抜け</span></a>
+<a class="game" data-genre="intuition" href="games/no021.html"><i class="num" data-n="021" style="--c:#9ee37d" aria-hidden="true"></i><b>No.021 積み上げタワー</b><span>ぴったり重ねて高く積め</span></a>
+<a class="game" data-genre="intuition" href="games/no022.html"><i class="num" data-n="022" style="--c:#ff829c" aria-hidden="true"></i><b>No.022 縁日の射的</b><span>揺れる照準で景品を落とせ</span></a>
+<a class="game" data-genre="intuition" href="games/no023.html"><i class="num" data-n="023" style="--c:#46ff8b" aria-hidden="true"></i><b>No.023 ブラウン管・0.01秒フラッシュ</b><span>一瞬の数字を残像で読め</span></a>
+<a class="game" data-genre="intuition" href="games/no024.html"><i class="num" data-n="024" style="--c:#c97a5a" aria-hidden="true"></i><b>No.024 ようかん・ぴったり等分カット</b><span>目測で均等に切れ</span></a>
+<a class="game" data-genre="intuition" href="games/no025.html"><i class="num" data-n="025" style="--c:#74d3f7" aria-hidden="true"></i><b>No.025 保健室の聴力テスト</b><span>極小ピー音を聞き取れ</span></a>
+<a class="game" data-genre="intuition" href="games/no026.html"><i class="num" data-n="026" style="--c:#ff6a45" aria-hidden="true"></i><b>No.026 一発着火・マッチ擦り</b><span>シュッと擦って一発着火</span></a>
+<a class="game" data-genre="intuition" href="games/no027.html"><i class="num" data-n="027" style="--c:#c9b8ff" aria-hidden="true"></i><b>No.027 夜中のふすま・そーっと開閉</b><span>音を出さずに開け切れ</span></a>
+<a class="game" data-genre="intuition" href="games/no028.html"><i class="num" data-n="028" style="--c:#f6b65c" aria-hidden="true"></i><b>No.028 カセットテープ・鉛筆巻き戻し</b><span>グルグル回して巻き戻せ</span></a>
+<a class="game" data-genre="intuition" href="games/no029.html"><i class="num" data-n="029" style="--c:#46ff8b" aria-hidden="true"></i><b>No.029 ラジオ・周波数チューニング</b><span>ノイズから放送局を探れ</span></a>
+<a class="game" data-genre="intuition" href="games/no030.html"><i class="num" data-n="030" style="--c:#ff6a45" aria-hidden="true"></i><b>No.030 だるまさんがころんだ・縁側版</b><span>振り返る前に止まれ</span></a>
+<a class="game" data-genre="intuition" href="games/no031.html"><i class="num" data-n="031" style="--c:#9ee37d" aria-hidden="true"></i><b>No.031 手のひら・ホウキ立て</b><span>倒れる前に潜り込め</span></a>
+<a class="game" data-genre="intuition" href="games/no032.html"><i class="num" data-n="032" style="--c:#f6b65c" aria-hidden="true"></i><b>No.032 虫眼鏡・太陽で紙焦がし</b><span>焦点を一点に留めろ</span></a>
+<a class="game" data-genre="intuition" href="games/no034.html"><i class="num" data-n="034" style="--c:#ff6a45" aria-hidden="true"></i><b>No.034 居合鬼斬</b><span>『斬』の合図で抜く瞬発力ゲーム</span></a>
+<a class="game" data-genre="intuition" href="games/no035.html"><i class="num" data-n="035" style="--c:#46ff8b" aria-hidden="true"></i><b>No.035 ステルスVR</b><span>敵の視界をかいくぐる3Dステルス</span></a>
+<a class="game" data-genre="intuition" href="games/no036.html"><i class="num" data-n="036" style="--c:#f6b65c" aria-hidden="true"></i><b>No.036 DeadLift</b><span>高速カーソルを枠内で止めて挙げるタイミングゲーム</span></a>
+<a class="game" data-genre="intuition" href="games/no037.html"><i class="num" data-n="037" style="--c:#ff829c" aria-hidden="true"></i><b>No.037 寿司食うか！？投げるか！？</b><span>出された物を1秒で判断。寿司は食う、ほかは投げる</span></a>
+<a class="game" data-genre="intuition" href="games/no038.html"><i class="num" data-n="038" style="--c:#9ee37d" aria-hidden="true"></i><b>No.038 ハエたたき 3D</b><span>30秒で何匹叩ける？夏の縁側の3Dハエたたき</span></a>
+    </div>
+    <button class="btn sub" id="loadMore" type="button">残りの直感ゲームを見る</button>
+  </section>
+
+  <section class="rank" aria-labelledby="t-rank">
+    <h2 id="t-rank">遊ばれてるランキング</h2>
+    <ol id="rankList"><li>集計中です。遊ばれたゲームから順にここへ出ます。</li></ol>
+    <small>ゲームを開いた回数の自動集計です。個人情報は集めていません。</small>
+  </section>
+
+  <section id="about" aria-labelledby="t-about">
+    <h2 id="t-about">デジログとは</h2>
+    <div class="about">
+      <div>
+        <p>デジログは、デジタルなのにどこかアナログな、昔ながらの遊びをブラウザで遊べるミニゲーム集です。金魚すくいや射的のような縁日の遊び、定規キャッチや旗上げのような学校や駄菓子屋の遊びを、光の粒やドット絵で作り直しています。直感ゲーム37本、戦国アクションRPG「落ち武者ノ灯」、パチンコとスロットを公開しています。</p>
+        <p>説明を読まなくても、触れば分かるものだけを集めました。1回は10秒から1分ほどで終わるので、ちょっとした待ち時間や、友だちとスコアを競う時にも向いています。</p>
+        <p>どのゲームも登録不要・無料で、アプリのインストールも要りません。ハイスコアはお使いの端末の中にだけ保存され、サーバーには送られません。</p>
+      </div>
+      <div class="steps">
+        <div class="step"><i>1</i><div><b>選ぶ</b><span>気になる名前を押すだけ。</span></div></div>
+        <div class="step"><i>2</i><div><b>触る</b><span>ルールは画面がすぐ教えてくれます。</span></div></div>
+        <div class="step"><i>3</i><div><b>もう一回</b><span>自分の記録に、何度でも挑戦。</span></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="t-picks">
+    <h2 id="t-picks">おすすめゲーム紹介</h2>
+<article class="pick"><h3><a href="games/no001.html">No.001 リンゴ仕分け</a></h3><p>落ちてくる青と赤のリンゴを、同じ色の木箱へ仕分ける反射神経ゲームです。連続正解でFEVERが起きて得点が2倍になり、途中から木箱が左右入れ替わるので最後まで気が抜けません。初めての人におすすめです。コツは、リンゴの色を見たら迷わず押すこと。金のリンゴはどちらでも正解なので、見えたら即タップで300点です。</p></article>
+<article class="pick"><h3><a href="games/no002.html">No.002 触られたことのないネコジャラシ</a></h3><p>飛んでくるパンチを、顔に当たる直前で止めるチキンレースです。止めた距離がミリ単位で表示され、1ミリ以内ならPERFECT。度胸試しが好きな人や、友達と「どこまで近づけたか」を競いたい人に向いています。コツは相手ごとに違う速さを見極めること。早すぎても遅すぎても失敗なので、拳の大きさの変化をよく見てください。</p></article>
+<article class="pick"><h3><a href="games/no003.html">No.003 ぴったり10秒</a></h3><p>スタートしてから、体内時計だけでちょうど10秒で止めるシンプルなゲームです。3秒を過ぎると表示が隠れるので、感覚だけが頼りになります。静かに集中したい人や、自分の体内時計に自信がある人におすすめです。コツは心の中で一定のリズムを刻むこと。日替わりモードでは目標時間が毎日変わるので、毎日の挑戦にもなります。</p></article>
+<article class="pick"><h3><a href="games/no007.html">No.007 ポイ破れ寸前・金魚すくい</a></h3><p>縁日の金魚すくいを再現した、丁寧さがものを言うゲームです。ポイの耐久度を見ながら、ゆっくりすくって持ち上げるのが基本で、乱暴に動かすとすぐに破れてしまいます。じっくり遊びたい人や、お祭りの雰囲気が好きな人におすすめです。コツは小さい金魚から確実にすくうこと。耐久度が残り少ない状態ですくえるとPERFECTボーナスが付きます。</p></article>
+<article class="pick"><h3><a href="games/no022.html">No.022 縁日の射的</a></h3><p>揺れる照準で棚の景品を狙う射的ゲームです。上の棚ほど高得点で、ど真ん中に当てるとボーナスが付きます。狙いを定める集中力が好きな人や、短時間でスコアを競いたい人におすすめです。コツは照準の揺れのリズムを読むこと。景品は横に流れているので、少し先を狙うと当たりやすくなります。10発すべて命中でPERFECTです。</p></article>
+  </section>
+
+  <section aria-labelledby="t-faq">
+    <h2 id="t-faq">よくある質問</h2>
+    <details><summary>ゲームは無料で遊べますか？</summary><p>はい。掲載しているゲームはすべて無料で、課金要素はありません。パチンコとスロットも、本物のお金は使いません。</p></details>
+    <details><summary>会員登録やアプリのインストールは必要ですか？</summary><p>不要です。ブラウザで開いて、そのまま遊べます。</p></details>
+    <details><summary>ハイスコアはどこに保存されますか？</summary><p>お使いの端末のブラウザ内（localStorage）にだけ保存されます。サーバーへ送信されることはありません。ブラウザのデータを消すと記録も消えます。</p></details>
+    <details><summary>スマホでも遊べますか？不具合を見つけたら？</summary><p>スマホとパソコンの両方に対応しています。不具合やご意見は<a href="contact.html">お問い合わせページ</a>のフォームからお知らせください。</p></details>
+  </section>
+
+  <section aria-labelledby="t-share">
+    <h2 id="t-share">スコアを自慢しよう</h2>
+    <div class="share" id="share">
+      <a id="shareX" target="_blank" rel="noopener">𝕏 でシェア</a>
+      <a id="shareLine" target="_blank" rel="noopener">LINEで送る</a>
+      <a id="shareFb" target="_blank" rel="noopener">Facebook</a>
+      <button id="shareInsta" type="button">Instagram</button>
+      <button id="shareCopy" type="button">リンクをコピー</button>
+    </div>
+  </section>
+
+  <section aria-labelledby="t-topic">
+    <div class="band" style="display:block">
+      <h2 id="t-topic">スマホがない時代、何してた？</h2>
+      <p style="margin-bottom:12px">あなたの思い出、SNSで聞かせてください。</p>
+      <div class="share">
+        <a id="topic-x" target="_blank" rel="noopener">Xでシェア</a>
+        <a id="topic-threads" target="_blank" rel="noopener">Threadsでシェア</a>
+        <a id="topic-line" target="_blank" rel="noopener">LINEでシェア</a>
+        <a id="topic-insta" target="_blank" rel="noopener">Instagramでシェア</a>
+        <button id="topic-copy" type="button">話題をコピー</button>
+      </div>
+      <div id="topic-msg"></div>
+    </div>
+  </section>
+
+  <section aria-labelledby="t-video">
+    <div class="band">
+      <div><h2 id="t-video">ドット動画解説</h2><p>体のしくみや、ものの作り方をドット絵で。</p></div>
+      <a class="btn sub" href="videos/index.html">動画を見る</a>
+    </div>
+  </section>
+
+  <section aria-labelledby="t-hist">
+    <details>
+      <summary id="t-hist">更新履歴</summary>
+      <table><tbody>
+<tr><td>2026/12/25</td><td>パズルゲーム100問・迷路ゲーム全5面の公開を終了しました。トップページにパチンコ＆スロットのコーナーバナーを設置しました。</td></tr>
+<tr><td>2026/12/19</td><td>ジャンル分け（直感／パズル／迷路）を導入。パズル100問と迷路5面を公開し、トップ表示を最適化しました。</td></tr>
+<tr><td>2026/12/19</td><td>遊ばれてるランキングTOP5（プレイ数自動集計）を追加しました。</td></tr>
+<tr><td>2026/12/19</td><td>No.032「虫眼鏡・太陽で紙焦がし」を公開しました。全32本になりました。</td></tr>
+<tr><td>2026/12/19</td><td>No.031「手のひら・ホウキ立て」を公開しました。</td></tr>
+<tr><td>2026/12/19</td><td>No.030「だるまさんがころんだ・縁側版」を公開しました。</td></tr>
+<tr><td>2026/12/19</td><td>No.029「ラジオ・周波数チューニング」を公開しました。</td></tr>
+<tr><td>2026/12/19</td><td>No.028「カセットテープ・鉛筆巻き戻し」を公開しました。</td></tr>
+<tr><td>2026/12/19</td><td>No.027「夜中のふすま・そーっと開閉」を公開しました。</td></tr>
+<tr><td>2026/12/19</td><td>No.026「一発着火・マッチ擦り」を公開しました。</td></tr>
+<tr><td>2026/12/19</td><td>No.025「保健室の聴力テスト」を公開しました。</td></tr>
+<tr><td>2026/12/19</td><td>No.024「ようかん・ぴったり等分カット」を公開しました。</td></tr>
+<tr><td>2026/12/19</td><td>No.023「ブラウン管・0.01秒フラッシュ」を公開しました。</td></tr>
+<tr><td>2026/12/18</td><td>独自ドメイン digilog-jp.com へ移行。プライバシーポリシーとお問い合わせページを公開しました。</td></tr>
+<tr><td>2026/12/18</td><td>全22本をリメイク。失敗理由の表示や「もう1回」の完全初期化など、遊びやすさを改善しました。</td></tr>
+<tr><td>2026/12/18</td><td>ゲームNo.002〜No.022を公開し、全22本が揃いました。検索と「ランダムであそぶ」も追加しました。</td></tr>
+<tr><td>2026/12/18</td><td>サイト名を「デジログ」に変更しました。</td></tr>
+<tr><td>2026/12/17</td><td>「リンゴ仕分け」を公開しました。</td></tr>
+      </tbody></table>
+    </details>
+  </section>
+</main>
+
+<footer>
+  <div class="in">
+    <div>
+      <h3>運営者情報</h3>
+      <ul>
+        <li>デジログは個人で運営しています。</li>
+        <li>運営者名：デジログ</li>
+        <li>連絡先：<a href="contact.html">お問い合わせフォーム</a></li>
+      </ul>
+    </div>
+    <div>
+      <h3>サイトについて</h3>
+      <ul>
+        <li><a href="privacy.html">プライバシーポリシー</a></li>
+        <li><a href="contact.html">お問い合わせ・このサイトについて</a></li>
+        <li><a href="prototypes/index.html">試作品の部屋</a></li>
+        <li><a href="videos/index.html">ドット動画解説</a></li>
+      </ul>
+    </div>
+    <div>
+      <h3>ご利用について</h3>
+      <ul>
+        <li>リンクフリーです。</li>
+        <li>ハイスコアはこの端末の中だけに保存されます。</li>
+      </ul>
+    </div>
+    <div class="copy">© デジログ ｜ 無料ミニゲーム集</div>
   </div>
+</footer>
+
+<nav id="dnav" aria-label="サイトナビ">
+<a href="index.html" aria-label="Home トップへ"><span class="ic">⌂</span><span class="lb">Home</span></a>
+<button id="dnavShare" type="button" aria-label="Share シェア" aria-haspopup="true" aria-expanded="false"><span class="ic">↗</span><span class="lb">Share</span></button>
+<a href="contact.html" aria-label="お問い合わせ"><span class="ic">✉</span><span class="lb">お問い合わせ</span></a>
+<div id="dnavMenu" role="menu">
+<a id="dnavX" target="_blank" rel="noopener">Xでシェア</a>
+<a id="dnavThreads" target="_blank" rel="noopener">Threadsでシェア</a>
+<a id="dnavLine" target="_blank" rel="noopener">LINEでシェア</a>
+<button id="dnavInsta" type="button">Instagramでシェア</button>
+<button id="dnavCopy" type="button">URLをコピー</button>
+</div>
+</nav>
 <script>
 (function(){
 var NAMES={"no001": "🍎 No.001 リンゴ仕分け", "no002": "🐱 No.002 触られたことのないネコジャラシ", "no003": "⏱️ No.003 ぴったり10秒", "no004": "✨ No.004 LUMINA 光の記憶", "no005": "⚔️ No.005 居合抜き・合図を待て", "no006": "🪙 No.006 10円玉はじき", "no007": "🐠 No.007 ポイ破れ寸前・金魚すくい", "no008": "💧 No.008 ギリギリ表面張力", "no009": "🐙 No.009 ロシアンたこ焼き", "no010": "🗡️ No.010 樽ダルマ危機一発", "no011": "📏 No.011 落ちてくる定規キャッチ", "no012": "🪰 No.012 ハエ叩き・縁側の午後", "no013": "🍬 No.013 駄菓子屋レジ暗算", "no014": "🚩 No.014 赤上げろ白上げろ", "no015": "🪧 No.015 看板まちがい探し", "no016": "🍜 No.016 3秒メニュー注文", "no017": "🥤 No.017 紙コップ・玉隠し", "no018": "⭐ No.018 縁日の型抜き", "no019": "🪡 No.019 針の穴・イライラ棒", "no020": "🔨 No.020 だるま落とし・一閃", "no021": "🏗️ No.021 積み上げタワー", "no022": "🎯 No.022 縁日の射的", "no023": "📺 No.023 ブラウン管・0.01秒フラッシュ", "no024": "🍮 No.024 ようかん・ぴったり等分カット", "no025": "🩺 No.025 保健室の聴力テスト", "no026": "🔥 No.026 一発着火・マッチ擦り", "no027": "🌙 No.027 夜中のふすま・そーっと開閉", "no028": "✏️ No.028 カセットテープ・鉛筆巻き戻し", "no029": "📻 No.029 ラジオ・周波数チューニング", "no030": "👹 No.030 だるまさんがころんだ・縁側版", "no031": "🧹 No.031 手のひら・ホウキ立て", "no032": "🔍 No.032 虫眼鏡・太陽で紙焦がし", "no034": "⚡ No.034 居合鬼斬", "no035": "🥷 No.035 ステルスVR", "no036": "🏋️ No.036 DeadLift", "no037": "🍣 No.037 寿司食うか！？投げるか！？", "no038": "🪰 No.038 ハエたたき 3D"};
@@ -247,94 +418,10 @@ fetch(url).then(function(r){return r.ok?r.json():null;}).then(function(d){
 }).catch(function(){});
 })();
 </script>
-
-  <div class="banner-grid" id="banners">
-    <a class="portal portal-banner portal-pachinko" data-always="1" href="pachinko.html"><span class="banner-badge">NEW!</span><div class="icon">🔴⚪🔴</div><b>パチンコ</b><span>手打ちパチンコの鬼畜台！100玉スタート、持ち玉がそのままスコア。日輪の連チャンで払い出しが跳ね上がる。</span><span class="prog">▶ あそぶ</span></a>
-    <a class="portal portal-banner portal-slot" data-always="1" href="games/no033.html"><span class="banner-badge">NEW!</span><div class="icon">🎰</div><b>DEGILOG ― ネオンスロット</b><span>持ち球200点で勝負！手動STOPでBIG・REGを狙う本格3リール</span><span class="prog">▶ あそぶ</span></a>
-  </div>
-
-  <div class="share" id="share">
-    <p>＼ スコアを自慢しよう！ ／</p>
-    <a class="s-x" id="shareX" target="_blank" rel="noopener">𝕏 でシェア</a>
-    <a class="s-line" id="shareLine" target="_blank" rel="noopener">LINEで送る</a>
-    <a class="s-fb" id="shareFb" target="_blank" rel="noopener">Facebook</a>
-    <button class="s-insta" id="shareInsta" type="button">Instagram</button>
-    <button class="s-copy" id="shareCopy" type="button">リンクをコピー</button>
-  </div>
-
-
-  <h2 class="sec">このサイトについて（デジログとは）</h2>
-  <div class="textsec">
-    <p>「デジログ」は、デジタルなのにアナログっぽい、昔ながらの面白フラッシュ風ミニゲーム集です。説明を読まなくても触れば分かる、直感的ですぐ終わって、すぐもう一回遊べるゲームを集めました。金魚すくいや射的のような縁日の遊び、定規キャッチや旗上げのような学校・駄菓子屋の遊びなど、直感ゲーム全37本と戦国RPG「落ち武者ノ灯」を公開しています。パチンコ＆スロットの新コーナーも準備中です。</p>
-    <p>すべてのゲームは登録不要・無料で、スマホでもパソコンでもブラウザでそのまま遊べます。インストールは要りません。1回は10秒から1分ほどで終わるので、ちょっとした空き時間や、友達とスコアを競う飲み会の場にもぴったりです。ハイスコアはお使いの端末の中だけに保存されるので、次に来たときは自分の記録に挑戦できます。</p>
-  </div>
-
-  <h2 class="sec">おすすめゲーム紹介</h2>
-  <div class="textsec">
-    <div class="pick"><b>🍎 <a href="games/no001.html">No.001 リンゴ仕分け</a></b>
-      <p>落ちてくる青と赤のリンゴを、同じ色の木箱へ仕分ける反射神経ゲームです。連続正解でFEVERが起きて得点が2倍になり、途中から木箱が左右入れ替わるので最後まで気が抜けません。初めての人におすすめです。コツは、リンゴの色を見たら迷わず押すこと。金のリンゴはどちらでも正解なので、見えたら即タップで300点です。</p></div>
-    <div class="pick"><b>🐱 <a href="games/no002.html">No.002 触られたことのないネコジャラシ</a></b>
-      <p>飛んでくるパンチを、顔に当たる直前で止めるチキンレースです。止めた距離がミリ単位で表示され、1ミリ以内ならPERFECT。度胸試しが好きな人や、友達と「どこまで近づけたか」を競いたい人に向いています。コツは相手ごとに違う速さを見極めること。早すぎても遅すぎても失敗なので、拳の大きさの変化をよく見てください。</p></div>
-    <div class="pick"><b>⏱️ <a href="games/no003.html">No.003 ぴったり10秒</a></b>
-      <p>スタートしてから、体内時計だけでちょうど10秒で止めるシンプルなゲームです。3秒を過ぎると表示が隠れるので、感覚だけが頼りになります。静かに集中したい人や、自分の体内時計に自信がある人におすすめです。コツは心の中で一定のリズムを刻むこと。日替わりモードでは目標時間が毎日変わるので、毎日の挑戦にもなります。</p></div>
-    <div class="pick"><b>🐠 <a href="games/no007.html">No.007 ポイ破れ寸前・金魚すくい</a></b>
-      <p>縁日の金魚すくいを再現した、丁寧さがものを言うゲームです。ポイの耐久度を見ながら、ゆっくりすくって持ち上げるのが基本で、乱暴に動かすとすぐに破れてしまいます。じっくり遊びたい人や、お祭りの雰囲気が好きな人におすすめです。コツは小さい金魚から確実にすくうこと。耐久度が残り少ない状態ですくえるとPERFECTボーナスが付きます。</p></div>
-    <div class="pick"><b>🎯 <a href="games/no022.html">No.022 縁日の射的</a></b>
-      <p>揺れる照準で棚の景品を狙う射的ゲームです。上の棚ほど高得点で、ど真ん中に当てるとボーナスが付きます。狙いを定める集中力が好きな人や、短時間でスコアを競いたい人におすすめです。コツは照準の揺れのリズムを読むこと。景品は横に流れているので、少し先を狙うと当たりやすくなります。10発すべて命中でPERFECTです。</p></div>
-  </div>
-
-  <h2 class="sec">よくある質問</h2>
-  <div class="textsec">
-    <dl class="faq" style="margin:0">
-      <dt>Q. ゲームは無料で遊べますか？</dt>
-      <dd>A. はい、直感ゲーム37本・戦国RPGなど、掲載しているゲームはすべて無料です。課金要素はありません。</dd>
-      <dt>Q. 会員登録やアプリのインストールは必要ですか？</dt>
-      <dd>A. 不要です。ブラウザで開いて、そのまま遊べます。</dd>
-      <dt>Q. ハイスコアはどこに保存されますか？</dt>
-      <dd>A. お使いの端末のブラウザ内（localStorage）にだけ保存されます。サーバーへ送信されることはありません。ブラウザのデータを消すと記録も消えます。</dd>
-      <dt>Q. スマホでも遊べますか？不具合を見つけたら？</dt>
-      <dd>A. スマホとパソコンの両方に対応しています。不具合やご意見は<a href="contact.html">お問い合わせページ</a>のフォームからお知らせください。</dd>
-    </dl>
-  </div>
-
-  <h2 class="sec">更新履歴</h2>
-  <table>
-    <tr><th style="width:120px">日付</th><th>内容</th></tr>
-    <tr><td>2026/12/25</td><td>パズルゲーム100問・迷路ゲーム全5面の公開を終了しました。トップページにパチンコ＆スロットのコーナーバナーを設置しました。</td></tr>
-    <tr><td>2026/12/19</td><td>ジャンル分け（直感／パズル／迷路）を導入。パズル100問と迷路5面を公開し、トップ表示を最適化しました。</td></tr>
-    <tr><td>2026/12/19</td><td>遊ばれてるランキングTOP5（プレイ数自動集計）を追加しました。</td></tr>
-    <tr><td>2026/12/19</td><td>No.032「虫眼鏡・太陽で紙焦がし」を公開しました。全32本になりました。</td></tr>
-    <tr><td>2026/12/19</td><td>No.031「手のひら・ホウキ立て」を公開しました。</td></tr>
-      <tr><td>2026/12/19</td><td>No.030「だるまさんがころんだ・縁側版」を公開しました。</td></tr>
-    <tr><td>2026/12/19</td><td>No.029「ラジオ・周波数チューニング」を公開しました。</td></tr>
-    <tr><td>2026/12/19</td><td>No.028「カセットテープ・鉛筆巻き戻し」を公開しました。</td></tr>
-    <tr><td>2026/12/19</td><td>No.027「夜中のふすま・そーっと開閉」を公開しました。</td></tr>
-    <tr><td>2026/12/19</td><td>No.026「一発着火・マッチ擦り」を公開しました。</td></tr>
-    <tr><td>2026/12/19</td><td>No.025「保健室の聴力テスト」を公開しました。</td></tr>
-    <tr><td>2026/12/19</td><td>No.024「ようかん・ぴったり等分カット」を公開しました。</td></tr>
-    <tr><td>2026/12/19</td><td>No.023「ブラウン管・0.01秒フラッシュ」を公開しました。</td></tr>
-    <tr><td>2026/12/18</td><td>独自ドメイン digilog-jp.com へ移行。プライバシーポリシーとお問い合わせページを公開しました。</td></tr>
-    <tr><td>2026/12/18</td><td>全22本をリメイク。失敗理由の表示や「もう1回」の完全初期化など、遊びやすさを改善しました。</td></tr>
-    <tr><td>2026/12/18</td><td>ゲームNo.002〜No.022を公開し、全22本が揃いました。検索と「ランダムであそぶ」も追加しました。</td></tr>
-    <tr><td>2026/12/18</td><td>サイト名を「デジログ」に変更しました。</td></tr>
-    <tr><td>2026/12/17</td><td>「リンゴ仕分け」を公開しました。</td></tr>
-  </table>
-</div>
-<footer>
-  デジログ ｜ 無料ミニゲーム集<br>
-  リンクフリーです。<br>
-  ※ハイスコアと訪問回数はこの端末の中だけに保存されます。<br>
-  <a href="privacy.html">プライバシーポリシー</a> ｜ <a href="contact.html">お問い合わせ・このサイトについて</a>
-</footer>
-</div>
-
 <script>
 const SITE_URL='https://digilog-jp.com/';
 function lsGet(k,f){try{return localStorage.getItem(k)??f}catch(e){return f}}
 function lsSet(k,v){try{localStorage.setItem(k,String(v))}catch(e){}}
-let visits=(+lsGet('adgVisits',0)||0)+1;lsSet('adgVisits',visits);
-document.getElementById('counter').textContent=String(visits).padStart(6,'0');
-document.getElementById('counterNum').textContent=visits;
 (function(){
  var t=encodeURIComponent('昔ながらの面白フラッシュ風ミニゲーム集「デジログ」で遊んでるよ！'),u=encodeURIComponent(SITE_URL);
  document.getElementById('shareX').href='https://twitter.com/intent/tweet?text='+t+'&url='+u;
@@ -351,16 +438,6 @@ document.getElementById('counterNum').textContent=visits;
   setTimeout(()=>document.getElementById('shareCopy').textContent='リンクをコピー',2000)};
 })();
 </script>
-<section style="max-width:640px;margin:18px auto;padding:16px;background:#f7e8bd;color:#4a3410;border:4px solid #8a5a1e;border-radius:12px;text-align:center">
-<h2 style="margin:0 0 8px">スマホがない時代、何してた？</h2>
-<p style="margin:0 0 12px;line-height:1.6">あなたの思い出、SNSで聞かせてください。</p>
-<div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center">
-<a id="topic-x" target="_blank" rel="noopener" style="padding:10px 16px;background:#000;color:#fff;border-radius:999px;font-weight:900;text-decoration:none">Xでシェア</a>
-<a id="topic-threads" target="_blank" rel="noopener" style="padding:10px 16px;background:#222;color:#fff;border-radius:999px;font-weight:900;text-decoration:none">Threadsでシェア</a>
-<a id="topic-line" target="_blank" rel="noopener" style="padding:10px 16px;background:#06c755;color:#fff;border-radius:999px;font-weight:900;text-decoration:none">LINEでシェア</a>
-<a id="topic-insta" target="_blank" rel="noopener" style="padding:10px 16px;background:linear-gradient(45deg,#f09433,#e6683c,#dc2743,#cc2366,#bc1888);color:#fff;border-radius:999px;font-weight:900;text-decoration:none;cursor:pointer">Instagramでシェア</a>
-<button id="topic-copy" style="padding:10px 16px;background:#ffe36e;color:#4a3410;border:2px solid #8a5a1e;border-radius:999px;font-weight:900">話題をコピー</button>
-</div><div id="topic-msg" style="min-height:20px;font-weight:900;margin-top:6px"></div></section>
 <script>
 (function(){var text='スマホがない時代、何してた？｜デジログ',url='https://digilog-jp.com/';
 document.getElementById('topic-x').href='https://twitter.com/intent/tweet?text='+encodeURIComponent(text)+'&url='+encodeURIComponent(url);
@@ -369,91 +446,6 @@ document.getElementById('topic-line').href='https://line.me/R/share?text='+encod
 document.getElementById('topic-insta').onclick=function(){var txt=text+' '+url;if(navigator.share){navigator.share({title:document.title,text:txt,url:url}).catch(function(){});return}if(navigator.clipboard)navigator.clipboard.writeText(txt);window.open('https://www.instagram.com/','_blank')}
 document.getElementById('topic-copy').onclick=function(){if(navigator.clipboard)navigator.clipboard.writeText(text+' '+url).then(function(){document.getElementById('topic-msg').textContent='コピーしました'})};})();
 </script>
-<script>
-(function(){
- var cards=[].slice.call(document.querySelectorAll('.games .game:not(.soon)'));
- cards.forEach(function(c){c.dataset.genre='intuition'});
- var portals=[].slice.call(document.querySelectorAll('.portal'));
- var tabs=[].slice.call(document.querySelectorAll('.genre-tab'));
- var count=document.getElementById('gameCount');
- var loadBtn=document.getElementById('loadMore');
- var listHead=document.getElementById('list');
- var genre='all',expanded=false;
- var INITIAL=12;
- function show(){
-  var q=(document.getElementById('gameSearch').value||'').trim();
-  var matched=cards.filter(function(c){return !q||c.textContent.indexOf(q)>=0});
-  var showInt=(genre==='all'||genre==='intuition');
-  var limit=(q||expanded||genre==='intuition')?matched.length:Math.min(INITIAL,matched.length);
-  cards.forEach(function(c){c.style.display='none'});
-  if(showInt)matched.slice(0,limit).forEach(function(c){c.style.display=''});
-  portals.forEach(function(p){p.classList.toggle('is-genre-hidden',!(genre==='all'||genre===p.dataset.genre||p.dataset.always))});
-  listHead.style.display=showInt?'':'none';
-  document.getElementById('intuitionTools').style.display=showInt?'flex':'none';
-  document.querySelector('.games').style.display=showInt?'':'none';
-  var remain=matched.length-limit;
-  loadBtn.style.display=(showInt&&remain>0)?'':'none';
-  if(remain>0)loadBtn.textContent='残りの直感ゲームを表示（あと'+remain+'本）';
-  count.textContent=!showInt?({rpg:'正式公開の戦国RPGはこちらから',prototype:'試作品の部屋はこちらから'}[genre]||'')
-    :q?matched.length+'本見つかりました':'直感ゲーム全'+cards.length+'本中 '+Math.min(limit,matched.length)+'本表示。カードをタップですぐ遊べます。';
- }
- tabs.forEach(function(t){t.addEventListener('click',function(){
-   genre=t.dataset.genre;
-   tabs.forEach(function(x){var on=x===t;x.classList.toggle('is-active',on);x.setAttribute('aria-selected',on?'true':'false')});
-   if(history.replaceState)history.replaceState(null,'',location.pathname+location.search+(genre==='all'?'':'#'+genre));
-   show();
- })});
- document.getElementById('gameSearch').addEventListener('input',show);
- loadBtn.addEventListener('click',function(){expanded=true;show()});
- document.getElementById('randomGame').onclick=function(){
-  var c=cards[Math.floor(Math.random()*cards.length)];var a=c.querySelector('a');if(a)location.href=a.href};
- cards.forEach(function(c){c.addEventListener('click',function(e){
-  if(e.target.tagName==='A')return;var a=c.querySelector('a');if(a)location.href=a.href})});
- var h=(location.hash||'').replace('#','');
- if(['intuition','rpg','prototype'].indexOf(h)>=0){
-   genre=h;
-   tabs.forEach(function(x){var on=x.dataset.genre===h;x.classList.toggle('is-active',on);x.setAttribute('aria-selected',on?'true':'false')});
- }
- show();
-})();
-</script>
-
-<!-- digilog-nav -->
-<style>
-#dnav{position:fixed;z-index:9999;display:flex;gap:6px;font-family:sans-serif}
-#dnav a,#dnav button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;background:rgba(18,18,38,.85);color:#fff;border:2px solid #c9a227;border-radius:12px;text-decoration:none;font-weight:900;cursor:pointer;backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);box-sizing:border-box}
-#dnav a:active,#dnav button:active{background:rgba(80,60,10,.9)}
-#dnav .ic{font-size:17px;line-height:1}
-#dnav .lb{font-size:10px;line-height:1.1;white-space:nowrap}
-#dnavMenu{position:absolute;display:none;flex-direction:column;gap:6px;background:rgba(18,18,38,.95);border:2px solid #c9a227;border-radius:12px;padding:8px;min-width:176px}
-#dnavMenu.open{display:flex}
-#dnavMenu a,#dnavMenu button{flex-direction:row;font-size:13px;padding:9px 12px;border-radius:8px;white-space:nowrap}
-@media(min-width:769px){
- #dnav{right:10px;top:50%;transform:translateY(-50%);flex-direction:column}
- #dnav a,#dnav button{width:66px;padding:9px 2px}
- #dnavMenu{right:calc(100% + 8px);top:50%;transform:translateY(-50%)}
- #dnavMenu a,#dnavMenu button{width:auto}
-}
-@media(max-width:768px){
- body{padding-bottom:70px}
- #dnav{left:50%;transform:translateX(-50%);bottom:calc(8px + env(safe-area-inset-bottom));flex-direction:row}
- #dnav a,#dnav button{flex-direction:row;gap:5px;padding:9px 14px;border-radius:999px;min-height:44px}
- #dnav .lb{font-size:12px}
- #dnavMenu{bottom:calc(100% + 8px);left:50%;transform:translateX(-50%)}
-}
-</style>
-<nav id="dnav" aria-label="サイトナビ">
-<a href="index.html" aria-label="Home トップへ"><span class="ic">⌂</span><span class="lb">Home</span></a>
-<button id="dnavShare" type="button" aria-label="Share シェア" aria-haspopup="true" aria-expanded="false"><span class="ic">↗</span><span class="lb">Share</span></button>
-<a href="contact.html" aria-label="お問い合わせ"><span class="ic">✉</span><span class="lb">お問い合わせ</span></a>
-<div id="dnavMenu" role="menu">
-<a id="dnavX" target="_blank" rel="noopener">Xでシェア</a>
-<a id="dnavThreads" target="_blank" rel="noopener">Threadsでシェア</a>
-<a id="dnavLine" target="_blank" rel="noopener">LINEでシェア</a>
-<button id="dnavInsta" type="button">Instagramでシェア</button>
-<button id="dnavCopy" type="button">URLをコピー</button>
-</div>
-</nav>
 <script>
 (function(){
 var btn=document.getElementById('dnavShare'),menu=document.getElementById('dnavMenu');
@@ -482,6 +474,90 @@ document.getElementById('dnavCopy').addEventListener('click',function(){
 document.addEventListener('click',function(e){if(!e.target.closest('#dnav'))close()});
 document.addEventListener('keydown',function(e){if(e.key==='Escape')close()});
 })();
+</script>
+<script>
+{
+/* ドットの数字（3×5）をカードに描く */
+const F={'0':'111101101101111','1':'010110010010111','2':'111001111100111','3':'111001111001111','4':'101101111001001','5':'111100111001111','6':'111100111101111','7':'111001001001001','8':'111101111101111','9':'111101111001111'};
+const dots=s=>{let x=0,o='';for(const ch of s){const m=F[ch]||F['0'];for(let i=0;i<15;i++)if(m[i]==='1')o+=`<circle cx="${x+(i%3)*2+1}" cy="${Math.floor(i/3)*2+1}" r=".78"/>`;x+=8}
+ return `<svg viewBox="0 0 ${x-2} 10" style="aspect-ratio:${(x-2)/10}">${o}</svg>`};
+const paint=el=>{if(!el.firstChild)el.innerHTML=dots(el.dataset.n)};
+document.querySelectorAll('.num').forEach(paint);
+
+/* 今日の1本：日付で入れ替わる */
+const TODAY={"004": ["games/no004.html", "No.004 LUMINA 光の記憶", "音と光の記憶ゲーム", "#c9b8ff"], "003": ["games/no003.html", "No.003 ぴったり10秒", "体内時計ストップウォッチ", "#74d3f7"], "001": ["games/no001.html", "No.001 リンゴ仕分け", "反射神経ゲーム（リメイク済み）", "#58b4ff"], "023": ["games/no023.html", "No.023 ブラウン管・0.01秒フラッシュ", "一瞬の数字を残像で読め", "#46ff8b"], "024": ["games/no024.html", "No.024 ようかん・ぴったり等分カット", "目測で均等に切れ", "#c97a5a"], "010": ["games/no010.html", "No.010 樽ダルマ危機一発", "飛び出す前にやめられるか", "#f6b65c"], "009": ["games/no009.html", "No.009 ロシアンたこ焼き", "1個だけハバネロ入り", "#ff6a45"], "036": ["games/no036.html", "No.036 DeadLift", "高速カーソルを枠内で止めて挙げるタイミングゲーム", "#f6b65c"], "037": ["games/no037.html", "No.037 寿司食うか！？投げるか！？", "出された物を1秒で判断。寿司は食う、ほかは投げる", "#ff829c"], "038": ["games/no038.html", "No.038 ハエたたき 3D", "30秒で何匹叩ける？夏の縁側の3Dハエたたき", "#9ee37d"]},keys=Object.keys(TODAY);
+const d=new Date(),day=Math.floor((d-new Date(d.getFullYear(),0,0))/864e5);
+const [href,title,desc,col]=TODAY[keys[day%keys.length]],tk=keys[day%keys.length];
+const td=document.getElementById('today');
+td.href=href;document.getElementById('playToday').href=href;
+td.querySelector('h3').textContent=title;td.querySelector('p').textContent=desc;
+const tn=td.querySelector('.num');tn.dataset.n=tk;tn.style.setProperty('--c',col);tn.innerHTML=dots(tk);
+
+/* ジャンル・検索・もっと見る */
+const cards=[...document.querySelectorAll('.games .game')],portals=[...document.querySelectorAll('.portal')],tabs=[...document.querySelectorAll('.genre-tab')];
+const grid=document.querySelector('.games'),tools=document.getElementById('intuitionTools'),count=document.getElementById('count'),more=document.getElementById('loadMore'),search=document.getElementById('gameSearch');
+const INITIAL=12;let genre='all',open=false;
+function show(){
+ const q=search.value.trim(),showInt=genre==='all'||genre==='intuition';
+ const hit=cards.filter(c=>!q||c.textContent.includes(q));
+ const lim=q||open||genre==='intuition'?hit.length:Math.min(INITIAL,hit.length);
+ cards.forEach(c=>c.style.display='none');hit.slice(0,lim).forEach(c=>c.style.display='');
+ portals.forEach(p=>p.classList.toggle('is-genre-hidden',!(genre==='all'||genre===p.dataset.genre)||!!q));
+ grid.style.display=tools.style.display=showInt?'':'none';
+ const rest=hit.length-lim;more.style.display=showInt&&rest>0?'':'none';
+ if(rest>0)more.textContent=`残りの直感ゲームを見る（あと${rest}本）`;
+ count.textContent=!showInt?'':q?`${hit.length}本見つかりました`:`直感ゲーム全${cards.length}本中 ${lim}本を表示`;
+}
+const pick=g=>{genre=g;tabs.forEach(t=>t.setAttribute('aria-selected',String(t.dataset.genre===g)))};
+tabs.forEach(t=>t.addEventListener('click',()=>{pick(t.dataset.genre);
+ if(history.replaceState)history.replaceState(null,'',location.pathname+location.search+(genre==='all'?'':'#'+genre));show()}));
+search.addEventListener('input',show);
+more.addEventListener('click',()=>{open=true;show()});
+document.getElementById('randomGame').addEventListener('click',()=>{location.href=cards[Math.floor(Math.random()*cards.length)].href});
+const h=location.hash.slice(1);if(['intuition','adult','rpg','prototype'].includes(h))pick(h);
+show();
+
+/* 光の粒子：集まって DIGILOG になり、指でなぞると散る。画面外・別タブでは止まる */
+const cv=document.getElementById('sky'),hero=cv.parentElement,cx=cv.getContext('2d');
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let W=0,H=0,P=[],dust=[],run=!document.hidden,seen=true,live=false,ptr=null;const t0=performance.now();
+const cols=['#74d3f7','#eef5ff','#f6b65c'];
+function build(){
+ const R=Math.min(devicePixelRatio||1,2);W=hero.clientWidth;H=hero.clientHeight;cv.width=W*R;cv.height=H*R;cx.setTransform(R,0,0,R,0,0);
+ const o=document.createElement('canvas'),ox=o.getContext('2d'),fs=Math.min(W*.19,120);
+ o.width=W;o.height=Math.ceil(fs*1.3);ox.fillStyle='#fff';ox.font=`900 ${fs}px "Arial Black","Helvetica Neue",sans-serif`;ox.textAlign='center';ox.textBaseline='middle';ox.fillText('DIGILOG',W/2,o.height/2);
+ const img=ox.getImageData(0,0,o.width,o.height).data,step=W<500?4:5,top=Math.max(54,H*.2),old=P;P=[];
+ for(let y=0;y<o.height;y+=step)for(let x=0;x<o.width;x+=step)if(img[(y*o.width+x)*4+3]>128){
+  const q=old[P.length]||{x:Math.random()*W,y:Math.random()*H,vx:0,vy:0};
+  P.push({x:q.x,y:q.y,vx:q.vx,vy:q.vy,hx:x,hy:top+y,c:cols[Math.random()<.78?0:Math.random()<.6?1:2],s:Math.random()*6.28});
+ }
+ dust=Array.from({length:Math.round(Math.min(90,W*H/9000))},()=>({x:Math.random()*W,y:Math.random()*H,r:Math.random()*1.4+.3,v:Math.random()*.25+.05,s:Math.random()*6.28}));
+}
+function frame(now){
+ const t=(now-t0)/1000;
+ cx.clearRect(0,0,W,H);cx.globalCompositeOperation='lighter';
+ for(const p of dust){if(!still){p.y-=p.v;if(p.y<-4){p.y=H+4;p.x=Math.random()*W}}
+  cx.globalAlpha=.25+.25*Math.sin(t*1.3+p.s);cx.fillStyle='#9fd8ff';cx.beginPath();cx.arc(p.x,p.y,p.r,0,6.28);cx.fill()}
+ for(const p of P){
+  if(!still){let ax=(p.hx-p.x)*.018,ay=(p.hy-p.y)*.018;
+   if(ptr){const dx=p.x-ptr.x,dy=p.y-ptr.y,q=dx*dx+dy*dy;if(q<6400){const f=(6400-q)/6400*2.4/Math.sqrt(q+1);ax+=dx*f;ay+=dy*f}}
+   p.vx=(p.vx+ax)*.86;p.vy=(p.vy+ay)*.86;p.x+=p.vx;p.y+=p.vy+Math.sin(t*1.6+p.s)*.12}
+  cx.globalAlpha=.55+.45*Math.sin(t*2+p.s);cx.fillStyle=p.c;cx.fillRect(p.x-1,p.y-1,2.2,2.2);
+ }
+ cx.globalAlpha=1;cx.globalCompositeOperation='source-over';
+ if(!still&&run&&seen)requestAnimationFrame(frame);else live=false;
+}
+const go=()=>{if(!still&&run&&seen&&!live){live=true;requestAnimationFrame(frame)}};
+const settle=()=>{for(const p of P){p.x=p.hx;p.y=p.hy}frame(t0)};
+build();still?settle():go();
+new ResizeObserver(()=>{if(Math.abs(hero.clientWidth-W)>2||Math.abs(hero.clientHeight-H)>40){build();if(still)settle()}}).observe(hero);
+const io=new IntersectionObserver(e=>{seen=e[0].isIntersecting;go()});io.observe(hero);
+document.addEventListener('visibilitychange',()=>{run=!document.hidden;go()});
+const hint=document.getElementById('hint');
+const at=e=>{const b=cv.getBoundingClientRect();ptr={x:e.clientX-b.left,y:e.clientY-b.top};hint.style.opacity=0};
+hero.addEventListener('pointermove',at);hero.addEventListener('pointerdown',at);
+for(const k of['pointerup','pointerleave','pointercancel'])hero.addEventListener(k,()=>{ptr=null});
+}
 </script>
 </body>
 </html>
