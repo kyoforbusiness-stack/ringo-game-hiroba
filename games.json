@@ -414,6 +414,16 @@
       "updated": "2026-12-28",
       "genre": "intuition"
     }
+,
+    {
+      "description": "夕方の机の絵に、どこまでももぐっていくズーム探検ゲーム。逃げた6ぴきのドットを見つけると、世界に色がもどる。",
+      "id": "dot-sagashi",
+      "path": "games/no039.html",
+      "status": "published",
+      "title": "消えたドットを探せ！",
+      "updated": "2026-12-28",
+      "genre": "intuition"
+    }
   ],
   "site": "デジログ"
 }
