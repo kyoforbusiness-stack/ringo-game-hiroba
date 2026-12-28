@@ -40,7 +40,7 @@ const top=fs.readFileSync(require('path').join(__dirname,'index.html'),'utf8');
 const hub=fs.readFileSync(root+'/index.html','utf8');
 assert(top.includes('href="prototypes/index.html"'));
 assert(top.includes('data-genre="prototype"'));
-assert.equal(new Set([...top.matchAll(/<a class="game"[^>]*href="(games\/no\d{3}\.html)"/g)].map(m=>m[1])).size,37);
+assert.equal(new Set([...top.matchAll(/<a class="game"[^>]*href="(games\/no\d{3}\.html)"/g)].map(m=>m[1])).size,38);
 assert(top.includes('href="sengoku.html"'));
 assert(top.includes('href="games/no033.html"'));
 const keys=new Set();
