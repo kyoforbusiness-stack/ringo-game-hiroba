@@ -53,7 +53,7 @@
   - 全画面のゲーム（No.034・035・037・038・039・戦国RPG・パチンコ）：画面を崩さないよう、下の固定ナビに「📖 遊び方」ボタンを足し、押すと説明文のパネルが開く形（本文はHTMLに入っている）。スマホ幅ではボタンは📖だけ表示。No.039は固定ナビが無いため、右上のアイコン列（遊び方ボタンの右）に📖を追加
 - セルフチェック：`node test_prototypes.cjs` PASS／9ページのインラインスクリプトを構文チェック、エラーなし／IDの重複なし
 - 未確認：スマホ実機で📖パネルが開くか・閉じるか・スクロールできるか、ゲームの操作とぶつからないか（Playwright未実行）
-- 気づいたこと：No.035の画面文言に、他社のゲーム作品の固有の言い回しに近いもの（「本家VRミッション準拠」「RANK: BIG BOSS」など）がある。AdSenseは他社の著作物に近い内容を問題にすることがあるので、坂本さんに判断を仰いでいる
+- 気づいたこと：No.035の画面文言に、他社のゲーム作品の固有の言い回しに近いもの（「本家VRミッション準拠」「RANK: BIG BOSS」など）がある。坂本さんの指示（「言い換えてマージして」）で言い換えた：「本家VRミッション準拠」→「一度のミスも許されない」、ランク BIG BOSS/FOX/HOUND/GENOME → PHANTOM/SHADOW/SCOUT/ROOKIE、「SNEAKING - TACTICAL ESPIONAGE」→「STEALTH TRAINING - DIGILOG」、「VR MISSIONS」→「VR TRAINING」、「VR SIMULATION TERMINATED」→「TRAINING TERMINATED」、クリア画面の「SNEAKING //」→「STEALTH //」、コード内コメントのMGS2表記も変更。スコアの保存先を digilog_stealthvr_scores_ に変え、旧キーの記録は読み込んで引き継ぐ
 
 ### 2026-12-28 Claude Duet：AdSense対策 Phase 2（トップの「制作中」表記と空のランキングを外す）
 

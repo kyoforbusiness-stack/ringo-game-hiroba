@@ -24,7 +24,7 @@ gtag('config', 'G-D11VPDPCDN');
   <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
   <style>
     /* ========================================================================
-       MGS2: SUBSTANCE VR MISSIONS — PC & MOBILE RESPONSIVE HUD
+       STEALTH VR (DIGILOG) — PC & MOBILE RESPONSIVE HUD
        ======================================================================== */
     :root {
       --vr-void: #06131a;
@@ -189,7 +189,7 @@ gtag('config', 'G-D11VPDPCDN');
     #lean-up-ind.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
     /* ========================================================================
-       MGS2 TACTICAL HUD LAYER
+       STEALTH VR TACTICAL HUD LAYER
        ======================================================================== */
     #hud {
       position: fixed;
@@ -1068,7 +1068,7 @@ var s=document.createElement('script');s.async=true;s.setAttribute('crossorigin'
     <div class="vr-briefing-box">
       <div class="brief-header">
         <div class="brief-title-wrap">
-          <span class="brief-vr-title">VR MISSIONS</span>
+          <span class="brief-vr-title">VR TRAINING</span>
           <span class="brief-red-bar"></span>
         </div>
         <div class="mode-switch">
@@ -1077,7 +1077,7 @@ var s=document.createElement('script');s.async=true;s.setAttribute('crossorigin'
         </div>
       </div>
 
-      <div class="brief-sub">SNEAKING - TACTICAL ESPIONAGE</div>
+      <div class="brief-sub">STEALTH TRAINING - DIGILOG</div>
       <div id="brief-level-label" class="brief-level">STAGE 01 // CARGO DECK</div>
 
       <div class="brief-tabs">
@@ -1109,8 +1109,8 @@ var s=document.createElement('script');s.async=true;s.setAttribute('crossorigin'
       <div class="clear-frame-line"></div>
       <div class="clear-top">
         <div class="clear-heading">MISSION COMPLETE</div>
-        <div id="clear-sub" class="clear-sub">SNEAKING // STAGE 01 - CARGO DECK</div>
-        <div id="clear-rank-badge" class="clear-rank-badge">RANK: BIG BOSS</div>
+        <div id="clear-sub" class="clear-sub">STEALTH // STAGE 01 - CARGO DECK</div>
+        <div id="clear-rank-badge" class="clear-rank-badge">RANK: PHANTOM</div>
 
         <div class="score-table">
           <div class="score-row">
@@ -1152,7 +1152,7 @@ var s=document.createElement('script');s.async=true;s.setAttribute('crossorigin'
   <!-- Mission Failed Overlay -->
   <div id="fail-overlay" class="overlay hidden">
     <div class="vr-briefing-box">
-      <div class="brief-sub" style="color: var(--vr-red);">VR SIMULATION TERMINATED</div>
+      <div class="brief-sub" style="color: var(--vr-red);">TRAINING TERMINATED</div>
       <div class="fail-title">MISSION FAILED</div>
       <p id="fail-reason" style="font-size:12.5px; color:#d8bec0; margin-bottom:18px; line-height:1.6;">
         敵の射撃によりライフが尽きました。
@@ -1412,7 +1412,7 @@ var s=document.createElement('script');s.async=true;s.setAttribute('crossorigin'
     const audio = new VRAudioEngine();
 
     /* ========================================================================
-       2. THREE REBALANCED MGS2 VR STAGES (3, 4, 5 FAST GUARDS)
+       2. THREE REBALANCED STEALTH VR STAGES (3, 4, 5 FAST GUARDS)
        ======================================================================== */
     const LEVELS = [
       {
@@ -1515,7 +1515,7 @@ var s=document.createElement('script');s.async=true;s.setAttribute('crossorigin'
     ];
 
     /* ========================================================================
-       3. PROCEDURAL MGS2 VR TEXTURES & CAD OVERHANG WIREFRAMES
+       3. PROCEDURAL STEALTH VR TEXTURES & CAD OVERHANG WIREFRAMES
        ======================================================================== */
     function makeVRFloorTexture() {
       const c = document.createElement('canvas');
@@ -2788,7 +2788,7 @@ var s=document.createElement('script');s.async=true;s.setAttribute('crossorigin'
 
       const note = document.getElementById('brief-rule-note');
       if (strictMode) {
-        note.innerHTML = '<strong>[VR STRICT]</strong> 敵に一度でも発見(ALERT)された瞬間に即 MISSION FAILED となる本家VRミッション準拠のハードコアモードです。';
+        note.innerHTML = '<strong>[VR STRICT]</strong> 敵に一度でも発見(ALERT)された瞬間に即 MISSION FAILED となる、一度のミスも許されないハードコアモードです。';
       } else {
         note.innerHTML = '<strong>[STANDARD]</strong> 発見(ALERT/EVASION)中はゴールが赤く封鎖されます。敵はプレイヤーより速いため、物陰やダクトに隠れて警戒を解除してください。';
       }
@@ -2806,15 +2806,16 @@ var s=document.createElement('script');s.async=true;s.setAttribute('crossorigin'
       const noAlertBonus = alertCount === 0 ? 2500 : 0;
       const total = timeBonus + noAlertBonus;
 
-      let rank = 'GENOME';
-      if (alertCount === 0 && elapsed <= currentLevel.timeLimit * 0.45) rank = 'BIG BOSS';
-      else if (alertCount === 0) rank = 'FOX';
-      else if (alertCount === 1) rank = 'HOUND';
+      let rank = 'ROOKIE';
+      if (alertCount === 0 && elapsed <= currentLevel.timeLimit * 0.45) rank = 'PHANTOM';
+      else if (alertCount === 0) rank = 'SHADOW';
+      else if (alertCount === 1) rank = 'SCOUT';
 
-      const key = `mgs2_vr_v2_scores_${currentLevelIdx}`;
+      const key = `digilog_stealthvr_scores_${currentLevelIdx}`;
+      const oldKey = `mgs2_vr_v2_scores_${currentLevelIdx}`; // 旧キー（記録の引き継ぎ用）
       let scores = [14500, 12500, 10500];
       try {
-        const saved = JSON.parse(localStorage.getItem(key));
+        const saved = JSON.parse(localStorage.getItem(key) || localStorage.getItem(oldKey));
         if (Array.isArray(saved) && saved.length === 3) scores = saved;
       } catch (e) {}
       scores.push(total);
@@ -2822,7 +2823,7 @@ var s=document.createElement('script');s.async=true;s.setAttribute('crossorigin'
       scores = scores.slice(0, 3);
       try { localStorage.setItem(key, JSON.stringify(scores)); } catch (e) {}
 
-      document.getElementById('clear-sub').textContent = `SNEAKING // ${currentLevel.code} - ${currentLevel.title}`;
+      document.getElementById('clear-sub').textContent = `STEALTH // ${currentLevel.code} - ${currentLevel.title}`;
       document.getElementById('clear-rank-badge').textContent = `RANK : ${rank}`;
       document.getElementById('sc-clear-time').textContent = formatDigitalTime(elapsed);
       document.getElementById('sc-time').textContent = String(timeBonus).padStart(5, '0');
