@@ -210,7 +210,7 @@ class Dot {
     this.setEyes('open');
     this.p = 0; this.t = rnd(0, 10); this.blink = rnd(1, 4);
     this.state = 'idle'; this.timer = rnd(0.2, 2); this.target = null; this.speed = 0;
-    this.hop = 0; this.hopV = 0; this.sway = 0; this.lean = 0; this.say = null; this.sayT = 0;
+    this.hop = 0; this.hopV = 0; this.spin = 0; this.sway = 0; this.lean = 0; this.say = null; this.sayT = 0;
     world.add(this.root);
   }
   setEyes(m) { this.eyeMode = m; for (const k in this.eyes) this.eyes[k].visible = k === m; }
@@ -260,6 +260,7 @@ class Dot {
       this.blink -= dt;
       if (this.blink < 0) { this.setEyes('closed'); if (this.blink < -0.13) { this.setEyes('open'); this.blink = rnd(1.8, 5); } }
     }
+    if (this.spin > 0) { this.spin = Math.max(0, this.spin - dt * 1.6); this.bob.rotation.y = (1 - this.spin) * Math.PI * 2; } else this.bob.rotation.y = 0;
     if (this.sayT > 0) { this.sayT -= dt; if (this.sayT <= 0) this.say = null; }
     this.speed *= 0.0;
   }
@@ -283,7 +284,7 @@ let kanpaiN = 0, kanpaiT = -1, drum = -1, star = null;
 // 光の粒(登場・光のショー・カンパイで使う)
 let light = null, shapes = null, seq = [], seqI = 0, seqT = 0;
 if (SCENE.light) {
-  light = new Light(world, { n: { minna: 1800, hikari: 4200, kanpai: 3200 }[SCENE.id] || 3000, hc: 34 });
+  light = new Light(world, { n: { minna: 1800, hikari: 4200, hoshi: 4200, kotoba: 4200, hanabi: 3000, kanpai: 3200 }[SCENE.id] || 3000, hc: 34 });
   shapes = makeShapes(34, SHAPES.dot);
 }
 function nextShape() {
@@ -350,19 +351,40 @@ const SCENE_LOGIC = {
     tap(d) { if (star === d) d.jump(10); else { d.jump(8); d.talk(pick(TIPSY_LINES), 3.4); } },
     action() { if (drum >= 0) return; hideOdai(); star = null; drum = 0; sfx('drum'); },
   },
-  // ③ 光の粒のショー: 光の玉から、形が次々に生まれる
+  // ③ 光の粒のショー: 光の玉から、形が次々に生まれる(並びは data.js の seq)
   hikari: {
-    init() { dots.forEach(d => { d.root.visible = false; }); seq = ['vortex', 'atom', 'dna', 'butterfly', 'heart', 'earth', 'spiral', 'bigdot', 'galaxy', 'text']; seqI = 0; seqT = 0; light.form(shapes.vortex); this.ball = 0; },
+    init() { dots.forEach(d => { d.root.visible = false; }); seq = SCENE.seq; seqI = 0; seqT = 0; light.form(shapes[seq[0]]); showLabel(shapes[seq[0]].label); this.ball = 0; },
     tick() { },
     frame(dt) {
       seqT += dt;
-      const hold = seqI === 0 ? 4 : 7.5;
+      const hold = seq[seqI] === 'vortex' ? 4 : seq[seqI] === 'meteor' ? 6 : 7.5;
       if (this.ball > 0) { this.ball -= dt; if (this.ball <= 0) { sfx('sparkle'); nextShape(); } return; }
       if (light.mode === 'burst' && light.st > 1.6) { light.form(shapes.ball); showLabel(''); this.ball = 1.1; sfx('rise'); return; }
       if (light.mode === 'form' && seqT > hold) this.action();
     },
     tap() { this.action(); },
     action() { if (light.mode === 'burst' || this.ball > 0) return; light.burst(0.9); sfx('boom'); seqT = 0; },
+  },
+  // 光の花火: 机の上から 打ち上げて、はじける。ときどき 形のある 型物花火
+  hanabi: {
+    pals: [['#f6b65c', '#ffe2a8', '#ffffff'], ['#ff4a35', '#ffcb1f', '#4fd84a', '#36e2dc', '#4a7dff', '#ff70c0'], ['#74d3f7', '#d9f4ff', '#4a7dff'], ['#ff70c0', '#ffd6e8', '#ffffff'], ['#4fd84a', '#ffcb1f', '#ffffff']],
+    init() { dots.forEach(d => { d.root.visible = false; }); this.n = 0; this.wait = 0.6; this.kata = 0; light.form(shapes.ball); light.mode = 'burst'; light.st = 9; },
+    tick() { },
+    launch() {
+      const r = shapes.rocket; r.x = rnd(-14, 14); r.z = rnd(-8, 8);
+      light.form(r); sfx('rise'); this.wait = -1; this.n++;
+    },
+    frame(dt) {
+      if (light.shape === shapes.rocket && light.mode === 'form' && light.st > 1.1) {
+        if (this.n % 3 === 0) { light.form(pick([shapes.heart, shapes.bigdot, shapes.spiral])); this.kata = 2.4; sfx('sparkle'); }
+        else { light.burst(1.0, pick(this.pals), true); sfx('boom'); this.wait = 2.6; }
+        return;
+      }
+      if (this.kata > 0) { this.kata -= dt; if (this.kata <= 0) { light.burst(1.0, pick(this.pals), true); sfx('boom'); this.wait = 2.6; } return; }
+      if (this.wait > 0) { this.wait -= dt; if (this.wait <= 0) this.launch(); }
+    },
+    tap() { this.action(); },
+    action() { if (light.mode === 'burst' && light.st > 0.5 && this.kata <= 0) this.launch(); },
   },
   // ④ 光のカンパイ: 3・2・1 で光の玉、カンパイで花火。ドットも輪になってジョッキを合わせる
   kanpai: {
@@ -409,7 +431,7 @@ const SCENE_LOGIC = {
     },
   },
 };
-const logic = SCENE_LOGIC[SCENE.id];
+const logic = SCENE_LOGIC[SCENE.show ? 'hikari' : SCENE.id];
 logic.init();
 
 // ───────── 吹き出し・お題カード ─────────
@@ -446,11 +468,12 @@ function hideOdai() { $('odaiCard').classList.remove('on'); }
 
 // 泡のつぶ(カンパイの時)
 const foam = [];
-const foamGeo = new THREE.BoxGeometry(1, 1, 1), foamMat = new THREE.MeshLambertMaterial({ color: 0xfffbea });
-function burst() {
-  for (let i = 0; i < 26; i++) {
-    const m = new THREE.Mesh(foamGeo, foamMat);
-    m.position.set(rnd(-2, 2), 16, rnd(-2, 2)); const s = rnd(0.5, 1.2); m.scale.setScalar(s);
+const foamGeo = new THREE.BoxGeometry(1, 1, 1), foamMat = new THREE.MeshLambertMaterial({ color: 0xfffbea }), sparkMats = {};
+function burst(at, css, n = 26) {
+  const mat = css ? (sparkMats[css] = sparkMats[css] || new THREE.MeshBasicMaterial({ color: new THREE.Color(css) })) : foamMat;
+  for (let i = 0; i < n; i++) {
+    const m = new THREE.Mesh(foamGeo, mat);
+    if (at) m.position.set(at.x + rnd(-2, 2), at.y + rnd(0, 3), at.z + rnd(-2, 2)); else m.position.set(rnd(-2, 2), 16, rnd(-2, 2)); const s = rnd(0.5, 1.2); m.scale.setScalar(s);
     m.userData.v = new THREE.Vector3(rnd(-9, 9), rnd(8, 18), rnd(-9, 9)); m.userData.t = 0;
     world.add(m); foam.push(m);
   }
@@ -490,6 +513,7 @@ function sfx(k, i = 0) {
   if (k === 'rise') tone(180, t, 1.1, 'sine', 0.07, 900);
   if (k === 'boom') { noise(t, 1.4, 0.35, 700); tone(90, t, 0.6, 'sine', 0.2, 40); for (let j = 0; j < 10; j++) tone(rnd(1800, 4200), t + 0.15 + j * 0.07, 0.4, 'sine', 0.02); }
   if (k === 'tick') tone(880, t, 0.18, 'square', 0.05);
+  if (k === 'twinkle') for (let j = 0; j < 4; j++) tone(rnd(1800, 4200), t + j * 0.03, 0.35, 'sine', 0.025);
   if (k === 'shutter') { noise(t, 0.08, 0.25, 3000); noise(t + 0.09, 0.06, 0.2, 2400); }
 }
 
@@ -567,7 +591,11 @@ async function startXR() {
     document.body.classList.add('xr'); $('hint').textContent = '床や机に 青い輪が出たら、画面を押して 置いてね';
     const view = await s.requestReferenceSpace('viewer');
     hitSource = await s.requestHitTestSource({ space: view });
-    s.addEventListener('select', () => {
+    s.addEventListener('select', e => {
+      if (xrPlaced) {
+        try { const p = e.frame.getPose(e.inputSource.targetRaySpace, renderer.xr.getReferenceSpace()); if (p) { const m = new THREE.Matrix4().fromArray(p.transform.matrix), o = new THREE.Vector3().setFromMatrixPosition(m), d = new THREE.Vector3(0, 0, -1).transformDirection(m); reactRay(o, d, true); } } catch (_) { }
+        return;
+      }
       if (!xrPlaced && reticle.visible) {
         stage.position.setFromMatrixPosition(reticle.matrix);
         const cp = new THREE.Vector3(); renderer.xr.getCamera().getWorldPosition(cp);
@@ -585,18 +613,74 @@ const ray2 = new THREE.Raycaster(), pt = new THREE.Vector2();
 function hitDot(x, y, cam) {
   pt.set(x / innerWidth * 2 - 1, -(y / innerHeight) * 2 + 1);
   ray2.setFromCamera(pt, cam);
+  return hitDotRay();
+}
+function hitDotRay() {
   const hits = ray2.intersectObjects(dots.flatMap(d => [d.body, d.footL, d.footR]), false);
   return hits.length ? hits[0].object.userData.dot : null;
+}
+// 光の粒をさわる: 指の先から 光がはじける。花火は さわった所から 打ち上がる
+const touchShow = SCENE.light && SCENE.id !== 'minna' && SCENE.id !== 'kanpai';
+const pO = new THREE.Vector3(), pD = new THREE.Vector3(), pT = new THREE.Vector3();
+let pokeSnd = 0;
+function pokeRay(origin, dir, launch) {
+  if (!light || !light.group.visible) return;
+  light.group.updateMatrixWorld();
+  pO.copy(origin); light.group.worldToLocal(pO);
+  pT.copy(origin).add(dir); light.group.worldToLocal(pT);
+  pD.copy(pT).sub(pO).normalize();
+  const hit = light.poke(pO, pD);
+  const now = performance.now(); if (hit && now - pokeSnd > 160) { pokeSnd = now; sfx('twinkle'); }
+  if (launch && SCENE.id === 'hanabi' && pD.y < -0.05) {
+    const t = -pO.y / pD.y; const r = shapes.rocket;
+    if (light.mode === 'burst' && light.st > 0.5 && logic.kata <= 0) { logic.launch(); r.x = clamp(pO.x + pD.x * t, -30, 30); r.z = clamp(pO.z + pD.z * t, -20, 20); }
+  }
+}
+function pokeAt(x, y, launch) {
+  pt.set(x / innerWidth * 2 - 1, -(y / innerHeight) * 2 + 1);
+  ray2.setFromCamera(pt, camera);
+  pokeRay(ray2.ray.origin, ray2.ray.direction, launch);
+}
+// キャラを さわった時: 跳ねて、くるっと回って、色の粒が はじける
+function tapDot(d) {
+  logic.tap(d);
+  d.spin = 1;
+  tmpV.set(0, d.sh.H * 0.6, 0); d.root.localToWorld(tmpV); world.worldToLocal(tmpV);
+  burst(tmpV, d.def.css, 18); sfx('twinkle');
+}
+// 机や床を さわった時: 近くのドットが そこへ 走ってくる
+const fP = new THREE.Vector3(), fT = new THREE.Vector3();
+function callTo(origin, dir) {
+  fP.copy(origin); world.worldToLocal(fP); fT.copy(origin).add(dir); world.worldToLocal(fT); fT.sub(fP).normalize();
+  if (fT.y > -0.02) return;
+  const t = -fP.y / fT.y, x = clamp(fP.x + fT.x * t, -R(), R()), z = clamp(fP.z + fT.z * t, -R(), R());
+  burst(new THREE.Vector3(x, 0.5, z), '#74d3f7', 12);
+  if (drum >= 0 || star) return;
+  const near = dots.filter(d => d.root.visible).sort((a, b) => Math.hypot(a.pos.x - x, a.pos.z - z) - Math.hypot(b.pos.x - x, b.pos.z - z)).slice(0, 2);
+  near.forEach((d, i) => { d.target = new THREE.Vector3(x + (i ? 8 : 0), 0, z + (i ? 3 : 0)); d.state = 'walk'; d.timer = 5; d.jump(7); });
+  if (near[0] && Math.random() < 0.5) near[0].talk(pick(['なになに？', 'いま 行くよ〜', 'そこ？', 'よんだ？']), 1.8);
+}
+function reactRay(origin, dir, launch) {
+  if (touchShow) return pokeRay(origin, dir, launch);
+  ray2.set(origin, dir);
+  const d = hitDotRay();
+  if (d) return tapDot(d);
+  if (SCENE.id === 'kanpai') return pokeRay(origin, dir, false);
+  if (launch) callTo(origin, dir);
 }
 canvas.addEventListener('pointerdown', e => {
   if (!started) return;
   audioOn();
-  if (!oriOK && !xrSession) demoDrag = { x: e.clientX, yaw: demoYaw };
-  const d = hitDot(e.clientX, e.clientY, xrSession ? renderer.xr.getCamera() : camera);
-  if (d) logic.tap(d); else if (logic.action && (SCENE.id === 'kanpai' || SCENE.id === 'hikari')) logic.action();
+  if (!xrSession) {
+    if (!oriOK && !touchShow) demoDrag = { x: e.clientX, yaw: demoYaw };
+    pt.set(e.clientX / innerWidth * 2 - 1, -(e.clientY / innerHeight) * 2 + 1); ray2.setFromCamera(pt, camera);
+    reactRay(ray2.ray.origin.clone(), ray2.ray.direction.clone(), true);
+    touching = touchShow || SCENE.id === 'kanpai';
+  }
 });
-addEventListener('pointermove', e => { if (demoDrag) demoYaw = demoDrag.yaw - (e.clientX - demoDrag.x) * 0.008; });
-addEventListener('pointerup', () => { demoDrag = null; });
+let touching = false;
+addEventListener('pointermove', e => { if (touching) pokeAt(e.clientX, e.clientY, false); if (demoDrag) demoYaw = demoDrag.yaw - (e.clientX - demoDrag.x) * 0.008; });
+addEventListener('pointerup', () => { demoDrag = null; touching = false; });
 
 // ───────── ボタン ─────────
 let started = false;
@@ -619,7 +703,7 @@ $('act').onclick = () => { audioOn(); logic.action && logic.action(); };
 $('oClose').onclick = () => { hideOdai(); star = null; };
 $('photo').onclick = takePhoto;
 $('recBtn').onclick = toggleRec;
-$('act').textContent = { minna: 'もう一度 登場', horoyoi: 'お題を出す', hikari: '次の形へ', kanpai: 'カンパイ！' }[SCENE.id] || '';
+$('act').textContent = { minna: 'もう一度 登場', horoyoi: 'お題を出す', hikari: '次の形へ', hoshi: '次の形へ', kotoba: '次の言葉へ', hanabi: '打ち上げ！', kanpai: 'カンパイ！' }[SCENE.id] || '';
 $('resClose').onclick = () => { $('result').hidden = true; };
 xrCheck();
 

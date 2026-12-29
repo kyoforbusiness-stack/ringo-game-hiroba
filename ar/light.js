@@ -64,13 +64,18 @@ export function makeShapes(HC, dotShape) {
           for (let y = 0; y < h; y += 2) for (let x = 0; x < w; x += 2) if (d[(y * w + x) * 4 + 3] > 128) pts.push([x, y]);
           if (!pts.length) pts.push([w / 2, h / 2]);
         }
-        const [x, y] = pts[i % pts.length], k = 0.2;
+        const [x, y] = pts[i % pts.length], k = Math.min(0.17, 58 / wide);
         return [(x - wide / 2 + rnd(-1, 1)) * k, HC + (45 - y + rnd(-1, 1)) * k, rnd(-1.2, 1.2)];
       },
     };
   };
   S.text = textShape('DIGILOG', i => mixc(CYAN, GOLD, ((i * 37) % 100) / 100));
   S.kanpaiText = textShape('カンパイ!', i => mixc(GOLD, WHITE, ((i * 53) % 100) / 160));
+  const warm = i => mixc(GOLD, hex('#ffd6e8'), ((i * 29) % 100) / 100), cool = i => mixc(CYAN, WHITE, ((i * 41) % 100) / 140);
+  S.m_otsukare = textShape('おつかれさま', warm, 470);
+  S.m_birthday = textShape('HAPPY BIRTHDAY', i => DOTC[(i >> 2) % 6], 620);
+  S.m_arigatou = textShape('ありがとう', cool, 400);
+  S.m_omedetou = textShape('おめでとう', warm, 400);
   // 光のジョッキ: 泡がのぼる
   S.mug = {
     label: '', face: 1,
@@ -160,6 +165,76 @@ export function makeShapes(HC, dotShape) {
     pt(i) { const t = Math.pow(Math.random(), 0.8) * 4.2 * Math.PI, r = 1.2 * Math.exp(0.19 * t) + rnd(-0.8, 0.8) * (1 + t / 6); return [Math.cos(t) * r, HC + Math.sin(t) * r, rnd(-1, 1)]; },
     col: (i, n, p) => mixc(ICE, GOLD, Math.min(1, Math.hypot(p[0], p[1] - HC) / 34)), face: 1, roll: 0.5,
   };
+
+  // ───── 2つめのショー用 ─────
+  // 流れ星: 空を ななめに 流れていく
+  S.meteor = {
+    label: '流れ星', pt: () => [0, 0, 0], col: i => i % 9 === 0 ? GOLD : mixc(WHITE, CYAN, Math.random() * 0.6),
+    anim(i, n, t, o, seed) {
+      const k = i % 14, s0 = seed[i * 3], tail = (i * 0.618) % 1, sp = 18 + (k % 5) * 3;
+      const ph = ((t * 0.32 + k * 0.137 + s0 * 0.02) % 1), x0 = -50 + (k * 23) % 90, y0 = HC + 34 + (k * 7) % 20, z0 = -12 + (k * 11) % 24;
+      const d = ph * 110 - tail * (6 + (k % 3) * 3);
+      o[0] = x0 + d * 0.8; o[1] = y0 - d * 0.55; o[2] = z0 + rnd(-0.3, 0.3);
+      if (k > 9) { o[0] = Math.cos(s0 * TAU) * 46 * seed[i * 3 + 1]; o[1] = HC + 10 + seed[i * 3 + 2] * 40; o[2] = Math.sin(s0 * TAU) * 30 - 10; }
+    },
+  };
+  // 結晶: 六角柱が 輪になって並ぶ
+  S.crystal = {
+    label: '結晶', spin: 0.3,
+    pt(i) {
+      const k = i % 16, a = k / 16 * TAU, edge = Math.random() < 0.75;
+      const u = rnd(-1, 1), side = Math.floor(Math.random() * 6), b = side / 6 * TAU, c = (side + 1) / 6 * TAU, f = Math.random();
+      let px = edge ? (Math.random() < 0.5 ? Math.cos(b) : Math.cos(b) * (1 - f) + Math.cos(c) * f) : Math.cos(b) * (1 - f) + Math.cos(c) * f;
+      let pz = edge ? (Math.random() < 0.5 ? Math.sin(b) : Math.sin(b) * (1 - f) + Math.sin(c) * f) : Math.sin(b) * (1 - f) + Math.sin(c) * f;
+      if (edge && Math.random() < 0.5) { px = Math.cos(b); pz = Math.sin(b); } else if (edge) { const tip = u > 0 ? 1 : -1; return place(a, px * 2.6 * (1 - f), tip * (7 + f * 3), pz * 2.6 * (1 - f)); }
+      return place(a, px * 2.6, u * 7, pz * 2.6);
+      function place(a, x, y, z) { const R = 22, c = Math.cos(a), sn = Math.sin(a); return [c * (R + y) - sn * x, HC + sn * (R + y) + c * x, z]; }
+    },
+    col: () => mixc(WHITE, ICE, Math.random()), face: 1,
+  };
+  // 花: 花びらが ひらく
+  S.flower = {
+    label: '花', face: 1,
+    pt(i) {
+      if (i % 8 === 0) { const a = rnd(0, TAU), r = Math.sqrt(Math.random()) * 4; return [Math.cos(a) * r, HC + Math.sin(a) * r, 1]; }
+      if (i % 8 === 1) { const y = rnd(-30, -4); return [Math.sin(y * 0.2) * 1.5, HC + y, 0]; }
+      const th = Math.random() * TAU, r = 22 * Math.abs(Math.cos(2.5 * th)) * Math.sqrt(Math.random() * 0.7 + 0.3);
+      return [Math.cos(th) * r, HC + Math.sin(th) * r, -Math.pow(r / 22, 2) * 6];
+    },
+    col: i => i % 8 === 0 ? GOLD : i % 8 === 1 ? hex('#4fd84a') : mixc(hex('#ff70c0'), WHITE, Math.random() * 0.5),
+    anim(i, n, t, o, seed, base, st) { const k = Math.min(1, st / 2.5), b = 0.3 + 0.7 * (1 - Math.pow(1 - k, 3)); const isPetal = i % 8 > 1; o[0] = base[0] * (isPetal ? b : 1); o[1] = HC + (base[1] - HC) * (isPetal ? b : 1); o[2] = base[2]; },
+  };
+  // 鳥: はばたいて とぶ
+  S.bird = {
+    label: '鳥', face: 1,
+    pt(i) {
+      if (i % 5 === 0) { const u = rnd(-1, 1); return [u * 10, HC + (1 - u * u) * 2 - 2, rnd(-1.5, 1.5)]; }
+      const s = Math.random() < 0.5 ? -1 : 1, x = Math.pow(Math.random(), 0.7) * 26, w = 7 * (1 - x / 28);
+      return [s * x + rnd(-1, 1), HC + rnd(-w, w) * 0.4 + x * 0.15, rnd(-w, w) * 0.5 + 2];
+    },
+    col: i => i % 5 === 0 ? GOLD : mixc(CYAN, WHITE, Math.random() * 0.7),
+    anim(i, n, t, o, seed, base) { const ax = Math.abs(base[0]), f = Math.sin(t * 5) * 0.6 * (ax / 26); o[0] = base[0] * Math.cos(f); o[1] = base[1] + ax * Math.sin(f) * 1.0 + Math.sin(t * 1.3) * 3; o[2] = base[2]; },
+  };
+  // 光の木: 幹と枝と、葉の光
+  S.tree = {
+    label: '光の木',
+    pt(i) {
+      const k = i % 6;
+      if (k === 0) { const y = rnd(0, 26); return [rnd(-1.5, 1.5) * (1 - y / 40), y + HC - 30, rnd(-1.5, 1.5)]; }
+      if (k === 1) { const a = rnd(0, TAU), r = rnd(0, 16), y = 26 + r * 0.6; return [Math.cos(a) * r, HC - 30 + y, Math.sin(a) * r]; }
+      const u = rnd(-1, 1), a = rnd(0, TAU), s = Math.sqrt(1 - u * u), r = 18 * Math.cbrt(Math.random());
+      return [Math.cos(a) * s * r, HC + 8 + u * r * 0.8, Math.sin(a) * s * r];
+    },
+    col: i => i % 6 === 0 || i % 6 === 1 ? GOLD : mixc(hex('#7dffb0'), WHITE, Math.random() * 0.5), spin: 0.25,
+  };
+  // 打ち上げ花火の玉: 下から上へ のぼる
+  S.rocket = {
+    label: '', pt: () => [0, 0, 0], col: () => hex('#ffe2a8'),
+    anim(i, n, t, o, seed, base, st) {
+      const k = Math.min(1, st / 1.1), y = 2 + (HC * 1.05) * (1 - Math.pow(1 - k, 2)), tail = seed[i * 3] * 10 * (1 - k * 0.6);
+      o[0] = S.rocket.x + rnd(-0.4, 0.4); o[1] = y - tail; o[2] = S.rocket.z + rnd(-0.4, 0.4);
+    }, x: 0, z: 0,
+  };
   return S;
 }
 
@@ -170,7 +245,7 @@ export class Light {
     const N = this.N;
     this.pos = new Float32Array(N * 3); this.vel = new Float32Array(N * 3); this.col = new Float32Array(N * 3);
     this.base = new Float32Array(N * 3); this.tcol = new Float32Array(N * 3); this.k = new Float32Array(N); this.seed = new Float32Array(N * 3);
-    this.tw = new Float32Array(N);
+    this.tw = new Float32Array(N); this.kick = new Float32Array(N * 3); this.glowK = new Float32Array(N); this.kicking = 0;
     for (let i = 0; i < N; i++) { this.k[i] = rnd(1.4, 3.6); this.seed[i * 3] = Math.random(); this.seed[i * 3 + 1] = Math.random(); this.seed[i * 3 + 2] = Math.random(); this.tw[i] = rnd(0, TAU); this.pos[i * 3 + 1] = -5; }
     this.geo = new THREE.BufferGeometry();
     this.geo.setAttribute('position', new THREE.BufferAttribute(this.pos, 3));
@@ -200,15 +275,35 @@ export class Light {
       const c = shape.col(i, N, p); this.tcol[i * 3] = c[0]; this.tcol[i * 3 + 1] = c[1]; this.tcol[i * 3 + 2] = c[2];
     }
   }
-  // はじける(花火)
-  burst(power = 1) {
-    this.mode = 'burst'; this.st = 0; this.flash = 1;
-    const N = this.N, HC = this.HC;
+  // さわったところの粒を はじく。o: 線の始まり、d: 向き(どちらもこの群れの中の座標)
+  poke(o, d, radius = 9, power = 70) {
+    const N = this.N, P = this.pos, K = this.kick; let hit = 0;
     for (let i = 0; i < N; i++) {
-      let x = this.pos[i * 3], y = this.pos[i * 3 + 1] - HC, z = this.pos[i * 3 + 2];
-      const L = Math.hypot(x, y, z) || 1, s = rnd(18, 60) * power;
+      const j = i * 3, px = P[j] - o.x, py = P[j + 1] - o.y, pz = P[j + 2] - o.z, t = px * d.x + py * d.y + pz * d.z;
+      if (t < 0) continue;
+      const qx = px - d.x * t, qy = py - d.y * t, qz = pz - d.z * t, L = Math.hypot(qx, qy, qz);
+      if (L > radius) continue;
+      const f = (1 - L / radius) * power * rnd(0.6, 1.4), n = L > 0.01 ? 1 / L : 0;
+      K[j] += qx * n * f + rnd(-8, 8); K[j + 1] += qy * n * f + rnd(-4, 12); K[j + 2] += qz * n * f + rnd(-8, 8);
+      this.glowK[i] = 1; hit++;
+    }
+    if (hit) this.kicking = 2.5;
+    return hit;
+  }
+  // はじける(花火)
+  burst(power = 1, palette = null, sphere = false) {
+    this.mode = 'burst'; this.st = 0; this.flash = 1;
+    const N = this.N; let cx = 0, cy = 0, cz = 0;
+    for (let i = 0; i < N; i++) { cx += this.pos[i * 3]; cy += this.pos[i * 3 + 1]; cz += this.pos[i * 3 + 2]; }
+    cx /= N; cy /= N; cz /= N;
+    const pal = palette && palette.map(hex);
+    for (let i = 0; i < N; i++) {
+      let x = this.pos[i * 3] - cx, y = this.pos[i * 3 + 1] - cy, z = this.pos[i * 3 + 2] - cz;
+      if (sphere || Math.hypot(x, y, z) < 0.5) { const u = rnd(-1, 1), a = rnd(0, TAU), q = Math.sqrt(1 - u * u), sh = sphere ? (i % 3 === 0 ? 1 : rnd(0.85, 1)) : 1; x = Math.cos(a) * q * sh; y = u * sh; z = Math.sin(a) * q * sh; }
+      const L = Math.hypot(x, y, z) || 1, s = (sphere ? rnd(27, 31) : rnd(18, 60)) * power;
       this.vel[i * 3] = x / L * s + rnd(-8, 8); this.vel[i * 3 + 1] = y / L * s + rnd(4, 22); this.vel[i * 3 + 2] = z / L * s + rnd(-8, 8);
-      const c = Math.random(); this.tcol[i * 3] = 1; this.tcol[i * 3 + 1] = 0.85 + c * 0.15; this.tcol[i * 3 + 2] = 0.6 + c * 0.4;
+      if (pal) { const c = pal[i % pal.length]; this.tcol[i * 3] = c[0]; this.tcol[i * 3 + 1] = c[1]; this.tcol[i * 3 + 2] = c[2]; this.col[i * 3] = 1; this.col[i * 3 + 1] = 1; this.col[i * 3 + 2] = 1; }
+      else { const c = Math.random(); this.tcol[i * 3] = 1; this.tcol[i * 3 + 1] = 0.85 + c * 0.15; this.tcol[i * 3 + 2] = 0.6 + c * 0.4; }
     }
   }
   tick(dt, facing) {
@@ -227,7 +322,8 @@ export class Light {
         const d = Math.pow(0.35, dt); V[j] *= d; V[j + 1] = V[j + 1] * d - 9 * dt; V[j + 2] *= d;
         if (P[j + 1] < 0) { P[j + 1] = 0; V[j + 1] *= -0.3; }
       } else {
-        if (sh.anim) sh.anim(i, N, t, o, this.seed, [B[j], B[j + 1], B[j + 2]]); else { o[0] = B[j]; o[1] = B[j + 1]; o[2] = B[j + 2]; }
+        if (this.kicking > 0) { const K = this.kick, d = Math.pow(0.08, dt); P[j] += K[j] * dt; P[j + 1] += K[j + 1] * dt; P[j + 2] += K[j + 2] * dt; K[j] *= d; K[j + 1] *= d; K[j + 2] *= d; }
+        if (sh.anim) sh.anim(i, N, t, o, this.seed, [B[j], B[j + 1], B[j + 2]], this.st); else { o[0] = B[j]; o[1] = B[j + 1]; o[2] = B[j + 2]; }
         // 回転
         let x = o[0], y = o[1] - HC, z = o[2];
         if (roll) { const nx = x * cro - y * sro; y = x * sro + y * cro; x = nx; }
@@ -243,10 +339,12 @@ export class Light {
       // 色: 目標の色へ。ちかちか またたく
       const c = this.col, tc = this.tcol, kc = Math.min(1, dt * 2.5);
       c[j] += (tc[j] - c[j]) * kc; c[j + 1] += (tc[j + 1] - c[j + 1]) * kc; c[j + 2] += (tc[j + 2] - c[j + 2]) * kc;
-      const tw = 0.62 + 0.38 * Math.sin(t * (2 + (i % 5)) + this.tw[i]) + this.flash * 0.8;
+      const g2 = this.glowK[i]; if (g2 > 0) this.glowK[i] = Math.max(0, g2 - dt * 1.2);
+      const tw = 0.62 + 0.38 * Math.sin(t * (2 + (i % 5)) + this.tw[i]) + this.flash * 0.8 + g2 * 1.6;
       const fade = this.mode === 'burst' ? Math.max(0, 1 - this.st / 3.2) : 1;
       this.cAttr.array[j] = c[j] * tw * fade; this.cAttr.array[j + 1] = c[j + 1] * tw * fade; this.cAttr.array[j + 2] = c[j + 2] * tw * fade;
     }
+    if (this.kicking > 0) this.kicking -= dt;
     this.geo.attributes.position.needsUpdate = true; this.cAttr.needsUpdate = true;
     // 背景の金の粒
     const mp = this.mpos, mv = this.mv;

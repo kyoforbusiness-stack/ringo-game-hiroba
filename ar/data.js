@@ -51,9 +51,27 @@ export const SCENES = [
     hint: 'ドットを さわると しゃべるよ。「お題」も 押してみてね',
   },
   {
-    id: 'hikari', title: '光の粒のショー', night: false, light: true,
-    lead: '目の前に、光の粒が 舞い上がって、原子・DNA・ちょう・ハート・地球・らせんの形に 次々と 変わっていきます。押すと 光が はじけて 次の形へ。',
-    hint: '画面を押すと、光が はじけて 次の形へ',
+    id: 'hikari', title: '光の粒のショー', night: false, light: true, show: true,
+    lead: '目の前に、光の粒が 舞い上がって、原子・DNA・ちょう・ハート・地球・らせんの形に 次々と 変わっていきます。光を さわると、指の先から 光がはじけます。',
+    hint: '光を さわると、はじけるよ。「次の形へ」で 形が変わる',
+    seq: ['vortex', 'atom', 'dna', 'butterfly', 'heart', 'earth', 'spiral', 'bigdot', 'galaxy', 'text'],
+  },
+  {
+    id: 'hoshi', title: '光の粒のショー2 星と花', night: false, light: true, show: true,
+    lead: '流れ星が 降ってきたあと、光の粒が 結晶・花・鳥・光の木・銀河へと 姿を変えます。花は ゆっくり ひらき、鳥は はばたきます。',
+    hint: '光を さわると、はじけるよ。「次の形へ」で 形が変わる',
+    seq: ['meteor', 'crystal', 'flower', 'bird', 'tree', 'galaxy'],
+  },
+  {
+    id: 'hanabi', title: '光の粒のショー3 花火', night: true, light: true,
+    lead: '机の上から、光の花火が 次々に 打ち上がります。金・虹色・青・桃色、ときどき ハートやドットの形の 型物花火も。押すと すぐに 次の1発。',
+    hint: '机や床を さわると、そこから 花火が上がるよ',
+  },
+  {
+    id: 'kotoba', title: '光の粒のショー4 メッセージ', night: true, light: true, show: true,
+    lead: '光の粒が「おつかれさま」「HAPPY BIRTHDAY」「ありがとう」「おめでとう」の文字や ハートに 変わります。誕生日や お祝いの席に どうぞ。',
+    hint: '光を さわると、はじけるよ。「次の言葉へ」で 言葉が変わる',
+    seq: ['vortex', 'm_otsukare', 'heart', 'm_birthday', 'm_arigatou', 'm_omedetou'],
   },
   {
     id: 'kanpai', title: '光のカンパイ', night: true, light: true,
