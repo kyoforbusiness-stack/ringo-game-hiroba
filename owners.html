@@ -111,6 +111,15 @@ h3{font-size:20px;line-height:1.35;margin:0 0 6px}
 .gcard img{display:block;width:100%;height:auto;aspect-ratio:1200/630;object-fit:cover}
 .gcard b{font-family:"DotGothic16",sans-serif;font-weight:400;font-size:16px;padding:6px 12px 0;line-height:1.35}
 .gcard span{font-size:13px;color:var(--dim);padding:0 12px 12px;line-height:1.55}
+.arcards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media(min-width:860px){.arcards{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.arcard{display:flex;flex-direction:column;gap:4px;text-decoration:none;border-radius:16px;overflow:hidden;border:1px solid var(--line);background:var(--panel);padding:10px 10px 12px}
+.arcard:hover{border-color:var(--acc)}
+.arcard img{display:block;width:100%;height:auto;aspect-ratio:480/828;object-fit:cover;border-radius:10px}
+.arcard b{font-family:"DotGothic16",sans-serif;font-weight:400;font-size:16px;line-height:1.35;margin-top:6px}
+.arcard span{font-size:13px;color:var(--dim);line-height:1.55}
+.arnote{display:grid;gap:10px;margin:16px 0 0}
+@media(min-width:720px){.arnote{grid-template-columns:repeat(3,minmax(0,1fr))}}
 .flow{display:grid;gap:10px;counter-reset:s}
 @media(min-width:760px){.flow{grid-template-columns:repeat(3,minmax(0,1fr))}}
 .flow li{list-style:none;display:grid;grid-template-columns:48px 1fr;gap:12px;align-items:start;padding:16px;border-radius:16px;border:1px solid var(--line);background:var(--panel)}
@@ -239,6 +248,19 @@ var s=document.createElement('script');s.async=true;s.setAttribute('crossorigin'
         </div>
       </div>
       <div class="part reveal">
+        <span class="k">AR</span>
+        <h3>QRを読むと、テーブルの上に キャラや光が現れる「デジログAR」</h3>
+        <p class="lead">グラスの横にスマホを向けると、ドット絵のキャラや 光の粒が現れます。乾杯の音頭に、誕生日のお祝いに、席の話題に。光や キャラを さわると 反応します。</p>
+        <div class="arcards"><a class="arcard" href="ar/play.html?s=kanpai"><img src="assets/ar/kanpai.webp" alt="輪になったドットがジョッキを上げ、光の粒がはじけてカンパイの文字が出ている画面" width="480" height="828" loading="lazy" decoding="async"><b>光のカンパイ</b><span>3・2・1で光がはじけて、ドットたちも一緒にカンパイ。</span></a><a class="arcard" href="ar/play.html?s=kotoba"><img src="assets/ar/kotoba.webp" alt="カウンターの上に、光の粒で HAPPY BIRTHDAY の文字が浮かんでいる画面" width="480" height="828" loading="lazy" decoding="async"><b>光のメッセージ</b><span>光の粒が「HAPPY BIRTHDAY」「おつかれさま」などの文字に。</span></a><a class="arcard" href="ar/play.html?s=hanabi"><img src="assets/ar/hanabi.webp" alt="カウンターの上で、虹色の光の花火が丸く広がっている画面" width="480" height="828" loading="lazy" decoding="async"><b>光の花火</b><span>テーブルの上から、光の花火が次々に打ち上がります。</span></a><a class="arcard" href="ar/play.html?s=horoyoi"><img src="assets/ar/horoyoi.webp" alt="ジョッキを持ったドットたちと、お題のカードが出ている画面" width="480" height="828" loading="lazy" decoding="async"><b>ほろ酔いドット</b><span>「このゲームで遊ぼう！」と、席で遊べるお題を出します。</span></a></div>
+        <div class="arnote">
+          <div class="box"><h3>アプリはいりません</h3><p>QRを読んで「カメラをひらいて あそぶ」を押すだけ。お客さんのスマホのカメラに映ります。</p></div>
+          <div class="box"><h3>写真・動画で撮れる</h3><p>キャラや光と一緒に写真や動画を撮って、その場で保存・シェアできます。</p></div>
+          <div class="box"><h3>飲みすぎにも、ひと声</h3><p>ドットたちが「飲ませすぎは ダメだよ〜」「お水も いっしょに」と声をかけます。お酒を無理にすすめるお題は入れていません。</p></div>
+        </div>
+        <div class="box" style="margin-top:12px;border-color:var(--acc);background:linear-gradient(135deg,var(--accbg),rgba(14,26,54,.7))"><h3>おすすめ：照明を少し落としてみてください</h3><p>店内を暗めにすると、光の粒や花火が くっきり光って、ARが ぐっと映えます。乾杯の前や、お誕生日のお祝いの時に 照明を落として流すと、席が盛り上がります。</p></div>
+        <div class="btns" style="margin-top:16px"><a class="btn sub" href="ar.html">デジログARの一覧を見る</a></div>
+      </div>
+      <div class="part reveal">
         <span class="k">HOW TO</span>
         <h3>遊び方は、QRを読むだけ</h3>
         <ol class="flow">
@@ -315,6 +337,18 @@ var s=document.createElement('script');s.async=true;s.setAttribute('crossorigin'
           <a class="gcard" href="games/no013.html"><img src="assets/og/no013.jpg" alt="駄菓子屋レジ暗算のゲーム紹介画像" width="1200" height="630" loading="lazy" decoding="async"><b>駄菓子屋レジ暗算</b><span>駄菓子の合計金額を暗算で当てる、ちょっと頭を使う1本です。</span></a>
           <a class="gcard" href="games/no007.html"><img src="assets/og/no007.jpg" alt="ポイ破れ寸前・金魚すくいのゲーム紹介画像" width="1200" height="630" loading="lazy" decoding="async"><b>ポイ破れ寸前・金魚すくい</b><span>ポイが破れないよう、そっと金魚をすくいます。</span></a>
         </div>
+      </div>
+      <div class="part reveal">
+        <span class="k">AR</span>
+        <h3>QRを読むと、テーブルの上に キャラや光が現れる「デジログAR」</h3>
+        <p class="lead">待合のテーブルや床にスマホを向けると、ドット絵のキャラが歩き回ったり、光の粒が いろんな形に変わったりします。お子さんの待ち時間にも。</p>
+        <div class="arcards"><a class="arcard" href="ar/play.html?s=minna"><img src="assets/ar/minna.webp" alt="机の上を6ぴきのドットが歩いている画面" width="480" height="828" loading="lazy" decoding="async"><b>ドットのみんな、登場！</b><span>光の中から6ぴきが登場して、机の上を歩き回ります。</span></a><a class="arcard" href="ar/play.html?s=hikari"><img src="assets/ar/hikari-heart.webp" alt="光の粒が集まってハートの形が浮かんでいる画面" width="480" height="828" loading="lazy" decoding="async"><b>光の粒のショー</b><span>光の粒が 原子・DNA・ハート・地球などに 次々と変わります。</span></a><a class="arcard" href="ar/play.html?s=hoshi"><img src="assets/ar/hoshi.webp" alt="光の粒が集まって花が咲いている画面" width="480" height="828" loading="lazy" decoding="async"><b>光の粒のショー2 星と花</b><span>流れ星のあと、光が 花や鳥や木に 姿を変えます。</span></a><a class="arcard" href="ar/play.html?s=kotoba"><img src="assets/ar/kotoba.webp" alt="光の粒で文字が浮かんでいる画面" width="480" height="828" loading="lazy" decoding="async"><b>光のメッセージ</b><span>「ありがとう」「おめでとう」などの文字が 光で現れます。</span></a></div>
+        <div class="arnote">
+          <div class="box"><h3>アプリはいりません</h3><p>QRを読んで「カメラをひらいて あそぶ」を押すだけ。お客さんのスマホのカメラに映ります。</p></div>
+          <div class="box"><h3>写真・動画で撮れる</h3><p>キャラや光と一緒に写真や動画を撮って、その場で保存・シェアできます。</p></div>
+          <div class="box"><h3>音は消せます</h3><p>画面の「音を消す」で、静かな待合でも 音なしで楽しめます。</p></div>
+        </div>
+        <div class="btns" style="margin-top:16px"><a class="btn sub" href="ar.html">デジログARの一覧を見る</a></div>
       </div>
       <div class="part reveal">
         <span class="k">HOW TO</span>
