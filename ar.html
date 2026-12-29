@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-D11VPDPCDN"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-D11VPDPCDN');
+</script>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>デジログAR｜アプリなしで遊べるAR｜デジログ</title>
+<meta name="description" content="QRコードを読むだけで、スマホのカメラにデジログのドット絵キャラや光の粒が現れるAR。アプリは不要。写真や動画も撮れます。">
+<meta property="og:title" content="デジログAR｜アプリなしで遊べるAR">
+<meta property="og:description" content="QRを読むだけで、ドット絵のキャラや光の粒が目の前に。飲みの席で盛り上がるカンパイやお題も。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://digilog-jp.com/ar.html">
+<link rel="canonical" href="https://digilog-jp.com/ar.html">
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<meta property="og:image" content="https://digilog-jp.com/assets/og/top-v2.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DotGothic16&display=swap" rel="stylesheet">
+<style>
+/* デジログAR: 作者の声・経営者様へと同じ夜空の紺黒、水色と金 */
+:root{color-scheme:dark;--void:#03060f;--panel:rgba(14,26,54,.72);--ink:#eef5ff;--dim:#a9b8d6;--cyan:#74d3f7;--ember:#f6b65c;--line:rgba(150,190,255,.22)}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--void);color:var(--ink);font:16px/1.9 "Hiragino Kaku Gothic ProN","Hiragino Sans","Yu Gothic","Noto Sans JP",Meiryo,sans-serif;overflow-x:clip}
+a{color:inherit}
+h1,h2,h3{font-family:"DotGothic16","Hiragino Kaku Gothic ProN",sans-serif;font-weight:400}
+a:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}
+.bar{position:sticky;top:0;z-index:50;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px max(16px,env(safe-area-inset-right)) 10px max(16px,env(safe-area-inset-left));padding-top:max(10px,env(safe-area-inset-top));background:rgba(3,6,15,.78);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:8px;text-decoration:none;white-space:nowrap}
+.brand b{font-family:"DotGothic16",sans-serif;font-weight:400;font-size:20px;letter-spacing:.04em;color:#fff}
+.bar nav{display:flex;gap:2px}
+.bar nav a{font-size:14px;text-decoration:none;color:var(--dim);padding:10px 8px;border-radius:999px;white-space:nowrap}
+@media(max-width:520px){.bar{gap:6px;padding-left:12px;padding-right:12px}.bar nav a{font-size:13px;padding:10px 6px}}
+.hero{padding:40px 16px 8px;max-width:760px;margin:0 auto;background:radial-gradient(90% 80% at 30% 0%,rgba(16,33,74,.9),transparent 70%)}
+.hero h1{font-size:clamp(30px,8vw,48px);line-height:1.15;margin:0 0 10px;text-shadow:0 0 24px rgba(116,211,247,.45)}
+.hero p{margin:0;color:var(--dim)}
+article{max-width:760px;margin:0 auto;padding:8px 16px 40px}
+article h2{font-size:24px;line-height:1.3;margin:36px 0 10px;color:#fff}
+article p{margin:0 0 14px}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:6px 0 18px}
+.trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:6px 0 18px}
+@media(max-width:520px){.trio{grid-template-columns:repeat(2,minmax(0,1fr))}.trio figure:last-child{grid-column:1/-1;max-width:50%;justify-self:center}}
+.one{max-width:320px;margin:6px auto 18px}
+.pair,.trio{align-items:start}
+figure{margin:0;padding:8px;border-radius:14px;background:var(--panel);border:1px solid var(--line)}
+figure img{display:block;width:100%;height:auto;border-radius:8px}
+figcaption{font-size:13px;line-height:1.6;color:var(--dim);margin-top:6px}
+figcaption b{color:var(--ember);font-weight:700}
+.note{font-size:13px;color:var(--dim)}
+.coffee{margin:30px 0 0;padding-top:18px;border-top:1px solid var(--line);font-size:14px;color:var(--dim)}
+.coffee a{color:var(--cyan);text-decoration:none}
+footer{border-top:1px solid var(--line);background:#02040b;padding:26px 16px calc(26px + env(safe-area-inset-bottom));color:var(--dim);font-size:14px}
+footer ul{list-style:none;margin:0 auto;padding:0;max-width:760px;display:flex;flex-wrap:wrap;gap:6px 18px}
+footer a{text-decoration:none;color:var(--ink)}
+footer p{max-width:760px;margin:14px auto 0;font-size:13px}
+
+.ar{margin:26px 0 34px;padding:16px;border-radius:18px;background:var(--panel);border:1px solid var(--line)}
+.ar h2{margin:0 0 6px;font-size:26px}
+.ar .tag{display:inline-block;font-size:12px;padding:2px 10px;border-radius:999px;border:1px solid var(--line);color:var(--dim);margin:0 6px 6px 0}
+.ar .tag.n{color:var(--ember);border-color:rgba(246,182,92,.5)}
+.ar p{margin:0 0 12px}
+.ar .look{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;align-items:start}
+.ar .look.one{grid-template-columns:minmax(0,1fr);max-width:300px;margin:0 auto}
+.ar figure{background:none;border:0;padding:0}
+.ar .qr{display:flex;gap:14px;align-items:center;margin-top:14px;padding:12px;border-radius:14px;background:rgba(255,255,255,.04);border:1px solid var(--line)}
+.ar .qr img{width:118px;height:118px;border-radius:8px;background:#fff;flex:none}
+.ar .qr p{margin:0 0 8px;font-size:14px;color:var(--dim)}
+.go{display:inline-block;padding:10px 18px;border-radius:999px;background:linear-gradient(135deg,#9fe6ff,#74d3f7);color:#03203a;font-weight:700;text-decoration:none;font-size:15px}
+.feat{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:10px 0 18px}
+.feat div{padding:12px;border-radius:14px;background:var(--panel);border:1px solid var(--line);font-size:14px;color:var(--dim)}
+.feat b{display:block;color:#fff;font-size:16px;margin-bottom:2px}
+@media(max-width:520px){.feat{grid-template-columns:1fr}.ar .look{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.drink{font-size:13px;color:var(--ember);margin:4px 0 0}
+</style>
+<script>
+/* AdSense guard (2026-12-23): owner devices never load ads, to prevent accidental self-clicks.
+   Set owner mode: open any page once with ?owner=1 (stored on that device). Clear with ?owner=0. */
+(function(){var owner=false;try{var q=new URLSearchParams(location.search);if(q.get('owner')==='1'){localStorage.setItem('dl_owner','1');}if(q.get('owner')==='0'){localStorage.removeItem('dl_owner');}owner=localStorage.getItem('dl_owner')==='1';}catch(e){}
+if(owner){document.addEventListener('DOMContentLoaded',function(){var b=document.createElement('div');b.textContent='OWNER MODE';b.setAttribute('style','position:fixed;left:6px;bottom:6px;z-index:99999;font-size:10px;padding:2px 6px;background:rgba(0,0,0,0.55);color:#fff;border-radius:4px;pointer-events:none;');document.body.appendChild(b);});return;}
+var s=document.createElement('script');s.async=true;s.setAttribute('crossorigin','anonymous');s.src='https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8757344984407172';document.head.appendChild(s);})();
+</script>
+</head>
+<body>
+<header class="bar">
+  <a class="brand" href="index.html" aria-label="デジログ トップ"><b>DIGILOG</b></a>
+  <nav aria-label="サイト内"><a href="index.html#games">ゲーム</a><a href="videos/index.html">動画</a><a href="index.html#about">デジログとは</a></nav>
+</header>
+<div class="hero">
+  <h1>デジログAR</h1>
+  <p>QRコードをスマホで読むだけ。アプリなしで、カメラの向こうに デジログのドット絵キャラや 光の粒が現れます。</p>
+</div>
+<article>
+<h2>遊び方</h2>
+<div class="feat">
+  <div><b>1. QRを読む</b>スマホのカメラでQRコードを読んで、出てきたページを開きます。</div>
+  <div><b>2. カメラを机や床へ</b>「カメラをひらいて あそぶ」を押して、机や床に向けると、そこに出てきます。</div>
+  <div><b>3. 写真・動画で撮れる</b>画面の下の「写真」「動画」ボタンで、カメラの映像とキャラや光を重ねたまま撮影。保存やシェアができます。</div>
+  <div><b>4. 机・床を切りかえ</b>上の「机」「床」で大きさが変わります。Androidの一部の機種では「床にぴったり置く」も使えます。</div>
+</div>
+<p class="note">カメラの映像は、そのスマホの中だけで使い、どこにも送りません。音が出ます。パソコンで開くと、カメラなしの見本の表示になります。</p>
+<section class="ar" id="minna">
+<h2>ドットのみんな、登場！</h2>
+<span class="tag">だれでも</span>
+<p>光の柱の中から、ゲーム『消えたドットを探せ！』（No.039）の6ぴき、あかり・ひかり・わかば・しずく・よぞら・さくらが登場。机や床の上を ちょこちょこ 歩き回ります。さわると ひとこと しゃべります。</p>
+
+<div class="look one"><figure><img src="assets/ar/minna.webp" width="480" height="828" loading="lazy" alt="光の中から登場した6ぴきのドットが、机の上を歩いている画面"><figcaption>机の上に、6ぴきが登場。</figcaption></figure></div>
+<div class="qr"><img src="assets/ar/qr-minna.svg" width="118" height="118" alt="「ドットのみんな、登場！」を開くQRコード"><div><p>スマホのカメラで読むと、このARが開きます。</p><a class="go" href="ar/play.html?s=minna">このスマホで開く</a></div></div>
+</section>
+<section class="ar" id="horoyoi">
+<h2>ほろ酔いドット</h2>
+<span class="tag n">飲みの席に</span>
+<p>ジョッキを持ったドットたちが、ふらふら ほろ酔い。「お題を出す」を押すと、みんなでぐるぐる走ったあと、1ぴきが前に出てきて「このゲームで 遊ぼう！」と、その場で遊べるお題を出してくれます。古今東西、せーので指さし、にらめっこ、デジログのゲームでスコア勝負など。「飲ませすぎは ダメだよ〜」「お水も いっしょに たのもうね」と、ドットからのひとことも。</p>
+<p class="drink">罰ゲームでお酒を飲ませるお題は入れていません。</p>
+<div class="look one"><figure><img src="assets/ar/horoyoi.webp" width="480" height="828" loading="lazy" alt="カウンターの上で、ジョッキを持ったドットたちが ほろ酔いで並び、お題のカードが出ている画面"><figcaption>お題「古今東西」が出たところ。</figcaption></figure></div>
+<div class="qr"><img src="assets/ar/qr-horoyoi.svg" width="118" height="118" alt="「ほろ酔いドット」を開くQRコード"><div><p>スマホのカメラで読むと、このARが開きます。</p><a class="go" href="ar/play.html?s=horoyoi">このスマホで開く</a></div></div>
+</section>
+<section class="ar" id="hikari">
+<h2>光の粒のショー</h2>
+<span class="tag">だれでも</span><span class="tag">幻想的</span>
+<p>目の前に、何千もの光の粒が舞い上がってうずになり、原子・DNA・ちょう・ハート・地球・らせん・大きなドット・銀河・DIGILOGの文字へと、次々に形を変えていきます。画面を押すと、光が花火のようにはじけて、次の形へ。部屋を暗くすると、いっそうきれいです。</p>
+
+<div class="look"><figure><img src="assets/ar/hikari-heart.webp" width="480" height="828" loading="lazy" alt="光の粒が集まって、カウンターの上にハートの形が浮かんでいる画面"><figcaption>光の粒が ハートに。</figcaption></figure><figure><img src="assets/ar/hikari-atom.webp" width="480" height="828" loading="lazy" alt="光の粒が原子の形になり、軌道が光っている画面"><figcaption>次は 原子の形に。</figcaption></figure></div>
+<div class="qr"><img src="assets/ar/qr-hikari.svg" width="118" height="118" alt="「光の粒のショー」を開くQRコード"><div><p>スマホのカメラで読むと、このARが開きます。</p><a class="go" href="ar/play.html?s=hikari">このスマホで開く</a></div></div>
+</section>
+<section class="ar" id="kanpai">
+<h2>光のカンパイ</h2>
+<span class="tag n">飲みの席に</span><span class="tag">幻想的</span>
+<p>「カンパイ！」を押すと、3・2・1のカウントで光がひとつの玉に集まり、カンパイの合図で花火のようにはじけます。そのあと光が「カンパイ!」の文字と、光のジョッキに。輪になったドットたちも、ジョッキを合わせて いっしょに カンパイ。乾杯の音頭に どうぞ。</p>
+<p class="drink">ときどき「お水も 忘れずにね」と、ドットから ひとこと。</p>
+<div class="look one"><figure><img src="assets/ar/kanpai.webp" width="480" height="828" loading="lazy" alt="輪になったドットがジョッキを上げ、光の粒がはじけて「カンパイ！」の文字が出ている画面"><figcaption>光がはじけて、カンパイ！</figcaption></figure></div>
+<div class="qr"><img src="assets/ar/qr-kanpai.svg" width="118" height="118" alt="「光のカンパイ」を開くQRコード"><div><p>スマホのカメラで読むと、このARが開きます。</p><a class="go" href="ar/play.html?s=kanpai">このスマホで開く</a></div></div>
+</section>
+<p class="note">画面の絵は、どう見えるかのイメージ図です。実際の見え方は、スマホの機種や部屋の明るさで変わります。</p>
+<h2>お店に置いてみませんか</h2>
+<p>「ほろ酔いドット」と「光のカンパイ」は、飲みの席で盛り上がるように作りました。QRコードの設置については<a href="owners.html">【経営者様へ】QRコード設置のご案内</a>をご覧ください。</p>
+<p class="note">お酒は ほどほどに。飲めない人に すすめるのは やめましょう。20歳未満の飲酒は 法律で禁止されています。</p>
+</article>
+
+<footer>
+  <ul>
+    <li><a href="index.html">デジログ トップ</a></li>
+    <li><a href="voice.html">作者の声</a></li>
+    <li><a href="privacy.html">プライバシーポリシー</a></li>
+    <li><a href="contact.html">お問い合わせ</a></li>
+    <li><a href="videos/index.html">デジログ動画一覧</a></li>
+  </ul>
+  <p>© デジログ ｜ 運営者名：デジログ</p>
+</footer>
+</body>
+</html>
