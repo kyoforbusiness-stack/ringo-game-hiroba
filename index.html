@@ -591,6 +591,9 @@ const tn=td.querySelector('.num');tn.dataset.n=tk;tn.style.setProperty('--c',col
 /* ジャンル・検索・もっと見る */
 const cards=[...document.querySelectorAll('.games .game')],portals=[...document.querySelectorAll('.portal')],tabs=[...document.querySelectorAll('.genre-tab')];
 const grid=document.querySelector('.games'),tools=document.getElementById('intuitionTools'),count=document.getElementById('count'),more=document.getElementById('loadMore'),search=document.getElementById('gameSearch');
+/* 直感ゲームの並び：開くたびにシャッフル */
+for(let i=cards.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[cards[i],cards[j]]=[cards[j],cards[i]]}
+cards.forEach(c=>grid.appendChild(c));
 const INITIAL=12;let genre='all',open=false;
 function show(){
  const q=search.value.trim(),showInt=genre==='all'||genre==='intuition';
