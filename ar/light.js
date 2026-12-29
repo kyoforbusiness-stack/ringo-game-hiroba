@@ -177,7 +177,7 @@ export class Light {
     this.cAttr = new THREE.BufferAttribute(new Float32Array(N * 3), 3); this.geo.setAttribute('color', this.cAttr);
     const tex = glowTex();
     this.core = new THREE.Points(this.geo, new THREE.PointsMaterial({ size: 1, map: tex, vertexColors: true, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, sizeAttenuation: true }));
-    this.halo = new THREE.Points(this.geo, new THREE.PointsMaterial({ size: 1, map: tex, vertexColors: true, transparent: true, opacity: 0.18, depthWrite: false, blending: THREE.AdditiveBlending, sizeAttenuation: true }));
+    this.halo = new THREE.Points(this.geo, new THREE.PointsMaterial({ size: 1, map: tex, vertexColors: true, transparent: true, opacity: 0.22, depthWrite: false, blending: THREE.AdditiveBlending, sizeAttenuation: true }));
     this.group = new THREE.Group(); this.group.add(this.halo, this.core); parent.add(this.group);
     this.core.frustumCulled = this.halo.frustumCulled = false;
     // 漂う金の粒(背景)
@@ -189,7 +189,7 @@ export class Light {
     this.mode = 'form'; this.shape = null; this.t = 0; this.st = 0; this.rot = 0; this.flash = 0;
     this.tmp = [0, 0, 0];
   }
-  setSize(meter) { this.core.material.size = meter; this.halo.material.size = meter * 3.4; this.motes.material.size = meter * 1.3; }
+  setSize(meter) { this.core.material.size = meter * 1.15; this.halo.material.size = meter * 2.4; this.motes.material.size = meter * 1.3; }
   // 形を決める
   form(shape) {
     this.shape = shape; this.mode = 'form'; this.st = 0; this.rot = 0;

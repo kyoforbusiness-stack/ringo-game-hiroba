@@ -33,7 +33,8 @@ let place = PLACES[localStorage.getItem('dl_ar_place')] ? localStorage.getItem('
 // ───────── three.js の準備 ─────────
 const canvas = $('gl');
 const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true, preserveDrawingBuffer: false });
-renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 2));
+let pxr = Math.min(devicePixelRatio || 1, 1.5);
+renderer.setPixelRatio(pxr);
 renderer.setClearColor(0x000000, 0);
 const scene = new THREE.Scene();
 const camera = new THREE.PerspectiveCamera(62, 1, 0.01, 30);
@@ -282,7 +283,7 @@ let kanpaiN = 0, kanpaiT = -1, drum = -1, star = null;
 // 光の粒(登場・光のショー・カンパイで使う)
 let light = null, shapes = null, seq = [], seqI = 0, seqT = 0;
 if (SCENE.light) {
-  light = new Light(world, { n: SCENE.id === 'minna' ? 3500 : 6500, hc: 34 });
+  light = new Light(world, { n: { minna: 1800, hikari: 4200, kanpai: 3200 }[SCENE.id] || 3000, hc: 34 });
   shapes = makeShapes(34, SHAPES.dot);
 }
 function nextShape() {
@@ -559,7 +560,7 @@ async function xrCheck() {
 async function startXR() {
   audioOn();
   try {
-    const s = await navigator.xr.requestSession('immersive-ar', { requiredFeatures: ['hit-test'], optionalFeatures: ['dom-overlay', 'local-floor'], domOverlay: { root: $('ui') } });
+    const s = await navigator.xr.requestSession('immersive-ar', { requiredFeatures: ['hit-test'], optionalFeatures: ['dom-overlay', 'local-floor', 'camera-access'], domOverlay: { root: $('ui') } });
     xrSession = s; xrPlaced = false; stage.visible = false;
     renderer.xr.enabled = true; renderer.xr.setReferenceSpaceType('local');
     await renderer.xr.setSession(s);
@@ -575,8 +576,8 @@ async function startXR() {
         $('hint').textContent = SCENE.hint;
       }
     });
-    s.addEventListener('end', () => { xrSession = null; hitSource = null; renderer.xr.enabled = false; document.body.classList.remove('xr'); stage.visible = true; placeStage(); onResize(); });
-  } catch (e) { $('hint').textContent = 'この端末では ぴったり置くモードが 使えませんでした'; }
+    s.addEventListener('end', () => { xrSession = null; xrBind = null; if (recOn) stopRec(); hitSource = null; renderer.xr.enabled = false; document.body.classList.remove('xr'); stage.visible = true; placeStage(); onResize(); });
+  } catch (e) { $('hint').textContent = 'この端末では ぴったり置くモードが 使えませんでした'; toast('ぴったり置くモードが 使えませんでした（' + (e && e.name || 'エラー') + '）。Chromeで開くと 使えることがあります'); }
 }
 
 // ───────── タップ ─────────
@@ -610,9 +611,9 @@ async function start(withCam) {
 }
 $('go').onclick = () => start(true);
 $('demo').onclick = () => start(false);
-$('xrBtn').onclick = startXR;
-$('reset').onclick = () => { if (xrSession) { xrPlaced = false; stage.visible = false; $('hint').textContent = '青い輪が出たら、画面を押して 置いてね'; } else placeStage(); };
-$('place').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; place = b.dataset.p; try { localStorage.setItem('dl_ar_place', place); } catch (_) { } if (xrSession) stage.scale.setScalar(PLACES[place].vox); else placeStage(); });
+$('xrBtn').onclick = () => { toast('ぴったり置くモードを ひらいています…'); startXR(); };
+$('reset').onclick = () => { if (xrSession) { xrPlaced = false; stage.visible = false; $('hint').textContent = '青い輪が出たら、画面を押して 置いてね'; } else { placeStage(); toast(oriOK ? '今 見ているところに 置きました' : '傾きセンサーが使えないので、見本の向きのままです'); } };
+$('place').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; place = b.dataset.p; try { localStorage.setItem('dl_ar_place', place); } catch (_) { } if (xrSession) stage.scale.setScalar(PLACES[place].vox); else placeStage(); toast(place === 'desk' ? '机の上の 大きさに しました' : '床の上の 大きさに しました'); });
 $('mute').onclick = () => { const m = $('mute'); m.setAttribute('aria-pressed', m.getAttribute('aria-pressed') === 'true' ? 'false' : 'true'); };
 $('act').onclick = () => { audioOn(); logic.action && logic.action(); };
 $('oClose').onclick = () => { hideOdai(); star = null; };
@@ -628,14 +629,19 @@ const cap = document.createElement('canvas'), cx2 = cap.getContext('2d');
 let shotWant = false, recOn = false, rec = null, recChunks = [], recT0 = 0, recTimer = 0, bigAt = -9;
 function capSize() { const k = Math.min(1080 / innerWidth, 2, devicePixelRatio || 1); const w = Math.round(innerWidth * k / 2) * 2, h = Math.round(innerHeight * k / 2) * 2; if (cap.width !== w || cap.height !== h) { cap.width = w; cap.height = h; } return k; }
 function rrect(g, x, y, w, h, r) { g.beginPath(); g.moveTo(x + r, y); g.arcTo(x + w, y, x + w, y + h, r); g.arcTo(x + w, y + h, x, y + h, r); g.arcTo(x, y + h, x, y, r); g.arcTo(x, y, x + w, y, r); g.closePath(); }
-function composeFrame() {
+function composeFrame(xrSrc) {
   const k = capSize(), W = cap.width, H = cap.height, g = cx2;
-  if (camOn && video.videoWidth) {
+  if (xrSrc) {
+    // ぴったり置くモード: カメラの映像とキャラを重ねた絵を、画面と同じ切り取りで描く
+    const vr = xrSrc.width / xrSrc.height, cr = W / H; let sw, sh, sx, sy;
+    if (vr > cr) { sh = xrSrc.height; sw = sh * cr; sx = (xrSrc.width - sw) / 2; sy = 0; } else { sw = xrSrc.width; sh = sw / cr; sx = 0; sy = (xrSrc.height - sh) / 2; }
+    g.drawImage(xrSrc, sx, sy, sw, sh, 0, 0, W, H);
+  } else if (camOn && video.videoWidth) {
     const vr = video.videoWidth / video.videoHeight, cr = W / H; let sw, sh, sx, sy;
     if (vr > cr) { sh = video.videoHeight; sw = sh * cr; sx = (video.videoWidth - sw) / 2; sy = 0; } else { sw = video.videoWidth; sh = sw / cr; sx = 0; sy = (video.videoHeight - sh) / 2; }
     g.drawImage(video, sx, sy, sw, sh, 0, 0, W, H);
   } else { const gr = g.createLinearGradient(0, 0, 0, H); gr.addColorStop(0, '#0b1430'); gr.addColorStop(1, '#03060f'); g.fillStyle = gr; g.fillRect(0, 0, W, H); }
-  g.drawImage(canvas, 0, 0, W, H);
+  if (!xrSrc) g.drawImage(canvas, 0, 0, W, H);
   // 吹き出し
   g.textAlign = 'center'; g.textBaseline = 'middle';
   for (const e of bubbleEls) {
@@ -656,11 +662,9 @@ function pickMime() { for (const m of ['video/mp4;codecs=avc1', 'video/mp4', 'vi
 function canRecord() { return !!(window.MediaRecorder && cap.captureStream && pickMime()); }
 function flashScreen() { const f = $('flash'); f.classList.remove('on'); void f.offsetWidth; f.classList.add('on'); }
 function takePhoto() {
-  if (xrSession) return toast('ぴったり置くモードでは 撮影できません。もどってから 撮ってね');
   audioOn(); shotWant = true; flashScreen(); sfx('shutter');
 }
 function toggleRec() {
-  if (xrSession) return toast('ぴったり置くモードでは 撮影できません。もどってから 撮ってね');
   if (recOn) return stopRec();
   if (!canRecord()) return toast('この端末では 動画の撮影が できません。写真か、スマホの画面収録を 使ってね');
   audioOn(); capSize(); composeFrame();
@@ -694,6 +698,59 @@ function showResult(blob, kind) {
 let toastT = 0;
 function toast(t) { const e = $('toast'); e.textContent = t; e.classList.add('on'); clearTimeout(toastT); toastT = setTimeout(() => e.classList.remove('on'), 3200); }
 
+
+// ───────── ぴったり置くモードの撮影 ─────────
+// WebXR では、ページから画面をそのまま読めないので、カメラの映像(camera-access)を借りて
+// 別の絵(オフスクリーン)に カメラ映像 → キャラ・光 の順で描き直して読み出す
+let xrBind = null, xrRT = null, xrCv = null, xrCtx = null, xrBuf = null, xrImg = null, xrNoCam = false, xrTick = 0;
+const camTex = new THREE.Texture();
+const bgScene = new THREE.Scene(), bgCam = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
+// カメラ映像は sRGB のまま来るので、いったん元に戻してから描く(保存の時にまた sRGB になる)
+bgScene.add(new THREE.Mesh(new THREE.PlaneGeometry(2, 2), new THREE.ShaderMaterial({
+  uniforms: { map: { value: camTex } }, depthTest: false, depthWrite: false,
+  vertexShader: 'varying vec2 vUv;void main(){vUv=uv;gl_Position=vec4(position.xy,0.,1.);}',
+  fragmentShader: 'uniform sampler2D map;varying vec2 vUv;void main(){vec3 c=texture2D(map,vUv).rgb;c=mix(c/12.92,pow((c+0.055)/1.055,vec3(2.4)),step(0.04045,c));gl_FragColor=vec4(c,1.);}',
+})));
+const capCam = new THREE.PerspectiveCamera(); capCam.matrixAutoUpdate = false;
+function xrCapture(frame) {
+  const ref = renderer.xr.getReferenceSpace(), pose = ref && frame.getViewerPose(ref);
+  if (!pose) return;
+  const view = pose.views[0], gl = renderer.getContext();
+  let glTex = null, cw = 0, ch = 0;
+  try {
+    if (view.camera && window.XRWebGLBinding) {
+      xrBind = xrBind || new XRWebGLBinding(xrSession, gl);
+      glTex = xrBind.getCameraImage(view.camera); cw = view.camera.width; ch = view.camera.height;
+    }
+  } catch (e) { glTex = null; }
+  if (!glTex) { cw = innerWidth * 2; ch = innerHeight * 2; if (!xrNoCam) { xrNoCam = true; toast('この機種では、ぴったり置くモードの カメラ映像が 撮れないので、キャラだけ 写ります'); } }
+  const sc = Math.min(1, 720 / Math.min(cw, ch)), w = Math.round(cw * sc), h = Math.round(ch * sc);
+  if (!xrRT || xrRT.width !== w || xrRT.height !== h) {
+    xrRT = new THREE.WebGLRenderTarget(w, h, { colorSpace: THREE.SRGBColorSpace }); xrBuf = new Uint8Array(w * h * 4);
+    xrCv = document.createElement('canvas'); xrCv.width = w; xrCv.height = h; xrCtx = xrCv.getContext('2d'); xrImg = xrCtx.createImageData(w, h);
+  }
+  const xc = renderer.xr.getCamera(), vc = (xc.cameras && xc.cameras[0]) || xc;
+  capCam.matrixWorld.copy(vc.matrixWorld); capCam.matrixWorldInverse.copy(vc.matrixWorldInverse);
+  capCam.projectionMatrix.copy(vc.projectionMatrix); capCam.projectionMatrixInverse.copy(vc.projectionMatrixInverse);
+  const prevRT = renderer.getRenderTarget(), prevAuto = renderer.autoClear;
+  renderer.xr.enabled = false;
+  renderer.setRenderTarget(xrRT);
+  renderer.setClearColor(0x0b1430, 1); renderer.clear();
+  if (glTex) { renderer.properties.get(camTex).__webglTexture = glTex; renderer.properties.get(camTex).__webglInit = true; renderer.render(bgScene, bgCam); }
+  const rv = reticle.visible; reticle.visible = false;
+  renderer.autoClear = false;
+  renderer.render(scene, capCam);
+  reticle.visible = rv;
+  renderer.readRenderTargetPixels(xrRT, 0, 0, w, h, xrBuf);
+  renderer.autoClear = prevAuto; renderer.setClearColor(0x000000, 0);
+  renderer.setRenderTarget(prevRT);
+  renderer.xr.enabled = true;
+  // 上下を入れかえて 2D の絵へ
+  const row = w * 4, d = xrImg.data;
+  for (let y = 0; y < h; y++) d.set(xrBuf.subarray((h - 1 - y) * row, (h - y) * row), y * row);
+  xrCtx.putImageData(xrImg, 0, 0);
+  composeFrame(xrCv);
+}
 // ───────── 毎フレーム ─────────
 function onResize() {
   const w = innerWidth, h = innerHeight;
@@ -705,9 +762,17 @@ function onResize() {
 }
 addEventListener('resize', onResize); onResize();
 placeStage();
-let last = performance.now();
+let last = performance.now(), slowT = 0, level = 0;
+// 重い端末では、自動で 画質を下げる(解像度 → 光のにじみ)
+function lighten() {
+  level++;
+  if (level === 1) { pxr = 1; renderer.setPixelRatio(pxr); onResize(); }
+  else if (level === 2 && light) light.halo.visible = false;
+  else if (level === 3) { pxr = 0.75; renderer.setPixelRatio(pxr); onResize(); }
+}
 renderer.setAnimationLoop((now, frame) => {
-  const dt = Math.min(0.05, (now - last) / 1000); last = now;
+  const raw = (now - last) / 1000, dt = Math.min(0.05, raw); last = now;
+  if (started && !xrSession && level < 3) { slowT = raw > 0.04 ? slowT + raw : Math.max(0, slowT - raw * 0.5); if (slowT > 1.5) { slowT = 0; lighten(); } }
   if (frame && hitSource && !xrPlaced) {
     const hits = frame.getHitTestResults(hitSource);
     if (hits.length) { const p = hits[0].getPose(renderer.xr.getReferenceSpace()); reticle.visible = true; reticle.matrix.fromArray(p.transform.matrix); } else reticle.visible = false;
@@ -720,7 +785,7 @@ renderer.setAnimationLoop((now, frame) => {
   separate(dt);
   dots.forEach(d => { d.pos.x = clamp(d.pos.x, -R() - 4, R() + 4); d.pos.z = clamp(d.pos.z, -R() - 4, R() + 4); d.animate(dt); });
   tickFoam(dt);
-  if (light) {
+  if (light && light.group.visible) {
     const P = PLACES[place], cam = xrSession ? renderer.xr.getCamera() : camera;
     cam.getWorldPosition(tmpV); world.worldToLocal(tmpV);
     light.group.scale.setScalar(place === 'desk' ? 0.72 : 1);
@@ -728,7 +793,10 @@ renderer.setAnimationLoop((now, frame) => {
     light.tick(dt, Math.atan2(tmpV.x, tmpV.z));
   }
   renderer.render(scene, camera);
-  if (shotWant || recOn) composeFrame();
+  if (shotWant || recOn) {
+    if (xrSession) { if (frame && (shotWant || (xrTick++ % 2 === 0))) xrCapture(frame); }
+    else composeFrame();
+  }
   if (started) drawBubbles(xrSession ? renderer.xr.getCamera().cameras?.[0] || camera : camera);
 });
 
