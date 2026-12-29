@@ -10,7 +10,7 @@ import { DOTS, SHAPES } from './data.js';
 const GAME = {
   seconds: 60,        // 制限時間
   goldBonus: 3,       // 金色のドットで ふえる秒数
-  goldEvery: 11,      // だいたい何体に1体が 金色か
+  goldEvery: 14,      // だいたい何体に1体が 金色か
   maxSeconds: 99,     // 金色で のびても ここまで
   // 時間がたつほど むずかしくなる: [はじめ, おわり]
   alive: [2, 6],      // 同時に出ている数
@@ -416,7 +416,7 @@ function reset() {
 }
 function spawn() {
   const p = clamp(elapsed / GAME.seconds, 0, 1), pl = P(), demo = !oriOK;
-  const spread = (demo ? Math.min(GAME.spread[0], 24) : ramp('spread', p)) * Math.PI / 180;
+  const spread = (demo ? 9 : ramp('spread', p)) * Math.PI / 180;
   const gold = spawned > 3 && Math.random() < 1 / GAME.goldEvery;
   const def = gold ? GOLD : pick(DOTS);
   let pos = null;
