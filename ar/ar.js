@@ -602,7 +602,7 @@ let started = false;
 async function start(withCam) {
   if (started) return;
   audioOn();
-  $('intro').hidden = true; document.body.classList.add('run'); started = true;
+  const intro = $('intro'); intro.hidden = true; intro.style.display = 'none'; document.body.classList.add('run'); started = true;
   // iPhoneは、押した直後に傾きセンサーの許可を求めないと断られるので、先に頼む
   if (withCam) { const o = startOrientation(); await startCamera(); await o; if (!camOn) toast('カメラが使えませんでした。SafariやChromeで開くと使えることがあります'); }
   setTimeout(() => { if (!oriOK) { document.body.classList.add('demo'); $('hint').textContent = (camOn ? '傾きセンサーが使えないので、見本の向きで 表示中。' : '') + SCENE.hint; } else placeStage(); }, 900);
