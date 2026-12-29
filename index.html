@@ -151,6 +151,10 @@ footer li{padding:4px 0}
 footer a{text-decoration:none;color:var(--ink)}
 footer .blank{color:var(--ember)}
 footer .copy{grid-column:1/-1;font-size:13px}
+.biz{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px;padding:12px 16px;max-width:1080px;margin:0 auto}
+.biz span{font-size:13px;color:var(--dim)}
+.biz a{font-size:14px;text-decoration:none;color:var(--ink);padding:10px 14px;border-radius:999px;border:1px solid rgba(246,182,92,.5);background:rgba(246,182,92,.08);white-space:nowrap}
+.biz a:last-child{border-color:rgba(116,211,247,.5);background:rgba(116,211,247,.08)}
 /* 下の固定ナビ（既存の Home / Share / お問い合わせ） */
 #dnav{position:fixed;z-index:9999;display:flex;gap:6px;left:50%;transform:translateX(-50%);bottom:calc(8px + env(safe-area-inset-bottom));flex-direction:row}
 #dnav a,#dnav button{display:flex;align-items:center;justify-content:center;gap:5px;min-height:44px;padding:0 14px;border-radius:999px;background:rgba(8,18,40,.86);color:var(--ink);border:1px solid rgba(116,211,247,.45);text-decoration:none;font:700 13px inherit;font-family:inherit;cursor:pointer;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);white-space:nowrap}
@@ -246,6 +250,8 @@ var s=document.createElement('script');s.async=true;s.setAttribute('crossorigin'
     <div class="note">1回10秒〜1分。ハイスコアはこのスマホの中だけに残ります。</div>
   </div>
 </div>
+
+<nav class="biz" aria-label="お店の方へ"><span>お店の方へ</span><a href="owners-night.html">🍸 夜のお店の経営者様へ</a><a href="owners.html">🏪 経営者様へ</a></nav>
 
 <main>
   <section aria-labelledby="t-today">
@@ -452,6 +458,7 @@ var s=document.createElement('script');s.async=true;s.setAttribute('crossorigin'
         <li><a href="voice.html">作者の声</a></li>
         <li><a href="videos/index.html">デジログ動画一覧</a></li>
         <li><a href="owners.html">【経営者様へ】QRコード設置のご案内</a></li>
+        <li><a href="owners-night.html">【夜のお店の経営者様へ】QRコード・AR設置のご案内</a></li>
         <li><a href="ar.html">デジログAR（アプリなしで遊べるAR）</a></li>
       </ul>
     </div>
