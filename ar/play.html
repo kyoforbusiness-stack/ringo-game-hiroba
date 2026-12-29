@@ -148,7 +148,7 @@ body:not(.run) #ui{visibility:hidden}
     <p id="sLead"></p>
     <button id="go">カメラをひらいて あそぶ</button>
     <button id="demo">カメラなしで 見てみる</button>
-    <small>カメラの映像は このスマホの中だけで使い、どこにも 送りません。<br>スマホを 机や床に向けると、そこに 出てきます。音が出ます。<br><span style="opacity:.6">版 12/29-3</span></small>
+    <small>カメラの映像は このスマホの中だけで使い、どこにも 送りません。<br>スマホを 机や床に向けると、そこに 出てきます。音が出ます。<br><span style="opacity:.6">版 12/29-4</span></small>
   </div>
 </div>
 
@@ -162,6 +162,12 @@ body:not(.run) #ui{visibility:hidden}
   <p id="resNote"></p>
 </div>
 
+<script>
+/* うまく動かない時に、原因を画面に出す(確認用) */
+(function(){function show(m){var e=document.getElementById('err');if(!e){e=document.createElement('div');e.id='err';e.setAttribute('style','position:fixed;left:8px;right:8px;bottom:8px;z-index:99;background:#5a0b14;color:#fff;font:12px/1.5 monospace;padding:8px;border-radius:8px;white-space:pre-wrap;max-height:30vh;overflow:auto');document.body.appendChild(e);}e.textContent+=m+'\n';}
+addEventListener('error',function(e){show('エラー: '+(e.message||e.type)+' '+(e.filename||'').split('/').pop()+':'+(e.lineno||''));},true);
+addEventListener('unhandledrejection',function(e){show('エラー: '+(e.reason&&(e.reason.message||e.reason)));});})();
+</script>
 <script type="module" src="ar.js"></script>
 </body>
 </html>
