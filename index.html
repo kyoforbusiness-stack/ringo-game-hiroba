@@ -102,6 +102,15 @@ h2{font-size:clamp(24px,6vw,34px);line-height:1.2;margin:0 0 6px}
 .game .thumb{display:block;width:calc(100% + 28px);max-width:none;height:auto;aspect-ratio:16/10;object-fit:cover;margin:-14px -14px 4px;border-radius:15px 15px 0 0;background:#0a1430;border-bottom:1px solid var(--line)}
 .game:hover{border-color:rgba(116,211,247,.6)}
 .game:active,.portal:active{transform:scale(.98)}
+.ar-pick{margin:4px 0 26px}
+.ar-card{display:grid;grid-template-columns:1fr;border-radius:18px;overflow:hidden;text-decoration:none;color:var(--ink);background:linear-gradient(115deg,rgba(10,20,48,.95),rgba(14,40,70,.85));border:1px solid rgba(116,211,247,.55);box-shadow:0 0 24px rgba(116,211,247,.12)}
+.ar-card img{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover}
+.ar-card .ar-txt{display:flex;flex-direction:column;gap:4px;padding:14px 16px 16px}
+.ar-card small{font-size:12px;font-weight:700;color:#22e6ff}
+.ar-card b{font-family:"DotGothic16",sans-serif;font-weight:400;font-size:20px;line-height:1.3}
+.ar-card span{font-size:13px;color:var(--dim);line-height:1.5}
+.ar-card:active{transform:scale(.98)}
+@media(min-width:640px){.ar-card{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);align-items:center}.ar-card img{height:100%}}
 .game b{font-family:"DotGothic16",sans-serif;font-weight:400;font-size:16px;line-height:1.35}
 .game span{font-size:13px;color:var(--dim);line-height:1.5}
 .num{display:block;height:22px}
@@ -331,6 +340,10 @@ var s=document.createElement('script');s.async=true;s.setAttribute('crossorigin'
 <a class="game" data-genre="intuition" href="games/no039.html"><img class="thumb" src="assets/thumbs/no039.webp" alt="" width="320" height="200" loading="lazy" decoding="async"><i class="num" data-n="039" style="--c:#74d3f7" aria-hidden="true"></i><b>消えたドットを探せ！</b><span>絵の中へ、どこまでも もぐれるズーム探検</span></a>
     </div>
     <button class="btn sub" id="loadMore" type="button">残りの直感ゲームを見る</button>
+  </section>
+
+  <section class="ar-pick" aria-label="ARゲーム">
+    <a class="ar-card" href="ar/shoot.html"><img src="assets/thumbs/ar-shoot.webp" alt="机の上のドット絵キャラを照準でねらうARゲームの画面" width="640" height="400" loading="lazy" decoding="async"><div class="ar-txt"><small>NEW ／ ARゲーム</small><b>ドットを撃て！60秒チャレンジ</b><span>スマホを向けると、机の上にドット絵のキャラが次々と出てくる。60秒で何体たおせる？ アプリなしで遊べます。</span></div></a>
   </section>
 
   <section class="rank" id="rankSec" aria-labelledby="t-rank" hidden>
