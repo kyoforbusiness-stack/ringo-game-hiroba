@@ -11,9 +11,9 @@ gtag('config', 'G-D11VPDPCDN');
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <title>ギリギリ表面張力｜デジログ No.008</title>
-<meta name="description" content="長押しで注いで、コップのフチを超えて盛り上げる度胸ゲーム。溢れたら終わり、足りなくても終わり。何杯いける？">
+<meta name="description" content="表面張力を本物の式で計算する3Dの度胸ゲーム。おばあちゃん家のちゃぶ台で、麦茶やビールをコップのフチより上へ。最後は1滴ずつ。あふれたら0点、フチから何mmいける？">
 <meta property="og:title" content="ギリギリ表面張力｜デジログ">
-<meta property="og:description" content="限界ギリギリまで盛り上げるとPERFECT。表面張力の度胸ゲーム。">
+<meta property="og:description" content="おばあちゃん家のちゃぶ台で、フチから何mm盛り上げられる？ あふれたら0点。">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://digilog-jp.com/games/no008.html">
 <meta property="og:image" content="https://digilog-jp.com/assets/og/no008.jpg?v=20261230">
@@ -26,45 +26,55 @@ gtag('config', 'G-D11VPDPCDN');
 <meta name="twitter:image" content="https://digilog-jp.com/assets/og/no008.jpg?v=20261230">
 <link rel="canonical" href="https://digilog-jp.com/games/no008.html">
 <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+<meta name="theme-color" content="#2b1a0f">
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-body{margin:0;font-family:"Hiragino Maru Gothic ProN","M PLUS Rounded 1c",sans-serif;background:#1b2a4a;color:#fff;text-align:center;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
-#wrap{max-width:480px;margin:0 auto;padding:10px}
-h1{font-size:22px;margin:8px 0}
-#hud{display:flex;justify-content:space-around;background:#fffbe8;color:#333;border:3px ridge #c9a227;padding:6px 2px;font-weight:900;font-size:13px;white-space:nowrap}
-#hud span{display:block;font-size:19px}
-#stage{position:relative;height:60vh;min-height:380px;border:4px ridge #8a6d3b;overflow:hidden;touch-action:none;margin-top:8px;background:linear-gradient(#f3dfae,#e8c98a);cursor:pointer}
-#stage.perfect{box-shadow:inset 0 0 0 4px #ffe26a,0 0 34px #ffd447}
-.deco{position:absolute;pointer-events:none}
-#bottle{position:absolute;left:50%;top:3%;width:74px;transform:translateX(-50%) rotate(24deg);z-index:3;pointer-events:none;transition:transform .15s}
-#bottle.pouring{transform:translateX(-50%) rotate(38deg)}
-#stream{position:absolute;left:50%;top:16%;width:7px;height:0;transform:translateX(16px);background:linear-gradient(#bfe8ff,#5fb6e8);border-radius:4px;z-index:2;pointer-events:none}
-#cupwrap{position:absolute;left:50%;bottom:13%;transform:translateX(-50%);width:190px;height:230px}
-#cup{position:absolute;inset:0;border:5px solid rgba(120,180,220,.85);border-top:none;border-radius:0 0 26px 26px;background:rgba(255,255,255,.18);overflow:hidden}
-#water{position:absolute;left:0;right:0;bottom:0;height:0;background:linear-gradient(#7fd0f5,#2e8fd0)}
-#dome{position:absolute;left:4px;right:4px;bottom:100%;height:0;background:radial-gradient(ellipse at 50% 100%,#a8e2fa,#5fb6e8);border-radius:50% 50% 0 0}
-#rim{position:absolute;left:-8px;right:-8px;top:-3px;height:5px;background:#ff5030;border-radius:3px;z-index:4}
-#clearline{position:absolute;left:-14px;right:-14px;height:0;border-top:3px dashed #2e9e4f;z-index:4}
-#clearline b{position:absolute;right:-4px;top:-20px;font-size:11px;color:#1d6b34;background:rgba(255,255,255,.8);padding:1px 5px;border-radius:6px}
-#levelnum{position:absolute;left:0;right:0;top:24%;text-align:center;font-size:34px;font-weight:900;color:#6e4310;text-shadow:0 2px 0 #fff;z-index:5;pointer-events:none;font-family:monospace}
-#msg{position:absolute;left:0;right:0;top:36%;text-align:center;font-size:27px;font-weight:900;color:#6e4310;text-shadow:0 2px 0 #fff;z-index:6;pointer-events:none;padding:0 8px}
-#guide{position:absolute;left:0;right:0;bottom:3%;text-align:center;font-weight:900;color:#6e4310;z-index:6;pointer-events:none;padding:0 8px}
-#overlay{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;background:rgba(255,251,232,.93);color:#333;padding:16px;z-index:20;cursor:default}
-#overlay h2{margin:4px 0;font-size:27px}
-#overlay p{line-height:1.7;margin:8px 0}
-#overlay img{height:54px}
-button{font:inherit;font-weight:900;cursor:pointer}
-.start{font-size:22px;padding:12px 34px;background:#ff7043;color:#fff;border:4px outset #ffab91;border-radius:10px;margin-top:8px}
-.start:active{border-style:inset}
-.dist{font-size:clamp(34px,9vw,50px);font-weight:900;color:#ff2e4c;line-height:1.1;text-shadow:2px 2px 0 #111}
-.rank{display:inline-block;margin-top:6px;padding:3px 14px;background:#ffe600;border:3px solid #111;border-radius:999px;font-weight:900}
-.rank.newbest{background:#ff2e4c;color:#fff;margin-left:6px}
-#banner{position:absolute;inset:0;display:none;align-items:center;justify-content:center;flex-direction:column;background:radial-gradient(circle,rgba(255,238,150,.75),rgba(255,145,0,.2));z-index:15;pointer-events:none;color:#3a2200}
-#banner.show{display:flex}
-#banner .big{font-size:48px;font-weight:900;color:#fff;text-shadow:0 3px 0 #b87600,0 0 30px #ffdd44;animation:pop .6s}
-@keyframes pop{0%{transform:scale(.2) rotate(-8deg)}60%{transform:scale(1.3) rotate(3deg)}100%{transform:scale(1)}}
-#mute{position:absolute;top:6px;right:6px;z-index:21;background:#fff;border:2px outset #ccc;border-radius:8px;padding:4px 10px}
-.foot{margin:12px 0;font-size:14px}.foot a{color:#b7ccff;margin:0 8px}
+:root{--ink:#1f2f49;--paper:#fff8e6;--shu:#d8412c;--min:"Hiragino Mincho ProN","Yu Mincho","Noto Serif JP","Noto Serif CJK JP",serif}
+html{background:#2b1a0f}
+body{margin:0;color:#fff;font-family:"Hiragino Sans","Noto Sans JP","Yu Gothic UI",Meiryo,sans-serif;text-align:center;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+button{font:inherit;cursor:pointer;touch-action:manipulation}
+:focus-visible{outline:3px solid #ffd45e;outline-offset:3px}
+#first{position:relative;height:100vh;height:100svh;min-height:460px;overflow:hidden;background:#bcd9c8}
+#stage,#c,#overlay{position:absolute;inset:0;width:100%;height:100%;display:block}
+#stage{touch-action:none}
+#back,#mute{position:absolute;z-index:5;top:calc(10px + env(safe-area-inset-top));height:44px;min-width:44px;border:0;border-radius:22px;background:rgba(31,47,73,.5);color:#fff;font-size:14px;line-height:44px;padding:0 16px;text-decoration:none}
+#back{left:10px}#mute{right:10px;padding:0;font-size:17px}
+#hud{position:absolute;top:calc(16px + env(safe-area-inset-top));left:70px;right:70px;pointer-events:none;text-shadow:0 1px 6px rgba(20,35,60,.75);opacity:0;transition:opacity .4s}
+.playing #hud{opacity:1}
+#pips{display:flex;justify-content:center;gap:9px;height:12px}
+#pips i{width:11px;height:11px;border-radius:50%;border:2px solid #fff;opacity:.6}
+#pips .now{opacity:1;transform:scale(1.3)}#pips .ok{background:#fff;opacity:1}#pips .ng{opacity:1;border-color:transparent;background:linear-gradient(45deg,transparent 42%,#fff 42% 58%,transparent 58%),linear-gradient(-45deg,transparent 42%,#fff 42% 58%,transparent 58%)}
+#name{display:inline-block;margin:26px -58px 0;padding:9px 20px 8px;border-radius:5px;background:var(--paper);color:var(--ink);text-shadow:none;box-shadow:0 5px 16px rgba(30,15,0,.3);font:700 25px/1.25 var(--min);opacity:0;transform:translateY(-10px);transition:opacity .25s,transform .25s}#name.on{opacity:1;transform:none}#name small{display:block;font:500 13px/1.65 "Hiragino Sans","Noto Sans JP",sans-serif;white-space:nowrap}
+#hint,#card{position:absolute;left:0;right:0;pointer-events:none;opacity:0;transition:opacity .25s,transform .35s cubic-bezier(.2,1.5,.5,1)}
+#hint.on,#card.on{opacity:1;transform:none}
+#hint{bottom:max(13%,108px)}#hint span{display:inline-block;background:var(--paper);color:var(--ink);font:700 18px/1 var(--min);padding:15px 24px;border-radius:30px;box-shadow:0 6px 20px rgba(30,15,0,.35)}
+#card{bottom:0;padding:70px 12px max(5%,26px);background:linear-gradient(transparent,rgba(48,22,8,.62) 45%);transform:translateY(18px);text-shadow:0 2px 10px rgba(30,14,0,.85),0 0 2px rgba(30,14,0,.7)}
+#card small{display:block;font-size:15px}
+#card b{display:block;font:700 72px/1.05 var(--min);letter-spacing:-.01em}#card b i{font-size:.42em;font-style:normal;margin-left:.1em}
+#card em{display:block;font:700 27px/1.4 var(--min);color:#ffe08a}#card p{margin:6px 0 0;font-size:15px;line-height:1.7}
+#go{position:absolute;z-index:3;left:50%;bottom:calc(30px + env(safe-area-inset-bottom));min-width:190px;min-height:60px;margin-left:-95px;border:0;border-radius:32px;background:var(--shu);color:#fff;font:700 22px/1 var(--min);box-shadow:0 8px 22px rgba(30,15,0,.45);opacity:0;transform:translateY(20px);pointer-events:none;transition:opacity .2s,transform .2s}#go.on{opacity:1;transform:none;pointer-events:auto}#go:active{transform:translateY(2px)}
+#tags span{position:absolute;left:0;top:0;font:700 15px/1 var(--min);background:rgba(31,47,73,.78);padding:5px 6px;border-radius:4px;white-space:nowrap}#tags .top{font-size:19px;background:var(--shu);padding:6px 9px}
+#overlay{z-index:4;touch-action:pan-y}
+.ttl{position:absolute;right:max(20px,calc(50% - 300px));top:calc(70px + env(safe-area-inset-top));margin:0;writing-mode:vertical-rl;font:700 clamp(46px,min(14.5vw,9vh),84px)/1.12 var(--min);letter-spacing:.04em;text-align:left;text-shadow:0 2px 14px rgba(24,48,80,.65),0 0 3px rgba(24,48,80,.6)}
+.ttl span{display:block;margin-top:.55em}
+.btm{position:absolute;left:0;right:0;bottom:0;padding:80px 18px calc(84px + env(safe-area-inset-bottom));background:linear-gradient(transparent,rgba(48,22,8,.6) 50%);text-shadow:0 1px 8px rgba(30,14,0,.9),0 0 2px rgba(30,14,0,.8)}
+.btm p{margin:0 0 12px;font-size:clamp(13px,3.85vw,15px);line-height:1.75}
+.btm .say{font:600 clamp(15px,4.3vw,17px)/1.6 var(--min)}.row{display:flex;justify-content:center;gap:8px}
+.btm .mm{font:700 clamp(14px,4.7vw,20px)/1.2 var(--min);margin:0 0 6px;white-space:nowrap}.mm b{font-size:clamp(46px,16vw,64px);line-height:1;margin:0 .06em;color:#ffe9a8}.mm b i{font-size:.45em;font-style:normal}
+.new{display:inline-block;background:var(--shu);color:#fff;border-radius:4px;padding:2px 9px;font-size:13px;line-height:1.5;text-shadow:none}
+.start{min-height:56px;padding:0 clamp(22px,7.5vw,34px);white-space:nowrap;border:0;border-radius:30px;background:var(--paper);color:var(--ink);font:700 21px/1 var(--min);box-shadow:0 8px 24px rgba(30,15,0,.45)}
+.start:active{transform:translateY(2px)}
+.sub{min-height:56px;padding:0 15px;white-space:nowrap;border:1px solid rgba(255,248,230,.75);border-radius:30px;background:rgba(43,20,8,.55);color:var(--paper);font-size:15px}
+.game-guide{max-width:520px;margin:0 auto;padding:26px 20px 6px;text-align:left;line-height:1.85;font-size:15px;color:#f3e6d2}.game-guide h2{font:700 20px/1.4 var(--min);margin:0 0 8px}.game-guide p{margin:0 0 12px}
+.foot{padding:12px 14px 30px;font-size:14px}.foot a,.foot button{display:inline-block;background:none;border:0;color:#ffe2b0;padding:12px 10px;text-decoration:underline}
+#dnav{transition:opacity .4s}body.playing #dnav{opacity:0;pointer-events:none}
+body #dnav a,body #dnav button{border-width:1px;border-color:rgba(242,182,92,.38);background:rgba(20,13,9,.84)}
+@media(max-width:768px){body #dnav{width:calc(100vw - 16px);max-width:372px;gap:5px}body #dnav>a,body #dnav>button{flex:1 1 0;min-width:0;flex-direction:column;gap:2px;min-height:46px;padding:4px 0;border-radius:13px}body #dnav>a .lb,body #dnav>button .lb{font-size:10px}body #dnav .ic{font-size:15px}}
+@media(max-height:480px) and (orientation:landscape) and (max-width:768px){body #dnav{left:10px;width:min(276px,43vw);transform:none;gap:4px}body #dnavMenu{left:0;transform:none}}
+@media(min-width:769px){.btm{padding-bottom:36px}}
+@media(max-height:560px){.ttl{top:58px;right:20px;font-size:15vh}.btm p{font-size:14px;margin-bottom:8px;line-height:1.5}.btm{padding:40px 18px calc(66px + env(safe-area-inset-bottom))}.mm b{font-size:46px}#card b{font-size:50px}}
+/* 横向きのスマホ：題名が右のサイトナビに隠れないように */
+@media(min-width:769px) and (max-height:560px){.ttl{right:92px}}
 </style><script>
 /* AdSense guard (2026-12-23): owner devices never load ads, to prevent accidental self-clicks.
    Set owner mode: open any page once with ?owner=1 (stored on that device). Clear with ?owner=0. */
@@ -72,210 +82,396 @@ button{font:inherit;font-weight:900;cursor:pointer}
 if(owner){document.addEventListener('DOMContentLoaded',function(){var b=document.createElement('div');b.textContent='OWNER MODE';b.setAttribute('style','position:fixed;left:6px;bottom:6px;z-index:99999;font-size:10px;padding:2px 6px;background:rgba(0,0,0,0.55);color:#fff;border-radius:4px;pointer-events:none;');document.body.appendChild(b);});return;}
 var s=document.createElement('script');s.async=true;s.setAttribute('crossorigin','anonymous');s.src='https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8757344984407172';document.head.appendChild(s);})();
 </script>
-<link rel="stylesheet" href="feel.css">
-</head><body><div id="wrap">
-<h1>🥤 No.008 ギリギリ表面張力</h1>
-<div id="hud"><div>今<span id="cupnum">1杯目</span></div><div>クリア<span id="clears">0杯</span></div><div>自己ベスト<span id="best">0杯</span></div></div>
-<div id="stage">
-<img class="deco" src="assets8/katori.png" alt="" style="left:6px;bottom:36px;width:58px">
-<img class="deco" src="assets8/bidama.png" alt="" style="right:6px;bottom:36px;width:62px">
-<img class="deco" src="assets8/chabudai.png" alt="" style="left:50%;bottom:2px;width:210px;transform:translateX(-50%);opacity:.55">
-<img id="bottle" src="assets8/ramune.png" alt="">
-<div id="stream"></div>
-<div id="cupwrap"><div id="cup"><div id="water"><div id="dome"></div></div></div><div id="rim"></div><div id="clearline"><b>クリア</b></div></div>
-<div id="levelnum"></div>
-<div id="msg"></div>
-<div id="guide"></div>
+</head><body>
+<section id="first"><div id="stage">
+<canvas id="c" aria-hidden="true"></canvas>
+<a id="back" href="../index.html" aria-label="デジログのトップへ戻る">戻る</a>
 <button id="mute" type="button" aria-label="音のオンオフ">🔊</button>
-<div id="banner"><div class="big">PERFECT！</div><b>限界ギリギリ！</b></div>
-<div id="overlay"></div>
-</div>
-<section class="game-guide" style="max-width:480px;margin:14px auto 4px;padding:12px 14px;background:rgba(255,251,232,.95);color:#333;border:3px ridge #c9a227;text-align:left;line-height:1.75;font-size:14px"><h2 style="font-size:17px;margin:0 0 6px">遊び方とコツ</h2><p style="margin:0">長押しでコップに水を注ぎ、離して止めます。縁のラインを超えるとクリアですが、注ぎすぎたり慣性で溢れたりすると失敗です。限界に近いほど高評価で、ギリギリで止めるとPERFECTになります。離した後も水位が少し上がるので、目標の少し手前で離すのがコツです。</p></section>
-<div class="foot"><a href="../index.html">🏠 デジログ トップ</a><a id="shareX" target="_blank" rel="noopener">𝕏でシェア</a><a id="shareLine" target="_blank" rel="noopener">LINE</a><button id="shareCopy" type="button">リンクをコピー</button><button id="shareInsta" type="button" style="background:linear-gradient(45deg,#f09433,#e6683c,#dc2743,#cc2366,#bc1888);color:#fff;border:none;border-radius:6px;padding:3px 10px;margin:0 8px;cursor:pointer;font:inherit">Instagram</button></div>
-</div>
-<script src="feel.js"></script>
+<div id="hud"><div id="pips"></div><p id="name"></p></div>
+<div id="tags" aria-hidden="true"></div>
+<div id="hint"><span>画面を長押しで、そそぐ</span></div>
+<div id="card" role="status"></div>
+<button id="go" type="button">これで きめる</button>
+<div id="overlay"><div class="btm"><p>よみこみ中…</p></div></div>
+</div></section>
+<section class="game-guide"><h2>遊び方とコツ</h2><p>画面を長押しすると、やかんが傾いてだんだん勢いよく注がれます。フチの手前で離して、あとは短く押して1滴ずつ。ここだと思ったら「これで きめる」。1秒がまんして、こぼれなければ、フチから盛り上がった高さが点数です。1回の勝負は5杯。あふれたら0点です。</p><p>水面の形は、表面張力と重力のつり合いの式で計算しています。1滴落ちるたびに波が立ち、波の山がフチの限界を超えた場所から、本当にこぼれます。波がおさまるのを待つか、勝負に出るか。扇風機の風（風鈴が鳴ったら要注意）や、じいちゃんの足音でも水面は揺れます。</p><p>ビールと牛乳は表面張力が弱くて、こぼれやすい飲み物です。でもビールの泡は軽いので、水よりずっと高く盛れます。勢いよく注ぐほど泡が立ち、泡は時間とともに消えて低くなります。ラムネは離したあと、泡でふくらみます。金色のコップはフチが水をはじくので、いちばん高く盛れて点数も2倍です。</p></section>
+<div class="foot"><a href="../index.html">デジログ トップ</a><a id="shareX" target="_blank" rel="noopener">𝕏でシェア</a><a id="shareLine" target="_blank" rel="noopener">LINE</a><button id="shareCopy" type="button">リンクをコピー</button></div>
+<script type="module">
+/* No.008 ギリギリ表面張力。このファイル1枚＋three.js（CDN）で動く。画像・音のファイルは使わない */
+const main=T3=>{
+const $=i=>document.getElementById(i),{PI,sin,cos,min,max,exp,random:rnd}=Math;
+const lerp=(a,b,x)=>a+(b-a)*x,cl=x=>min(max(x,0),1),sm=x=>(x=cl(x))*x*(3-2*x),pick=a=>a[rnd()*a.length|0];
+const ls=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){}};
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+
+/* ---------- 飲み物6種類 ----------
+ R,B 口と底の半径 / H 高さ / th 厚み（1＝86mm） / col 色 / op にごり
+ g 表面張力(mN/m) / ta フチのぬれにくさ＝前進接触角(度) / nu ねばりけ(水＝1) / gas 注いだあとに出る泡の割合 */
+const TY={
+mugi:{n:'麦茶',c:'ガラスのコップ',R:.37,B:.3,H:1,th:.03,col:[.62,.24,.04],op:.05,g:65,ta:30,nu:1,say:'フチより上へ、そーっと',vc:0xf0c060,vm:.55,vr:.36},
+ramu:{n:'ラムネ',c:'細長いグラス',R:.27,B:.245,H:1.28,th:.026,col:[.62,.93,.98],sa:.85,op:.03,g:72,ta:28,nu:1.1,gas:.011,say:'離したあと、泡でふくらむ',bt:1},
+beer:{n:'ビール',c:'ビールグラス',R:.335,B:.25,H:1.2,th:.028,col:[1.5,.62,.04],sa:.2,op:.06,g:45,ta:24,nu:1.5,gas:.02,say:'泡は軽いから、高く盛れる',bt:3},
+cha:{n:'緑茶',c:'湯のみ',R:.36,B:.31,H:.86,th:.045,col:[.5,.62,.08],op:.35,g:63,ta:34,nu:1,say:'中が見えない。注ぐ音をきいて',vc:0x7a3a26,vm:.1,vr:.5},
+milk:{n:'牛乳',c:'ジョッキ',R:.43,B:.42,H:1.06,th:.05,col:[1.3,1.25,1.14],op:1,g:47,ta:24,nu:2,say:'波はおさまりやすい',bt:2,vc:0xfffaf0,vm:0,vr:.15},
+kin:{n:'梅ジュース',c:'金色のコップ',R:.37,B:.31,H:1,th:.035,col:[1,.62,.08],op:.1,g:68,ta:66,nu:1.2,x2:1,say:'フチが水をはじく。点数2倍！',vc:0xdfe4ea,vm:.9,vr:.25}};
+const RANK=[[.35,'ちょい盛り','はい、じょうず じょうず'],[.6,'ぷっくり','あら、ぷくっとしとるねえ'],[.82,'いい盛り上がり','まあ、こぼれんもんだねえ'],[.95,'ギリギリ！','ちょっと、さわらんでよ、さわらんで'],[99,'限界！！','……おばあちゃん、息とめてたわ']];
+
+/* ---------- 物理の計算（長さmm・体積mL・時間 秒） ----------
+ 1. 盛り上がりの形：ヤング・ラプラスの式（表面張力と重力のつり合い）を頂点から順に積分して求める
+ 2. こぼれる限界：フチの角で水面の角度が 90度＋前進接触角 を超えた時（ギブスの条件）
+ 3. 波：円いコップの水面の揺れを、重力と表面張力の両方が効く波の式で26種類に分けて動かす
+ 4. 1滴の大きさ：注ぎ口にぶら下がれる重さの限界（テイトの法則）
+ 5. 泡：勢いに応じて立ち、指数で減る（半分になるまで約57秒） */
+const MM=86,G=9.81,VIS=1.8/MM; // 画面の1＝86mm / 盛り上がりは見やすいように1.8倍で描く
+const NR=34,NA=64,ZN=[[2.4048,5.5201,8.6537,11.7915,14.9309,18.0711],[3.8317,7.0156,10.1735,13.3237],[5.1356,8.4172,11.6198],[6.3802,9.761,13.0152]];
+const BJ=(m,x)=>{let a=0;for(let i=0;i<48;i++){const t=(i+.5)*PI/48;a+=cos(m*t-x*sin(t))}return a/48}; // ベッセル関数
+const capL=(g,ro=1)=>Math.sqrt(g*.10194/ro); // 毛管長(mm)
+function yl(c,lc,f1,rec){ // 頂点の曲がり具合cから、水面の角度がf1になるまで
+ const q=1/(lc*lc),p=rec&&[[0,0,0]];let r=0,z=0,f=0,V=0,n=0;
+ while(n++<4000){const d=r<1e-9?c/2:c+z*q-sin(f)/r,h=min(.12*lc,.035/max(d,1e-9)),fm=f+d*h/2,rm=r+cos(f)*h/2,dm=c+(z+sin(f)*h/2)*q-sin(fm)/rm,st=f+dm*h>f1?(f1-f)/dm:h,dz=sin(fm)*st;
+  V+=PI*rm*rm*dz;r+=cos(fm)*st;z+=dz;f+=dm*st;if(rec)p.push([r,z,f]);if(f>=f1-1e-9)break}
+ return{r,z,V:V/1000,p}}
+function domes(a,lc,tc){ // コップの口の半径aにちょうど乗る形を、角度を変えながら表にしておく
+ const o=[{V:0,h:0,th:0,r:Array.from({length:NR+1},(_,j)=>a*j/NR),z:Array(NR+1).fill(0)}];
+ for(let i=1;i<=18;i++){const th=tc*i/18;let lo=Math.log(1e-14/a),hi=Math.log(40/a);for(let n=0;n<40;n++){const m=(lo+hi)/2;if(yl(exp(m),lc,th).r>a)lo=m;else hi=m}
+  const e=yl(exp((lo+hi)/2),lc,th,1),L=[0],R=[0],Z=[e.z];for(let n=1;n<e.p.length;n++)L[n]=L[n-1]+Math.hypot(e.p[n][0]-e.p[n-1][0],e.p[n][1]-e.p[n-1][1])/a+(e.p[n][2]-e.p[n-1][2])/th*.9;
+  for(let j=1,n=1;j<=NR;j++){const w=L[L.length-1]*j/NR;while(n<L.length-1&&L[n]<w)n++;const x=cl((w-L[n-1])/(L[n]-L[n-1]));R[j]=lerp(e.p[n-1][0],e.p[n][0],x);Z[j]=e.z-lerp(e.p[n-1][1],e.p[n][1],x)}
+  o.push({V:e.V,h:e.z,th,r:R,z:Z})}
+ return o}
+const rows=(t,V)=>{let i=1;while(i<t.length-1&&t[i].V<V)i++;return[t[i-1],t[i],(V-t[i-1].V)/(t[i].V-t[i-1].V)]};
+function sim(t){
+ const a=t.R*MM,Hi=(t.H-.1)*MM,rb=(t.B-t.th)*MM,ra=(t.R-t.th)*MM,tc=(90+t.ta+(rnd()-.5)*8)*PI/180,foamy=t.bt===3;
+ const TB=(foamy?[1,.8,.6,.4,.2]:[1]).map(ro=>domes(a,capL(t.g,ro),tc)),vol=y=>{const r=lerp(rb,ra,y/Hi);return PI/3*y*(rb*rb+rb*r+r*r)/1000},area=PI*a*a/1000;
+ const M=[];ZN.forEach((zs,m)=>zs.forEach(z=>{const k=z/a*1000,am=a/1000,J=BJ(m+1,z),th=Math.tanh(k*Hi/1000),w=Math.sqrt((G*k+t.g*1e-6*k**3)*th),nu=t.nu*1e-6;
+  const T=Array.from({length:65},(_,i)=>BJ(m,z*i/64)),d=2*nu*k*k+3*k*Math.sqrt(nu*w/8)+Math.sqrt(nu*w/2)/am;
+  for(let c=0;c<(m?2:1);c++)M.push({m,c,k,w,d,T,th,J,N:PI*am*am*J*J*(m?.5:1),q:0,v:0})}));
+ const S={t,a,area,gz:.4+rnd()*1.6, // 炭酸の出やすさ（ビールは、ぬるいほど泡が立つ）
+  Vc:vol(Hi),Vl:0,Vg:0,Vh:0,Pg:0,lv:0,h:0,hc:1,Vm:1,k:0,e:0,ph:0,fo:0,ex:0,M,out:0,
+  Vd:2*PI*4*t.g*.65/(1000*G), // 1滴のmL
+  pr(M,x){const i=min(x,1)*64,n=min(i|0,63);return lerp(M.T[n],M.T[n+1],i-n)},
+  an(M,f){return M.m?(M.c?sin:cos)(M.m*f):1},
+  hit(x,I,sg=3){ // 位置x(mm)に、力積I(N・s)で当たる。勢いの7割は中の渦に逃げる
+   const f=x<0?PI:0;for(const o of M)o.v-=300*o.k*o.th*I*S.pr(o,Math.abs(x)/a)*S.an(o,f)*exp(-((o.k*sg/1000)**2)/4)/(1000*o.N)},
+  push(ax,az){for(const o of M)if(o.m===1)o.v+=(o.c?az:ax)*2000/o.J}, // 横向きの速さの変化(m/s)
+  add(V,Q){S.Vl+=V;if(t.gas)S.Pg+=V*t.gas*S.gz;if(foamy)S.Vg+=V*(.1+.7*cl(Q/95))*lerp(.8,1.15,(S.gz-.4)/1.6)},
+  flat(){for(const o of M)o.q=o.v=0},
+  step(dt,F,x,wind){
+   if(foamy){const d=S.Pg*(1-exp(-dt/1.2));S.Pg-=d;S.Vg+=d;S.Vg*=exp(-dt*.0122)}
+   else if(t.gas){const d=S.Pg*(1-exp(-dt/.9));S.Pg-=d;S.Vh=(S.Vh+d)*exp(-dt/11)}
+   let Vt=S.Vl+S.Vg+S.Vh;if(S.out){const x=max(Vt-S.Vc-S.Vm*.5,0)*(1-exp(-dt/.5));S.Vl-=x;S.out+=x;Vt-=x}
+   S.fo=S.Vg/.8/area; // 泡の厚み(mm)。泡の8割は気体
+   let lo=0,hi=Hi;if(Vt<S.Vc){for(let i=0;i<16;i++){const m=(lo+hi)/2;if(vol(m)<Vt)lo=m;else hi=m}S.lv=lo/Hi;S.h=0;S.P=0}
+   else{S.lv=1;const Vx=Vt-S.Vc,w=foamy?cl(S.fo/(S.h+1)):0,i=min(w*(TB.length-1),TB.length-1.001),n=max(i|0,0),A=TB[n],B=TB[min(n+1,TB.length-1)],u=i-n,X=rows(A,Vx),Y=rows(B,Vx);
+    const g=(X,f)=>lerp(f(X[0]),f(X[1]),min(X[2],1)),la=A[A.length-1],lb=B[B.length-1];S.hc=lerp(la.h,lb.h,u);S.Vm=lerp(la.V,lb.V,u);
+    S.h=lerp(g(X,r=>r.h),g(Y,r=>r.h),u)+max(Vx-S.Vm,0)/area;S.P={r:j=>lerp(g(X,o=>o.r[j]),g(Y,o=>o.r[j]),u),z:j=>lerp(g(X,o=>o.z[j]),g(Y,o=>o.z[j]),u)}}
+   const ns=Math.ceil(dt*150/.4)||1,h=dt/ns,dm=foamy?1+7*cl(S.fo/4):1; // 泡の層は波をよく消す
+   for(const o of M){const K=o.k*o.th,fs=F?-300*K*F*S.pr(o,Math.abs(x)/a)*S.an(o,x<0?PI:0)*exp(-((o.k*.004)**2)/4)/(1000*o.N):0,fw=wind&&o.m===1?K*wind*(o.c?1:.15)*2/(o.k*a/1000*o.J):0,A=fs+fw;
+    for(let i=0;i<ns;i++){const br=max(Math.abs(o.q)*o.k/1000-.12,0)*o.w*1.5; // 切り立った波は、くだけて弱まる
+     o.v+=(A-o.w*o.w*o.q-2*(o.d*dm+br)*o.v)*h;o.q+=o.v*h}}
+   /* フチのすぐ内側をぐるっと見て、いちばん高い波の山をさがす */
+   const re=1-1.2*capL(t.g)/a,C=[0,0,0,0,0,0,0];for(const o of M)C[o.m?o.m*2-1+o.c:0]+=o.q*S.pr(o,re);S.e=-9;
+   for(let i=0;i<48;i++){const f=i*PI/24,e=C[0]+C[1]*cos(f)+C[2]*sin(f)+C[3]*cos(2*f)+C[4]*sin(2*f)+C[5]*cos(3*f)+C[6]*sin(3*f);if(e>S.e){S.e=e;S.ph=f}}
+   S.k=S.h?S.h/S.hc:0;const g=S.h?S.h+S.e-S.hc:-9;S.ex=g>0?S.ex+dt:0;return S.ex>.022||g>.5}};
+ return S}
+
+/* ---------- 3Dの土台 ---------- */
+const R=new T3.WebGLRenderer({canvas:$('c'),antialias:true,powerPreference:'high-performance'});
+R.toneMapping=T3.ACESFilmicToneMapping;R.toneMappingExposure=1.05;
+const scene=new T3.Scene(),bg=new T3.Scene(),cam=new T3.PerspectiveCamera(38,1,.05,600);
+const M=(g,m,x=0,y=0,z=0,p=scene)=>{const o=new T3.Mesh(g,m);o.position.set(x,y,z);p.add(o);return o};
+const B=(g,m,x,y,z)=>M(g,m,x,y,z,bg),grp=(x,y,z,p)=>{const g=new T3.Group();g.position.set(x,y,z);p.add(g);return g};
+const flat=(c,k=1,o)=>new T3.MeshBasicMaterial({color:new T3.Color(c).multiplyScalar(k),...o});
+const lam=(c,o)=>new T3.MeshLambertMaterial({color:c,...o}),std=(c,m,r,o)=>new T3.MeshStandardMaterial({color:c,metalness:m,roughness:r,side:2,...o});
+const ball=new T3.SphereGeometry(1,22,16),box=(a,b,c)=>new T3.BoxGeometry(a,b,c),rod=(a,b,h,n=14)=>new T3.CylinderGeometry(a,b,h,n),pl=(a,b)=>new T3.PlaneGeometry(a,b);
+const lathe=(p,n=56)=>new T3.LatheGeometry(p.map(a=>new T3.Vector2(...a)),n);
+const tex=(w,h,f,rx=1,ry=1)=>{const c=document.createElement('canvas');c.width=w;c.height=h;f(c.getContext('2d'),w,h);const t=new T3.CanvasTexture(c);t.colorSpace=T3.SRGBColorSpace;t.anisotropy=8;t.wrapS=t.wrapT=T3.RepeatWrapping;t.repeat.set(rx,ry);return t};
+const GLOW=tex(64,64,(c,w)=>{const g=c.createRadialGradient(32,32,0,32,32,32);g.addColorStop(0,'rgba(255,255,255,1)');g.addColorStop(.45,'rgba(255,255,255,.45)');g.addColorStop(1,'rgba(255,255,255,0)');c.fillStyle=g;c.fillRect(0,0,w,w)});
+const wood=(base,dark,n,rx,ry)=>tex(512,512,(c,w,h)=>{c.fillStyle=base;c.fillRect(0,0,w,h);for(let i=0;i<n;i++){const y=rnd()*h,a=rnd()*9,s=rnd()*9;c.strokeStyle=dark+(.05+rnd()*.2)+')';c.lineWidth=.6+rnd()*2.4;c.beginPath();for(let x=0;x<=w;x+=16)c.lineTo(x,y+sin(x/w*2*PI+s)*a);c.stroke()}},rx,ry);
+
+/* ---------- 庭と部屋（奥の景色） ---------- */
+bg.add(new T3.HemisphereLight(0xe6f4ff,0x9a8a50,3));const sunL=new T3.DirectionalLight(0xfff0cc,5);sunL.position.set(-20,50,22);bg.add(sunL);
+B(new T3.SphereGeometry(400,24,32),flat(0xffffff,1.55,{side:1,map:tex(4,256,(c,w,h)=>{const g=c.createLinearGradient(0,0,0,h);[[0,'#1560b8'],[.42,'#2f8ddc'],[.47,'#7cc4ee'],[.5,'#e4f5f4'],[1,'#e4f5f4']].forEach(a=>g.addColorStop(...a));c.fillStyle=g;c.fillRect(0,0,w,h)})}),0,0,0);
+const cl0=lam(0xffffff,{emissive:0xa8c0d4,emissiveIntensity:.55});
+[[-34,6,15],[-20,9,16],[-4,8,15],[10,5,11],[-28,19,12],[-13,23,14],[1,17,10],[-20,33,10],[-9,37,9],[-15,45,6]].forEach(a=>B(ball,cl0,a[0],a[1],-240).scale.setScalar(a[2]));
+B(ball,lam(0x5e9b78),-60,-12,-200).scale.set(80,20,20);B(ball,lam(0x4f8f62),40,-12,-195).scale.set(75,24,20);
+const gnd=B(pl(400,240),flat(0xc2b878,.95),0,-4.2,-134);gnd.rotation.x=-PI/2;
+for(let i=-9;i<10;i++)B(ball,lam(i%2?0x3e8230:0x356f2a),i*4,-2.2+rnd(),-52-rnd()*3).scale.set(3.4,4.4+rnd(),3);
+B(rod(.7,1,16),lam(0x5a4030),9.5,3,-46);[[9,12,5],[13,10,4.5],[6,10,3.6],[11,15,4.5]].forEach(a=>B(ball,lam(0x3f8a2c),a[0],a[1],-46).scale.setScalar(a[2]));
+const pet=new T3.CircleGeometry(1,90),pa=pet.attributes.position;for(let i=1;i<pa.count;i++){const q=.74+.26*Math.abs(cos(Math.atan2(pa.getY(i),pa.getX(i))*8));pa.setXY(i,pa.getX(i)*q,pa.getY(i)*q)}
+const flowers=[[2.5,2.1,-27,1.15],[4.3,3.3,-29,1.25],[-3.9,2.6,-31,1.2],[6.4,1.6,-28,1.1],[-6.4,3.4,-30,1.2],[9,3,-30,1.2],[-9.5,2,-29,1.1]].map(a=>{const g=grp(a[0],-4.2,a[2],bg),h=a[1]+4.2;M(rod(.1,.13,h),lam(0x4f8f2f),0,h/2,0,g);[-1,1].forEach(s=>M(ball,lam(0x5ba136),s*.6,h*.5+s*.3,.1,g).scale.set(.6,.26,.1));M(pet,flat(0xffc21a,1.5),0,h,.2,g).scale.setScalar(a[3]);M(ball,lam(0x6b3a12),0,h,.25,g).scale.set(.5*a[3],.5*a[3],.16);return g});
+const engT=wood('#d2a064','rgba(90,50,16,',120,1,3);B(box(70,.4,8),flat(0xffffff,1.15,{map:engT}),0,-2.6,-18);
+const tat=B(pl(60,28),flat(0xffffff,.62,{map:tex(64,64,(c,w,h)=>{c.fillStyle='#b8b57c';c.fillRect(0,0,w,h);for(let y=0;y<h;y+=4){c.fillStyle='rgba(84,84,36,'+(.12+rnd()*.16)+')';c.fillRect(0,y,w,1.6)}},60,16)}),0,-2.4,0);tat.rotation.x=-PI/2;
+[-13.5,-4.5,4.5,13.5].forEach(x=>{B(box(.55,.02,28),flat(0x2c4030,.7),x,-2.38,0)});
+const lit=B(pl(13,11),flat(0xffe2a0,.5,{transparent:true,opacity:.55,blending:2,map:GLOW}),.5,-2.36,-9.5);lit.rotation.x=-PI/2;
+const sho=tex(256,512,(c,w,h)=>{c.fillStyle='#fdf3dc';c.fillRect(0,0,w,h);c.fillStyle='#6b4526';for(let i=0;i<=4;i++)c.fillRect(i*w/4-4,0,8,h);for(let i=0;i<=8;i++)c.fillRect(0,i*h/8-3,w,6);c.fillRect(0,h*.84,w,h*.16)});
+[-5.7,-11.7,12.5].forEach(x=>B(pl(6,13),flat(0xffffff,.85,{map:sho}),x,4.1,-13.9));[-2.65,2.75,9.4].forEach(x=>B(box(.36,15,.4),flat(0x4b2e1a),x,4.6,-13.7));
+B(box(70,.9,.5),flat(0x3d2414),0,10.6,-13.7);B(pl(80,40),flat(0x2c1a0f,.8),0,10,16).rotation.y=PI;const cei=B(pl(80,34),flat(0x38220f,.7),0,12,2);cei.rotation.x=PI/2;
+const pig=grp(1.45,-1.75,-15.6,bg);M(ball,lam(0xf2ece0),0,0,0,pig).scale.set(.85,.66,.7);M(new T3.CircleGeometry(.34,20),flat(0x2a1a12),0,0,.69,pig);[-1,1].forEach(s=>M(ball,lam(0xf2ece0),s*.42,.58,.1,pig).scale.set(.16,.22,.1));
+/* 扇風機 */
+const fan=grp(-1.28,.45,-8.5,bg),fm=lam(0x7cc7c4),head=grp(0,0,0,fan),bl=grp(0,0,0,head);
+M(rod(.08,.11,2.6),fm,0,-1.5,-.2,fan);M(rod(.68,.8,.2,28),fm,0,-2.76,-.1,fan);M(ball,fm,0,0,-.34,head).scale.set(.27,.27,.36);
+for(let i=0;i<4;i++){const a=i*PI/2,o=M(ball,lam(0x3d9fce,{transparent:true,opacity:.8}),cos(a)*.44,sin(a)*.44,0,bl);o.scale.set(.42,.24,.03);o.rotation.z=a+.45}
+[[.95,.035],[.62,.014],[.3,.014]].forEach(a=>M(new T3.TorusGeometry(a[0],a[1],6,44),fm,0,0,.13,head));for(let i=0;i<10;i++)M(box(1.9,.014,.014),fm,0,0,.13,head).rotation.z=i*PI/10;M(ball,lam(0xf4f1e6),0,0,.15,head).scale.set(.15,.15,.05);
+
+/* 景色をコップの位置から写しとる（水面とガラスの映りこみ用） */
+const prox=B(new T3.CircleGeometry(3.2,40),flat(0x7a4424,.75),0,-.02,0);prox.rotation.x=-PI/2;
+const crt=new T3.WebGLCubeRenderTarget(256,{type:T3.HalfFloatType,generateMipmaps:true,minFilter:T3.LinearMipmapLinearFilter}),cc=new T3.CubeCamera(.1,600,crt);cc.position.set(0,1,0);
+const snap=()=>{fan.visible=false;prox.visible=true;cc.update(R,bg);fan.visible=true;prox.visible=false};snap();scene.environment=crt.texture;$('c').addEventListener('webglcontextrestored',()=>setTimeout(snap));
+
+/* ---------- 水とガラスの見た目 ---------- */
+const U={env:{value:crt.texture},t:{value:0}};
+const VS=`varying vec3 n,p;varying float ly;void main(){ly=position.y;vec4 w=modelMatrix*vec4(position,1.);p=w.xyz;n=mat3(modelMatrix)*normal;gl_Position=projectionMatrix*viewMatrix*w;}`;
+const FS=`uniform samplerCube env;uniform vec3 col;uniform float op,ba,rf,lv,sa,gw,fo;varying vec3 n,p;varying float ly;
+void main(){if(ly>lv)discard;vec3 v=normalize(p-cameraPosition),N=normalize(n);if(dot(v,N)>0.)N=-N;vec3 r=reflect(v,N);
+float z=clamp(1.+dot(v,N),0.,1.),f=.03+.97*z*z*z*z,s=pow(max(dot(r,normalize(vec3(-.42,.62,-.66))),0.),260.)*7.;vec3 e=textureCube(env,r).rgb+vec3(3.,1.8,.5)*gw*(.12+z);f*=rf;
+#ifdef GLASS
+float a=min(f*.85+ba+s,1.);gl_FragColor=vec4((e*f*.85+col*ba+s)/a,a);
+#else
+vec3 q=textureCube(env,refract(v,N,.75)).rgb;q=mix(vec3(dot(q,vec3(.3,.55,.15))),q,sa);
+float w=smoothstep(fo-.006,fo+.006,ly+.006*sin(p.x*60.)*sin(p.z*60.)),g=sin(p.x*210.+sin(p.z*90.)*2.)*sin(p.z*190.+p.y*40.)*sin(p.y*200.+p.x*50.);f*=1.-.9*w;
+vec3 c=mix(col,vec3(1.32,1.24,1.04)*(.93+.1*g),w),b=mix(q*c*1.6,c*(.72+.5*N.y),mix(op,1.,w));gl_FragColor=vec4(mix(b,e,f)+s*rf*(1.-w),1.);
+#endif
+#include <tonemapping_fragment>
+#include <colorspace_fragment>
+}`;
+const wet=(o,v=VS)=>new T3.ShaderMaterial({uniforms:{...U,col:{value:new T3.Color(...o.col)},op:{value:o.op||0},ba:{value:o.ba||0},rf:{value:o.rf??1},sa:{value:o.sa??.25},gw:{value:0},lv:{value:9},fo:{value:9},...o.u},defines:o.glass?{GLASS:1}:{},transparent:!!o.glass,depthWrite:!o.glass,side:2,vertexShader:v,fragmentShader:FS});
+const key=new T3.DirectionalLight(0xfff2dc,2.4);key.position.set(-4,7,-5);scene.add(key);const fill=new T3.DirectionalLight(0xffeedd,1.5);fill.position.set(3,4,8);scene.add(fill,new T3.HemisphereLight(0xe8f4ff,0xb08050,.9));
+
+/* 奥の景色は小さめに描いて、ボケさせて敷く */
+const rt=new T3.WebGLRenderTarget(4,4,{type:T3.HalfFloatType});
+const blur=new T3.ShaderMaterial({depthTest:false,depthWrite:false,uniforms:{m:{value:rt.texture},b:{value:.004},a:{value:1}},vertexShader:`varying vec2 u;void main(){u=uv;gl_Position=vec4(position.xy,0.,1.);}`,
+fragmentShader:`uniform sampler2D m;uniform float b,a;varying vec2 u;void main(){vec3 c=vec3(0.);for(int i=0;i<20;i++){float j=float(i),r=sqrt((j+.5)/20.);c+=texture2D(m,clamp(u+vec2(cos(j*2.4)*r/a,sin(j*2.4)*r)*b,.002,.998)).rgb;}gl_FragColor=vec4(c/20.,1.);
+#include <tonemapping_fragment>
+#include <colorspace_fragment>
+}`});
+const quad=M(pl(2,2),blur);quad.renderOrder=-9;quad.frustumCulled=false;
+
+/* ---------- ちゃぶ台・風鈴・すいか ---------- */
+M(new T3.CylinderGeometry(3.2,3.12,.2,72),std(0xffffff,0,.34,{map:wood('#b3804c','rgba(74,36,8,',170,1,1),envMapIntensity:.42}),0,-.1,0);
+[[-1,-1],[1,-1],[-1,1],[1,1]].forEach(a=>M(rod(.17,.11,2.2),std(0x6b3a1c,0,.5),a[0]*1.9,-1.3,a[1]*1.9));
+const fu=grp(-.4,2.36,-1.3,scene),thr=flat(0xf4f0e4);M(rod(.005,.005,1.2),thr,0,.6,0,fu);
+M(new T3.SphereGeometry(.19,30,20,0,2*PI,0,2.2),wet({glass:1,col:[.7,.95,1],ba:.2}),0,-.19,0,fu).renderOrder=3;
+[[.05,-.2,.17,.07],[-.08,-.27,.15,.05]].forEach(a=>{const o=M(ball,std(0xe5341f,0,.4),a[0],a[1],a[2],fu);o.scale.set(a[3],a[3]*.5,.02);o.rotation.z=.4});
+M(rod(.004,.004,.5),thr,0,-.45,0,fu);const tan=M(pl(.13,.44),flat(0xfff3d6,1,{side:2}),0,-.9,0,fu);M(pl(.05,.05),flat(0xe5341f,1,{side:2}),0,.1,.003,tan);
+const melon=grp(-1.12,.03,-1.75,scene);M(rod(.62,.5,.06,36),std(0xf3f6f8,0,.2),0,0,0,melon);
+[[.62,0x2f7d32,.2],[.55,0xf2f0d0,.215],[.52,0xe8392f,.23]].forEach(a=>{const s=new T3.Shape();s.moveTo(0,0);s.absarc(0,0,a[0],PI*1.2,PI*1.8);s.lineTo(0,0);const o=M(new T3.ExtrudeGeometry(s,{depth:a[2],bevelEnabled:false}),std(a[1],0,.45),0,.66,-a[2]/2,melon)});
+[[-.1,-.28],[.1,-.3],[0,-.18],[-.2,-.38],[.22,-.38],[.02,-.42]].forEach(a=>M(ball,std(0x1b120c,0,.4),a[0],.66+a[1],.116,melon).scale.set(.014,.024,.006));melon.rotation.y=.5;
+
+/* ---------- コップ ---------- */
+const CS=[],SN=[];for(let i=0;i<NA;i++){CS[i]=cos(i*2*PI/NA);SN[i]=sin(i*2*PI/NA)}
+const DI=[];for(let i=0;i<NA;i++){const j=(i+1)%NA;DI.push(0,1+j,1+i);for(let r=0;r<NR-1;r++){const a=1+r*NA;DI.push(a+i,a+j,a+NA+i,a+j,a+NA+j,a+NA+i)}}
+const TOK=tex(512,64,(c,w,h)=>{c.fillStyle='#f4ecda';c.fillRect(0,0,w,h);c.fillStyle='#27406e';for(let i=0;i<32;i++)c.fillRect(i*16,h*.5,i%2?4:8,h*.5);c.fillRect(0,h*.5,w,3)});
+function cup(id){
+ const t=TY[id],g=grp(0,0,0,scene),{R:r,B:b,H:h,th,col,op}=t,wall=(y,d=0)=>[lerp(b,r,y/h)-d,y];
+ const m=id==='cha'?std(0xffffff,0,.3,{map:TOK}):id==='kin'?std(0xffd56a,1,.2,{envMapIntensity:2.1}):wet({glass:1,col:id==='ramu'?[.3,.75,.8]:[.5,.6,.6],ba:id==='mugi'?.03:.075});
+ const sh=M(pl(1,1),flat(0,1,{map:GLOW,transparent:true,opacity:.62,depthWrite:false}),0,.004,.05,g);sh.rotation.x=-PI/2;sh.scale.setScalar(r*3.6);
+ const ca=M(pl(1,1),new T3.MeshBasicMaterial({map:GLOW,color:new T3.Color(...col),transparent:true,opacity:0,blending:2,depthWrite:false}),0,.007,r*1.9,g);ca.rotation.x=-PI/2;ca.scale.set(r*2.2,r*3.6,1);
+ const o=M(lathe([[0,0],[b-.03,0],wall(.03),wall(.08),wall(h-.07),wall(h-.014),[r-th/2,h],wall(h-.014,th),wall(h-.07,th),wall(.13,th),[b-th-.07,.085],[0,.085]]),m,0,0,0,g);o.renderOrder=3;
+ if(id==='milk'){const e=M(new T3.TorusGeometry(.25,.052,12,28,PI),m,r-.015,h*.5,0,g);e.rotation.z=-PI/2;e.renderOrder=3}
+ const body=M(lathe([[0,.09],[b-th-.07,.09],wall(.13,th+.002),wall(h-.07,th+.002),wall(h-.004,th+.002)]),wet({col,op,sa:t.sa,rf:.25}),0,0,0,g);
+ const dp=new Float32Array((1+NR*NA)*3),dg=new T3.BufferGeometry();dg.setAttribute('position',new T3.BufferAttribute(dp,3));dg.setIndex(DI);
+ const dome=M(dg,wet({col,op,sa:t.sa}),0,0,0,g);dome.frustumCulled=false;
+ const see=id!=='cha'&&id!=='kin',bub=id==='ramu'||id==='beer',S=sim(t);let pts;
+ if(bub){const q=new Float32Array(150);for(let i=0;i<50;i++){const a=rnd()*7,d=rnd()**.5*.2;q[i*3]=cos(a)*d;q[i*3+1]=.1+rnd();q[i*3+2]=sin(a)*d}pts=new T3.Points(new T3.BufferGeometry().setAttribute('position',new T3.BufferAttribute(q,3)),new T3.PointsMaterial({map:GLOW,size:.035,transparent:true,opacity:.85,depthTest:false,depthWrite:false}));pts.renderOrder=2;pts.frustumCulled=false;g.add(pts)}
+ const st=id==='cha'?[0,1,2,3].map(i=>{const s=new T3.Sprite(new T3.SpriteMaterial({map:GLOW,transparent:true,opacity:0,depthWrite:false}));s.renderOrder=5;g.add(s);return s}):0;
+ const c={t,g,s:S,y:0,low:0,draw(){ // 計算した水面の形を、そのまま立体にする
+  const lv=S.lv,y=c.y=lerp(.1,h,lv),Rd=lerp(b,r,y/h)-th*(1-.92*sm(S.h/.7)),lc=capL(t.g),mn=S.h?0:1.4*(1-sm((lv-.97)/.03)),ft=S.fo/MM,w=new Float32Array(7);dome.visible=body.visible=lv>.004;dome.position.y=y-.003;
+  for(let j=0;j<=NR;j++){const rp=S.P?S.P.r(j):S.a*j/NR,d=S.a-rp,rr=S.P?Rd-d*(1+.8*exp(-max(d,0)/(4*lc)))/MM:Rd*j/NR,z=S.P?S.P.z(j):mn*exp(-d/lc);w.fill(0);for(const o of S.M)w[o.m?o.m*2-1+o.c:0]+=o.q*S.pr(o,rp/S.a);
+   if(!j){dp[0]=dp[2]=0;dp[1]=(z+w[0])*VIS;continue}
+   for(let i=0;i<NA;i++){const q=(1+(j-1)*NA+i)*3;dp[q]=max(rr,0)*CS[i];dp[q+2]=max(rr,0)*SN[i];dp[q+1]=(z+w[0]+w[1]*CS[i]+w[2]*SN[i]+w[3]*CS[i*2%NA]+w[4]*SN[i*2%NA]+w[5]*CS[i*3%NA]+w[6]*SN[i*3%NA])*VIS}}
+  dg.attributes.position.needsUpdate=true;dg.computeVertexNormals();c.low=y-ft;body.material.uniforms.lv.value=S.h?9:y;body.material.uniforms.fo.value=ft>.008?y-ft:9;dome.material.uniforms.fo.value=ft>.008?-9:9;ca.material.opacity=see?lv*.4*(1-op*.7):0},
+ tick(dt,fz){if(pts){const q=pts.geometry.attributes.position;for(let i=0;i<50;i++){let y=q.getY(i)+dt*(.25+(i%7)*.09)*(1+fz*3);if(y>c.low-.02)y=.1+rnd()*.1;q.setY(i,y)}q.needsUpdate=true;pts.visible=c.low>.25}
+  if(st)st.forEach((s,i)=>{const a=(T*.35+i/4)%1;s.position.set(sin(a*5+i*2)*.1,c.y+.1+a*.75,0);s.scale.setScalar(.3+a*.5);s.material.opacity=sin(a*PI)*.16*sm(c.y/h*2-1)})},
+ /* あふれた水：波が限界を超えた場所から、コップをつたって、ちゃぶ台に広がる */
+ spill(f,big){const G=new T3.RingGeometry(.001,1,64,7),q=G.attributes.position,s=rnd()*6;for(let i=0;i<q.count;i++){const x=q.getX(i),y=q.getY(i),l=Math.hypot(x,y),a=Math.atan2(y,x),z=l*(1+.13*sin(2*a+s)+.1*sin(3*a+s*2)+.07*sin(5*a+s*3));q.setXYZ(i,cos(a)*z,sin(a)*z,.034*(1-l**5))}G.rotateX(-PI/2);G.computeVertexNormals();
+  const wm=wet({glass:1,col:col.map(x=>x*(.35+op*.55)),ba:lerp(.5,.97,op)});c.pud=M(G,wm,cos(f)*r*.95,.006,sin(f)*r*.95,g);c.pud.renderOrder=1;c.pud.scale.setScalar(.001);S.out=.01;
+  c.run=[0,.27,-.31,.62,-.7].slice(0,big?5:3).map((d,i)=>{const a=f+d,e=M(ball,wm,cos(a),0,sin(a),g),k=M(ball,wm,cos(a),0,sin(a),g);e.renderOrder=k.renderOrder=4;e.userData={a,k,d:i*.1,w:(i?.026:.045)+rnd()*.012};return e});c.t0=T},
+ flow(){if(!c.run)return;const s=T-c.t0;for(const e of c.run){const{a,k,d,w}=e.userData,q=cl((s-d)/.6),l=max(h*q*q,.02),at=y=>lerp(b,r,y/h)+.006,y=h-l/2,y2=max(h-l,.02);e.visible=q>0;k.visible=q>0&&q<1;e.position.set(cos(a)*at(y),y,sin(a)*at(y));e.scale.set(w*.7,l/2+.01,w*.7);k.position.set(cos(a)*at(y2),y2,sin(a)*at(y2));k.scale.set(w,w*1.35,w)}
+  /* 水たまりの広さは、こぼれた量÷水たまりの厚み */
+  const R=Math.sqrt(S.out*1000/(PI*2*capL(t.g)*.42))/MM*1.35*cl((s-.35)*2);if(!c.dry)c.pud.scale.set(R+.001,1,R+.001)}};
+ S.step(0);c.draw();return c}
+
+/* ---------- やかん・びん（注ぎ口が原点） ---------- */
+function vessel(t){
+ const g=grp(2,3,-.5,scene),b=grp(0,0,0,g),m=t.bt===1?wet({glass:1,col:[.2,.72,.66],ba:.5}):t.bt===3?wet({glass:1,col:[.3,.11,.02],ba:.82}):std(t.vc,t.vm,t.vr);g.rotation.y=.8;
+ if(t.bt){const k=t.bt===3?[[0,1.9],[.24,1.9],[.27,1.84],[.27,.98],[.22,.78],[.12,.55],[.1,.16],[.12,.14],[.12,.05],[.09,.04],[.09,0],[.06,0]]:t.bt===1?[[0,1.55],[.19,1.55],[.22,1.48],[.22,.85],[.1,.6],[.145,.45],[.145,.38],[.08,.27],[.085,.13],[.115,.1],[.115,0],[.07,0]]:[[0,1.3],[.25,1.3],[.28,1.24],[.28,.62],[.17,.32],[.15,.1],[.175,.07],[.175,0],[.13,0]],o=M(lathe(k,32),m,0,0,0,b);o.rotation.z=-PI/2;if(t.bt===1)M(ball,wet({col:[.6,.95,1]}),.42,0,0,b).scale.setScalar(.085);else{const e=t.bt===3?M(rod(.274,.274,.5,32),std(0xf3e6c4,0,.6),1.4,0,0,b):M(rod(.283,.283,.3,32),std(0x3f8fd0,0,.3),.95,0,0,b);e.rotation.z=PI/2;if(t.bt===3)M(rod(.276,.276,.1,32),std(0xb3261a,0,.5),1.4,0,0,b).rotation.z=PI/2}}
+ else{M(ball,m,.95,-.16,0,b).scale.set(.52,.4,.52);M(ball,m,.95,.2,0,b).scale.set(.32,.08,.32);M(ball,std(0x3a2a20,0,.5),.95,.32,0,b).scale.setScalar(.065);const s=M(rod(.06,.13,.66,18),m,.27,-.13,0,b);s.rotation.z=PI/2-.43;M(new T3.TorusGeometry(.43,.032,10,30,PI),std(t.vm>.5?0x9a7a3a:0xb98d4e,t.vm*.6,.45),.95,.12,0,b)}
+ g.b=b;return g}
+const SG=new T3.CylinderGeometry(1,1,1,10,22,true),SP=SG.attributes.position,S0=SP.array.slice(),stream=M(SG,wet({col:[1,1,1]}));stream.frustumCulled=false;stream.visible=false;
+const drops=[0,1,2,3,4,5,6,7,8,9].map(()=>{const o=M(ball,stream.material);o.visible=false;return o}),pend=M(ball,stream.material);pend.visible=false;
+const spl=Array.from({length:22},()=>{const o=M(ball,stream.material);o.visible=false;o.v=[0,0,0];return o});let spi=0;
+const splash=(x,y,n,p)=>{for(let i=0;i<n;i++){const o=spl[spi=(spi+1)%22],a=rnd()*7,v=(.25+rnd()*.6)*p;o.visible=true;o.position.set(x,y+.01,0);o.scale.setScalar(.005+rnd()*.009);o.v=[cos(a)*v,(1.2+rnd()*1.6)*p,sin(a)*v]}};
+/* 落ちる水の筋：落ちるほど速く細くなり、少ない量だと表面張力でちぎれて粒になる */
+function jet(Q,x0,y0,y1){const v0=.9,vx=-.3*cl(Q/95),n=(y0-y1)*MM,L=5*Math.sqrt(Q);let xe=x0;for(let i=0;i<SP.count;i++){const u=.5-S0[i*3+1],z=max(u*n,0)/1000,v=Math.sqrt(v0*v0+2*G*z),t=(v-v0)/G,r0=Math.sqrt(Q*1e-6/(PI*v0))*1000,r=Math.sqrt(Q*1e-6/(PI*v))*1000,w=r*(1+min(.85,.03*exp(z*1000/L))*cos(z*1000/(1.43*r0)-T*90)),x=x0+vx*t*1000/MM;if(u>.99)xe=x;SP.setXYZ(i,x+S0[i*3]*w/MM,y0-u*(y0-y1),S0[i*3+2]*w/MM)}
+ SP.needsUpdate=true;SG.computeVertexNormals();return xe}
+const cloth=M(box(.8,.07,.5),std(0xffffff,0,.95,{map:tex(64,64,(c,w,h)=>{c.fillStyle='#f6f8f8';c.fillRect(0,0,w,h);c.fillStyle='#4f8fc9';c.fillRect(8,0,7,h);c.fillRect(49,0,7,h)})}),9,.05,.2);
+const halo=new T3.Sprite(new T3.SpriteMaterial({map:GLOW,color:new T3.Color(3,1.9,.6),transparent:true,opacity:0,blending:2,depthWrite:false}));halo.renderOrder=-1;const lamp=new T3.PointLight(0xffc054,0,3.4,1.5);scene.add(lamp);bg.add(halo);
+const spk=new T3.Points(new T3.BufferGeometry().setAttribute('position',new T3.BufferAttribute(new Float32Array(84),3)),new T3.PointsMaterial({map:GLOW,size:.13,color:new T3.Color(4,2.8,1),transparent:true,opacity:0,blending:2,depthWrite:false}));spk.renderOrder=6;spk.frustumCulled=false;scene.add(spk);
+
+/* ---------- 音（すべてその場で合成） ---------- */
+let ac,out,amb,pourS,fizS,spiS,fanS,muted=ls('digilog.muted')==='1';
+function sound(){
+ if(ac){ac.resume();return}const A=window.AudioContext||window.webkitAudioContext;if(!A)return;
+ ac=new A();const g0=v=>{const g=ac.createGain();g.gain.value=v;return g},cp=ac.createDynamicsCompressor();out=g0(muted?0:.9);out.connect(cp);cp.connect(ac.destination);amb=g0(0);amb.connect(out);
+ const nb=ac.createBuffer(1,ac.sampleRate*2,ac.sampleRate),d=nb.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=rnd()*2-1;
+ const loop=(ty,f,q,v,to)=>{const s=ac.createBufferSource(),b=ac.createBiquadFilter(),g=g0(v);s.buffer=nb;s.loop=true;b.type=ty;b.frequency.value=f;b.Q.value=q;s.connect(b);b.connect(g);g.connect(to);s.start();return{g:g.gain,f:b.frequency}};
+ const am=g0(.55),o=ac.createOscillator(),og=g0(.45);o.type='sawtooth';o.frequency.value=58;o.connect(og);og.connect(am.gain);o.start();am.connect(amb); // アブラゼミ「ジー」
+ loop('bandpass',5300,8,.28,am);loop('bandpass',6900,10,.12,am);
+ fanS=loop('lowpass',230,.5,.09,amb);pourS=loop('bandpass',500,2,0,out);fizS=loop('highpass',6800,.6,0,out);spiS=loop('bandpass',800,.7,0,out)}
+const ease=(p,v,s=.04)=>p&&p.setTargetAtTime(v,ac.currentTime,s);
+function tone(f,d,v=.15,ty='sine',f2=f,at=0){if(!ac)return;const t=ac.currentTime+at,o=ac.createOscillator(),g=ac.createGain();o.type=ty;o.frequency.setValueAtTime(f,t);o.frequency.exponentialRampToValueAtTime(f2,t+d);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.004);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g);g.connect(out);o.start(t);o.stop(t+d+.05)}
+const furin=(v=1)=>[0,.14,.66].forEach((a,i)=>[[2210,1.8,.09],[5330,.9,.035],[8100,.4,.015]].forEach(p=>tone(p[0]*(1+i*.004),p[1],p[2]*v*[1,.5,.3][i],'sine',p[0],a)));
+const plip=()=>{const f=2300+rnd()*900;tone(f,.055,.16,'sine',f*1.35)}; // 水に巻きこまれた小さな泡の音
+const knock=()=>{tone(230,.1,.4,'triangle',120);tone(1100,.03,.08,'square',500)};
+function minmin(){ // ミーンミンミンミンミー
+ if(!ac)return;const t=ac.currentTime+.05,o=ac.createOscillator(),m=ac.createOscillator(),b=ac.createBiquadFilter(),[mg,h,g]=[.4,.6,0].map(v=>{const x=ac.createGain();x.gain.value=v;return x});
+ o.type='sawtooth';o.frequency.value=1180;m.type='square';m.frequency.value=74;b.type='bandpass';b.frequency.value=3600;b.Q.value=3;o.connect(b);b.connect(h);m.connect(mg);mg.connect(h.gain);h.connect(g);g.connect(amb);
+ let a=t;[.95,.24,.24,.24,.24,.24,1.7].forEach(d=>{g.gain.setTargetAtTime(.13,a,.04);g.gain.setTargetAtTime(.01,a+d,.05);a+=d+.13});g.gain.setTargetAtTime(0,a,.25);o.frequency.setTargetAtTime(1040,a-1.1,.6);o.start(t);m.start(t);o.stop(a+1.6);m.stop(a+1.6)}
+/* 震え：Androidはバイブ、iPhoneは切替スイッチの触感を借りる（効かない機種では画面の揺れと音だけ） */
+const sw=document.createElement('label');sw.innerHTML='<input type="checkbox" switch tabindex="-1">';sw.style.cssText='position:fixed;left:-99px;top:0;opacity:0;pointer-events:none';sw.setAttribute('aria-hidden','true');document.body.append(sw);
+const buzz=p=>{try{navigator.vibrate?navigator.vibrate(p):sw.click()}catch(e){}};
+
+/* ---------- カメラ ---------- */
+const C={x:.16,y:.8,z:0,yaw:-.5,pit:.09,sp:1.85,bl:.005},Gc={...C};let cs=2,shake=0;
+const shot=(o,s=3)=>{Object.assign(Gc,o);cs=s};
+
+/* ---------- 進み具合 ---------- */
+let T=0,ts=1,tsG=1,last=0,Q=[],seen=true,down=false,pid=null,taps=0;
+let cur,ves,cups=[],live=false,locked=false,over=false,lv=0,mm=0,k=0,tilt=0,nb=0,nh=0,nz=4,gust=0,rung=0,jolt=0;
+let Qf=0,ht=0,acc=0,late=[],fall=[],tur=0,gst=0,evT=1e9;
+const until=f=>new Promise(r=>Q.push([f,r])),wait=s=>{const e=T+s;return until(()=>T>=e)};
+const tw=(o,p,to,d,ez=x=>1-(1-x)**3)=>{const a=o[p],s=T;return until(()=>{const x=min((T-s)/d,1);o[p]=a+(to-a)*ez(x);return x>=1})};
+const tapOr=(s,m=.8)=>{const e=T+s,g=T+m;let n=-1;return until(()=>{if(T>g&&n<0)n=taps;return T>=e||(n>=0&&taps>n)})};
+const put=(i,h)=>{if(h)$(i).innerHTML=h;$(i).classList.toggle('on',!!h)};
+const free=g=>{g.traverse(o=>{if(o.geometry){o.geometry.dispose();o.material.dispose()}});scene.remove(g)};
+const shut=()=>{$('go').classList.remove('on')};
+$('go').onclick=()=>{if(live&&!locked&&!over){locked=true;down=false;taps++}};
+
+function burst(){ // あふれた瞬間：限界を超えた場所から流れだす
+ const S=cur.s,a=S.ph;over=true;locked=false;tsG=.28;shut();put('hint');put('name');cur.spill(a,S.h+S.e-S.hc>.25);buzz([60,40,90]);knock();let y=PI/2-a;while(y<-PI)y+=2*PI;while(y>PI)y-=2*PI;cur.yaw=min(max(y,-.85),.85);
+ if(ac){ease(spiS.f,1500,.01);ease(spiS.g,.4,.02);setTimeout(()=>{ease(spiS.f,420,.5);ease(spiS.g,0,.55)},160);[.5,.8,1.25,1.5,2.1].forEach(a=>tone(520+rnd()*500,.1,.12,'sine',1300,a))}}
+
+async function walk(c,p){ // じいちゃんの足音。1歩ごとに、ちゃぶ台が横にずれて水面が揺れる
+ put('name','どす… どす…<small>じいちゃんが歩いてくる！</small>');for(let i=0;i<3;i++){await wait(i?.62:1.15);if(cur!==c||over)break;
+  const v=p*[.45,.75,1][i],a=rnd()*7;c.s.push(cos(a)*v,sin(a)*v);jolt=v*9;tone(62,.22,.9,'sine',38);tone(150,.06,.25,'triangle',70);buzz(18)}
+ await wait(.5);if(cur===c&&!over)put('name')}
+
+async function oneCup(id,i){
+ const t=TY[id],c=cup(id),S=c.s;cups.push(c);c.id=id;c.g.position.x=-2.6;cur=c;lv=mm=k=Qf=ht=acc=0;late=[];over=locked=false;evT=1e9;
+ ves=vessel(t);stream.material.uniforms.col.value.setRGB(...t.col);stream.material.uniforms.op.value=t.op;
+ shot({x:0,z:0,y:t.H*.84,yaw:0,pit:.19,sp:1.5,bl:.0045},4);
+ put('name',`${id==='kin'?'金色のコップ！':t.n}<small>${id==='kin'?t.n:t.c}・表面張力は${t.g>=60?'強い':'弱い'}</small><small>${id==='beer'?S.gz>1.2?'ぬるめ。泡がどんどん立つ':'よく冷えてる。泡はひかえめ':t.say}</small>`);
+ [...$('pips').children][i].className='now';if(id==='kin')[1319,1568,2093,2637].forEach((q,j)=>tone(q,.5,.1,'triangle',q,j*.09));
+ tw(ves.position,'x',.09,.7);tw(ves.position,'y',t.H+.5,.7);tw(ves.position,'z',0,.7);await tw(c.g.position,'x',0,.55);knock();
+ live=true;if(i)evT=T+8+rnd()*4;if(!i)put('hint','<span>画面を長押しで、そそぐ</span>');
+ await until(()=>down);put('hint');put('name');await until(()=>over||!down&&S.lv>.3);
+ if(!over){$('go').classList.add('on');if(!i){put('hint',S.h?'<span>短く押して、1滴ずつ</span>':'<span>フチまで、もう少し</span>');until(()=>over||locked||S.h>S.hc*.45).then(()=>{if(!over&&!locked){put('hint','<span>短く押して、1滴ずつ</span>');const e=T+3;until(()=>T>e||over||locked).then(()=>put('hint'))}})}}
+ await until(()=>locked||over);shut();put('hint');
+ if(!over){ // きめた：注ぐのをやめて、1秒がまん
+  put('name');shot({y:t.H+.01,yaw:-.3,pit:.02,sp:t.R*2.7,bl:.018},5);put('card','<em>……</em>');await until(()=>over||Qf<.01&&!fall.length&&!late.length);const e=T+1.1;await until(()=>over||T>e);put('card')}
+ live=false;locked=false;evT=1e9;const vv=ves;tw(vv.position,'y',t.H+2.6,.6).then(()=>free(vv));
+ const ok=!over&&S.h>0,r={id,c,mm:ok?S.h:0,k:ok?S.k:0,over,left:0,pts:0};
+ if(over){shot({y:t.H*.5,pit:.2,sp:1.75,yaw:cur.yaw,bl:.006},2.6);await wait(.25);tsG=1;put('card',`<em>あふれた…</em><p>${Qf>8||S.big?'勢いよく注ぎすぎた':S.h>=S.hc*.995?'もう限界だった':'波が、フチを超えた'}。0点</p><p>「${pick(['あらあら、ふきん ふきん','いいの いいの、夏だから','すぐ乾くよ、夏だもの'])}」</p>`);await tapOr(2.6);
+  put('card');c.dry=1;cloth.position.set(2.2,.05,.45);tw(cloth.position,'x',-3.6,.75,x=>x).then(()=>cloth.position.x=9);tw(c.pud.scale,'z',.001,.5);await tw(c.pud.scale,'x',.001,.5);c.pud.visible=false;c.run.forEach(e=>e.visible=e.userData.k.visible=false);c.run=0}
+ else if(!ok){tsG=1;put('card',`<em>フチまで とどかず</em><p>0点</p><p>「えんりょせんと、もっとお入れ」</p>`);await tapOr(1.9)}
+ else{ // 一番の見せ場：横から水面のドームをアップで
+  const q=RANK.find(a=>r.k<a[0]),n=max((S.Vm-(S.Vl+S.Vg+S.Vh-S.Vc))/S.Vd|0,0),big=r.k>=.82;r.left=n;r.pts=(Math.round(r.mm*20)+(r.k>=.95?50:big?20:0))*(t.x2?2:1);
+  tsG=big?.55:1;shot({y:t.H-.03,yaw:-.42,pit:.012,sp:t.R*2.5,bl:.02},6);furin(big?1:.6);await wait(.12);shot({yaw:.3},.55);
+  if(r.k>=.95)[1047,1319,1568,2093].forEach((z,j)=>tone(z,.6,.07,'triangle',z,.2+j*.1));
+  put('card',`<small>フチから</small><b>${r.mm.toFixed(2)}<i>mm</i></b><em>${q[1]}　${r.pts}点</em><p>${n?`限界まで、あと${n}滴`:'あと1滴で、こぼれてた'}<br>「${q[2]}」</p>`);await tapOr(big?3:2.3);tsG=1}
+ put('card');[...$('pips').children][i].className=r.mm?'ok':'ng';
+ if(r.over){S.Vl-=max(S.Vl+S.Vg+S.Vh-S.Vc*.985,0);S.out=0}S.flat();S.step(0);c.draw();cur=null;tw(c.g.position,'x',2.9,.4).then(()=>{if(state==='PLAYING')c.g.visible=false});return r}
+
+let state=window.state='TITLE',B1=+ls('no008_best_mm')||0,B2=+ls('no008_best_pt')||0;
+const wide=()=>cam.aspect>1;
+function over1(h){const o=$('overlay');o.innerHTML=h;o.style.display='block';document.body.classList.remove('playing');o.querySelector('.start').onclick=play}
+const full=(id,V)=>{const c=cup(id),S=c.s;S.Vl=S.Vc;S.step(0);if(id==='beer'){S.Vg=S.area*16;S.Vl=S.Vc-S.Vg;for(let i=0;i<9;i++)S.step(0)}S.Vl+=S.Vm*V;for(let i=0;i<4;i++)S.step(0);c.draw();return c};
+function title(){
+ const c=full('mugi',.93),b=full('beer',.9);cups=[c,b];b.g.position.set(.72,0,-.62);
+ over1(`<h1 class="ttl">ギリギリ<span>表面張力</span></h1><div class="btm"><p>長押しで注いで、最後は1滴ずつ。<br>フチより上へ、どこまで盛り上げられる？<br>あふれたら 0点。${B1?`　自己ベスト ${B1.toFixed(2)}mm`:''}</p><button class="start" type="button">▶ 注ぐ</button></div>`)}
+async function play(){
+ if(state==='PLAYING')return;sound();state=window.state='PLAYING';document.body.classList.add('playing');$('overlay').style.display='none';$('tags').innerHTML='';scrollTo(0,0);
+ cups.forEach(c=>free(c.g));cups=[];halo.material.opacity=spk.material.opacity=lamp.intensity=0;R.toneMappingExposure=1.05;tsG=1;
+ const o=['mugi',...['ramu','cha','milk'].sort(()=>rnd()-.5)],res=[];o.splice(1+rnd()*4|0,0,'beer');if(rnd()<.4)o[o.findIndex((x,i)=>i>1&&x!=='beer')]='kin';$('pips').innerHTML='<i></i>'.repeat(5);
+ for(let i=0;i<5;i++)res.push(await oneCup(o[i],i));
+ finish(res)}
+async function finish(res){
+ state=window.state='RESULT';const b=res.reduce((a,r)=>r.mm>a.mm?r:a),pt=res.reduce((a,r)=>a+r.pts,0),n1=b.mm>B1,n2=pt>B2;
+ if(n1)ls('no008_best_mm',B1=+b.mm.toFixed(2));if(n2)ls('no008_best_pt',B2=pt);share();
+ shot({x:0,y:wide()?-.5:-1.35,z:0,yaw:0,pit:.3,sp:wide()?3.7:5.5,bl:.0035},3);$('tags').innerHTML=res.map(r=>`<span>${r.mm?r.mm.toFixed(2):'0点'}</span>`).join('');const tg=[...$('tags').children];tg.forEach(e=>e.style.opacity=0);
+ for(let i=0;i<5;i++){const c=res[i].c;c.g.visible=true;c.g.position.set((i-2)*.97,1.4,0);if(c.pud)c.pud.visible=false;tw(c.g.position,'y',0,.2,x=>x*x).then(()=>{knock();tg[i].style.opacity=1;tg[i].w=[c,c.t.H+.34]});await wait(.17)}
+ await wait(.5);
+ if(b.mm){const c=b.c,i=res.indexOf(b);tg[i].className='top';halo.position.set(c.g.position.x,c.t.H*.75,.3);spk.position.set(c.g.position.x,0,.5);tw(spk.material,'opacity',1,.7);c.g.traverse(o=>{const m=o.material;if(!m)return;if(m.uniforms)tw(m.uniforms.gw,'value',1,.6);else if(m.emissive){m.emissive.set(0xffa020);m.emissiveIntensity=0;tw(m,'emissiveIntensity',.22,.6)}});lamp.position.set(c.g.position.x,1.5,1.25);tw(R,'toneMappingExposure',.6,.7);tw(lamp,'intensity',11,.7);tw(halo.material,'opacity',.8,.7);tw(c.g.position,'z',.5,.5);tw(c.g.scale,'x',1.16,.5);tw(c.g.scale,'y',1.16,.5);tw(c.g.scale,'z',1.16,.5);furin(1);await wait(.5)}
+ over1(`<div class="btm">${n1?'<span class="new">自己ベスト！</span>':''}<p class="mm">${b.mm?`フチから<b>${b.mm.toFixed(2)}<i>mm</i></b>盛り上げた`:'ちゃぶ台、びしょびしょ'}</p><p>${b.mm?(b.left?`限界まで、あと${b.left}滴だった`:'あと1滴で、こぼれてた')+'<br>':''}合計 ${pt}点${n2?'　<span class="new">最高点</span>':`（最高 ${B2}点）`}</p><p class="say">「${b.mm?b.left<16?'あと1滴、いけたんじゃないかい？':pick(['すいか切ったよ。もう一杯いくかい？','まだあるよ。もう一杯いくかい？']):'ちゃぶ台、ぴっかぴかになったねえ'}」</p><div class="row"><button class="start retry" type="button">もう一回</button><button class="sub" type="button">友だちに見せる</button></div></div>`);
+ const s=document.querySelector('.sub');s.onclick=async()=>{const t=words();if(navigator.share){try{await navigator.share({text:t,url:LINK})}catch(e){}return}try{await navigator.clipboard.writeText(t+' '+LINK);s.textContent='コピーしました'}catch(e){prompt('コピーしてね',t+' '+LINK)}}}
+const LINK='https://digilog-jp.com/games/no008.html',words=()=>B1?`『ギリギリ表面張力』フチから${B1.toFixed(2)}mm盛り上げた！これ、超えられる？ #デジログ`:'『ギリギリ表面張力』コップのフチから、何mm盛り上げられる？ #デジログ';
+function share(){const t=encodeURIComponent(words()),u=encodeURIComponent(LINK);$('shareX').href=`https://twitter.com/intent/tweet?text=${t}&url=${u}`;$('shareLine').href=`https://line.me/R/msg/text/?${t}%0A${u}`}
+window.shareText=words; // ストーリー画像（digilog-story.js）に記録を出す
+$('shareCopy').onclick=async e=>{try{await navigator.clipboard.writeText(words()+' '+LINK);e.target.textContent='コピーしました！'}catch(_){prompt('コピーしてね',LINK)}};
+
+/* ---------- 毎フレーム ---------- */
+let dpr=2,nF=0,tF=0;const P=new T3.Vector3();
+function size(){const e=$('stage'),w=e.clientWidth,h=e.clientHeight,p=min(devicePixelRatio||1,dpr);R.setPixelRatio(p);R.setSize(w,h,false);rt.setSize(max(w*p*.5|0,2),max(h*p*.5|0,2));cam.aspect=blur.uniforms.a.value=w/h;cam.updateProjectionMatrix()}
+function frame(now){
+ requestAnimationFrame(frame);const rd=min((now-last)/1000,.05);last=now;if(!seen||document.hidden)return;
+ if(nF<90){nF++;tF+=rd;if(nF===90&&tF/90>.027){dpr=1.2;size()}} // 重い機種は少し粗くして滑らかさを優先
+ ts+=(tsG-ts)*(1-exp(-rd*12));const dt=rd*ts;T+=dt;U.t.value=T;Q=Q.filter(q=>!(q[0]()&&(q[1](),1)));
+ /* 扇風機の風 */
+ head.rotation.y=.3+sin(T*.5)*.95;const face=exp(-((head.rotation.y-.15)**2)*9);gst+=(rnd()-.5)*Math.sqrt(dt)*5-gst*dt*7;tur+=(rnd()-.5)*Math.sqrt(dt)*6-tur*dt*14;
+ const S=cur&&cur.s;let F=0,xi=0;
+ if(S){const t=cur.t,on=live&&!over&&!locked&&down,y0=ves.position.y-.03;
+  /* やかんの傾き：押している間だんだん傾く。はじめはポタポタ、そのうち筋になる。フチが近いと手かげんする */
+  if(on){if(!ht)acc=max(acc,S.Vd*.9);ht+=dt;const foam=t.bt===3,A=S.area/3.2,top=S.h?(foam?42:15*A):lerp(95,foam?60:24,sm((S.lv-.72)/.18)),q=ht<.2?1.6*A:min(1.6*A*exp((ht-.2)*(foam?9:6)),top);Qf+=(q-Qf)*(1-exp(-dt/.05))}
+  else{if(ht){if(Qf>6&&!over)late=[T+.28,T+.62+rnd()*.3];ht=0}Qf*=exp(-dt/.07);if(Qf<.25)Qf=0}
+  if(Qf>4){S.add(Qf*dt,Qf);xi=jet(Qf,ves.position.x,y0,cur.y+S.h*VIS*.9);F=1e-3*Qf*Math.sqrt(.81+2*G*(y0-cur.y)*MM/1000)*max(1+tur,0);if(rnd()<Qf*dt*.5&&S.lv>.4)splash(xi,cur.y+S.h*VIS,1,.7)}
+  else if(Qf)acc+=Qf*dt;
+  stream.visible=Qf>4;late=late.filter(x=>{if(T<x)return 1;if(!over)acc=max(acc,S.Vd)});
+  while(acc>=S.Vd){acc-=S.Vd;const o=drops.find(o=>!fall.some(f=>f.o===o));if(o){const r=Math.cbrt(S.Vd*1000*.75/PI)/MM;o.scale.set(r,r*1.12,r);fall.push({o,s:T,y:y0,x:ves.position.x})}}
+  const pr=Math.cbrt(acc*1000*.75/PI)/MM;pend.visible=live&&acc>S.Vd*.25&&Qf<=4;pend.scale.set(pr,pr*1.25,pr);pend.position.set(ves.position.x,y0-pr*.6,0);
+  fall=fall.filter(d=>{const g=G*1000/MM,y=d.y-g*(T-d.s)**2/2,ys=cur.y+S.h*VIS*.9;d.o.position.set(d.x,y,0);d.o.visible=y>ys;if(y>ys)return 1;S.add(S.Vd,4);S.hit(d.x*MM,S.Vd*1e-3*Math.sqrt(2*G*(d.y-ys)*MM/1000));splash(d.x,ys,2,.55);plip();if(S.h)buzz(6)});
+  if(S.step(dt,F,xi*MM,face>.5?2.2*face*face*(1+gst*2.2):0)&&!over&&live){S.big=Qf>8;burst()}
+  lv=S.lv;mm=S.h;const kd=S.h?cl((S.h+max(S.e,0))/S.hc):0;k=S.k;
+  const a=sm((lv-.5)/.5),b=sm(k*2.2);if(live&&!locked&&!over)shot({y:t.H*lerp(.84,.95,a)+b*t.H*.05,pit:lerp(.19,.125,a)-b*.08,sp:lerp(1.5,1.15,a)-b*max(1.15-t.R*2.95,0),yaw:b*.1,bl:lerp(.0045,.014,b)},3);
+  if(live&&kd>.9&&T>nb){nb=T+.1;buzz(6+(kd-.9)*90|0);tone(88,.07,.13,'triangle',70)}
+  if(live&&k>.5&&T>nh){nh=T+lerp(1,.36,k);tone(120,.13,.5*k,'sine',55)}
+  if(live&&!locked&&!over&&T>evT){evT=T+8.5+rnd()*4;walk(cur,.0035+.0012*[...$('pips').children].findIndex(e=>e.className==='now'))}}
+ else{stream.visible=pend.visible=false;fall.forEach(d=>d.o.visible=false);fall=[];if(state==='TITLE')cups.forEach(c=>{if(rnd()<dt*.5)c.s.hit((rnd()-.3)*14,7e-5);c.s.step(dt,0,0,0);c.draw()})}
+ cups.forEach(c=>{if(c.g.visible){c.tick(dt,c.s.Pg>.1?1:0);c.flow()}});if(cur)cur.draw();
+ for(const o of spl)if(o.visible){o.v[1]-=G*1000/MM*dt*.35;o.position.x+=o.v[0]*dt;o.position.y+=o.v[1]*dt;o.position.z+=o.v[2]*dt;const d=Math.hypot(o.position.x,o.position.z);if(o.position.y<(cur&&d<cur.t.R?cur.y:0))o.visible=false}
+ shake=jolt*.02;jolt*=exp(-rd*9);melon.position.y=.03+Math.abs(sin(T*38))*jolt*.5;
+ tilt+=((Qf?sm(Math.log(Qf+1)/4.3)*.75+.25:0)-tilt)*(1-exp(-dt*12));
+ if(ves&&ves.b)ves.b.rotation.z=lerp(cur&&cur.t.bt?-.22:-.12,cur&&cur.t.bt?.42:.4,tilt);
+ cloth.position.z=.45+sin(cloth.position.x*5)*.35;
+ /* 扇風機がこっちを向くと、風鈴がゆれる */
+ bl.rotation.z-=dt*24;gust+=(face-gust)*dt*1.6;
+ fu.rotation.z=sin(T*2.5)*(.03+gust*.17);fu.rotation.x=sin(T*1.9)*(.02+gust*.1);tan.rotation.y=T*.9;flowers.forEach((g,i)=>g.rotation.z=sin(T*.8+i)*.03);
+ if(face>.5&&!rung){rung=1;furin(.45)}if(face<.3)rung=0;
+ if(ac){const q=cur?sm((k-.25)/.6):0;ease(amb.gain,1-.9*q,.25); // 限界に近づくとセミの声が遠のく
+  ease(pourS.g,Qf>4?min(Qf/95,1)**.5*.5*(.8+.25*tur):0,.02);if(cur)ease(pourS.f,343000/(4*(max(cur.t.H-cur.y,0)*MM+.6*cur.s.a)),.05); // コップに残った空気の柱の音（満ちるほど高い）
+  ease(fizS.g,cur&&cur.t.gas?min(cur.s.Pg*.05+cur.s.Vg*.0006+lv*.01,.12):0,.1);ease(fanS.g,.05+face*.12,.2);if(T>nz){nz=T+9+rnd()*7;if(k<.1)minmin()}}
+ /* カメラ */
+ if(state==='TITLE')Gc.yaw=-.32+sin(T*.25)*.25;
+ const q=1-exp(-rd*cs);for(const i in C)C[i]+=(Gc[i]-C[i])*q;
+ const sh=calm?0:shake,d=C.sp/(2*Math.tan(cam.fov*PI/360)*min(cam.aspect,.62));
+ cam.position.set(C.x+sin(C.yaw)*cos(C.pit)*d+(rnd()-.5)*sh,C.y+sin(C.pit)*d+(rnd()-.5)*sh,C.z+cos(C.yaw)*cos(C.pit)*d);cam.lookAt(C.x,C.y,C.z);blur.uniforms.b.value=C.bl;
+ if(spk.material.opacity){halo.scale.setScalar(3+sin(T*3)*.25);const q=spk.geometry.attributes.position;for(let i=0;i<28;i++){const a=i*2.4+T*.35,h=(T*.22+i*.137)%1;q.setXYZ(i,cos(a)*(.5+.1*sin(i*7)),.05+h*1.65,sin(a)*.5+(h>.9?99:0))}q.needsUpdate=true};
+ if(state==='RESULT'){const e=$('stage');for(const s of $('tags').children)if(s.w){P.copy(s.w[0].g.position);P.y+=s.w[1]*s.w[0].g.scale.y;P.project(cam);s.style.transform=`translate(${(P.x*.5+.5)*e.clientWidth}px,${(-P.y*.5+.5)*e.clientHeight}px) translate(-50%,-50%)`}}
+ R.setRenderTarget(rt);R.render(bg,cam);R.setRenderTarget(null);R.render(scene,cam)}
+
+/* ---------- 操作 ---------- */
+const st=$('stage'),ui=e=>e.target.closest&&e.target.closest('button,a,#overlay');
+st.addEventListener('pointerdown',e=>{if(ui(e)||pid!==null)return;e.preventDefault();pid=e.pointerId;down=true;taps++;if(ac&&ac.state!=='running')ac.resume();try{st.setPointerCapture(pid)}catch(_){}});
+['pointerup','pointercancel'].forEach(n=>addEventListener(n,e=>{if(e.pointerId===pid){pid=null;down=false}}));
+st.addEventListener('touchstart',e=>{if(!ui(e))e.preventDefault()},{passive:false});st.addEventListener('contextmenu',e=>e.preventDefault());
+addEventListener('keydown',e=>{if(e.code==='Space'&&!ui(e)){e.preventDefault();if(e.repeat)return;if(state!=='PLAYING')return $('overlay').querySelector('.start')?.click();down=true;taps++}});addEventListener('keyup',e=>{if(e.code==='Space')down=false});
+addEventListener('blur',()=>down=false);document.addEventListener('visibilitychange',()=>{down=false;if(ac)document.hidden?ac.suspend():ac.resume()});
+const mt=()=>{$('mute').textContent=muted?'🔇':'🔊';$('mute').setAttribute('aria-pressed',String(!muted))};mt();$('mute').onclick=()=>{muted=!muted;ls('digilog.muted',muted?'1':'0');sound();if(ac)ease(out.gain,muted?0:.9,.05);mt()};
+new ResizeObserver(size).observe(st);new IntersectionObserver(e=>{seen=e[0].isIntersecting}).observe(st);
+size();share();title();requestAnimationFrame(t=>{last=t;frame(t)});
+};
+import('https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.min.js').then(main).catch(e=>{console.error(e);document.getElementById('overlay').innerHTML='<div class="btm"><p>3Dの準備ができませんでした。<br>電波のいい場所で、もう一度開いてください。</p></div>'});
+</script>
 <script>
-'use strict';
-const $=id=>document.getElementById(id);
-const lsGet=(k,f)=>{try{return localStorage.getItem(k)??f}catch(e){return f}};
-const lsSet=(k,v)=>{try{localStorage.setItem(k,String(v))}catch(e){}};
-// フチ=100、破壊ライン110〜115ランダム、クリアラインは100から杯ごとに上昇(上限107)
-// 離した後、慣性で+2〜3増えてから判定。限界1.5以内でPERFECT
-let state='TITLE',phase='ready'; // phase: ready / pour / judge / wait
-let clears=0,level=0,limit=112,clearLine=100,perfects=0,lastLevel=0;
-let raf=null,lastT=0,timers=[],activePointer=null,spaceDown=false;
-const best=()=>parseInt(lsGet('no008_best','0'),10)||0; // 既存キー引き継ぎ
-function beep(f,d=.12,delay=0,type='sine'){feel.tone(f,d,delay,type,.12)}
-const feel=gameFeel();
-function later(fn,ms){timers.push(setTimeout(fn,ms))}
-function clearTimers(){timers.forEach(clearTimeout);timers=[]}
-function draw(){
- $('water').style.height=Math.min(100,level)+'%';
- $('dome').style.height=Math.max(0,level-100)*2.2+'px';
- // クリアライン: フチ(100)より上はドームと同じ縮尺で表示
- $('clearline').style.top=(-Math.max(0,clearLine-100)*2.2-2)+'px';
- $('clearline').style.display=state==='PLAYING'?'block':'none';
- $('levelnum').textContent=state==='PLAYING'&&level>0?level.toFixed(1):'';
- $('cupnum').textContent=(clears+1)+'杯目';
- $('clears').textContent=clears+'杯';
- $('best').textContent=best()+'杯';
- const shake=level>100&&phase==='pour'?' translateX('+((Math.random()*2-1).toFixed(1))+'px)':'';
- $('cupwrap').style.transform='translateX(-50%)'+shake;
-}
-function reset(){
- clearTimers();if(raf)cancelAnimationFrame(raf);raf=null;
- state='TITLE';phase='ready';clears=0;level=0;perfects=0;lastLevel=0;
- activePointer=null;spaceDown=false;
- $('stream').style.height='0';$('bottle').classList.remove('pouring');
- $('stage').classList.remove('perfect');$('banner').classList.remove('show');
- $('msg').textContent='';$('guide').textContent='';
- draw();
-}
-function showTitle(){
- reset();
- const o=$('overlay');o.textContent='';o.style.display='flex';
- const img=document.createElement('img');img.src='assets8/dagashiya.png';img.alt='';
- const h=document.createElement('h2');h.textContent='ギリギリ表面張力';
- const p=document.createElement('p');
- p.append('長押しで注いで、フチを超えて盛り上げろ。',document.createElement('br'),
-  '溢れたら終わり。足りなくても終わり。',document.createElement('br'),
-  '離した後も少し増える。限界ギリギリでPERFECT！');
- const pb=document.createElement('p');pb.textContent=best()?'自己ベスト：'+best()+'杯':'まだ記録なし。';
- const btn=document.createElement('button');btn.className='start';btn.type='button';btn.textContent='▶ 注ぐ';
- btn.onclick=start;
- o.append(img,h,p,pb,btn);
-}
-function start(){
- reset();
- state='PLAYING';
- $('overlay').style.display='none';
- newCup();
-}
-function newCup(){
- level=0;phase='ready';
- limit=110+Math.random()*5;
- clearLine=Math.min(107,100+clears*.8);
- $('msg').textContent='';
- $('guide').textContent='長押しで注ぐ。緑のクリアラインを超えろ！';
- draw();
-}
-function pourStart(){
- if(state!=='PLAYING'||phase!=='ready')return;
- phase='pour';
- $('stream').style.height='34%';
- $('bottle').classList.add('pouring');
- $('guide').textContent='離すと判定…慣性で少し増える！';
- beep(520,.08);
- lastT=performance.now();
- if(raf)cancelAnimationFrame(raf);
- raf=requestAnimationFrame(loop);
-}
-function loop(t){
- if(state!=='PLAYING'||phase!=='pour')return;
- const dt=Math.min(.05,(t-lastT)/1000);lastT=t;
- level+=(38+clears*1.2)*dt;
- draw();
- if(level>limit){finish('溢れた！注ぎすぎた');return}
- raf=requestAnimationFrame(loop);
-}
-function pourEnd(){
- if(state!=='PLAYING'||phase!=='pour')return;
- phase='judge';
- if(raf)cancelAnimationFrame(raf);raf=null;
- $('stream').style.height='0';$('bottle').classList.remove('pouring');
- beep(392,.1);
- later(()=>{
-  level+=2+Math.random(); // 慣性
-  draw();
-  if(level>limit){finish('溢れた！慣性で限界を超えた');return}
-  if(level<clearLine){finish('まだ入る！あとひと注ぎ（'+level.toFixed(1)+' / クリア'+clearLine.toFixed(1)+'）');return}
-  const perfect=limit-level<=1.5;
-  clears++;lastLevel=level;
-  if(perfect){
-   perfects++;
-   $('stage').classList.add('perfect');$('banner').classList.add('show');
-   [659,784,1046,1318].forEach((f,i)=>beep(f,.25,i*.08));
-   later(()=>{$('banner').classList.remove('show');$('stage').classList.remove('perfect')},1500);
-  }else{beep(880,.12);beep(1174,.18,.1)}
-  $('msg').textContent=clears+'杯目クリア！'+(perfect?' PERFECT！':'');
-  $('guide').textContent='次はクリアラインが少し上がる…';
-  phase='wait';draw();
-  later(newCup,1000);
- },350);
-}
-function finish(why){
- state='RESULT';
- feel.result(clears>0,'おっと、コップの勝ちだ！');
- phase='ready';lastLevel=level;
- if(raf)cancelAnimationFrame(raf);raf=null;
- $('stream').style.height='0';$('bottle').classList.remove('pouring');
- const isBest=clears>best();
- if(isBest)lsSet('no008_best',clears);
- beep(200,.35,0,'sawtooth');
- $('msg').textContent=why;
- $('guide').textContent='';
- draw();
- later(()=>showResult(isBest,why),1100);
-}
-function showResult(isBest,why){
- const o=$('overlay');o.textContent='';o.style.display='flex';
- const d=document.createElement('div');d.className='dist';d.textContent=clears+'杯クリア！';
- const line=document.createElement('div');
- const rk=document.createElement('span');rk.className='rank';
- rk.textContent=clears>=12?'物理法則の支配者':clears>=7?'表面張力マスター':clears>=3?'街の注ぎ師':'注ぎ見習い';
- line.appendChild(rk);
- if(isBest){const nb=document.createElement('span');nb.className='rank newbest';nb.textContent='NEW BEST!';line.appendChild(nb)}
- const p=document.createElement('p');
- const parts=[why];
- if(perfects)parts.push('PERFECT '+perfects+'回');
- parts.push('自己ベスト：'+best()+'杯');
- p.textContent=parts.join('／');
- const btn=feel.retry(p,start);
- o.append(d,line,p,btn);
- updateShare();
-}
-$('stage').addEventListener('pointerdown',e=>{
- if(e.target.closest('#overlay')||e.target.id==='mute')return;
- e.preventDefault();
- if(state!=='PLAYING'||phase!=='ready'||activePointer!==null)return;
- activePointer=e.pointerId;
- try{$('stage').setPointerCapture(e.pointerId)}catch(err){}
- pourStart();
-});
-function endPointer(e){
- if(activePointer===null||e.pointerId!==activePointer)return;
- activePointer=null;
- pourEnd();
-}
-$('stage').addEventListener('pointerup',endPointer);
-$('stage').addEventListener('pointercancel',endPointer);
-document.addEventListener('keydown',e=>{
- if(e.code!=='Space')return;
- e.preventDefault();
- if(e.repeat)return;
- if(state==='TITLE')start();
- else if(state==='RESULT'){const b=$('overlay').querySelector('.start');if(b)b.click()}
- else if(!spaceDown){spaceDown=true;pourStart()}
-});
-document.addEventListener('keyup',e=>{
- if(e.code!=='Space')return;
- e.preventDefault();
- if(spaceDown){spaceDown=false;pourEnd()}
-});
-const SITE_URL='https://digilog-jp.com/games/no008.html';
-function shareText(){
- const b=best();
- return b?'『ギリギリ表面張力』自己ベスト'+b+'杯！フチを超えて盛り上げる度胸ゲーム #デジログ':'『ギリギリ表面張力』溢れたら終わり、足りなくても終わり #デジログ';
-}
-function updateShare(){
- $('shareX').href='https://twitter.com/intent/tweet?text='+encodeURIComponent(shareText())+'&url='+encodeURIComponent(SITE_URL);
- $('shareLine').href='https://line.me/R/msg/text/?'+encodeURIComponent(shareText()+'\n'+SITE_URL);
-}
-updateShare();
-$('shareCopy').onclick=async()=>{try{await navigator.clipboard.writeText(shareText()+' '+SITE_URL);$('shareCopy').textContent='コピーしました！'}catch(e){prompt('コピーしてね',SITE_URL)}setTimeout(()=>$('shareCopy').textContent='リンクをコピー',2000)};
-$('shareInsta').onclick=async()=>{const txt=shareText()+' '+SITE_URL;if(navigator.share){try{await navigator.share({title:document.title,text:txt,url:SITE_URL})}catch(e){}return}try{await navigator.clipboard.writeText(txt)}catch(e){}window.open('https://www.instagram.com/','_blank')};
-showTitle();
-</script><script>
 /* プレイ数カウンター（個人情報なし・同一セッション1回） */
 (function(){try{
 var m=location.pathname.match(/no(\d{3})\.html/);if(!m)return;

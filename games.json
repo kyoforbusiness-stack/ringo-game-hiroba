@@ -78,14 +78,14 @@
       "genre": "intuition"
     },
     {
-      "description": "コップのフチを超えて盛り上げる度胸ゲーム",
+      "description": "表面張力を本物の式で計算する3D度胸ゲーム。麦茶やビールをコップのフチから何mm盛り上げられるか。5杯勝負",
       "id": "hyomen-choryoku",
       "path": "games/no008.html",
       "remake": "done",
       "repository": "kyoforbusiness-stack/ringo-game-hiroba",
       "status": "published",
       "title": "ギリギリ表面張力",
-      "updated": "2026-12-18",
+      "updated": "2027-01-02",
       "genre": "intuition"
     },
     {
