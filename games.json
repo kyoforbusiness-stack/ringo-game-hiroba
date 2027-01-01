@@ -56,14 +56,14 @@
       "genre": "intuition"
     },
     {
-      "description": "駄菓子屋の新幹線ゲーム、長押しではじいて景品ラインを狙う",
+      "description": "放課後の机で10円玉を指ではじき、向こう端ギリギリに止める3Dゲーム",
       "id": "ju-en-hajiki",
       "path": "games/no006.html",
       "remake": "done",
       "repository": "kyoforbusiness-stack/ringo-game-hiroba",
       "status": "published",
       "title": "10円玉はじき",
-      "updated": "2026-12-18",
+      "updated": "2027-01-02",
       "genre": "intuition"
     },
     {
