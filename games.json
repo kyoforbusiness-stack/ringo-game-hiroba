@@ -122,17 +122,6 @@
       "genre": "intuition"
     },
     {
-      "description": "30秒ハエ叩き",
-      "id": "hae-tataki",
-      "path": "games/no012.html",
-      "remake": "done",
-      "repository": "kyoforbusiness-stack/ringo-game-hiroba",
-      "status": "published",
-      "title": "ハエ叩き・縁側の午後",
-      "updated": "2026-12-18",
-      "genre": "intuition"
-    },
-    {
       "description": "駄菓子の合計を暗算",
       "id": "dagashi-register",
       "path": "games/no013.html",
@@ -413,8 +402,7 @@
       "title": "ハエたたき 3D",
       "updated": "2026-12-28",
       "genre": "intuition"
-    }
-,
+    },
     {
       "description": "夕方の机の絵に、どこまでももぐっていくズーム探検ゲーム。逃げた6ぴきのドットを見つけると、世界に色がもどる。",
       "id": "dot-sagashi",
