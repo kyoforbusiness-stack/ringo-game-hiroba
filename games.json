@@ -122,6 +122,16 @@
       "genre": "intuition"
     },
     {
+      "description": "夜店のラムネを、泡を吹きこぼさずに開ける3Dゲーム。ポンッと玉が落ちたら、泡が落ち着くまで押さえる。5本連続",
+      "id": "ennichi-ramune",
+      "path": "games/no012.html",
+      "repository": "kyoforbusiness-stack/ringo-game-hiroba",
+      "status": "published",
+      "title": "ポンッ！縁日のラムネ",
+      "updated": "2027-01-02",
+      "genre": "intuition"
+    },
+    {
       "description": "駄菓子の合計を暗算",
       "id": "dagashi-register",
       "path": "games/no013.html",

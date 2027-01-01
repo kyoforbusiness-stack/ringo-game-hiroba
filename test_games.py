@@ -116,7 +116,7 @@ def main():
             page.clock.install(time=1700000000)
             page.clock.pause_at(1700000001)
             for n in range(1, 33):
-                if n == 12:  # No.012は削除済み（3D版No.038に一本化）
+                if n == 12:  # No.012は3Dの新作（ラムネ）。旧ハエ叩き用の手順では試せない
                     continue
                 errors.clear()
                 try:
