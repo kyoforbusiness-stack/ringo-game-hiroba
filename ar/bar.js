@@ -1,5 +1,7 @@
 // デジログAR「カンパイ！ドットをつかまえろ」(試作)
 // 夜のお店の机で遊ぶ想定。コップの横にドットを置く → カンパイで踊る → 30秒の的当て → 点数で景品券。
+//  ・的当ては「お題の子」だけを ねらう。ちがう子や 何もない所を押すと 減点なので、連打では のびない
+//  ・点数の段が上がるほど 割引が大きくなる。お店は遊んでもらえた時点で勝ち、お客さんは 上の段をねらって がんばる
 //  ・キャラは data.js の DOTS、光の粒は light.js をそのまま使う
 //  ・スマホの傾きでカメラの向きを合わせる(ar.js / shoot.js と同じしくみ)。傾きがない時は見本の向き
 // 外部への通信はなし。three.js はこのサイトに置いた r171 を使う。
@@ -11,27 +13,41 @@ import { Light, makeShapes } from './light.js';
 // 今は試作の見本。本物のお店で使う時は、ここの名前と景品を お店と決めて書きかえる
 const SHOP = {
   name: 'お店の名前が入ります（見本）',
-  // [この点数から, よび名, 景品]  上から順に見る
+  item: 'ドリンク1杯',
+  // [この点数から, よび名, 割引]  上の段ほど 割引が大きい。金額は仮
   prizes: [
-    [500, 'カンパイ名人', 'ドリンク1杯 100円引き'],
-    [250, 'いい感じ', 'おつまみ 50円引き'],
-    [0, '参加賞', 'お水を 1杯どうぞ'],
+    [1500, 'カンパイ名人', '500円引き'],
+    [800, 'すご腕', '300円引き'],
+    [400, 'いい感じ', '200円引き'],
+    [150, 'まずまず', '100円引き'],
+    [0, '参加賞', '50円引き'],
   ],
 };
 // ───────── 遊びの手ざわり ─────────
 const GAME = {
   seconds: 30,
-  point: 10, goldPoint: 30,  // ふつう / 金色
-  comboBonus: 2,             // 続けて当てると、1回ごとに 増える点(最大 +10)
-  speed: [13, 30],           // 走る速さ(マス/秒) はじめ → おわり
-  back: 0.9,                 // 当たったドットが もどってくるまでの秒
-  goldEvery: 7,              // だいたい何回に1回 金色でもどるか
-  reach: 46,                 // 指が これだけ(px)ずれていても 当たりにする
+  point: 10, quick: 10,      // お題の子を つかまえた点 + 早いほど ふえる点(最大)
+  multi: [[8, 3], [3, 2]],   // [この連続から, 何倍]
+  goldPoint: 50,             // にじ色の子(お題でなくても つかまえてよい)
+  wrong: 30, miss: 15,       // 減点: ちがう子 / からぶり(ラスト2倍の間は 減点も2倍)
+  lock: 0.8,                 // まちがえたあと 押せない秒
+  lastRush: 10,              // 残り この秒から 点が2倍
+  // だんだん むずかしくなる: [はじめ, おわり]
+  limit: [5, 2.6],           // お題の子が かわるまでの秒
+  speed: [15, 38],           // 走る速さ(マス/秒)
+  rest: [0.7, 0.12],         // 立ち止まる秒
+  reach: [1.35, 0.95],       // 当たりの大きさ(体の大きさの何倍)
+  back: 0.7,                 // つかまった子が もどってくるまでの秒
+  goldEvery: 8, goldStay: 2.2, // にじ色に かわる間かくと、にじ色でいる秒
 };
+const ramp = (k, p) => lerp(GAME[k][0], GAME[k][1], p);
 const SHAKE = 11;            // カンパイとみなす スマホのゆれ(m/s²)
 const BEATS = 16, BEAT = 60 / 128;  // 踊りの長さと速さ
 const HIT_LINES = ['つかまった〜', 'ぽんっ', 'まいった！', 'やるね〜', 'ひゃっ'];
-const RUN_LINES = ['こっちこっち！', 'べ〜', 'つかまえて〜', 'おにさん こちら'];
+const RUN_LINES = ['べ〜', 'つかまえて〜', 'おにさん こちら'];
+const FAKE_LINES = ['わたしだよ〜', 'お題は ぼく！', 'こっちこっち！'];   // 後半に出る うそ
+const WRONG_LINES = ['ちがうよ〜', 'ひとちがい！', 'はずれ〜'];
+const DODGE_LINES = ['おっと！', 'あぶない！', 'ひょいっ'];
 const WAIT_LINES = ['カンパイ しよ〜！', 'お水でも いいよ', 'コップ、持った？', 'せーの、で いくよ'];
 
 const $ = id => document.getElementById(id);
@@ -202,7 +218,7 @@ class Dot {
     this.grow = 1; this.sway = 0; this.turn = 0; this.lift = 0; this.gold = false; this.paint();
     this.setEyes('open'); this.mug.visible = false; this.root.visible = false; this.say = ''; this.bob.rotation.set(0, 0, 0);
   }
-  paint() { this.mat.color.set(this.gold ? GOLD_CSS : this.def.css); this.mat.emissive.set(this.gold ? '#8a5a00' : '#000000'); }
+  paint() { this.mat.color.set(this.def.css); }   // にじ色の間は animate で 色が めぐる(ひかりの黄色と まちがえないように)
   get css() { return this.gold ? GOLD_CSS : this.def.css; }
   get pos() { return this.root.position; }
   setEyes(m) { this.eye = m; for (const k in this.eyes) this.eyes[k].visible = k === m; }
@@ -220,6 +236,7 @@ class Dot {
   center(out) { out.set(0, this.sh.H * 0.5 + this.hop, 0); return this.root.localToWorld(out); }
   animate(dt) {
     this.t += dt; this.st += dt;
+    if (this.gold) this.mat.color.setHSL((this.t * 1.6) % 1, 0.95, 0.6);
     if (this.speed > 0.2) this.p += dt * (5 + this.speed * 0.5); else this.p = lerp(this.p, Math.round(this.p / Math.PI) * Math.PI, Math.min(1, dt * 8));
     const s = Math.sin(this.p), mov = clamp(this.speed / 6, 0, 1);
     this.footL.position.set(0, Math.max(0, s) * 1.1 * mov, s * 1.6 * mov);
@@ -405,7 +422,7 @@ function hint(t) { if ($('hint').textContent !== t) $('hint').textContent = t; }
 
 // ───────── 進み方: place → wait → dance → count → play → end → ticket ─────────
 let phase = 'intro', phaseT = 0, started = false;
-let left = 0, score = 0, hits = 0, combo = 0, bestCombo = 0, golds = 0, lastTick = 99, beatN = -1, rounds = 0;
+let left = 0, score = 0, hits = 0, combo = 0, bestCombo = 0, golds = 0, wrongs = 0, goal = null, goalT = 0, goalMax = 1, goalN = 0, lockT = 0, goldT = 0, tier = null, rush = false, lastTick = 99, beatN = -1, rounds = 0;
 function go(p) {
   phase = p; phaseT = 0; document.body.dataset.phase = p;
   $('reset').hidden = p !== 'wait' || !oriOK;
@@ -421,11 +438,13 @@ function go(p) {
     $('act').textContent = 'カンパイ！'; hint(oriOK ? 'コップを持って カンパイ！ スマホを軽くふっても OK' : 'コップを持って カンパイ！');
   }
   if (p === 'dance') { hint('いまの うちに 写真や動画も どうぞ'); beatN = -1; }
-  if (p === 'count') { hint('逃げるドットを タップして つかまえよう'); beatN = -1; }
+  if (p === 'count') { hint('お題の子だけを ねらおう。まちがえると 減点！'); beatN = -1; }
   if (p === 'play') {
-    left = GAME.seconds; score = hits = combo = bestCombo = golds = 0; lastTick = 99; hud(); hint('ドットを タップ！ 金色は ' + GAME.goldPoint + '点');
+    left = GAME.seconds; score = hits = combo = bestCombo = golds = wrongs = goalN = 0; lockT = 0; goldT = GAME.goldEvery; tier = prizeOf(0); rush = false; lastTick = 99; hint('');
     dots.forEach(d => { d.state = 'run'; d.target = null; d.rest = rnd(0, 0.4); });
+    nextGoal(); hud();
   }
+  $('goal').hidden = p !== 'play';
 }
 let nextSay = 4;
 const homeOf = i => ({ x: (i % 3 - 1) * 17, z: i < 3 ? 5 : -11 });   // 踊る時の並び(前3・後ろ3)
@@ -452,30 +471,56 @@ function dance(d, i, t, dt) {
   else if (bar === 2) { const k = (danceOrder[i] % 3) / 3, w = (((beat / 2 - k) % 1) + 1) % 1; d.hop = Math.max(0, Math.sin(w * Math.PI * 2)) * 11; d.lift = d.hop / 11; }   // ウェーブ
   else { const k = clamp((beat - 12) / 2, 0, 1); d.turn = (1 - Math.pow(1 - k, 3)) * Math.PI * 4; d.hop = beat < 15 ? up * 3 : up * 12; d.lift = beat < 15 ? 0.2 : 1; }   // くるくる → ジャンプ
 }
+const multi = n => { const m = GAME.multi.find(x => n >= x[0]); return m ? m[1] : 1; };
+const progress = () => clamp(1 - left / GAME.seconds, 0, 1);
 function hud() {
   $('time').textContent = Math.ceil(Math.max(0, left)); $('time').classList.toggle('low', phase === 'play' && left <= 10);
   $('score').querySelector('b').textContent = score;
-  $('combo').textContent = combo >= 3 ? combo + ' 連続！' : ''; $('combo').classList.toggle('on', combo >= 3);
+  const m = multi(combo) * (rush ? 2 : 1);
+  $('combo').textContent = m > 1 ? `×${m}` + (combo >= 3 ? `　${combo}連続` : '') : ''; $('combo').classList.toggle('on', m > 1);
+  // いまの割引と、次の段まで
+  const i = SHOP.prizes.indexOf(prizeOf(score)), now = SHOP.prizes[i], up = SHOP.prizes[i - 1];
+  $('tierNow').textContent = now[2]; $('tierUp').textContent = up ? `あと${up[0] - score}点で ${up[2]}` : '最高の割引！';
+  $('tierBar').style.width = (up ? clamp((score - now[0]) / (up[0] - now[0]), 0, 1) * 100 : 100) + '%';
+}
+// 点を足す・引く。割引の段が 上がったら 知らせる
+function addScore(n) {
+  score = Math.max(0, score + n);
+  const t = prizeOf(score);
+  if (t[0] > tier[0]) { bigText(t[2] + '！'); sfx('fanfare'); }
+  tier = t;
+}
+// 次の お題の子を 決める
+function nextGoal() {
+  const c = dots.filter(d => d.state === 'run' && d !== goal && !d.gold);
+  goal = pick(c.length ? c : dots.filter(d => d.state === 'run')) || null;
+  if (!goal) return;
+  goalN++; goalT = goalMax = ramp('limit', progress());
+  $('goal').style.setProperty('--c', goal.def.css); $('goalName').textContent = goal.def.name;
+  $('goal').classList.remove('pop'); void $('goal').offsetWidth; $('goal').classList.add('pop');
+  if (goalN <= 2) { goal.talk('わたしだよ！', 1.6); goal.jump(18); }   // はじめの2回だけ 自分から 教えてくれる
 }
 const randPoint = () => { const a = rnd(0, Math.PI * 2), m = Math.sqrt(Math.random()); return { x: Math.sin(a) * m * AREA.x, z: Math.cos(a) * m * AREA.z }; };
 function run(d, dt) {
-  const p = clamp(1 - left / GAME.seconds, 0, 1), spd = lerp(GAME.speed[0], GAME.speed[1], p) * (d.gold ? 1.25 : 1);
+  const p = progress(); d.dash = Math.max(0, (d.dash || 0) - dt);
+  const spd = ramp('speed', p) * (d.gold ? 1.2 : 1) * (d.dash > 0 ? 1.9 : 1);
   if (d.state === 'hit') {
     d.turn += 16 * dt;
     if (d.st > 0.5) { d.state = 'gone'; d.st = 0; d.root.visible = false; }
   } else if (d.state === 'gone') {
     if (d.st > GAME.back) {
-      const at = randPoint(); d.gold = Math.random() < 1 / GAME.goldEvery; d.paint();
+      const at = randPoint(); d.gold = false; d.paint();
       d.show(at.x, at.z); d.state = 'run'; d.turn = 0; d.hop = 0; d.hopV = 0; d.setEyes('open'); d.target = null; d.rest = 0.25; sfx('pop', d.i);
     }
   } else {
     d.turn = 0; d.sway = 0;
     if (d.rest > 0) { d.rest -= dt; d.face(0, dt); return; }
     if (!d.target) d.target = randPoint();
+    if (Math.random() < dt * lerp(0.1, 1.1, p)) d.target = randPoint();   // 後半は 急に向きを変える
     if (d.walkTo(d.target.x, d.target.z, spd, dt)) {
-      d.target = null; d.rest = rnd(0.1, lerp(0.8, 0.3, p));
-      if (Math.random() < 0.5) d.jump(rnd(14, 24));
-      if (Math.random() < 0.18 && !dots.some(o => o.say)) d.talk(pick(RUN_LINES), 1.1);
+      d.target = null; d.rest = rnd(0.4, 1) * ramp('rest', p);
+      if (Math.random() < 0.4) d.jump(rnd(14, 26));
+      if (d !== goal && Math.random() < 0.2 && !dots.some(o => o.say)) d.talk(pick(p > 0.45 ? FAKE_LINES : RUN_LINES), 1.1);
     }
   }
 }
@@ -488,25 +533,36 @@ function separate(dt) {
   }
   live.forEach(d => { d.pos.x = clamp(d.pos.x, -AREA.x, AREA.x); d.pos.z = clamp(d.pos.z, -AREA.z, AREA.z); });
 }
-// 指の先に いちばん近いドットを つかまえる。少し ずれていても 当たり
+// 指の先のドットを つかまえる。お題の子(とにじ色の子)だけが 点になる
 function tapAt(x, y) {
-  if (phase !== 'play') return null;
-  let best = null, bd = Infinity;
+  if (phase !== 'play' || lockT > 0) return null;
+  let best = null, bd = Infinity, near = null, nd = Infinity;
   for (const d of dots) {
     if (d.state !== 'run') continue;
     const s = toScreen(d.center(tmp)); if (!s.front) continue;
-    tmp.y += d.sh.H * 0.5 * P().vox; const r = Math.max(GAME.reach, Math.abs(toScreen(tmp).y - s.y) * 1.35), L = Math.hypot(s.x - x, s.y - y);
-    if (L < r && L < bd) { bd = L; best = d; }
+    tmp.y += d.sh.H * 0.5 * P().vox; const r = Math.max(26, Math.abs(toScreen(tmp).y - s.y) * ramp('reach', progress())), L = Math.hypot(s.x - x, s.y - y);
+    if (L < nd) { nd = L; near = d; }
+    // 重なっている時は お題の子・にじ色の子を 先に見る
+    const k = d === goal || d.gold ? L * 0.7 : L;
+    if (L < r && k < bd) { bd = k; best = d; }
   }
-  if (!best) { combo = 0; sfx('miss'); hud(); return null; }
-  const d = best, s = toScreen(d.center(tmp));
+  if (!best || (best !== goal && !best.gold)) {
+    wrongs++; combo = 0; lockT = GAME.lock; const n = (best ? GAME.wrong : GAME.miss) * (rush ? 2 : 1);
+    addScore(-n); sfx('miss'); buzz(120); float(x, y - 24, '−' + n, '#ff5a4a');
+    document.body.classList.remove('ouch'); void document.body.offsetWidth; document.body.classList.add('ouch');
+    if (best) { best.talk(pick(WRONG_LINES), 0.9); best.jump(14); }
+    else if (near && nd < 110) { near.dash = 0.45; near.rest = 0; near.target = randPoint(); near.talk(pick(DODGE_LINES), 0.7); }   // おしい所は ひょいと よける
+    hud(); return null;
+  }
+  const d = best, s = toScreen(d.center(tmp)), rate = multi(combo + 1) * (rush ? 2 : 1);
   hits++; combo++; bestCombo = Math.max(bestCombo, combo);
-  const pt = (d.gold ? GAME.goldPoint : GAME.point) + Math.min(10, (combo - 1) * GAME.comboBonus);
-  score += pt; if (d.gold) golds++;
+  const pt = (d.gold ? GAME.goldPoint : GAME.point + Math.round(GAME.quick * clamp(goalT / goalMax, 0, 1))) * rate;
+  if (d.gold) golds++;
   sfx(d.gold ? 'gold' : 'hit', combo); buzz(d.gold ? [30, 30, 50] : 25);
   float(s.x, s.y - 30, '+' + pt, d.css);
   d.center(tmp); world.worldToLocal(tmp); burstBits(tmp, d.css, d.gold ? 30 : 18);
   d.state = 'hit'; d.st = 0; d.setEyes('hit'); d.hopV = 26; d.talk(pick(HIT_LINES), 0.5);
+  addScore(pt); if (d === goal) nextGoal();
   hud(); return d;
 }
 function frame(dt) {
@@ -537,7 +593,18 @@ function frame(dt) {
     if (phaseT >= 3) { bigText('スタート！'); sfx('go'); go('play'); }
   }
   if (phase === 'play') {
-    left -= dt; dots.forEach(d => run(d, dt)); separate(dt);
+    left -= dt; lockT -= dt; dots.forEach(d => run(d, dt)); separate(dt);
+    if (!rush && left <= GAME.lastRush) { rush = true; bigText('ラスト 2倍！'); sfx('go'); }
+    // お題の子は 時間がたつと 逃げ切って 交代。連続も 切れる
+    goalT -= dt; $('goalBar').style.width = clamp(goalT / goalMax, 0, 1) * 100 + '%';
+    if (goalT <= 0) { if (goal && goal.state === 'run') goal.talk('にげきった〜', 1); combo = 0; nextGoal(); }
+    // ときどき 1ぴきが 少しの間だけ にじ色になる
+    goldT -= dt;
+    if (goldT <= 0) {
+      const g = dots.find(d => d.gold && d.state === 'run');
+      if (g) { g.gold = false; g.paint(); goldT = rnd(0.7, 1) * GAME.goldEvery; }
+      else { const c = dots.filter(d => d.state === 'run' && d !== goal); if (c.length) { const d = pick(c); d.gold = true; d.talk('+' + GAME.goldPoint + ' チャンス！', GAME.goldStay); d.jump(20); sfx('pop', 6); goldT = GAME.goldStay; } }
+    }
     const sec = Math.ceil(left); if (sec <= 5 && sec < lastTick && sec > 0) { lastTick = sec; sfx('tick'); }
     if (left <= 0) { left = 0; go('end'); bigText('そこまで！'); sfx('end'); dots.forEach((d, i) => { if (d.state === 'run') { d.target = null; setTimeout(() => d.jump(18), i * 90); } }); }
     hud();
@@ -559,12 +626,20 @@ function frame(dt) {
 // ───────── 景品券(見本) ─────────
 let clockT = 0, holdT = 0;
 const prizeOf = n => SHOP.prizes.find(p => n >= p[0]);
+// 点数と割引の表。はじめの説明と 結果の両方に出す
+function prizeTable(el, on = -1) {
+  el.textContent = '';
+  SHOP.prizes.forEach((p, i) => { const li = document.createElement('li'); li.className = i === on ? 'on' : ''; for (const t of [p[0] ? p[0] + '点〜' : '遊んだら', p[2]]) { const e = document.createElement('span'); e.textContent = t; li.append(e); } el.append(li); });
+}
+prizeTable($('iTable'));
 function showTicket() {
   if (recOn) stopRec();
-  const pr = prizeOf(score);
-  $('tScore').querySelector('b').textContent = score;
-  $('tShop').textContent = SHOP.name; $('tRank').textContent = pr[1]; $('tPrize').textContent = pr[2];
-  $('tNote').textContent = `つかまえた ${hits}回　いちばん長い連続 ${bestCombo}　金色 ${golds}回`;
+  const i = SHOP.prizes.indexOf(prizeOf(score)), pr = SHOP.prizes[i], up = SHOP.prizes[i - 1];
+  let best = 0; try { best = +localStorage.getItem('dl_ar_bar_best') || 0; if (score > best) localStorage.setItem('dl_ar_bar_best', String(score)); } catch (_) { }
+  $('tScore').querySelector('b').textContent = score; $('tBest').textContent = score > best && best ? '　じこベスト 更新！' : best ? '　じこベスト ' + best + '点' : '';
+  $('tShop').textContent = SHOP.name; $('tRank').textContent = pr[1]; $('tPrize').textContent = SHOP.item + ' ' + pr[2];
+  $('tUp').textContent = up ? `あと${up[0] - score}点で ${up[2]}だった！` : 'いちばん上の 割引です！'; prizeTable($('tTable'), i);
+  $('tNote').textContent = `つかまえた ${hits}回　まちがい ${wrongs}回　いちばん長い連続 ${bestCombo}　にじ色 ${golds}回`;
   $('stamp').hidden = true; $('stamp').classList.remove('pop'); $('use').disabled = false; $('useT').textContent = '店員さんが 長押しで「使用ずみ」に';
   const tick = () => { const d = new Date(), z = n => String(n).padStart(2, '0'); $('tClock').textContent = `${d.getFullYear()}/${z(d.getMonth() + 1)}/${z(d.getDate())} ${z(d.getHours())}:${z(d.getMinutes())}:${z(d.getSeconds())}`; };
   tick(); clearInterval(clockT); clockT = setInterval(tick, 500);   // 動く時計: 画面の写しでは 使えないように
@@ -709,4 +784,4 @@ renderer.setAnimationLoop(now => {
   if (started) drawBubbles();
 });
 // 確認用(画面なしのテストで使う)
-window.__bar = { get state() { return { phase, phaseT, left, score, hits, combo, oriOK, camOn, place, rounds }; }, dots, camera, world, light, toScreen, tapAt, kanpai, prizeOf };
+window.__bar = { get state() { return { phase, phaseT, left, score, hits, combo, oriOK, camOn, place, rounds }; }, dots, camera, world, light, toScreen, tapAt, kanpai, prizeOf, get goal() { return goal; } };
