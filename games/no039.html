@@ -498,12 +498,12 @@ const WARP={desk:t=>[[.10,.13,.17,sway(t,.0016,.7),sway(t+2,.0009,.9)],[.95,.92,
 const sway=(t,a,f)=>calm.matches?0:a*Math.sin(t*f*1.9)*(.75+.25*Math.sin(t*.43));
 const shift=(p,T,k=1)=>{const d=((p.d===undefined?.32:p.d)-.32)*T.S*k;return {x:par.x*d*H/T.S,y:par.y*d*H/T.S}};
 function drawWorld(id,T,clip,al,K,kind,lv){
- const g=GL.g,{p,u}=GL.w,wd=W[id],big=T.S*dpr>380,full=big?tex(id):null,bs=full||thumb[id]||GL.black;
+ const g=GL.g,{p,u}=GL.w,wd=W[id],big=T.S*dpr>380,full=big&&(lv===0||mode!=='boot')?tex(id):null,bs=full||thumb[id]||GL.black;
  g.useProgram(p);common(u);g.uniform2f(u.uO,T.X*dpr,T.Y*dpr);g.uniform1f(u.uS,T.S*dpr);g.uniform1f(u.uSz,full?GL.tex[id].w:256);g.uniform1f(u.uA,al);g.uniform1f(u.uK,K);g.uniform1i(u.uKind,kind?KIND[kind]:0);
  const c=clip||[0,0,1,0];g.uniform4f(u.uClip,c[0],c[1],c[2],c[3]);g.uniform1f(u.uStar,mix(.93,5.4,sst(.10,.85,K)));g.uniform1i(u.uPrint,wd.print);
  const near=wd.portals.map((q,i)=>({q,i,c:inT(T,q)})).filter(o=>o.c.X<w&&o.c.X+o.c.S>0&&o.c.Y<h&&o.c.Y+o.c.S>0).sort((a,b)=>b.c.S-a.c.S);
- if(lv===0)for(const o of near)if(o.c.S>H*.17)near_(o.q.to);
- let cw=0;if(near[0]&&T.S>H*1.35&&lv===0){const q=near[0].q,t=tex(id+'_'+q.to);if(t){cw=sst(1.35,2.2,T.S/H);bind(1,u.uC,t);g.uniform4f(u.uCr,q.x,q.y,.2,cw)}}if(!cw){bind(1,u.uC,GL.white);g.uniform4f(u.uCr,0,0,1,0)}
+ if(lv===0&&mode!=='boot')for(const o of near)if(o.c.S>H*.17)near_(o.q.to);
+ let cw=0;if(near[0]&&T.S>H*1.35&&lv===0&&mode!=='boot'){const q=near[0].q,t=tex(id+'_'+q.to);if(t){cw=sst(1.35,2.2,T.S/H);bind(1,u.uC,t);g.uniform4f(u.uCr,q.x,q.y,.2,cw)}}if(!cw){bind(1,u.uC,GL.white);g.uniform4f(u.uCr,0,0,1,0)}
  bind(0,u.uB,bs);let lm=wd.light,lt=null;if(big&&lm&&lm<5){lt=tex(id+'_l');if(!lt)lm=0}bind(2,u.uL,lt||GL.white);bind(3,u.uX,auxT[id]||GL.grey);bind(4,u.uG,GL.gobo||GL.white);g.uniform1i(u.uMode,lm);
  const P=lm===1?[1,0,0,0]:lm===2?[PZ.circuit.pw*(.86+.14*Math.sin(clock*5.5)),0,0,0]:lm===3?[A.harbor.lamp.x,A.harbor.lamp.y,PZ.harbor.ang,PZ.harbor.wd]:lm===4?[PZ.room.lum,PZ.room.dark,0,0]:[0,0,0,0];g.uniform4f(u.uP,...P);
  g.uniform2f(u.uPar,par.x*H/T.S*(1-K*.0),par.y*H/T.S);const wp=calm.matches?[]:(WARP[id]?.(clock)||[]).slice(0,3);if(poke&&poke.w===id){const q=clock-poke.t;if(q<.8)wp.push([poke.x,poke.y,poke.r*1.25,0,-Math.sin(q*15)*Math.exp(-q*5)*poke.r*.20]);else poke=null}
