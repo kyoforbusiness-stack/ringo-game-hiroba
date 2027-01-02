@@ -21,7 +21,7 @@ CASES = [
     ('clears,level,perfects', "clears=3;finish('溢れた！')", "finish('溢れた！')"),
     ('count,eaten.size', "[...$('tray').children].forEach((d,i)=>{if(i!==hot)eat(i,d)})", "eat(hot,$('tray').children[hot])"),
     ('count,score,stuck.size', "[...$('barrel').children].forEach((d,i)=>{if(i!==hot)stab(i,d)})", "stab(hot,$('barrel').children[hot])"),
-    ('phase,dropAt,lastCm', 'phase="fall";dropAt=performance.now()-50;tap()', 'tap()'),
+    ('score,combo,lines.length,timeLeft', 'lines.push({t:10,l:10.1,e:.1});finish()', 'finish()'),
     ('score,hits,misses,timeLeft', 'hits=15;score=150;finish()', 'misses=2;finish()'),
     ('score,correct,q', 'correct=TOTAL;score=100;finish()', 'finish()'),
     ('cleared,q,locked', 'finish(true)', "fail('時間切れ')"),

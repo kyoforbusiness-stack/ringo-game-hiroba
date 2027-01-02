@@ -111,14 +111,14 @@
       "genre": "intuition"
     },
     {
-      "description": "反射神経で定規を掴む",
+      "description": "お題の長さを感覚だけで引いて、竹定規で答え合わせする60秒の3Dゲーム",
       "id": "ruler-catch",
       "path": "games/no011.html",
       "remake": "done",
       "repository": "kyoforbusiness-stack/ringo-game-hiroba",
       "status": "published",
-      "title": "落ちてくる定規キャッチ",
-      "updated": "2026-12-18",
+      "title": "使い込んだ竹定規",
+      "updated": "2027-01-02",
       "genre": "intuition"
     },
     {
