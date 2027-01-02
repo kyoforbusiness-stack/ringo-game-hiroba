@@ -274,11 +274,12 @@ var s=document.createElement('script');s.async=true;s.setAttribute('crossorigin'
   <section aria-labelledby="t-party">
     <h2 id="t-party">みんなで回して遊ぶなら</h2>
     <p class="lead">スマホ1台を順番に回して、一番を決めよう。</p>
-    <div class="row">
+    <div class="row"><!--games:party-->
 <a class="game" data-genre="intuition" href="games/no009.html"><img class="thumb" src="assets/thumbs/no009.webp" alt="" width="320" height="200" loading="lazy" decoding="async"><i class="num" data-n="009" style="--c:#ff6a45" aria-hidden="true"></i><b>ロシアンたこ焼き</b><span>1個だけハバネロ入り</span></a>
 <a class="game" data-genre="intuition" href="games/no010.html"><img class="thumb" src="assets/thumbs/no010.webp" alt="" width="320" height="200" loading="lazy" decoding="async"><i class="num" data-n="010" style="--c:#f6b65c" aria-hidden="true"></i><b>樽ダルマ危機一発</b><span>飛び出す前にやめられるか</span></a>
 <a class="game" data-genre="intuition" href="games/no003.html"><img class="thumb" src="assets/thumbs/no003.webp" alt="" width="320" height="200" loading="lazy" decoding="async"><i class="num" data-n="003" style="--c:#74d3f7" aria-hidden="true"></i><b>ぴったり10秒</b><span>体内時計ストップウォッチ</span></a>
 <a class="game" data-genre="intuition" href="games/no002.html"><img class="thumb" src="assets/thumbs/no002.webp" alt="" width="320" height="200" loading="lazy" decoding="async"><i class="num" data-n="002" style="--c:#ff829c" aria-hidden="true"></i><b>触られたことのないネコジャラシ</b><span>縁側の3Dチキンレース・猫は5匹</span></a>
+<!--games:end-->
     </div>
   </section>
 
@@ -291,17 +292,18 @@ var s=document.createElement('script');s.async=true;s.setAttribute('crossorigin'
       <button type="button" class="genre-tab" role="tab" aria-selected="false" data-genre="adult">パチンコ・スロット</button>
       <button type="button" class="genre-tab" role="tab" aria-selected="false" data-genre="rpg">戦国RPG</button>
     </nav>
-    <div class="portals" id="portalGrid">
+    <div class="portals" id="portalGrid"><!--games:banners-->
       <a class="portal portal-pachinko" data-genre="adult" href="pachinko.html"><b>パチンコ</b><span>昭和の手打ちパチンコの鬼畜台。100玉スタートで、持ち玉がそのままスコア。本物のお金は使いません。</span></a>
       <a class="portal portal-slot" data-genre="adult" href="games/no033.html"><b>DEGILOG 777</b><span>持ち球200点で勝負。手動STOPでBIG・REGを狙う3リールスロット。本物のお金は使いません。</span></a>
       <a class="portal portal-dots" data-genre="intuition" href="games/no039.html"><small>自信作！</small><b>消えたドットを探せ！</b><span>絵の中へ、どこまでも もぐれるズーム探検。逃げた6ぴきのドットを見つけると、世界に色がもどる。</span></a>
       <a class="portal portal-sengoku" data-genre="rpg" data-home="no" href="sengoku.html"><b>落ち武者ノ灯｜戦国アクションRPG</b><span>刀と奥義で幽城に挑む。敗れても、強さは残る。</span></a>
+<!--games:end-->
     </div>
     <div class="tools" id="intuitionTools">
       <input id="gameSearch" type="search" placeholder="ゲーム名で探す" aria-label="ゲーム名で探す">
     </div>
     <p class="lead" id="count" aria-live="polite"></p>
-    <div class="games">
+    <div class="games"><!--games:cards-->
 <a class="game" data-genre="intuition" href="games/no001.html"><img class="thumb" src="assets/thumbs/no001.webp" alt="" width="320" height="200" loading="lazy" decoding="async"><i class="num" data-n="001" style="--c:#58b4ff" aria-hidden="true"></i><b>リンゴ仕分け</b><span>反射神経ゲーム（リメイク済み）</span></a>
 <a class="game" data-genre="intuition" href="games/no002.html"><img class="thumb" src="assets/thumbs/no002.webp" alt="" width="320" height="200" loading="lazy" decoding="async"><i class="num" data-n="002" style="--c:#ff829c" aria-hidden="true"></i><b>触られたことのないネコジャラシ</b><span>縁側の3Dチキンレース・猫は5匹</span></a>
 <a class="game" data-genre="intuition" href="games/no003.html"><img class="thumb" src="assets/thumbs/no003.webp" alt="" width="320" height="200" loading="lazy" decoding="async"><i class="num" data-n="003" style="--c:#74d3f7" aria-hidden="true"></i><b>ぴったり10秒</b><span>体内時計ストップウォッチ</span></a>
@@ -340,6 +342,7 @@ var s=document.createElement('script');s.async=true;s.setAttribute('crossorigin'
 <a class="game" data-genre="intuition" href="games/no037.html"><img class="thumb" src="assets/thumbs/no037.webp" alt="" width="320" height="200" loading="lazy" decoding="async"><i class="num" data-n="037" style="--c:#ff829c" aria-hidden="true"></i><b>寿司食うか！？投げるか！？</b><span>出された物を1秒で判断。寿司は食う、ほかは投げる</span></a>
 <a class="game" data-genre="intuition" href="games/no038.html"><img class="thumb" src="assets/thumbs/no038.webp" alt="" width="320" height="200" loading="lazy" decoding="async"><i class="num" data-n="038" style="--c:#9ee37d" aria-hidden="true"></i><b>ハエたたき 3D</b><span>30秒で何匹叩ける？夏の縁側の3Dハエたたき</span></a>
 <a class="game" data-genre="intuition" href="games/no039.html"><img class="thumb" src="assets/thumbs/no039.webp" alt="" width="320" height="200" loading="lazy" decoding="async"><i class="num" data-n="039" style="--c:#74d3f7" aria-hidden="true"></i><b>消えたドットを探せ！</b><span>絵の中へ、どこまでも もぐれるズーム探検</span></a>
+<!--games:end-->
     </div>
     <button class="btn sub" id="loadMore" type="button">残りの直感ゲームを見る</button>
   </section>
@@ -509,7 +512,7 @@ var s=document.createElement('script');s.async=true;s.setAttribute('crossorigin'
 </nav>
 <script>
 (function(){
-var NAMES={"no001": "🍎 No.001 リンゴ仕分け", "no002": "🐱 No.002 触られたことのないネコジャラシ", "no003": "⏱️ No.003 ぴったり10秒", "no004": "✨ No.004 LUMINA 光の記憶", "no005": "⚔️ No.005 居合抜き・合図を待て", "no006": "🪙 No.006 10円玉はじき", "no007": "🐠 No.007 ポイ破れ寸前・金魚すくい", "no008": "💧 No.008 ギリギリ表面張力", "no009": "🐙 No.009 ロシアンたこ焼き", "no010": "🗡️ No.010 樽ダルマ危機一発", "no011": "📏 No.011 使い込んだ竹定規", "no012": "🫧 No.012 ポンッ！縁日のラムネ", "no013": "🍬 No.013 駄菓子屋レジ暗算", "no014": "🚩 No.014 赤上げろ白上げろ", "no015": "🪧 No.015 看板まちがい探し", "no016": "🍜 No.016 3秒メニュー注文", "no017": "🥤 No.017 紙コップ・玉隠し", "no018": "⭐ No.018 縁日の型抜き", "no019": "🪡 No.019 針の穴・イライラ棒", "no020": "🔨 No.020 だるま落とし・一閃", "no021": "🏗️ No.021 積み上げタワー", "no022": "🎯 No.022 縁日の射的", "no023": "📺 No.023 ブラウン管・0.01秒フラッシュ", "no024": "🍮 No.024 ようかん・ぴったり等分カット", "no025": "🩺 No.025 保健室の聴力テスト", "no026": "🔥 No.026 一発着火・マッチ擦り", "no027": "🌙 No.027 夜中のふすま・そーっと開閉", "no028": "✏️ No.028 カセットテープ・鉛筆巻き戻し", "no029": "📻 No.029 ラジオ・周波数チューニング", "no030": "👹 No.030 だるまさんがころんだ・縁側版", "no031": "🧹 No.031 手のひら・ホウキ立て", "no032": "🌟 No.032 星灯りの工房", "no034": "⚡ No.034 居合鬼斬", "no035": "🥷 No.035 ステルスVR", "no036": "🏋️ No.036 DeadLift", "no037": "🍣 No.037 寿司食うか！？投げるか！？", "no038": "🪰 No.038 ハエたたき 3D", "no039": "🖼️ No.039 消えたドットを探せ！"};
+var NAMES=/*games:names*/{"no001": "🍎 No.001 リンゴ仕分け", "no002": "🐱 No.002 触られたことのないネコジャラシ", "no003": "⏱️ No.003 ぴったり10秒", "no004": "✨ No.004 LUMINA 光の記憶", "no005": "⚔️ No.005 居合抜き・合図を待て", "no006": "🪙 No.006 10円玉はじき", "no007": "🐠 No.007 ポイ破れ寸前・金魚すくい", "no008": "💧 No.008 ギリギリ表面張力", "no009": "🐙 No.009 ロシアンたこ焼き", "no010": "🗡️ No.010 樽ダルマ危機一発", "no011": "📏 No.011 使い込んだ竹定規", "no012": "🫧 No.012 ポンッ！縁日のラムネ", "no013": "🍬 No.013 駄菓子屋レジ暗算", "no014": "🚩 No.014 赤上げろ白上げろ", "no015": "🪧 No.015 看板まちがい探し", "no016": "🍜 No.016 3秒メニュー注文", "no017": "🥤 No.017 紙コップ・玉隠し", "no018": "⭐ No.018 縁日の型抜き", "no019": "🪡 No.019 針の穴・イライラ棒", "no020": "🔨 No.020 だるま落とし・一閃", "no021": "🏗️ No.021 積み上げタワー", "no022": "🎯 No.022 縁日の射的", "no023": "📺 No.023 ブラウン管・0.01秒フラッシュ", "no024": "🍮 No.024 ようかん・ぴったり等分カット", "no025": "🩺 No.025 保健室の聴力テスト", "no026": "🔥 No.026 一発着火・マッチ擦り", "no027": "🌙 No.027 夜中のふすま・そーっと開閉", "no028": "✏️ No.028 カセットテープ・鉛筆巻き戻し", "no029": "📻 No.029 ラジオ・周波数チューニング", "no030": "👹 No.030 だるまさんがころんだ・縁側版", "no031": "🧹 No.031 手のひら・ホウキ立て", "no032": "🌟 No.032 星灯りの工房", "no034": "⚡ No.034 居合鬼斬", "no035": "🥷 No.035 ステルスVR", "no036": "🏋️ No.036 DeadLift", "no037": "🍣 No.037 寿司食うか！？投げるか！？", "no038": "🪰 No.038 ハエたたき 3D", "no039": "🖼️ No.039 消えたドットを探せ！"}/*games:end*/;
 var url='https://firestore.googleapis.com/v1/projects/digilog-jp/databases/(default)/documents/plays?pageSize=100&key=AIzaSyBJC0hcGAc72oaBRDO_kOjqx1sSdoNql9o';
 fetch(url).then(function(r){return r.ok?r.json():null;}).then(function(d){
  if(!d||!d.documents||!d.documents.length)return;
@@ -601,7 +604,7 @@ const paint=el=>{if(!el.firstChild)el.innerHTML=dots(el.dataset.n)};
 document.querySelectorAll('.num').forEach(paint);
 
 /* 今日の1本：日付で入れ替わる */
-const TODAY={"004": ["games/no004.html", "LUMINA 光の記憶", "音と光の記憶ゲーム", "#c9b8ff"], "003": ["games/no003.html", "ぴったり10秒", "体内時計ストップウォッチ", "#74d3f7"], "001": ["games/no001.html", "リンゴ仕分け", "反射神経ゲーム（リメイク済み）", "#58b4ff"], "023": ["games/no023.html", "ブラウン管・0.01秒フラッシュ", "一瞬の数字を残像で読め", "#46ff8b"], "024": ["games/no024.html", "ようかん・ぴったり等分カット", "目測で均等に切れ", "#c97a5a"], "010": ["games/no010.html", "樽ダルマ危機一発", "飛び出す前にやめられるか", "#f6b65c"], "009": ["games/no009.html", "ロシアンたこ焼き", "1個だけハバネロ入り", "#ff6a45"], "036": ["games/no036.html", "DeadLift", "高速カーソルを枠内で止めて挙げるタイミングゲーム", "#f6b65c"], "037": ["games/no037.html", "寿司食うか！？投げるか！？", "出された物を1秒で判断。寿司は食う、ほかは投げる", "#ff829c"], "038": ["games/no038.html", "ハエたたき 3D", "30秒で何匹叩ける？夏の縁側の3Dハエたたき", "#9ee37d"]},keys=Object.keys(TODAY);
+const TODAY=/*games:today*/{"004": ["games/no004.html", "LUMINA 光の記憶", "音と光の記憶ゲーム", "#c9b8ff"], "003": ["games/no003.html", "ぴったり10秒", "体内時計ストップウォッチ", "#74d3f7"], "001": ["games/no001.html", "リンゴ仕分け", "反射神経ゲーム（リメイク済み）", "#58b4ff"], "023": ["games/no023.html", "ブラウン管・0.01秒フラッシュ", "一瞬の数字を残像で読め", "#46ff8b"], "024": ["games/no024.html", "ようかん・ぴったり等分カット", "目測で均等に切れ", "#c97a5a"], "010": ["games/no010.html", "樽ダルマ危機一発", "飛び出す前にやめられるか", "#f6b65c"], "009": ["games/no009.html", "ロシアンたこ焼き", "1個だけハバネロ入り", "#ff6a45"], "036": ["games/no036.html", "DeadLift", "高速カーソルを枠内で止めて挙げるタイミングゲーム", "#f6b65c"], "037": ["games/no037.html", "寿司食うか！？投げるか！？", "出された物を1秒で判断。寿司は食う、ほかは投げる", "#ff829c"], "038": ["games/no038.html", "ハエたたき 3D", "30秒で何匹叩ける？夏の縁側の3Dハエたたき", "#9ee37d"]}/*games:end*/,keys=Object.keys(TODAY);
 const d=new Date(),day=Math.floor((d-new Date(d.getFullYear(),0,0))/864e5);
 const [href,title,desc,col]=TODAY[keys[day%keys.length]],tk=keys[day%keys.length];
 const td=document.getElementById('today');
