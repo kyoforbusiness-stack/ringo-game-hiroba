@@ -625,9 +625,9 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape')close()});
 var stage=document.getElementById('dotStage'),cover=document.getElementById('dotCover'),root=document.documentElement,f=null,ready=false,seen=true;
 function able(){try{if(navigator.connection&&navigator.connection.saveData)return false;var g=document.createElement('canvas').getContext('webgl2');if(!g)return false;var x=g.getExtension('WEBGL_lose_context');if(x)x.loseContext();return true}catch(e){return false}}
 function say(m){if(f&&f.contentWindow)f.contentWindow.postMessage({dot:m},location.origin)}
-function mount(){if(f)return true;if(!able())return false;f=document.createElement('iframe');f.title='消えたドットを探せ！';f.src='games/no039.html?embed=1';stage.insertBefore(f,cover);return true}
-function open(){stage.classList.add('playing');root.classList.add('dot-open');if(ready){say('open');f.focus()}}
-function shut(){stage.classList.remove('playing');root.classList.remove('dot-open');cont();say('close');if(!seen)say('sleep');cover.focus({preventScroll:true})}
+function mount(){if(f)return true;if(!able())return false;f=document.createElement('iframe');f.title='消えたドットを探せ！';f.src='games/no039.html?embed=1';f.inert=!playing();stage.insertBefore(f,cover);return true}
+function open(){f.inert=false;stage.classList.add('playing');root.classList.add('dot-open');if(ready){say('open');f.focus()}}
+function shut(){stage.classList.remove('playing');root.classList.remove('dot-open');f.inert=true;cont();say('close');if(!seen)say('sleep');cover.focus({preventScroll:true})}
 function cont(){stage.classList.add('seen');document.getElementById('dotGo').textContent='つづきから'}
 var playing=function(){return stage.classList.contains('playing')};
 addEventListener('message',function(e){if(!f||e.source!==f.contentWindow||e.origin!==location.origin||!e.data)return;var m=e.data.dot;
