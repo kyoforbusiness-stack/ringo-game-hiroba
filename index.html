@@ -54,7 +54,7 @@ h1,h2,h3,.dot{font-family:"DotGothic16","Hiragino Kaku Gothic ProN",sans-serif;f
 .bar nav a{font-size:14px;text-decoration:none;color:var(--dim);padding:10px 8px;border-radius:999px}
 @media(max-width:400px){.bar nav .nl{display:none}.bar nav a{padding:10px 5px}}
 .bar nav a:hover{color:#fff}
-.hero{position:relative;min-height:min(78svh,720px);display:grid;align-content:end;padding:0 16px 26px;overflow:hidden;background:radial-gradient(120% 70% at 50% 30%,#10214a 0%,#081228 45%,var(--void) 100%);touch-action:pan-y}
+.hero{position:relative;min-height:min(62svh,560px);display:grid;align-content:end;padding:0 16px 26px;overflow:hidden;background:radial-gradient(120% 70% at 50% 30%,#10214a 0%,#081228 45%,var(--void) 100%);touch-action:pan-y}
 #sky{position:absolute;inset:0;width:100%;height:100%;display:block}
 .hero-in{position:relative;max-width:640px;margin:0 auto;width:100%;text-align:center}
 .hero h1{font-size:clamp(28px,7.4vw,46px);line-height:1.15;margin:0 0 10px;text-shadow:0 0 24px rgba(116,211,247,.45)}
@@ -166,6 +166,21 @@ footer .copy{grid-column:1/-1;font-size:13px}
 .biz span{font-size:13px;color:var(--dim)}
 .biz a{font-size:14px;text-decoration:none;color:var(--ink);padding:10px 14px;border-radius:999px;border:1px solid rgba(246,182,92,.5);background:rgba(246,182,92,.08);white-space:nowrap}
 .biz a:last-child{border-color:rgba(116,211,247,.5);background:rgba(116,211,247,.08)}
+/* 一番上の『消えたドットを探せ！』。全画面になるまでは触っても下へスクロールできる（指は上にかぶせたリンクが受ける） */
+.dot-hero{position:relative;height:min(84svh,780px);background:#070b1c}
+.dot-stage{position:absolute;inset:0;overflow:hidden;background:linear-gradient(rgba(7,11,28,.25),rgba(7,11,28,.25)),#070b1c url(assets/top-dot.webp) center/cover}
+.dot-stage iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:block;opacity:0;transition:opacity .6s}
+.dot-stage.live iframe{opacity:1}
+.dot-cover{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:20px;padding:0 20px 40px;text-align:center;text-decoration:none;touch-action:pan-y;transition:opacity .4s}
+.dot-cover b{font-family:"DotGothic16",sans-serif;font-weight:400;font-size:clamp(34px,11vw,72px);line-height:1.25;color:#fff7e4;text-shadow:0 2px 18px #070b1c}
+.dot-cover b em{font-style:normal;color:#ffcb38}
+.dot-cover span{display:inline-flex;align-items:center;min-height:56px;padding:0 34px;border-radius:28px;background:#ffcb38;color:#131a33;font-size:19px;font-weight:900;box-shadow:0 4px 0 #c98d12}
+.dot-stage.live .dot-cover>*{opacity:0}
+.dot-stage.seen .dot-cover span{opacity:1;position:absolute;left:50%;bottom:78px;transform:translateX(-50%);white-space:nowrap}
+.dot-down{position:absolute;left:50%;bottom:12px;transform:translateX(-50%);display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;font-size:14px;text-decoration:none;color:var(--ink);background:rgba(8,18,40,.72);border:1px solid var(--line);white-space:nowrap}
+.dot-stage.playing{position:fixed;inset:0;height:100dvh;z-index:10001}
+.dot-stage.playing .dot-cover{display:none}
+html.dot-open,html.dot-open body{overflow:hidden;overscroll-behavior:none}
 /* 下の固定ナビ（既存の Home / Share / お問い合わせ） */
 #dnav{position:fixed;z-index:9999;display:flex;gap:6px;left:50%;transform:translateX(-50%);bottom:calc(8px + env(safe-area-inset-bottom));flex-direction:row}
 #dnav a,#dnav button{display:flex;align-items:center;justify-content:center;gap:5px;min-height:44px;padding:0 14px;border-radius:999px;background:rgba(8,18,40,.86);color:var(--ink);border:1px solid rgba(116,211,247,.45);text-decoration:none;font:700 13px inherit;font-family:inherit;cursor:pointer;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);white-space:nowrap}
@@ -247,6 +262,13 @@ var s=document.createElement('script');s.async=true;s.setAttribute('crossorigin'
   <a class="brand" href="index.html" aria-label="デジログ トップ"><b>DIGILOG</b><small>デジタルなアナログ</small></a>
   <nav aria-label="サイト内"><a href="#games">ゲーム</a><a href="videos/index.html">動画</a><a href="#about">デジログとは</a><a href="ar.html"><span class="nl">デジログ</span>AR</a></nav>
 </header>
+
+<div class="dot-hero" id="dotHero">
+  <div class="dot-stage" id="dotStage">
+    <a class="dot-cover" id="dotCover" href="games/no039.html" aria-label="消えたドットを探せ！をはじめる"><b>消えた<br><em>ドット</em>を<br>探せ！</b><span id="dotGo">はじめる</span></a>
+  </div>
+  <a class="dot-down" id="dotDown" href="#games">ゲーム一覧へ ↓</a>
+</div>
 
 <div class="hero" id="top">
   <canvas id="sky" aria-hidden="true"></canvas>
@@ -592,6 +614,33 @@ document.getElementById('dnavCopy').addEventListener('click',function(){
 });
 document.addEventListener('click',function(e){if(!e.target.closest('#dnav'))close()});
 document.addEventListener('keydown',function(e){if(e.key==='Escape')close()});
+})();
+</script>
+<script>
+/* 一番上の『消えたドットを探せ！』
+   - 最初は軽い絵だけ。ページが出そろってから本物を裏で読み、動く題名に入れ替える
+   - 押すと全画面で始まる。「ホーム」かスマホの戻るで、このページに帰る
+   - 動かせない端末・通信量を節約する設定の人には、絵のまま。押すとゲームのページが開く */
+(function(){
+var stage=document.getElementById('dotStage'),cover=document.getElementById('dotCover'),root=document.documentElement,f=null,ready=false,seen=true;
+function able(){try{if(navigator.connection&&navigator.connection.saveData)return false;var g=document.createElement('canvas').getContext('webgl2');if(!g)return false;var x=g.getExtension('WEBGL_lose_context');if(x)x.loseContext();return true}catch(e){return false}}
+function say(m){if(f&&f.contentWindow)f.contentWindow.postMessage({dot:m},location.origin)}
+function mount(){if(f)return true;if(!able())return false;f=document.createElement('iframe');f.title='消えたドットを探せ！';f.src='games/no039.html?embed=1';f.inert=!playing();stage.insertBefore(f,cover);return true}
+function open(){f.inert=false;stage.classList.add('playing');root.classList.add('dot-open');if(ready){say('open');f.focus()}}
+function shut(){stage.classList.remove('playing');root.classList.remove('dot-open');f.inert=true;cont();say('close');if(!seen)say('sleep');cover.focus({preventScroll:true})}
+function cont(){stage.classList.add('seen');document.getElementById('dotGo').textContent='つづきから'}
+var playing=function(){return stage.classList.contains('playing')};
+addEventListener('message',function(e){if(!f||e.source!==f.contentWindow||e.origin!==location.origin||!e.data)return;var m=e.data.dot;
+ if(m==='ready'){ready=true;stage.classList.add('live');if(playing()){say('open');f.focus()}else if(!seen)say('sleep')}
+ else if(m==='play')cont();
+ else if(m==='close'){if(history.state&&history.state.dot)history.back();else shut()}
+ else if(m==='fail'){var p=playing();f.remove();f=null;mount=function(){return false};stage.classList.remove('live','playing');root.classList.remove('dot-open');if(p)location.href=cover.href}});
+cover.addEventListener('click',function(e){if(e.metaKey||e.ctrlKey||e.shiftKey||!mount())return;e.preventDefault();if(!(history.state&&history.state.dot))history.pushState({dot:1},'');open()});
+addEventListener('popstate',function(e){var on=!!(e.state&&e.state.dot);if(on&&!playing()&&mount())open();else if(!on&&playing())shut()});
+new IntersectionObserver(function(e){seen=e[0].isIntersecting;if(ready&&!playing())say(seen?'wake':'sleep')}).observe(stage);
+/* 扉のゲームから「戻る」で帰ってきた時は、扉の前から続ける */
+if(history.state&&history.state.dot&&mount())open();
+else{var go=function(){setTimeout(function(){(window.requestIdleCallback||setTimeout)(function(){if(seen)mount();else{var t=new IntersectionObserver(function(e){if(e[0].isIntersecting){t.disconnect();mount()}});t.observe(stage)}})},300)};if(document.readyState==='complete')go();else addEventListener('load',go)}
 })();
 </script>
 <script>

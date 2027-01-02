@@ -1,12 +1,13 @@
 <!DOCTYPE html>
 <html lang="ja"><head>
+<script>/* トップページの一番上に出している時(?embed=1)だけ true。閲覧数・広告・遊んだ回数を二重にしない */window.DL_EMBED=self!==top&&/[?&]embed=1/.test(location.search)</script>
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-D11VPDPCDN"></script>
 <script>
 window.dataLayer = window.dataLayer || [];
 function gtag(){dataLayer.push(arguments);}
 gtag('js', new Date());
-gtag('config', 'G-D11VPDPCDN');
+if(!window.DL_EMBED)gtag('config', 'G-D11VPDPCDN');
 </script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -30,7 +31,7 @@ gtag('config', 'G-D11VPDPCDN');
 <script>
 /* AdSense guard (2026-12-23): owner devices never load ads, to prevent accidental self-clicks.
    Set owner mode: open any page once with ?owner=1 (stored on that device). Clear with ?owner=0. */
-(function(){var owner=false;try{var q=new URLSearchParams(location.search);if(q.get('owner')==='1'){localStorage.setItem('dl_owner','1');}if(q.get('owner')==='0'){localStorage.removeItem('dl_owner');}owner=localStorage.getItem('dl_owner')==='1';}catch(e){}
+(function(){if(window.DL_EMBED)return;var owner=false;try{var q=new URLSearchParams(location.search);if(q.get('owner')==='1'){localStorage.setItem('dl_owner','1');}if(q.get('owner')==='0'){localStorage.removeItem('dl_owner');}owner=localStorage.getItem('dl_owner')==='1';}catch(e){}
 if(owner){document.addEventListener('DOMContentLoaded',function(){var b=document.createElement('div');b.textContent='OWNER MODE';b.setAttribute('style','position:fixed;left:6px;bottom:6px;z-index:99999;font-size:10px;padding:2px 6px;background:rgba(0,0,0,0.55);color:#fff;border-radius:4px;pointer-events:none;');document.body.appendChild(b);});return;}
 var s=document.createElement('script');s.async=true;s.setAttribute('crossorigin','anonymous');s.src='https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8757344984407172';document.head.appendChild(s);})();
 </script>
@@ -119,6 +120,8 @@ dl{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:14px 0}dl div{backg
 @media(min-width:1200px) and (min-height:680px){#title p{font-size:19px}#title{gap:18px;padding-bottom:30px}.go{min-height:64px;padding:0 44px;border-radius:32px;font-size:22px}#cBody .go{min-height:58px;font-size:19px}#talk{font-size:18px;max-width:min(400px,100%);padding:14px 20px}#pName{font-size:18px}#pMag{font-size:14px}.ico{width:50px;height:50px}#back{height:50px;border-radius:25px;font-size:16px;padding:0 18px 0 12px}#zoomer button{width:56px;height:56px}#bSumi{width:72px;height:72px}#bSumi .px{width:44px;height:38px}#sumi{right:calc(var(--r) + 70px)}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01s!important;animation-iteration-count:1!important;transition-duration:.01s!important}}
 .door .ic svg{display:block;width:104px;height:104px;margin:14px auto 12px;filter:drop-shadow(0 6px 10px rgba(20,24,56,.28))}.index li span svg{display:block;width:30px;height:30px}
+/* トップページの中に出している時。押されて全画面になるまでは、題名と「はじめる」だけを見せる */
+.embed:not(.full) :is(#top,#title .rowb,#sumi,#zoomer,#pal,#place,#talk,#where,#pinch,#aim){visibility:hidden!important}.embed:not(.full) #title{padding-bottom:84px}.embed:not(.full) body:not(.play) #title .rowb{display:none}
 #cBody h2,#cBody .go,.end p,.door p{word-break:keep-all;overflow-wrap:anywhere;text-wrap:balance}
 </style>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="i-on" viewBox="0 0 24 24"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4zM15.5 9a4 4 0 0 1 0 6M18.3 6.5a7.7 7.7 0 0 1 0 11"/></symbol><symbol id="i-off" viewBox="0 0 24 24"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4zM16 9.5l5 5m0-5-5 5"/></symbol></svg>
@@ -434,6 +437,7 @@ const $=s=>document.getElementById(s),cv=$('view');
 const clamp=(n,a,b)=>Math.min(b,Math.max(a,n)),mix=(a,b,t)=>a+(b-a)*t,sst=(a,b,x)=>{x=clamp((x-a)/(b-a),0,1);return x*x*(3-2*x)},hyp=Math.hypot,rnd=(a=1,b=0)=>b+Math.random()*(a-b);
 const ease=t=>t<.5?4*t*t*t:1-((-2*t+2)**3)/2,TAU=Math.PI*2,calm=matchMedia('(prefers-reduced-motion: reduce)');
 let clock=0,dpr=1,dprMax=2,w=0,h=0,H=1,stack=[{w:'desk',via:null}],cam={x:.5,y:.5,s:1},depth=0,mode='boot',anim=null,queue=[],lastIn=0,zv=0,vel={x:0,y:0},par={x:0,y:0},hover={x:0,y:0},poke=null,busyT=0,autoRun=false,dimA=0;
+const EMBED=!!window.DL_EMBED;let full=!EMBED,asleep=false;   // トップページの中では、全画面になるまで眺めるだけ
 const top_=()=>stack[stack.length-1],here=()=>top_().w;
 const link=i=>W[stack[i-1].w].portals[stack[i].via];
 const S={f:[0,0,0,0,0,0],d:{},t:{},sec:0,best:0,loop:0,done:0,deep:0},KEY='digilog_dot_trip_v2';let persist=true;
@@ -683,7 +687,7 @@ function flyDoor(d){if(mode!=='play')return;flyWorld(d.w,()=>goTo(d.x,d.y,clamp(
 function watch(on){autoRun=on;document.body.classList.toggle('watch',on);guide=null;hush();if(!on){queue=[];anim=null;for(let i=0;i<6;i++)hueNow[i]=S.f[i];settle();return}
  for(let i=0;i<6;i++)hueNow[i]=1;let n=0;const next=()=>{if(!autoRun)return;const to=LOOP[n++%LOOP.length],i=W[here()].portals.findIndex(p=>p.to===to);if(i<0){n=0;return flyWorld('desk',next)}setTimeout(()=>autoRun&&dive(i,calm.matches?3:5.4,next),900)};flyWorld('desk',next);const m=$('watchTip');m.classList.add('on');setTimeout(()=>m.classList.remove('on'),3200)}
 // ───────── 画面の部品 ─────────
-const INSITE=/\/(games|prototypes)\//.test(location.pathname),HREF=INSITE?'../':'https://digilog-jp.com/',TAB=INSITE?'':' target="_blank" rel="noopener"';if(!INSITE&&/^https:/.test($('back').getAttribute('href'))){$('back').target='_blank';$('back').rel='noopener'}
+const INSITE=/\/(games|prototypes)\//.test(location.pathname),HREF=INSITE?'../':'https://digilog-jp.com/',TAB=EMBED?' target="_top"':INSITE?'':' target="_blank" rel="noopener"';if(!INSITE&&/^https:/.test($('back').getAttribute('href'))){$('back').target='_blank';$('back').rel='noopener'}
 const px=(c,s=22)=>`<svg viewBox="0 0 14 12" width="${s}" height="${s*12/14}" aria-hidden="true"><path fill="${c}" d="M4 0h6v2h2v2h2v6h-2v2H9v-2H5v2H2v-2H0V4h2V2h2z"/><path fill="#11152a" d="M3 4h2v4H3zM9 4h2v4H9z"/><path fill="#fff" d="M3 4h1v1H3zM9 4h1v1H9z"/></svg>`;
 function paintPal(pop=-1){$('pal').innerHTML=DOTS.map((d,i)=>`<i class="${S.f[i]?'on':''}${pop===i?' pop':''}">${px(S.f[i]?d.css:'rgba(255,255,255,.20)',20)}</i>`).join('');$('pal').setAttribute('aria-label','見つけたドット '+nFound()+' / 6')}
 const KAN=[[1e20,'垓'],[1e16,'京'],[1e12,'兆'],[1e8,'億'],[1e4,'万']];
@@ -772,8 +776,9 @@ let raf=0,lastF=0,ft=16,ftN=0,hud=0,skip=0;
 const qs={ok:0,ups:0,wait:0,lock:0,ft:0,q:1};
 function tune(){if(qs.lock)return;if(qs.wait){qs.wait=0;if(ft>qs.ft*.93){quality=qs.q;qs.lock=1;return applyDpr()}}
  if(ft>27){qs.ok=0;if(quality>.55){qs.ft=ft;qs.q=quality;qs.wait=1;quality=Math.max(.55,quality*.80);applyDpr()}}else if(ft<18.6&&quality<1&&qs.ups<2&&++qs.ok>5){qs.ok=0;qs.ups++;quality=Math.min(1,quality*1.15);applyDpr()}}
-function wake(){if(!raf&&!document.hidden&&GL.ok)raf=requestAnimationFrame(frame)}
+function wake(){if(!raf&&!document.hidden&&!asleep&&GL.ok)raf=requestAnimationFrame(frame)}
 function frame(t){raf=0;let dt=(t-lastF)/1000;if(!(dt>0)||dt>.25)dt=.016;lastF=t;wake();
+ if(!full&&mode!=='boot'&&mode!=='title'&&mode!=='flee'){if(skip^=1){clock+=dt;drawAll()}return}
  if(mode==='play'&&idle()>45&&!autoRun&&(skip^=1))return;
  ft=mix(ft,Math.min(dt*1000,70),.06);if(++ftN>70&&mode!=='boot'){ftN=0;tune()}
  dt=Math.min(dt,.07);clock+=dt;
@@ -798,21 +803,29 @@ async function small(){const [t,x,a]=await Promise.all([image(IMG.thumbs),image(
 // 窓辺の葉の影
 function gobo(){const n=512,c=document.createElement('canvas');c.width=c.height=n;const g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,n,n);let s=11;const R=()=>((s=Math.imul(s,1664525)+1013904223>>>0)/4294967296);try{g.filter='blur(5px)'}catch(e){}g.fillStyle='#000';for(let i=0;i<46;i++){const x=R()*n,y=R()*n,a=R()*TAU,l=26+R()*44,b=l*(.30+R()*.16);if(Math.sin(x*.011+1)+Math.cos(y*.013)>.95)continue;for(const X of [-n,0,n])for(const Y of [-n,0,n]){g.save();g.translate(x+X,y+Y);g.rotate(a);g.beginPath();g.moveTo(-l,0);g.quadraticCurveTo(-l*.2,-b*1.5,l,0);g.quadraticCurveTo(-l*.2,b*1.5,-l,0);g.fill();g.restore()}}return c}
 async function boot(){load();try{const v=localStorage.getItem(KEY+'.snd');if(v)SND.on=v==='1'}catch(e){}paintSound();let ok=false;try{ok=glInit(cv)}catch(e){console.error(e)}
- if(!ok){$('load').innerHTML='<p>この端末のブラウザーでは、絵を動かす機能（WebGL2）が使えませんでした。<br>別のブラウザーか、新しい端末でお試しください。</p>';return}
- try{await small()}catch(e){$('load').innerHTML='<p>絵を読みこめませんでした。ページを開きなおしてください。</p>';return}
+ if(!ok){tell('fail');$('load').innerHTML='<p>この端末のブラウザーでは、絵を動かす機能（WebGL2）が使えませんでした。<br>別のブラウザーか、新しい端末でお試しください。</p>';return}
+ try{await small()}catch(e){tell('fail');$('load').innerHTML='<p>絵を読みこめませんでした。ページを開きなおしてください。</p>';return}
  resize();for(let i=0;i<6;i++)hueNow[i]=1;cam={x:.655,y:.655,s:H*64};wake();const fonts=Promise.race([document.fonts?.ready,new Promise(r=>setTimeout(r,1500))]);const t0=performance.now();const k0=stashed()||'desk';pre(k0+'_l');while(!tex(k0)&&performance.now()-t0<15000)await new Promise(r=>setTimeout(r,60));await fonts;paintKing();
- $('load').classList.add('off');setTimeout(()=>$('load').remove(),700);if(stashed()){cam={x:.5,y:.5,s:H};mode='play';begin();return}const go=nFound()>0||S.done;$('tGo').textContent=go?'つづきから':'はじめる';$('tNew').hidden=!go;
+ $('load').classList.add('off');setTimeout(()=>$('load').remove(),700);tell('ready');if(stashed()){cam={x:.5,y:.5,s:H};mode='play';begin();tell('play');return}const go=nFound()>0||S.done;$('tGo').textContent=go?'つづきから':'はじめる';$('tNew').hidden=!go;
  layoutTitle();run({kind:'in',a:{...cam},b:{x:.5,y:.5,s:H},d:calm.matches?.01:3.1,then:()=>{}});
  // 題名は、ズームが机まで もどって来るのを待って出す(とても重い端末では6秒で切り上げる)
- const t1=performance.now(),iv=setInterval(()=>{const late=performance.now()-t1>6000;if(anim&&anim.t<2.05&&!late)return;clearInterval(iv);if(late&&anim){cam={...anim.b};anim=null}mode='title';tT=0;const d=()=>{dimA=Math.min(.30,dimA+.012);if(mode==='title'&&dimA<.30)requestAnimationFrame(d)};d();$('title').classList.add('on')},50)}
+ const t1=performance.now(),iv=setInterval(()=>{const late=performance.now()-t1>6000;if(anim&&anim.t<2.05&&!late)return;clearInterval(iv);if(late&&anim){cam={...anim.b};anim=null}mode='title';tT=0;const d=()=>{dimA=Math.min(.30,dimA+.012);if(mode==='title'&&dimA<.30)requestAnimationFrame(d)};d();$('title').classList.add('on');if(EMBED&&full)startGame(false)},50)}
 $('tGo').onclick=()=>{if(mode==='title')startGame(false)};$('tNew').onclick=()=>{if(mode==='title')startGame(true)};
+
+// ───────── トップページの中に出ている時 ───────── トップ(index.html)と合図をやりとりする
+function tell(m){if(EMBED)parent.postMessage({dot:m},location.origin)}
+if(EMBED){const root=document.documentElement;root.classList.add('embed');$('back').textContent='ホーム';$('back').onclick=e=>{e.preventDefault();tell('close')};
+ addEventListener('message',e=>{if(e.source!==parent||e.origin!==location.origin)return;const m=e.data?.dot;
+  if(m==='open'){full=true;asleep=false;root.classList.add('full');lastIn=clock;window.dlCount?.();if(SND.ac)SND.ac.resume?.().catch(()=>{});if(mode==='title')startGame(false);wake()}
+  else if(m==='close'){full=false;root.classList.remove('full');hold.clear();press=drag=pinch=null;close_();if(autoRun)watch(false);save();SND.ac?.suspend?.()}
+  else if(m==='sleep'){asleep=true;cancelAnimationFrame(raf);raf=0}else if(m==='wake'){asleep=false;lastF=0;wake()}})}
 
 boot();
 })();
 </script>
 <script>
 /* プレイ数カウンター（個人情報なし・同一セッション1回） */
-(function(){try{
+(function(){function count(){try{
 var m=location.pathname.match(/no(\d{3})\.html/);if(!m)return;
 var id='no'+m[1],k='digilog_played_'+id;
 try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');}catch(e){}
@@ -823,6 +836,7 @@ var c=1;
 if(d&&d.fields&&d.fields.count&&d.fields.count.integerValue)c=parseInt(d.fields.count.integerValue,10)+1;
 return fetch(base+key+'&updateMask.fieldPaths=count',{method:'PATCH',headers:{'Content-Type':'application/json'},body:JSON.stringify({fields:{count:{integerValue:String(c)}}})});
 }).catch(function(){});
-}catch(e){}})();
+}catch(e){}}
+if(window.DL_EMBED)window.dlCount=count;else count()})();
 </script>
 </body></html>
