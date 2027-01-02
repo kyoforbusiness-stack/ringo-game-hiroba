@@ -168,7 +168,7 @@ footer .copy{grid-column:1/-1;font-size:13px}
 .biz a:last-child{border-color:rgba(116,211,247,.5);background:rgba(116,211,247,.08)}
 /* 一番上の『消えたドットを探せ！』。全画面になるまでは触っても下へスクロールできる（指は上にかぶせたリンクが受ける） */
 .dot-hero{position:relative;height:min(84svh,780px);background:#070b1c}
-.dot-stage{position:absolute;inset:0;overflow:hidden;background:#070b1c url(assets/top-dot.webp) center/cover}
+.dot-stage{position:absolute;inset:0;overflow:hidden;background:linear-gradient(rgba(7,11,28,.25),rgba(7,11,28,.25)),#070b1c url(assets/top-dot.webp) center/cover}
 .dot-stage iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:block;opacity:0;transition:opacity .6s}
 .dot-stage.live iframe{opacity:1}
 .dot-cover{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:20px;padding:0 20px 40px;text-align:center;text-decoration:none;touch-action:pan-y;transition:opacity .4s}
@@ -265,7 +265,7 @@ var s=document.createElement('script');s.async=true;s.setAttribute('crossorigin'
 
 <div class="dot-hero" id="dotHero">
   <div class="dot-stage" id="dotStage">
-    <a class="dot-cover" id="dotCover" href="games/no039.html" aria-label="消えたドットを探せ！をはじめる"><b><em>消えた<br>ドット</em>を<br>探せ！</b><span id="dotGo">はじめる</span></a>
+    <a class="dot-cover" id="dotCover" href="games/no039.html" aria-label="消えたドットを探せ！をはじめる"><b>消えた<br><em>ドット</em>を<br>探せ！</b><span id="dotGo">はじめる</span></a>
   </div>
   <a class="dot-down" id="dotDown" href="#games">ゲーム一覧へ ↓</a>
 </div>
