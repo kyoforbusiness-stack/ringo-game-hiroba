@@ -792,7 +792,7 @@ addEventListener('pagehide',save);addEventListener('blur',()=>{hold.clear();pres
 addEventListener('resize',()=>{resize();wake()});
 cv.addEventListener('webglcontextlost',e=>{e.preventDefault();GL.lost=1});cv.addEventListener('webglcontextrestored',()=>{GL.tex={};GL.tv=null;GL.busy=0;glInit(cv);small().then(()=>{GL.lost=0;resize();wake()})});
 // ───────── はじまり ─────────
-const image=d=>new Promise((r,j)=>{const i=new Image();i.onload=()=>r(i);i.onerror=()=>j(Error('絵を開けませんでした'));i.src=d});
+const image=async(d,n=2)=>{try{const r=await fetch(d);if(!r.ok)throw Error('絵を開けませんでした');const i=new Image(),u=i.src=URL.createObjectURL(await r.blob());await new Promise((r,j)=>{i.onload=r;i.onerror=j});URL.revokeObjectURL(u);return i}catch(e){if(!n)throw e;await new Promise(r=>setTimeout(r,1200));return image(d,n-1)}};
 async function small(){const [t,x,a]=await Promise.all([image(IMG.thumbs),image(IMG.auxs),image(IMG.atlas)]);const cut=(im,i,n,s)=>{const c=document.createElement('canvas');c.width=c.height=n;c.getContext('2d').drawImage(im,i*s,0,s,s,0,0,n,n);return c};
  await Promise.all(Object.keys(W).map(async(k,i)=>{const s=IMG[k+'_s'],z=IMG[k+'_x'];thumb[k]=texFrom(cut(s?await image(s):t,s?0:i,256,256),1);if(z||!s)auxT[k]=texFrom(cut(z?await image(z):x,z?0:i,512,512),0)}));GL.atlas=texFrom(a,1,0,true);GL.gobo=texFrom(gobo(),1,1)}
 // 窓辺の葉の影
