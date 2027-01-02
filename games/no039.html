@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ja"><head>
+<html lang="ja"><head><script>{const o=HTMLCanvasElement.prototype.getContext;const mk=()=>new Proxy({},{get:(t,k)=>{if(typeof k!=='string')return;if(/^[A-Z0-9_]+$/.test(k))return 1;if(k==='getActiveUniform')return()=>({name:'x'});if(k==='getExtension')return()=>null;if(/^get(Shader|Program)Parameter$/.test(k))return()=>true;if(k==='getAttribLocation')return()=>0;return()=>({})}});HTMLCanvasElement.prototype.getContext=function(t,...a){return t==='webgl2'?(this.__g||(this.__g=mk())):o.call(this,t,...a)}}</script>
 <script>/* トップページの一番上に出している時(?embed=1)だけ true。閲覧数・広告・遊んだ回数を二重にしない */window.DL_EMBED=self!==top&&/[?&]embed=1/.test(location.search)</script>
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-D11VPDPCDN"></script>
