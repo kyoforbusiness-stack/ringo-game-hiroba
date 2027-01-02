@@ -34,6 +34,8 @@
 | 020 | だるま落とし・一閃 | 完成（リメイク済み・公開確認済み） | 共通土台に統一 |
 | 021 | 積み上げタワー | 完成（リメイク済み・公開確認済み） | 共通土台に統一 |
 | 022 | 縁日の射的 | 完成（リメイク済み・公開確認済み） | 共通土台に統一。全22本リメイク完了 |
+| 030 | だるまさんがころんだ・縁側版 | 完成（2027-01-02、夏の夕方の庭の3D版に作り直し） | HTML1つで完結。three.js 0.149.0 をCDNから読み込む（中身の照合つき）。記録は新しいキー no030_engawa（旧 no030_best は読まない） |
+| 031 | 手のひら・ホウキ立て | 完成（2027-01-02、掃除の時間のろうかの3D版に作り直し） | HTML1つで完結。three.js 0.149.0 をCDNから読み込む（中身の照合つき）。記録は新しいキー no031_3d（旧 no031_best は読まない） |
 
 ## Phase 0 共通土台
 - games/_template.html を作成（公開一覧には載せない）
@@ -206,3 +208,9 @@
 - GitHub main へアップロード: games/no001.html、games/no002.html、games/no003.html、games/no004.html、games/no005.html、games/no006.html、games/no007.html、games/no008.html、games/no009.html、games/no010.html、games/no011.html、games/no012.html、games/no013.html、games/no014.html、games/no015.html、games/no016.html、games/no017.html、games/no018.html、games/no019.html、games/no020.html、games/no021.html、games/no022.html、games/_template.html、index.html、games.json、REMAKE-PLAN.md、REMAKE-STATUS.md
 - 公開URL確認: https://kyoforbusiness-stack.github.io/ringo-game-hiroba/games/no001.html ／ no002.html ／ no003.html ／ no004.html ／ no005.html ／ no006.html ／ no007.html ／ no008.html ／ no009.html ／ no010.html ／ no011.html ／ no012.html ／ no013.html ／ no014.html ／ no015.html ／ no016.html ／ no017.html ／ no018.html ／ no019.html ／ no020.html ／ no021.html ／ no022.html
 - 管理Space（ringoshi-fen-ke）に No.001〜022完成（全22本リメイク完了）を反映
+
+## No.030 リメイク内容
+- 【2027-01-02 3D版に差し替え】夏の夕方の庭で、近所の子たちと遊ぶ3Dゲーム（three.js r149、CDN2か所＋使えない時は平らな絵）。長押しで前進、離すと少しすべって止まる。加速と止まり方は速さの計算で動かす。30秒以内に鬼の背中にタッチでクリア、12秒以内でPERFECT。鬼は5人で言い方のくせが違い、ふりむく前は必ず肩がピクッと動く。友達4人も進み、時々動いて見つかる。「友達に挑戦状」は名前・タイム・鬼・並びの番号をリンクに入れる。ルールが変わったので記録は新しいキー no030_engawa（旧 no030_best は読まない）
+
+## No.031 リメイク内容
+- 【2027-01-02 3D版に差し替え】掃除の時間のろうかで、ホウキを手のひらに立てる3Dゲーム（three.js r149、CDN2か所＋使えない時は正面からの簡単な絵）。ホウキの傾きは、手の上の棒の倒れ方の式をもとに毎秒240回計算し、大きく傾いた時の倒れる力だけゲーム用に弱めてある。風・手の重さ・ちりとりのすべりも計算で動く。ホウキは5種類、30秒でPERFECT、そのまま続けられる。「友だちに挑戦状」は秒数とホウキの番号だけをリンクに入れる。記録は新しいキー no031_3d（旧 no031_best は読まない）
