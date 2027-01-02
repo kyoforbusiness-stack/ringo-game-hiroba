@@ -382,7 +382,7 @@ var s=document.createElement('script');s.async=true;s.setAttribute('crossorigin'
   </section>
 
   <section class="rank" id="rankSec" aria-labelledby="t-rank" hidden>
-    <h2 id="t-rank">今週よく遊ばれてるゲーム</h2>
+    <h2 id="t-rank">今週よく遊ばれてるゲーム</h2><p class="note">（確認用：順番と回数は見本の数字です）</p>
     <ol id="rankList"></ol>
     <small><span id="rankSpan"></span>ゲームが開かれた回数の自動集計です。毎週月曜に0から数え直します。個人情報は集めていません。</small>
   </section>
@@ -549,7 +549,7 @@ var REPO='kyoforbusiness-stack/ringo-game-hiroba';
 var PLAYS='https://firestore.googleapis.com/v1/projects/digilog-jp/databases/(default)/documents/plays?pageSize=300&key=AIzaSyBJC0hcGAc72oaBRDO_kOjqx1sSdoNql9o';
 function get(u){return fetch(u).then(function(r){if(!r.ok)throw r.status;return r.json()})}
 function day(s){var d=new Date(s+'T00:00:00+09:00');return Number(s.slice(5,7))+'/'+Number(s.slice(8))+'('+'日月火水木金土'[new Date(d.getTime()+324e5).getUTCDay()]+')'}
-Promise.all([get(PLAYS),get('https://raw.githubusercontent.com/'+REPO+'/play-stats/week.json').catch(function(){return get('https://cdn.jsdelivr.net/gh/'+REPO+'@play-stats/week.json')})]).then(function(got){
+Promise.all([get(PLAYS),get('week-sample.json')]).then(function(got){
  var week=got[1],total={},now={};
  got[0].documents.forEach(function(doc){
   var id=doc.name.split('/').pop(),n=doc.fields&&doc.fields.count?parseInt(doc.fields.count.integerValue||'0',10):0;
