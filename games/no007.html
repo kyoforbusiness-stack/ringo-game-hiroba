@@ -187,13 +187,13 @@ function Yomise3D(T,scene,opt){
  [-1,1].forEach(s=>{add(new T.CylinderGeometry(.06,.06,o.roof-o.ground,10),pole,s*o.half,(o.roof+o.ground)/2,o.front);add(new T.CylinderGeometry(.06,.06,o.roof-o.ground,10),pole,s*o.half,(o.roof+o.ground)/2,o.back)});
  const shima=tex(256,16,(g,w,h)=>{for(let i=0;i<10;i++){g.fillStyle=i%2?'#fff0da':'#d4301f';g.fillRect(i*w/10,0,w/10+1,h)}});
  add(new T.BoxGeometry(W,.05,D+.4),new T.MeshBasicMaterial({map:shima,color:0xd9a27c}),0,o.roof+.05,(o.front+o.back)/2);
- const noren=add(new T.PlaneGeometry(W,1.25,30,1),new T.MeshBasicMaterial({side:T.DoubleSide,transparent:true,map:tex(1024,234,(g,w,h)=>{
+ let norenC=176;const norenE=()=>tex(1024,234,(g,w,h)=>{
   g.beginPath();g.moveTo(0,0);g.lineTo(w,0);g.lineTo(w,h-44);for(let i=8;i--;)g.quadraticCurveTo((i+.5)*w/8,h+32,i*w/8,h-44);g.closePath();g.clip();
   g.fillStyle=grad(g,0,0,0,h,'#e23a25','#c9281a','#a31a10');g.fillRect(0,0,w,h);
   g.strokeStyle='rgba(120,8,4,.33)';g.lineWidth=4;for(let y=0,r=0;y<h+30;y+=17,r++)for(let x=(r%2)*32;x<w+64;x+=64)for(const k of[30,19,8]){g.beginPath();g.arc(x,y+20,k,PI,0);g.stroke()}
   g.fillStyle='#fff0da';g.fillRect(0,0,w,13);
-  const s=[...o.kanban],c=Math.min(176,(w-90)/s.length);g.font=c*.98+'px '+FONT;g.textAlign='center';g.textBaseline='middle';g.lineJoin='round';
-  s.forEach((k,i)=>{const x=w/2+(i-(s.length-1)/2)*c,y=h*.50;g.lineWidth=24;g.strokeStyle='#2a0d0a';g.strokeText(k,x,y);g.fillStyle='#fff6e2';g.fillText(k,x,y)})})}),0,o.roof-.52,o.front+.07);
+  const s=[...o.kanban],c=Math.min(norenC,(w-90)/s.length);g.font=c*.98+'px '+FONT;g.textAlign='center';g.textBaseline='middle';g.lineJoin='round';
+  s.forEach((k,i)=>{const x=w/2+(i-(s.length-1)/2)*c,y=h*.50;g.lineWidth=24;g.strokeStyle='#2a0d0a';g.strokeText(k,x,y);g.fillStyle='#fff6e2';g.fillText(k,x,y)})}),noren=add(new T.PlaneGeometry(W,1.25,30,1),new T.MeshBasicMaterial({side:T.DoubleSide,transparent:true,map:norenE()}),0,o.roof-.52,o.front+.07);
  const nv=noren.geometry.attributes.position;
 
  const tsuri=new T.Group();root.add(tsuri);
@@ -231,6 +231,7 @@ function Yomise3D(T,scene,opt){
  const me={root,tex,add,lamp,paint,glowT,rand,flash:0,flashColor:new T.Color(1,.6,.3),onhanabi:null,
   react(v){kimochi=v;kt=0},
   butai(v,y=0){tsuri.position.y=y;oku.children.forEach(m=>{const c=m.userData.c||(m.userData.c=m.material.color.clone());m.material.color.copy(c).multiplyScalar(1-v*.58)})}, // v=1で通りを暗くして、手前のものを引き立てる。yはちょうちんの高さ
+  kanban(m){const c=Math.round(Math.max(80,Math.min(176,(m*1024/W-24)/[...o.kanban].length)));if(c!==norenC){norenC=c;noren.material.map.dispose();noren.material.map=norenE()}}, // のれんの字を、見えている横幅 m に収める
   mae(a){noren.visible=a>.01;noren.material.opacity=a}, // 手前ののれん。店の中をのぞきこむ時は、よけて見せる
   hanabi(){const c=[Math.random()*14-7,9.5+Math.random()*4,-30];me.flashColor.set(['#ff7a4a','#ffd36b','#7ad0ff','#ff86c0','#9dffa8'][Math.random()*5|0]);hm.color.copy(me.flashColor);
    for(let i=0;i<HN;i++){const a=Math.acos(1-2*(i+.5)/HN),b=i*2.39996,v=5.2+(i%3)*.5;hv[i]=[Math.sin(a)*Math.cos(b)*v,Math.cos(a)*v,Math.sin(a)*Math.sin(b)*v];hpos.set(c,i*3)}ht=0;me.flash=1;if(me.onhanabi)me.onhanabi()},
@@ -603,7 +604,7 @@ function makeWorld(T){
   const s=calm?0:1,zo=ease(clip(near,0,1))*s;if(mode==='play'){kx+=(P.x-kx)*Math.min(1,r*2.5);kz+=(P.z-kz)*Math.min(1,r*2.5)}const m=mode==='play'?e:0;yure*=Math.exp(-r*6);const y=yure*.05*s,sway=mode==='play'?0:Math.sin(now*.35)*.22*s;
   cam.position.set(cur.p[0]+kx*.10*m+rnd(-y,y)+sway,cur.p[1]-zo*.25,cur.p[2]+rnd(-y,y));cam.lookAt(cur.l[0]+kx*.10*m+zo*P.x*.22,cur.l[1],cur.l[2]+kz*.05*m+zo*(P.z-cur.l[2])*.14);cam.fov=cur.f*(1-zo*.10);mise.mae(1-clip((cam.position.y-2.1)/1.1,0,1));const bt=mode==='end'?e:0,by=mode==='end'?mix(-.34,.55,e):mode==='play'?mix(0,tate?-.34:.35,e):0;if(by!==camera.b){camera.b=by;mise.butai(bt,by)}
   if(cur.x)cam.setViewOffset(vw,vh,cur.x*vw,0,vw,vh);else cam.clearViewOffset();cam.updateProjectionMatrix()}
- function size(){vw=first.clientWidth;vh=first.clientHeight;tate=vw/vh<.95;hx=tate?1.72:2.5;hz=tate?2.15:1.8;gl.setPixelRatio(dpr);gl.setSize(vw,vh,false);cam.aspect=vw/vh;hakaru();
+ function size(){vw=first.clientWidth;vh=first.clientHeight;tate=vw/vh<.95;hx=tate?1.72:2.5;hz=tate?2.15:1.8;gl.setPixelRatio(dpr);gl.setSize(vw,vh,false);cam.aspect=vw/vh;hakaru();{const q=pose('title');mise.kanban(Math.tan(q.f*PI/360)*(q.p[2]-2.97)*2*vw/vh-.34)}
   [[-1,0],[1,0],[0,-1],[0,1]].forEach(([a,b],i)=>{kabe[i].scale.set(a?.1:hx*2+.2,1.12,b?.1:hz*2);kabe[i].position.set(a*(hx+.05),-.43,b*(hz+.05));heri[i].scale.set(a?.20:hx*2+.40,.09,b?.20:hz*2+.02);heri[i].position.set(a*(hx+.09),.155,b*(hz+.09))});
   soko.scale.set(hx*2,hz*2,1);mizu.scale.set(hx*2,hz*2,1);uS.hs.value.set(hx,hz);wan.scale.setScalar(.88);wan.position.set(-Math.min(hx-.56,hw(hz-.62)-.66),.02,hz-.62)}
 
