@@ -132,14 +132,14 @@
       "genre": "intuition"
     },
     {
-      "description": "駄菓子の合計を暗算",
+      "description": "夕方の駄菓子屋でおばちゃんの代わりに店番。子供10人ぶんの合計を暗算する3Dゲーム",
       "id": "dagashi-register",
       "path": "games/no013.html",
       "remake": "done",
       "repository": "kyoforbusiness-stack/ringo-game-hiroba",
       "status": "published",
       "title": "駄菓子屋レジ暗算",
-      "updated": "2026-12-18",
+      "updated": "2027-01-02",
       "genre": "intuition"
     },
     {
