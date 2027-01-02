@@ -1,0 +1,28 @@
+# トップの「今週よく遊ばれてるゲーム」の、週の始まりの回数を控える。
+# 書き込むのは play-stats ブランチの week.json だけで、公開しているページ(main)には触らない。
+name: 今週のランキングの控え
+on:
+  schedule:
+    - cron: '7 15 * * *' # 毎日 0:07(日本時間)。書き換わるのは週が変わった時だけ
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: play-week
+jobs:
+  play-week:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/checkout@v5
+        with:
+          ref: play-stats
+          path: stats
+      - run: python3 tools/play-week.py stats/week.json
+      - working-directory: stats
+        run: |
+          git diff --quiet && exit 0
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -am '週の始まりの回数を控えました'
+          git push

@@ -121,8 +121,16 @@ h2{font-size:clamp(24px,6vw,34px);line-height:1.2;margin:0 0 6px}
 #count{min-height:1.7em}
 #loadMore{margin-top:14px;width:100%}
 .is-genre-hidden{display:none!important}
-.rank ol{list-style:none;margin:0;padding:14px 16px;border-radius:16px;border:1px solid var(--line);background:var(--panel);line-height:2.1;font-size:16px}
-.rank a{text-decoration:none;color:var(--cyan)}
+.rank ol{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:10px}
+@media(min-width:760px){.rank ol{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.rank a{display:grid;grid-template-columns:34px 104px 1fr;gap:12px;align-items:center;height:100%;padding:10px 12px;border-radius:16px;border:1px solid var(--line);background:var(--panel);text-decoration:none}
+.rank li:first-child a{border-color:rgba(246,182,92,.6);background:linear-gradient(115deg,rgba(60,40,10,.55),var(--panel) 60%)}
+.rank a:active{transform:scale(.98)}
+.rank i{font:400 30px/1 "DotGothic16",sans-serif;text-align:center;color:var(--dim)}
+.rank li:first-child i{color:var(--ember)}
+.rank img{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;border-radius:10px;background:#0a1430}
+.rank b{display:block;font-family:"DotGothic16",sans-serif;font-weight:400;font-size:16px;line-height:1.35}
+.rank span span{font-size:13px;color:var(--cyan)}
 .rank small{display:block;color:var(--dim);font-size:13px;margin-top:8px}
 .about{display:grid;gap:22px}
 @media(min-width:760px){.about{grid-template-columns:1.2fr 1fr}}
@@ -374,9 +382,9 @@ var s=document.createElement('script');s.async=true;s.setAttribute('crossorigin'
   </section>
 
   <section class="rank" id="rankSec" aria-labelledby="t-rank" hidden>
-    <h2 id="t-rank">遊ばれてるランキング</h2>
+    <h2 id="t-rank">今週よく遊ばれてるゲーム</h2>
     <ol id="rankList"></ol>
-    <small>ゲームを開いた回数の自動集計です。個人情報は集めていません。</small>
+    <small><span id="rankSpan"></span>ゲームが開かれた回数の自動集計です。毎週月曜に0から数え直します。個人情報は集めていません。</small>
   </section>
 
   <section id="about" aria-labelledby="t-about">
@@ -449,6 +457,7 @@ var s=document.createElement('script');s.async=true;s.setAttribute('crossorigin'
     <details>
       <summary id="t-hist">更新履歴</summary>
       <table><tbody>
+<tr><td>2027/01/02</td><td>トップの「遊ばれてるランキング」を、その週の上位3本が出る「今週よく遊ばれてるゲーム」に変えました。</td></tr>
 <tr><td>2027/01/02</td><td>No.006「10円玉はじき」を放課後の教室の3Dゲームに、No.008「ギリギリ表面張力」を夏休みのちゃぶ台の3Dゲームに作り直しました。</td></tr>
 <tr><td>2027/01/02</td><td>No.013「駄菓子屋レジ暗算」を、夕方の駄菓子屋でおばちゃんの代わりに店番する3Dゲームに作り直しました。お客さんは10人、最後は500円玉のお釣りです。</td></tr>
 <tr><td>2027/01/02</td><td>No.011を「使い込んだ竹定規」に作り直しました。ものさしなしで線を引いて、体内定規のズレを測る60秒の3Dゲームです。</td></tr>
@@ -535,27 +544,39 @@ var s=document.createElement('script');s.async=true;s.setAttribute('crossorigin'
 <script>
 (function(){
 var NAMES=/*games:names*/{"no001": "🍎 No.001 リンゴ仕分け", "no002": "🐱 No.002 触られたことのないネコジャラシ", "no003": "⏱️ No.003 ぴったり10秒", "no004": "✨ No.004 LUMINA 光の記憶", "no005": "⚔️ No.005 居合抜き・合図を待て", "no006": "🪙 No.006 10円玉はじき", "no007": "🐠 No.007 ポイ破れ寸前・金魚すくい", "no008": "💧 No.008 ギリギリ表面張力", "no009": "🐙 No.009 ロシアンたこ焼き", "no010": "🗡️ No.010 樽ダルマ危機一発", "no011": "📏 No.011 使い込んだ竹定規", "no012": "🫧 No.012 ポンッ！縁日のラムネ", "no013": "🍬 No.013 駄菓子屋レジ暗算", "no014": "🚩 No.014 赤上げろ白上げろ", "no015": "🪧 No.015 看板まちがい探し", "no016": "🍜 No.016 3秒メニュー注文", "no017": "🥤 No.017 紙コップ・玉隠し", "no018": "⭐ No.018 縁日の型抜き", "no019": "🪡 No.019 針の穴・イライラ棒", "no020": "🔨 No.020 だるま落とし・一閃", "no021": "🏗️ No.021 積み上げタワー", "no022": "🎯 No.022 縁日の射的", "no023": "📺 No.023 ブラウン管・0.01秒フラッシュ", "no024": "🍮 No.024 ようかん・ぴったり等分カット", "no025": "🩺 No.025 保健室の聴力テスト", "no026": "🔥 No.026 一発着火・マッチ擦り", "no027": "🌙 No.027 夜中のふすま・そーっと開閉", "no028": "✏️ No.028 カセットテープ・鉛筆巻き戻し", "no029": "📻 No.029 ラジオ・周波数チューニング", "no030": "👹 No.030 だるまさんがころんだ・縁側版", "no031": "🧹 No.031 手のひら・ホウキ立て", "no032": "🌟 No.032 星灯りの工房", "no034": "⚡ No.034 居合鬼斬", "no035": "🥷 No.035 ステルスVR", "no036": "🏋️ No.036 DeadLift", "no037": "🍣 No.037 寿司食うか！？投げるか！？", "no038": "🪰 No.038 ハエたたき 3D", "no039": "🖼️ No.039 消えたドットを探せ！"}/*games:end*/;
-var url='https://firestore.googleapis.com/v1/projects/digilog-jp/databases/(default)/documents/plays?pageSize=100&key=AIzaSyBJC0hcGAc72oaBRDO_kOjqx1sSdoNql9o';
-fetch(url).then(function(r){return r.ok?r.json():null;}).then(function(d){
- if(!d||!d.documents||!d.documents.length)return;
- var rows=d.documents.map(function(doc){
-   var id=doc.name.split('/').pop();
-   var c=doc.fields&&doc.fields.count?parseInt(doc.fields.count.integerValue||'0',10):0;
-   return {id:id,count:c};
- }).filter(function(r){return NAMES[r.id]&&r.count>0;})
-   .sort(function(a,b){return b.count-a.count;}).slice(0,5);
- if(!rows.length)return;
- var medals=['🥇','🥈','🥉','4位','5位'];
- var ol=document.getElementById('rankList');ol.textContent='';document.getElementById('rankSec').hidden=false;
- rows.forEach(function(r,i){
-   var li=document.createElement('li');
-   li.style.display='flex';li.style.justifyContent='space-between';li.style.gap='8px';
-   var left=document.createElement('span');
-   var a=document.createElement('a');a.href='games/'+r.id+'.html';a.textContent=NAMES[r.id];
-   left.append(document.createTextNode(medals[i]+' '),a);
-   var right=document.createElement('span');right.textContent=r.count.toLocaleString()+'回';
-   li.append(left,right);ol.appendChild(li);
+/* 今週の回数 = Firestoreの今の合計 - 週の始まりに控えた合計(play-stats ブランチの week.json。tools/play-week.py が書く) */
+var REPO='kyoforbusiness-stack/ringo-game-hiroba';
+var PLAYS='https://firestore.googleapis.com/v1/projects/digilog-jp/databases/(default)/documents/plays?pageSize=300&key=AIzaSyBJC0hcGAc72oaBRDO_kOjqx1sSdoNql9o';
+function get(u){return fetch(u).then(function(r){if(!r.ok)throw r.status;return r.json()})}
+function day(s){var d=new Date(s+'T00:00:00+09:00');return Number(s.slice(5,7))+'/'+Number(s.slice(8))+'('+'日月火水木金土'[new Date(d.getTime()+324e5).getUTCDay()]+')'}
+Promise.all([get(PLAYS),get('https://raw.githubusercontent.com/'+REPO+'/play-stats/week.json').catch(function(){return get('https://cdn.jsdelivr.net/gh/'+REPO+'@play-stats/week.json')})]).then(function(got){
+ var week=got[1],total={},now={};
+ got[0].documents.forEach(function(doc){
+  var id=doc.name.split('/').pop(),n=doc.fields&&doc.fields.count?parseInt(doc.fields.count.integerValue||'0',10):0;
+  total[id]=n;now[id]=n-(week.base[id]||0);
  });
+ /* 控えが9日より古い時は、今週の数と言えないので出さない */
+ if(Date.now()-new Date(week.from+'T00:00:00+09:00')>9*864e5)return;
+ function top3(counts,min){
+  var r=Object.keys(counts).filter(function(id){return NAMES[id]&&counts[id]>=min}).sort(function(a,b){return counts[b]-counts[a]||total[b]-total[a]}).slice(0,3);
+  return r.length===3&&r.map(function(id){return [id,counts[id]]});
+ }
+ /* 週の始まりで今週の数がまだ少ない間は、先週の3本を出す */
+ var last=week.last,rows=top3(now,3),old=false;
+ if(!rows&&last){rows=top3(last.counts,1);old=!!rows}
+ rows=rows||top3(now,1);
+ if(!rows)return;
+ if(old)document.getElementById('t-rank').textContent='先週よく遊ばれたゲーム';
+ document.getElementById('rankSpan').textContent=old?day(last.from)+'から'+day(last.to)+'までに、':day(week.from)+'から今までに、';
+ var ol=document.getElementById('rankList');
+ rows.forEach(function(r,i){
+  var li=document.createElement('li'),a=document.createElement('a'),no=document.createElement('i'),img=document.createElement('img'),tx=document.createElement('span'),b=document.createElement('b'),c=document.createElement('span');
+  a.href='games/'+r[0]+'.html';no.textContent=i+1;
+  img.src='assets/thumbs/'+r[0]+'.webp';img.alt='';img.width=320;img.height=200;img.loading='lazy';
+  b.textContent=NAMES[r[0]].replace(/^.*?No\.\d+ /,'');c.textContent=r[1].toLocaleString()+'回';
+  tx.append(b,c);a.append(no,img,tx);li.append(a);ol.append(li);
+ });
+ document.getElementById('rankSec').hidden=false;
 }).catch(function(){});
 })();
 </script>
