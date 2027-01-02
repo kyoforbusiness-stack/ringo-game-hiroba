@@ -1043,7 +1043,7 @@ function showTitle(){
  else{p.append('きょうの鬼は',el('b','',KIDS[use].n),KIDS[use].kuse+'子');b.append(p);
   const fs=el('div','faces');for(const id of IDS){const k=el('button');k.type='button';k.setAttribute('aria-pressed',id===use);k.setAttribute('aria-label',KIDS[id].n+'を鬼にする');const c=face(id);if(c)k.append(c);k.append(KIDS[id].n,rec.best[id]?el('b','',sec(rec.best[id])):el('b','no','まだ'));k.onclick=()=>{rec.next=id;keep();snd.boot();snd.click();showTitle();h_skip()};fs.append(k)}b.append(fs)}
  const w=el('ul','how');for(const t of[['長押し','ですすむ。離すと少しすべって止まる'],['ふりむいた時','に動いていたら見つかる'],['肩がピクッ','としたら、ふりむく合図']]){const l=el('li');l.append(el('b','',t[0]),t[1]);w.append(l)}
- const g=el('div','osu'),s=el('button','start','はじめの一歩');s.type='button';s.onclick=()=>start(chal);g.append(nameBox('きみの名前',()=>updateShare()),s);b.append(w,g);o.append(h,b);updateShare();fitTitle();
+ const g=el('div','go'),s=el('button','start','はじめの一歩');s.type='button';s.onclick=()=>start(chal);g.append(nameBox('きみの名前',()=>updateShare()),s);b.append(w,g);o.append(h,b);updateShare();fitTitle();
 }
 const h_skip=()=>{const h=overlay.querySelector('.logo');if(h)for(const e of h.querySelectorAll('i'))e.style.animation='none'};
 function prepare(o,s,title){asRival='';setup(o,s||1+Math.floor(Math.random()*999999),s?0:Math.max(0,2-rec.plays));if(chal&&rival&&s===rival.s)asRival=friends[0].id;if(V){V.dusk=0;V.setup(title)}}
