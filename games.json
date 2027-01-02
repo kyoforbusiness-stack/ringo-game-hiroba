@@ -519,13 +519,13 @@
       }
     },
     {
-      "description": "長押し前進・慣性ブレーキで鬼に見つからずゴールを目指す駆け引きゲーム",
+      "description": "夏の夕方の庭で、鬼がふりむく前にピタッと止まり、背中にタッチする3Dゲーム",
       "id": "daruma-engawa",
       "path": "games/no030.html",
       "repository": "kyoforbusiness-stack/ringo-game-hiroba",
       "status": "published",
       "title": "だるまさんがころんだ・縁側版",
-      "updated": "2026-12-19",
+      "updated": "2027-01-02",
       "genre": "intuition",
       "card": "振り返る前に止まれ",
       "color": "#ff6a45",
@@ -536,13 +536,13 @@
       }
     },
     {
-      "description": "手のひらの上でホウキを立て続ける倒立バランスゲーム",
+      "description": "掃除の時間のろうかで、ホウキを手のひらに30秒立てる3Dバランスゲーム",
       "id": "houki-tate",
       "path": "games/no031.html",
       "repository": "kyoforbusiness-stack/ringo-game-hiroba",
       "status": "published",
       "title": "手のひら・ホウキ立て",
-      "updated": "2026-12-19",
+      "updated": "2027-01-02",
       "genre": "intuition",
       "card": "倒れる前に潜り込め",
       "color": "#9ee37d",
