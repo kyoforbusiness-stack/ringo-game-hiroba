@@ -9,7 +9,15 @@
       "status": "published",
       "title": "リンゴ仕分け",
       "updated": "2026-12-18",
-      "genre": "intuition"
+      "genre": "intuition",
+      "card": "反射神経ゲーム（リメイク済み）",
+      "color": "#58b4ff",
+      "icon": "🍎",
+      "map": {
+        "world": "desk",
+        "spot": "no001"
+      },
+      "door": "青と赤を左右へ。反射神経ゲーム"
     },
     {
       "description": "夏の縁側で、寝転んだ猫をネコジャラシでじゃらす60秒の3Dチキンレース。前足が出る直前に引く",
@@ -20,7 +28,14 @@
       "status": "published",
       "title": "触られたことのないネコジャラシ",
       "updated": "2027-01-02",
-      "genre": "intuition"
+      "genre": "intuition",
+      "card": "縁側の3Dチキンレース・猫は5匹",
+      "color": "#ff829c",
+      "icon": "🐱",
+      "map": {
+        "world": "harbor",
+        "spot": "no002"
+      }
     },
     {
       "description": "3秒で数字が消える体内時計ストップウォッチ",
@@ -31,7 +46,14 @@
       "status": "published",
       "title": "ぴったり10秒",
       "updated": "2026-12-18",
-      "genre": "intuition"
+      "genre": "intuition",
+      "card": "体内時計ストップウォッチ",
+      "color": "#74d3f7",
+      "icon": "⏱️",
+      "map": {
+        "world": "desk",
+        "spot": "no003"
+      }
     },
     {
       "description": "星の海に浮かぶ光の粒子。その輝きを覚えてつなぐ、音と光の記憶ゲーム",
@@ -42,7 +64,14 @@
       "status": "published",
       "title": "LUMINA 光の記憶",
       "updated": "2026-12-26",
-      "genre": "intuition"
+      "genre": "intuition",
+      "card": "音と光の記憶ゲーム",
+      "color": "#c9b8ff",
+      "icon": "✨",
+      "map": {
+        "world": "galaxy",
+        "spot": "no004"
+      }
     },
     {
       "description": "合図の瞬間に斬る反射神経五人抜き",
@@ -53,7 +82,14 @@
       "status": "published",
       "title": "居合抜き・合図を待て",
       "updated": "2026-12-18",
-      "genre": "intuition"
+      "genre": "intuition",
+      "card": "反射神経五人抜き",
+      "color": "#f6b65c",
+      "icon": "⚔️",
+      "map": {
+        "world": "room",
+        "spot": "no005"
+      }
     },
     {
       "description": "放課後の机で10円玉を指ではじき、向こう端ギリギリに止める3Dゲーム",
@@ -64,7 +100,14 @@
       "status": "published",
       "title": "10円玉はじき",
       "updated": "2027-01-02",
-      "genre": "intuition"
+      "genre": "intuition",
+      "card": "机のフチぎりぎりに止めろ",
+      "color": "#f6b65c",
+      "icon": "🪙",
+      "map": {
+        "world": "desk",
+        "spot": "no006"
+      }
     },
     {
       "description": "夜店の屋台で、破れる寸前のポイで金魚をすくう60秒の3Dゲーム。紙の弱りは、にじみとシワで見せる",
@@ -75,7 +118,14 @@
       "status": "published",
       "title": "ポイ破れ寸前・金魚すくい",
       "updated": "2027-01-02",
-      "genre": "intuition"
+      "genre": "intuition",
+      "card": "破れる寸前の紙で、あと1匹いける？",
+      "color": "#ff6a45",
+      "icon": "🐠",
+      "map": {
+        "world": "fest",
+        "spot": "no007"
+      }
     },
     {
       "description": "表面張力を本物の式で計算する3D度胸ゲーム。麦茶やビールをコップのフチから何mm盛り上げられるか。5杯勝負",
@@ -86,7 +136,14 @@
       "status": "published",
       "title": "ギリギリ表面張力",
       "updated": "2027-01-02",
-      "genre": "intuition"
+      "genre": "intuition",
+      "card": "麦茶もビールも、フチから何mm？",
+      "color": "#74d3f7",
+      "icon": "💧",
+      "map": {
+        "world": "room",
+        "spot": "no008"
+      }
     },
     {
       "description": "1個だけハバネロ入りのチキンレース",
@@ -97,7 +154,14 @@
       "status": "published",
       "title": "ロシアンたこ焼き",
       "updated": "2026-12-18",
-      "genre": "intuition"
+      "genre": "intuition",
+      "card": "1個だけハバネロ入り",
+      "color": "#ff6a45",
+      "icon": "🐙",
+      "map": {
+        "world": "fest",
+        "spot": "no009"
+      }
     },
     {
       "description": "剣を刺す度胸試し",
@@ -108,7 +172,14 @@
       "status": "published",
       "title": "樽ダルマ危機一発",
       "updated": "2026-12-18",
-      "genre": "intuition"
+      "genre": "intuition",
+      "card": "飛び出す前にやめられるか",
+      "color": "#f6b65c",
+      "icon": "🗡️",
+      "map": {
+        "world": "fest",
+        "spot": "no010"
+      }
     },
     {
       "description": "お題の長さを感覚だけで引いて、竹定規で答え合わせする60秒の3Dゲーム",
@@ -119,7 +190,14 @@
       "status": "published",
       "title": "使い込んだ竹定規",
       "updated": "2027-01-02",
-      "genre": "intuition"
+      "genre": "intuition",
+      "card": "12.5cmを、感覚だけで引けるか",
+      "color": "#74d3f7",
+      "icon": "📏",
+      "map": {
+        "world": "desk",
+        "spot": "no011"
+      }
     },
     {
       "description": "夜店のラムネを、泡を吹きこぼさずに開ける3Dゲーム。ポンッと玉が落ちたら、泡が落ち着くまで押さえる。5本連続",
@@ -129,7 +207,17 @@
       "status": "published",
       "title": "ポンッ！縁日のラムネ",
       "updated": "2027-01-02",
-      "genre": "intuition"
+      "genre": "intuition",
+      "card": "泡をこぼさず開けられるか",
+      "color": "#ff829c",
+      "icon": "🫧",
+      "map": {
+        "world": "fest",
+        "x": 0.6,
+        "y": 0.594,
+        "r": 0.045,
+        "d": 0.75
+      }
     },
     {
       "description": "夕方の駄菓子屋でおばちゃんの代わりに店番。子供10人ぶんの合計を暗算する3Dゲーム",
@@ -140,7 +228,14 @@
       "status": "published",
       "title": "駄菓子屋レジ暗算",
       "updated": "2027-01-02",
-      "genre": "intuition"
+      "genre": "intuition",
+      "card": "おばちゃんの代わりに店番！合計いくら？",
+      "color": "#f6b65c",
+      "icon": "🍬",
+      "map": {
+        "world": "fest",
+        "spot": "no013"
+      }
     },
     {
       "description": "旗上げ判断ゲーム",
@@ -151,7 +246,14 @@
       "status": "published",
       "title": "赤上げろ白上げろ",
       "updated": "2026-12-18",
-      "genre": "intuition"
+      "genre": "intuition",
+      "card": "指示どおり旗を動かせ",
+      "color": "#ff6a45",
+      "icon": "🚩",
+      "map": {
+        "world": "fest",
+        "spot": "no014"
+      }
     },
     {
       "description": "違う看板を探す",
@@ -162,7 +264,14 @@
       "status": "published",
       "title": "看板まちがい探し",
       "updated": "2026-12-18",
-      "genre": "intuition"
+      "genre": "intuition",
+      "card": "1つだけ違う看板を探せ",
+      "color": "#74d3f7",
+      "icon": "🪧",
+      "map": {
+        "world": "harbor",
+        "spot": "no015"
+      }
     },
     {
       "description": "注文を瞬間記憶",
@@ -173,7 +282,14 @@
       "status": "published",
       "title": "3秒メニュー注文",
       "updated": "2026-12-18",
-      "genre": "intuition"
+      "genre": "intuition",
+      "card": "注文を3秒で覚えろ",
+      "color": "#f6b65c",
+      "icon": "🍜",
+      "map": {
+        "world": "harbor",
+        "spot": "no016"
+      }
     },
     {
       "description": "玉の行方を追う",
@@ -184,7 +300,14 @@
       "status": "published",
       "title": "紙コップ・玉隠し",
       "updated": "2026-12-18",
-      "genre": "intuition"
+      "genre": "intuition",
+      "card": "玉の行方を追え",
+      "color": "#ff829c",
+      "icon": "🥤",
+      "map": {
+        "world": "fest",
+        "spot": "no017"
+      }
     },
     {
       "description": "型をなぞって抜く",
@@ -195,7 +318,14 @@
       "status": "published",
       "title": "縁日の型抜き",
       "updated": "2026-12-18",
-      "genre": "intuition"
+      "genre": "intuition",
+      "card": "割らずに星を抜け",
+      "color": "#f6b65c",
+      "icon": "⭐",
+      "map": {
+        "world": "fest",
+        "spot": "no018"
+      }
     },
     {
       "description": "壁に触れずに進む",
@@ -206,7 +336,14 @@
       "status": "published",
       "title": "針の穴・イライラ棒",
       "updated": "2026-12-18",
-      "genre": "intuition"
+      "genre": "intuition",
+      "card": "壁に触れずにゴールせよ",
+      "color": "#74d3f7",
+      "icon": "🪡",
+      "map": {
+        "world": "circuit",
+        "spot": "no019"
+      }
     },
     {
       "description": "タイミングで叩き抜く",
@@ -217,7 +354,14 @@
       "status": "published",
       "title": "だるま落とし・一閃",
       "updated": "2026-12-18",
-      "genre": "intuition"
+      "genre": "intuition",
+      "card": "真ん中で叩き抜け",
+      "color": "#ff6a45",
+      "icon": "🔨",
+      "map": {
+        "world": "room",
+        "spot": "no020"
+      }
     },
     {
       "description": "ブロックを積み上げる",
@@ -228,7 +372,14 @@
       "status": "published",
       "title": "積み上げタワー",
       "updated": "2026-12-18",
-      "genre": "intuition"
+      "genre": "intuition",
+      "card": "ぴったり重ねて高く積め",
+      "color": "#9ee37d",
+      "icon": "🏗️",
+      "map": {
+        "world": "circuit",
+        "spot": "no021"
+      }
     },
     {
       "description": "景品を狙って撃つ",
@@ -239,7 +390,14 @@
       "status": "published",
       "title": "縁日の射的",
       "updated": "2026-12-18",
-      "genre": "intuition"
+      "genre": "intuition",
+      "card": "揺れる照準で景品を落とせ",
+      "color": "#ff829c",
+      "icon": "🎯",
+      "map": {
+        "world": "fest",
+        "spot": "no022"
+      }
     },
     {
       "description": "一瞬だけ光る数字を残像で読み取る瞬間視ゲーム",
@@ -249,7 +407,14 @@
       "status": "published",
       "title": "ブラウン管・0.01秒フラッシュ",
       "updated": "2026-12-19",
-      "genre": "intuition"
+      "genre": "intuition",
+      "card": "一瞬の数字を残像で読め",
+      "color": "#46ff8b",
+      "icon": "📺",
+      "map": {
+        "world": "room",
+        "spot": "tv"
+      }
     },
     {
       "description": "棒ようかんを目測だけで均等に切り分ける目測ゲーム",
@@ -259,7 +424,14 @@
       "status": "published",
       "title": "ようかん・ぴったり等分カット",
       "updated": "2026-12-19",
-      "genre": "intuition"
+      "genre": "intuition",
+      "card": "目測で均等に切れ",
+      "color": "#c97a5a",
+      "icon": "🍮",
+      "map": {
+        "world": "room",
+        "spot": "no024"
+      }
     },
     {
       "description": "極小のピー音を聞き取る聴覚反応テスト（オシロスコープモード付き）",
@@ -269,7 +441,14 @@
       "status": "published",
       "title": "保健室の聴力テスト",
       "updated": "2026-12-19",
-      "genre": "intuition"
+      "genre": "intuition",
+      "card": "極小ピー音を聞き取れ",
+      "color": "#74d3f7",
+      "icon": "🩺",
+      "map": {
+        "world": "circuit",
+        "spot": "no025"
+      }
     },
     {
       "description": "ちょうどいい勢いでマッチを擦る30秒着火ゲーム",
@@ -279,7 +458,14 @@
       "status": "published",
       "title": "一発着火・マッチ擦り",
       "updated": "2026-12-19",
-      "genre": "intuition"
+      "genre": "intuition",
+      "card": "シュッと擦って一発着火",
+      "color": "#ff6a45",
+      "icon": "🔥",
+      "map": {
+        "world": "desk",
+        "spot": "no026"
+      }
     },
     {
       "description": "騒音を出さずにふすまを開け切るステルス操作ゲーム",
@@ -289,7 +475,14 @@
       "status": "published",
       "title": "夜中のふすま・そーっと開閉",
       "updated": "2026-12-19",
-      "genre": "intuition"
+      "genre": "intuition",
+      "card": "音を出さずに開け切れ",
+      "color": "#c9b8ff",
+      "icon": "🌙",
+      "map": {
+        "world": "room",
+        "spot": "no027"
+      }
     },
     {
       "description": "鉛筆でグルグル回して巻き戻す、テンション管理ゲーム",
@@ -299,7 +492,14 @@
       "status": "published",
       "title": "カセットテープ・鉛筆巻き戻し",
       "updated": "2026-12-19",
-      "genre": "intuition"
+      "genre": "intuition",
+      "card": "グルグル回して巻き戻せ",
+      "color": "#f6b65c",
+      "icon": "✏️",
+      "map": {
+        "world": "desk",
+        "spot": "no028"
+      }
     },
     {
       "description": "ノイズの中からダイヤル微調整で放送局を探る、3局チューニングゲーム",
@@ -309,7 +509,14 @@
       "status": "published",
       "title": "ラジオ・周波数チューニング",
       "updated": "2026-12-19",
-      "genre": "intuition"
+      "genre": "intuition",
+      "card": "ノイズから放送局を探れ",
+      "color": "#46ff8b",
+      "icon": "📻",
+      "map": {
+        "world": "room",
+        "spot": "no029"
+      }
     },
     {
       "description": "長押し前進・慣性ブレーキで鬼に見つからずゴールを目指す駆け引きゲーム",
@@ -319,7 +526,14 @@
       "status": "published",
       "title": "だるまさんがころんだ・縁側版",
       "updated": "2026-12-19",
-      "genre": "intuition"
+      "genre": "intuition",
+      "card": "振り返る前に止まれ",
+      "color": "#ff6a45",
+      "icon": "👹",
+      "map": {
+        "world": "room",
+        "spot": "no030"
+      }
     },
     {
       "description": "手のひらの上でホウキを立て続ける倒立バランスゲーム",
@@ -329,17 +543,31 @@
       "status": "published",
       "title": "手のひら・ホウキ立て",
       "updated": "2026-12-19",
-      "genre": "intuition"
+      "genre": "intuition",
+      "card": "倒れる前に潜り込め",
+      "color": "#9ee37d",
+      "icon": "🧹",
+      "map": {
+        "world": "room",
+        "spot": "no031"
+      }
     },
     {
-      "description": "風や手ブレでズレる虫眼鏡の焦点を黒い紙の一点に留め、熱量100%で発火させるゲーム",
+      "description": "虫眼鏡で光を集めて、6枚の星図を描くゲーム",
       "id": "mushimegane-kogashi",
       "path": "games/no032.html",
       "repository": "kyoforbusiness-stack/ringo-game-hiroba",
       "status": "published",
-      "title": "虫眼鏡・太陽で紙焦がし",
+      "title": "星灯りの工房",
       "updated": "2026-12-19",
-      "genre": "intuition"
+      "genre": "intuition",
+      "card": "虫眼鏡で光を集め、星図を描こう",
+      "color": "#f6b65c",
+      "icon": "🌟",
+      "map": {
+        "world": "forest",
+        "spot": "no032"
+      }
     },
     {
       "description": "死んでも還る侍となり、装備を鍛えて地下の幽城を攻める",
@@ -348,7 +576,21 @@
       "path": "sengoku.html",
       "status": "published",
       "title": "落ち武者ノ灯｜戦国アクションRPG",
-      "updated": "2026-12-19"
+      "updated": "2026-12-19",
+      "card": "刀と奥義で幽城に挑む戦国RPG",
+      "icon": "🏯",
+      "map": {
+        "world": "harbor",
+        "spot": "sengoku"
+      },
+      "banner": {
+        "order": 4,
+        "style": "sengoku",
+        "home": false,
+        "title": "落ち武者ノ灯｜戦国アクションRPG",
+        "text": "刀と奥義で幽城に挑む。敗れても、強さは残る。"
+      },
+      "color": "#c9b8ff"
     },
     {
       "description": "昭和の手打ちパチンコの鬼畜台。100玉スタート、持ち玉がそのままスコア。1発ごとに1玉減って200発で日暮れ閉店、稼げるのは日輪だけで、連チャンで払い出しが5→10→30→80→200玉に跳ね上がる",
@@ -357,7 +599,20 @@
       "path": "pachinko.html",
       "status": "published",
       "title": "パチンコ",
-      "updated": "2026-12-25"
+      "updated": "2026-12-25",
+      "card": "手打ちパチンコの鬼畜台",
+      "icon": "🔴",
+      "map": {
+        "world": "harbor",
+        "spot": "pachinko"
+      },
+      "banner": {
+        "order": 1,
+        "style": "pachinko",
+        "title": "パチンコ",
+        "text": "昭和の手打ちパチンコの鬼畜台。100玉スタートで、持ち玉がそのままスコア。本物のお金は使いません。"
+      },
+      "color": "#ff6a45"
     },
     {
       "description": "持ち球200点スタート、1回10点で回す3リールスロット。手動STOPの目押しでBIG（180点）・REG（90点）を狙い、リプレイとペアのFEVERで持ち球を増やすネオンスロット",
@@ -366,7 +621,20 @@
       "path": "games/no033.html",
       "status": "published",
       "title": "DEGILOG【777】",
-      "updated": "2026-12-26"
+      "updated": "2026-12-26",
+      "card": "目押しで狙うネオンスロット",
+      "icon": "🎰",
+      "map": {
+        "world": "circuit",
+        "spot": "no033"
+      },
+      "banner": {
+        "order": 2,
+        "style": "slot",
+        "title": "DEGILOG 777",
+        "text": "持ち球200点で勝負。手動STOPでBIG・REGを狙う3リールスロット。本物のお金は使いません。"
+      },
+      "color": "#46ff8b"
     },
     {
       "description": "『待て』の合図が『斬』に変わった瞬間に斬る瞬発力ゲーム。一騎討ち・アーケード・修練の3モードで鬼を斬る",
@@ -375,7 +643,14 @@
       "path": "games/no034.html",
       "status": "published",
       "title": "居合鬼斬",
-      "updated": "2026-12-27"
+      "updated": "2026-12-27",
+      "card": "『斬』の合図で抜く瞬発力ゲーム",
+      "color": "#ff6a45",
+      "icon": "⚡",
+      "map": {
+        "world": "fest",
+        "spot": "no034"
+      }
     },
     {
       "description": "敵の視界をかいくぐり、見つからずに脱出地点を目指す3Dステルスゲーム。しゃがみ・ほふく・カメラ操作を使い分け、全3ステージのVR訓練ミッションに挑む",
@@ -384,7 +659,14 @@
       "path": "games/no035.html",
       "status": "published",
       "title": "ステルスVR",
-      "updated": "2026-12-27"
+      "updated": "2026-12-27",
+      "card": "敵の視界をかいくぐる3Dステルス",
+      "color": "#46ff8b",
+      "icon": "🥷",
+      "map": {
+        "world": "galaxy",
+        "spot": "no035"
+      }
     },
     {
       "description": "高速で動くカーソルを緑のゾーンで止めてバーベルを挙げるタイミングゲーム。成功するたびに20kgずつ増量し、140kg初級・200kg中級・250kg上級・300kg超級を目指す",
@@ -393,7 +675,14 @@
       "status": "published",
       "title": "DeadLift",
       "updated": "2026-12-28",
-      "genre": "intuition"
+      "genre": "intuition",
+      "card": "高速カーソルを枠内で止めて挙げるタイミングゲーム",
+      "color": "#f6b65c",
+      "icon": "🏋️",
+      "map": {
+        "world": "forest",
+        "spot": "no036"
+      }
     },
     {
       "description": "出された物を1秒で判断する瞬発力ゲーム。寿司は食う、ほかは投げる。体力はお茶3つ分で、1/100,000の確率で出現する黄金の寿司を取ると回復する",
@@ -402,7 +691,14 @@
       "status": "published",
       "title": "寿司食うか！？投げるか！？",
       "updated": "2026-12-28",
-      "genre": "intuition"
+      "genre": "intuition",
+      "card": "出された物を1秒で判断。寿司は食う、ほかは投げる",
+      "color": "#ff829c",
+      "icon": "🍣",
+      "map": {
+        "world": "harbor",
+        "spot": "no037"
+      }
     },
     {
       "description": "夏の縁側でハエを叩く3Dハエたたき。制限時間30秒、黒ハエ100点・赤ハエ180点・金ハエ350点。空中撃破と連続撃破でボーナス、空振りなし18匹以上で完全制覇",
@@ -411,7 +707,14 @@
       "status": "published",
       "title": "ハエたたき 3D",
       "updated": "2026-12-28",
-      "genre": "intuition"
+      "genre": "intuition",
+      "card": "30秒で何匹叩ける？夏の縁側の3Dハエたたき",
+      "color": "#9ee37d",
+      "icon": "🪰",
+      "map": {
+        "world": "forest",
+        "spot": "no038"
+      }
     },
     {
       "description": "夕方の机の絵に、どこまでももぐっていくズーム探検ゲーム。逃げた6ぴきのドットを見つけると、世界に色がもどる。",
@@ -420,8 +723,37 @@
       "status": "published",
       "title": "消えたドットを探せ！",
       "updated": "2026-12-28",
-      "genre": "intuition"
+      "genre": "intuition",
+      "card": "絵の中へ、どこまでも もぐれるズーム探検",
+      "color": "#74d3f7",
+      "icon": "🖼️",
+      "map": null,
+      "banner": {
+        "order": 3,
+        "style": "dots",
+        "label": "自信作！",
+        "title": "消えたドットを探せ！",
+        "text": "絵の中へ、どこまでも もぐれるズーム探検。逃げた6ぴきのドットを見つけると、世界に色がもどる。"
+      }
     }
   ],
-  "site": "デジログ"
+  "site": "デジログ",
+  "today": [
+    "004",
+    "003",
+    "001",
+    "023",
+    "024",
+    "010",
+    "009",
+    "036",
+    "037",
+    "038"
+  ],
+  "party": [
+    "009",
+    "010",
+    "003",
+    "002"
+  ]
 }
