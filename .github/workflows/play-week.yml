@@ -5,6 +5,8 @@ on:
   schedule:
     - cron: '7 15 * * *' # 毎日 0:07(日本時間)。書き換わるのは週が変わった時だけ
   workflow_dispatch:
+  push:
+    branches: [play-week-test]
 permissions:
   contents: write
 concurrency: play-week
@@ -16,7 +18,7 @@ jobs:
       - uses: actions/checkout@v5
       - uses: actions/checkout@v5
         with:
-          ref: play-stats
+          ref: play-stats-test
           path: stats
       - run: python3 tools/play-week.py stats/week.json
       - working-directory: stats
