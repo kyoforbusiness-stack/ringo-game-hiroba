@@ -67,14 +67,14 @@
       "genre": "intuition"
     },
     {
-      "description": "ポイの耐久を守りながら金魚をすくう集中力ゲーム",
+      "description": "夜店の屋台で、破れる寸前のポイで金魚をすくう60秒の3Dゲーム。紙の弱りは、にじみとシワで見せる",
       "id": "kingyo-sukui",
       "path": "games/no007.html",
       "remake": "done",
       "repository": "kyoforbusiness-stack/ringo-game-hiroba",
       "status": "published",
       "title": "ポイ破れ寸前・金魚すくい",
-      "updated": "2026-12-18",
+      "updated": "2027-01-02",
       "genre": "intuition"
     },
     {
